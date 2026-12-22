@@ -28,7 +28,7 @@ Spindle- or comma-shaped bodies in the neuropil of entorhinal cortex, hippocampu
 
 ```{r}
 grid(
-  W("WU-8dc19581", "Hundreds of separate brown dots and commas *between* the cells, not in them."),
+  W("WU-8dc19581", "Hundreds of separate brown dots and commas between the cells, not in them."),
   W("WU-39049528", "Gallyas shows the same grains in black."),
   W("WU-1dd024c6", "With Bielschowsky, grains (arrows) are visible but harder to separate from the background."),
   W("WU-d79c3749", "At low power, only a diffuse brown blush over the amygdala. The grains need magnification."))

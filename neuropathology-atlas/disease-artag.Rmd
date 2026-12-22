@@ -23,8 +23,8 @@ None are specific.
 
 ```{r}
 grid(
-  W("WU-69995828", "**Thorn-shaped:** tau fills the cell body and short, stubby processes."),
-  W("WU-e89e1a7f", "**Granular/fuzzy:** a dense centre with a fine, dusty halo (arrow)."),
+  W("WU-69995828", "Thorn-shaped: tau fills the cell body and short, stubby processes."),
+  W("WU-e89e1a7f", "Granular/fuzzy: a dense centre with a fine, dusty halo (arrow)."),
   W("WU-e79e7883", "Granular/fuzzy astrocytes beside a vessel. The staining is speckled rather than fibrous."))
 ```
 
@@ -42,9 +42,9 @@ Types from @kovacs2016, which places thorn-shaped astrocytes at the glia limitan
 
 ```{r}
 grid(
-  W("WU-760cc57e", "**Subpial:** staining hugs the sulcal surface and fades within the superficial cortex."),
+  W("WU-760cc57e", "Subpial: staining hugs the sulcal surface and fades within the superficial cortex."),
   W("WU-5a3bfc52", "The same surface pattern at higher power."),
-  W("WU-84a8e46e", "**Perivascular and subependymal:** a cuff around a vessel and a band under the ventricular lining."),
+  W("WU-84a8e46e", "Perivascular and subependymal: a cuff around a vessel and a band under the ventricular lining."),
   W("WU-5625372a", "ARTAG patches (arrow) next to Alzheimer-type tangles (arrowhead) in one section."))
 ```
 
