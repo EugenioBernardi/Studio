@@ -1,6 +1,6 @@
 name: neuropathology-atlas
 output_dir: _site
-exclude: ["data", "scripts", "tests", "R", "images", "README.md"]
+exclude: ["artifact", "data", "scripts", "tests", "R", "images", "README.md"]
 navbar:
   title: Neuropathology atlas
   left:

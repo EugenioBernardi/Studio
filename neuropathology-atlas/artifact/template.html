@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<title>Neuropathology atlas</title>
+<meta name="claude:search" content="An illustrated atlas of microscopic neuroanatomy and neurodegenerative disease. Read disease, region and comparison pages with annotated micrographs, staging tables, diagnostic criteria and references, or search a catalogue of several thousand captioned images. White pages with haematoxylin violet and tau-stain brown. Also: neuropathology textbook, tauopathy guide, histology reference.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,600&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15121f);--ink:light-dark(#1d1830,#ece8f4);--soft:light-dark(#5a5470,#b3abc8);--line:light-dark(#dcd8e6,#38314e);--field:light-dark(#f1eef7,#211c31);--violet:#30265c;--link:light-dark(#47369a,#b9acf5);--dab:light-dark(#8f4a16,#e39a5c);--warm:light-dark(#fbeedd,#33241a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Literata,Georgia,serif;line-height:1.15;font-weight:600;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0 0 .5em}h2{font-size:27px;margin:2em 0 .6em}h3{font-size:20px;margin:1.7em 0 .5em}
+a{color:var(--link);text-underline-offset:3px}a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--dab);outline-offset:2px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+header{position:sticky;top:0;z-index:5;background:var(--violet);color:#fff;padding:0 max(5vw,16px)}
+header .in{display:flex;align-items:center;gap:6px 20px;min-height:56px}
+header a,header summary{color:#fff;text-decoration:none;font-weight:500;min-height:44px;display:flex;align-items:center;cursor:pointer}
+header .brand{font:600 18px Literata,Georgia,serif;margin-right:auto}
+header summary::-webkit-details-marker{display:none}header summary::after{content:"";border:5px solid transparent;border-top-color:currentColor;margin:5px 0 0 7px}
+#menu{position:static}#menu nav{position:absolute;left:0;right:0;top:100%;background:var(--violet);padding:8px max(5vw,16px) 24px;max-height:calc(100vh - 56px);overflow:auto}
+#menu .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:0 28px;align-items:start}
+#menu h2{font:600 14px Figtree,sans-serif;color:#cfc6ee;margin:16px 0 2px}#menu a[aria-current]{text-decoration:underline;text-decoration-thickness:2px}
+.hero{background:var(--violet);color:#fff}.hero p{max-width:62ch;margin:0 0 24px;color:#e6e0f7}
+.six{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.six a{color:#fff;text-decoration:none;display:block}.six img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block}
+.six b{display:block;margin-top:7px;line-height:1.25}.six span{font-size:14.5px;color:#d9d1f1}
+.six a:hover b{text-decoration:underline}
+.lists{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px 40px}.lists h2{margin:.4em 0}
+.lists a{display:block;padding:10px 0;border-top:1px solid var(--line);font-weight:500}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px 40px}.two p{margin:.3em 0}
+article{max-width:900px;margin:auto}article>p,article li,.section>p{max-width:72ch}
+.toc{display:flex;gap:18px;overflow-x:auto;border-block:1px solid var(--line);margin:0 0 24px}.toc a{flex:none;min-height:44px;display:flex;align-items:center;font-size:15px}
+.fig-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px;margin:1.2em 0}
+figure{margin:0;border:1px solid var(--line)}figure img{width:100%;height:auto;display:block;background:#fff}figure img.tall{max-height:560px;object-fit:contain}
+figcaption{padding:12px 14px;font-size:15px;line-height:1.5}.look-for{margin:0 0 10px}.look-for strong{color:var(--dab)}
+blockquote{margin:0 0 10px;padding:8px 12px;background:var(--field);color:var(--ink);font-size:14.5px}
+.credit{font-size:13px;color:var(--soft);margin:0;overflow-wrap:anywhere}
+.inference{background:var(--warm);padding:4px 18px;margin:1.4em 0}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px;margin:1em 0}th,td{text-align:left;vertical-align:top;padding:8px 14px 8px 0;border-bottom:1px solid var(--line)}th{border-bottom:2px solid var(--ink)}
+.csl-entry{font-size:14.5px;margin:0 0 .6em;padding-left:1.4em;text-indent:-1.4em}.csl-entry a{overflow-wrap:anywhere}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;align-items:end}.tools label{font-size:14px;font-weight:600}.tools label:first-child{grid-column:1/-1}
+input,select{font:16px Figtree,sans-serif;width:100%;height:46px;padding:0 12px;margin-top:4px;border:1px solid var(--soft);background:var(--bg);color:var(--ink);border-radius:3px}
+button{font:600 16px Figtree,sans-serif;min-height:46px;padding:0 20px;border:0;border-radius:3px;background:var(--violet);color:#fff;cursor:pointer}button.plain{background:var(--field);color:var(--ink)}
+#n{font-weight:600;margin:20px 0 6px}#rows{list-style:none;margin:0 0 20px;padding:0}#rows li{border-top:1px solid var(--line);padding:14px 0;max-width:none}#rows p{margin:.25em 0;max-width:85ch;overflow-wrap:anywhere}#rows .m{font-size:14px;color:var(--soft)}
+footer{background:var(--field);font-size:15px}[hidden]{display:none!important}
+@media(max-width:600px){header .in{gap:6px 14px}header .brand{font-size:16px}.six{grid-template-columns:repeat(2,minmax(0,1fr))}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--soft)}.stack td:empty{display:none}}
+</style></head><body>
+<header><div class="in"><a class="brand" href="#home">Neuropathology atlas</a>
+<details id="menu"><summary>Contents</summary><nav aria-label="Contents"><div class="in">{{MENU}}</div></nav></details>
+<a href="#catalogue">Catalogue</a></div></header>
+<main>
+<div id="home" data-page="Neuropathology atlas">
+<section class="band hero"><div class="in"><h1>Neuropathology atlas of neurodegenerative disease</h1>
+<p>Six tau lesions, six diseases. Choose one to see how it looks, where it goes and what it is mistaken for.</p>
+<div class="six">{{SIX}}</div></div></section>
+<section class="band"><div class="in lists">{{LISTS}}</div></section>
+<section class="band" style="background:var(--field)"><div class="in two">
+<div><h2 style="margin-top:0">Two kinds of commentary</h2><p><b>“Look for” and the page text</b> are this atlas’s own, written with AI help from the papers cited. Many of those papers were available only as abstracts. No neuropathologist has reviewed the text.</p><p><b>Text on a shaded ground under a figure</b> is the source’s own caption, quoted word for word.</p></div>
+<div><h2 style="margin-top:0">Search {{N}} images</h2><p>The catalogue covers the neurodegeneration, prion and normal albums of the WashU atlas. Search any word, or filter by disease, stain, region or lesion. Each entry opens at its source.</p><p><a href="#catalogue">Open the image catalogue</a></p></div>
+</div></section></div>
+{{PAGES}}
+<div id="catalogue" data-page="Image catalogue" hidden><section class="band"><div class="in"><h1>Image catalogue</h1>
+<p>{{N}} images from the WashU atlas, “Image courtesy of Robert Schmidt”. Labels are automatic, so “no Lewy bodies” still counts as a mention: read the caption. Titles open the image at its source.</p>
+<div class="tools"><label for="q">Search titles and captions<input id="q" type="search" placeholder="tufted astrocyte" autocomplete="off"></label>
+<label for="fd">Disease<select id="fd"></select></label><label for="fs">Stain<select id="fs"></select></label><label for="fr">Region<select id="fr"></select></label><label for="fl">Lesion mentioned<select id="fl"></select></label><button id="clear" class="plain" type="button">Clear</button></div>
+<p id="n" role="status">Loading the catalogue…</p><ul id="rows"></ul><button id="more" type="button" hidden>Show 40 more</button></div></section></div>
+</main>
+<footer class="band"><div class="in">For study and teaching, not for diagnostic use. WashU images: courtesy of Robert Schmidt. Other credits and licences are under each figure. <a href="#sources">Sources and reuse</a></div></footer>
+<script>{
+const $=i=>document.getElementById(i),pages=[...document.querySelectorAll('[data-page]')];let data=null,hits=[],shown=0;
+function route(){const h=decodeURIComponent(location.hash.slice(1)),p=h.split('--')[0],pg=pages.find(x=>x.id===p)||pages[0];
+ for(const x of pages)x.hidden=x!==pg;$('menu').open=false;
+ for(const a of document.querySelectorAll('#menu a'))a.getAttribute('href')==='#'+pg.id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
+ const t=h.includes('--')&&$(h);t?t.scrollIntoView():scrollTo(0,0);if(pg.id==='catalogue')load()}
+addEventListener('hashchange',route);
+document.addEventListener('click',e=>{if(!$('menu').contains(e.target)||e.target.closest('#menu a'))$('menu').open=false;
+ const a=e.target.closest('a[href^="#"]');if(a&&a.getAttribute('href')===location.hash){e.preventDefault();route()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('menu').open=false});
+for(const t of document.querySelectorAll('article table')){const hd=[...t.rows[0].cells].map(c=>c.textContent);if(hd.length>3)t.classList.add('stack');for(const r of t.tBodies[0].rows)[...r.cells].forEach((c,i)=>c.dataset.l=hd[i])}
+const F={fd:'disease',fs:'stain',fr:'region',fl:'lesion'},parts=v=>v?v.split(/;\s*/):[];
+async function load(){if(data)return;data=[];try{const r=await fetch('catalogue.json');if(!r.ok)throw 0;const rd=r.body.getReader(),b=[];let g=0;
+ for(;;){const{done,value}=await rd.read();if(done)break;b.push(value);g+=value.length;$('n').textContent='Loading the catalogue: '+(g/1e6).toFixed(1)+' MB'}
+ data=JSON.parse(await new Blob(b).text());
+ for(const[i,k]of Object.entries(F)){const m={};for(const d of data)for(const v of parts(d[k]))m[v]=(m[v]||0)+1;$(i).replaceChildren(new Option('Any',''),...Object.keys(m).sort((a,b)=>a.localeCompare(b)).map(v=>new Option(v+' ('+m[v]+')',v)))}
+ for(const d of data)d._=(d.title+' '+d.caption+' '+d.id).toLowerCase();find()}
+ catch{data=null;$('n').textContent='The catalogue did not load. Reload the page to try again.'}}
+function find(){if(!data?.length)return;const w=$('q').value.toLowerCase().split(/\s+/).filter(Boolean);
+ hits=data.filter(d=>w.every(x=>d._.includes(x))&&Object.entries(F).every(([i,k])=>!$(i).value||parts(d[k]).includes($(i).value)));
+ shown=0;$('rows').replaceChildren();$('n').textContent=hits.length?hits.length.toLocaleString('en-GB')+(hits.length===1?' image':' images'):'No image matches. Try fewer words or clear a filter.';more()}
+function el(t,s,c){const e=document.createElement(t);e.textContent=s;if(c)e.className=c;return e}
+function more(){$('rows').append(...hits.slice(shown,shown+40).map(d=>{const l=document.createElement('li'),a=el('a',d.title);if(/^https:\/\//.test(d.url))a.href=d.url;a.target='_blank';a.rel='noopener';
+ l.append(a,el('p',d.caption),el('p',[d.disease,d.stain,d.region,d.id].filter(Boolean).join(' · '),'m'));return l}));shown+=40;$('more').hidden=shown>=hits.length}
+let tm;$('q').addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(find,150)});for(const i in F)$(i).addEventListener('change',find);
+$('more').addEventListener('click',more);$('clear').addEventListener('click',()=>{$('q').value='';for(const i in F)$(i).value='';find()});
+addEventListener('claude:export',e=>{if(data?.length)e.detail.setRows('#rows',data.map(d=>({Title:d.title,Disease:d.disease,Stain:d.stain,Region:d.region,Lesion:d.lesion,Caption:d.caption,ID:d.id,Link:d.url})))});
+window.claude?.hot?.snapshot?.(()=>({q:$('q').value}));const s=window.claude?.hot?.data;if(s?.q)$('q').value=s.q;
+route()}</script></body></html>

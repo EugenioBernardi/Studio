@@ -35,6 +35,7 @@ Stain, region and lesion labels are automatic, taken from titles and captions. R
 | `scripts/harvest_wustl.R`, then `scripts/build_catalogue.R` | Rebuild the catalogue (about 20 minutes, resumable) |
 | `scripts/download_images.R` | Optional local copy of the images, by disease |
 | `scripts/check_links.R` | Checks that the images still load |
+| `scripts/build_artifact.R`, `artifact/template.html` | Bundle the rendered site as one shareable page in `_artifact/` |
 | `tests/testthat.R` | Tests |
 
 Patient histories stay at the source, because this repository is public.
