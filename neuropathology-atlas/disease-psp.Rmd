@@ -1,0 +1,178 @@
+---
+title: "Progressive supranuclear palsy"
+bibliography: references.bib
+link-citations: true
+---
+
+```{r, include=FALSE}
+source("_setup.R")
+```
+
+**In one line:** a 4-repeat tauopathy defined by globose tangles in the subthalamic nucleus, substantia nigra and pallidum, together with tufted astrocytes in motor cortex or putamen.
+
+## Protein
+
+- **Tau with four microtubule-binding repeats (4R).** This places PSP with corticobasal degeneration (CBD), argyrophilic grain disease and globular glial tauopathy [@roemer2022].
+- **The filament fold is distinct.** Cryo-EM shows a three-layered fold in PSP. GGT resembles it; argyrophilic grain disease and ageing-related astrogliopathy sit closer to the four-layered CBD fold [@shi2021].
+- So 4R tau staining alone cannot separate PSP from CBD. Lesion shape and distribution do that work.
+
+## Gross findings
+
+The atlas's own overview lists pallor of the substantia nigra and locus coeruleus, with occasional atrophy of the midbrain, pontine tegmentum and pallidum.
+
+```{r}
+grid(
+  W("WU-b960fea1", "Pale nigra on both sides, with grey discolouration of the tegmentum."),
+  W("WU-555e47a2", "A shrunken dorsal midbrain. This is the tissue behind the midbrain atrophy seen on MRI."),
+  W("WU-351d356b", "A shrunken subthalamic nucleus (arrow), just above the rostral nigra."))
+```
+
+The superior cerebellar peduncle can shrink unevenly: in 7 of 48 cases (14.6%) atrophy was asymmetrical, and it tracked tau burden in the dentate nucleus [@koizumi2023].
+
+## Microscopy
+
+### Neurons: globose tangles and pretangles
+
+Tangles in PSP are rounded or poorly formed, unlike the flame-shaped tangles typical of Alzheimer's disease [@roemer2022].
+
+```{r}
+grid(
+  W("WU-a493de45", "A rounded, fibrillar tangle that fills the cell and pushes neuromelanin to one end."),
+  W("WU-26fe5225", "Globose tangles in the subthalamic nucleus, one of the regions the diagnosis rests on."),
+  W("WU-0574a029", "Tangles, pretangles and threads together. H&E would show only the first."))
+```
+
+### Astrocytes: tufted astrocytes
+
+Tau is most prominent in the proximal parts of the processes. Bielschowsky silver shows these cells inconsistently, while Gallyas performs almost as well as tau immunohistochemistry [@roemer2022].
+
+```{r}
+grid(
+  W("WU-c84f6026", "Three tufts, each centred on a nucleus, with fine radiating processes."),
+  W("WU-f138db94", "One tufted astrocyte at higher power in the caudate."))
+```
+
+See [how tufted astrocytes differ from astrocytic plaques](compare-astrocytic-tau.html).
+
+### Oligodendrocytes: coiled bodies
+
+Characteristic but not specific: they also occur in argyrophilic grain disease, CBD and GGT [@roemer2022].
+
+```{r}
+grid(
+  W("WU-6da4b21c", "Comma- or coil-shaped tau wrapped around small, round nuclei."),
+  W("WU-15a041c8", "Coiled bodies and threads scattered through white matter."))
+```
+
+### Dentate nucleus: grumose degeneration
+
+Granular material, made of altered axon terminals, collects around dentate neurons.
+
+```{r}
+grid(
+  W("WU-9fb1434e", "Pink granular clouds around pale neurons on H&E."),
+  W("WU-880670f3", "Synaptophysin marks the same material, showing that it is made of terminals."),
+  W("WU-4244aed2", "A control dentate for comparison: smooth axons run between the neurons."))
+```
+
+It is not always present: [one case in the atlas](`r wu$page_url[wu$image_id == "WU-1ff186e5"]`) has none.
+
+## Stains
+
+| Stain | What it adds | Limits |
+|---|---|---|
+| H&E | Neuron loss, gliosis, globose tangles, grumose degeneration | Misses most glial tau |
+| Phospho-tau (AT8, CP13, PHF-1) | All lesion types; the criteria are based on it | Does not separate 3R from 4R tau |
+| Gallyas silver | Nearly matches immunohistochemistry for tufted astrocytes | |
+| Bielschowsky silver | Globose tangles | Tufted astrocytes inconsistent |
+| Synaptophysin, neurofilament | Grumose degeneration | |
+
+Stain performance from @roemer2022; the last row from the atlas images.
+
+## Where it goes
+
+In 1,565 cases, tangles or pretangles were present in the substantia nigra and subthalamic nucleus in 99.9%. Tufted astrocytes followed a different map [@roemer2022]:
+
+| Region | Cases with tufted astrocytes |
+|---|---|
+| Putamen | 99% |
+| Peri-Rolandic cortex | 96% |
+| Subthalamic nucleus | 76% |
+| Substantia nigra | 43% |
+| Globus pallidus | 42% |
+
+**The pattern to remember:** neuronal tau leads in the subcortical nuclei and brainstem, astrocytic tau in cortex and striatum, and oligodendroglial tau varies most [@kovacs2020].
+
+The brainstem beyond the nigra is also involved. The locus coeruleus loses about half its pigmented neurons (49%), and 44% of the remainder contain tau [@kaalund2020].
+
+```{r}
+P("PF-kaalund-1", "Fewer pigmented neurons in PSP than control, and purple tau in many of those that remain.")
+```
+
+## Staging
+
+@kovacs2020 proposed six stages from 206 cases:
+
+| Stage | What is added |
+|---|---|
+| 1 | Mild to moderate neuronal tau in the subthalamic nucleus, with neuronal or oligodendroglial tau in the pallidum, astroglial tau in the striatum, or both |
+| 2 | These become prominent; single affected cells in frontal cortex, dentate or cerebellar white matter |
+| 3--4 | Frontal astroglial tau, dentate or cerebellar tau, or both; moderate to severe by stage 4 |
+| 5--6 | Astroglial tau reaches the occipital cortex; moderate to severe by stage 6 |
+
+```{r}
+P("PF-kovacs-8", "Each region is scored for one cell type only: neurons in the subthalamic nucleus, astrocytes in striatum and cortex.")
+```
+
+- **Independent test:** 32 of 35 cases (91%) could be staged. Agreement between raters rose from 75% to 88% with operational criteria, and stage tracked clinical severity [@briggs2021].
+- **Limit:** the staging sample contained only symptomatic people, so the earliest stage is inferred [@kovacs2020].
+
+## Diagnostic criteria
+
+The Rainwater criteria [@roemer2022] need **both**, on phospho-tau immunohistochemistry:
+
+1. Tangles or pretangles in at least two of three: subthalamic nucleus, substantia nigra, globus pallidus.
+2. Tufted astrocytes in at least one of two: peri-Rolandic cortex, putamen.
+
+```{r}
+P("PF-roemer-1", "Blue: regions that need tangles. Green: regions that need tufted astrocytes.")
+```
+
+- **Performance:** sensitivity 0.97, specificity 0.91, agreement between raters κ 0.83, tested by 14 raters on 25 cases. That is a small set, though it deliberately included atypical PSP and other tauopathies.
+- **If the subthalamic nucleus was not sampled,** both the pallidum and nigra must be positive.
+- **Beware the nigra.** Tangles there also occur in ageing and Alzheimer's disease. The red nucleus and tectum are rarely affected in those, so tau there is more informative.
+- The 1994 criteria counted tangles only.
+
+## Mimics
+
+| Mimic | What points away from PSP |
+|---|---|
+| Corticobasal degeneration | Astrocytic plaques, and abundant threads in grey *and* white matter; ballooned neurons support it [@dickson2002] |
+| Globular glial tauopathy | Globular astrocytic and oligodendroglial inclusions; the astrocytic ones are mostly Gallyas-negative [@ahmed2013] |
+| Ageing-related tau astrogliopathy | Thorn-shaped or granular/fuzzy astrocytes, often subpial, perivascular or subependymal [@kovacs2016] |
+| Alzheimer's disease | Flame-shaped tangles [@roemer2022] and neuritic plaques |
+
+**Unsettled:** whether GGT type II and atypical PSP are separate diseases [@roemer2022].
+
+## Co-pathology
+
+| Finding | How often |
+|---|---|
+| Alzheimer-type change | Usually low: median Braak stage II, Thal phase 1 [@roemer2022] |
+| Argyrophilic grains | 78 of 194 (40%) [@kovacs2020] |
+| Vascular disease | 23% [@roemer2022] |
+| Lewy pathology | 6% [@roemer2022] |
+| TDP-43 | About 5%; hippocampal sclerosis is the strongest risk factor [@roemer2022; @koga2017] |
+
+## Clinical correlation
+
+- **Slow vertical gaze.** The rostral interstitial nucleus of the MLF lies next to the rostral red nucleus, and its bilateral destruction impairs fast vertical eye movements [@buttner1982]. The [midbrain page](region-midbrain.html) shows how much tau lies in this territory.
+- **Phenotype follows distribution.** Cortical tau is lighter in PSP with parkinsonism or progressive gait freezing, and heavier in the speech-language and corticobasal forms [@kovacs2020].
+- **Clinical criteria** (MDS 2017) grade certainty across four domains: ocular motor, postural instability, akinesia and cognition [@hoglinger2017].
+- **Incidental PSP** exists: about 1% of pathologically confirmed cases had no suspected neurodegenerative disease in life [@roemer2022].
+
+<div class="inference">
+**Inference, not a finding.** The red nucleus, tectum and riMLF are close neighbours of the regions used for diagnosis, yet none of the three is scored. For studies linking eye movements to pathology, adding them would be a reasonable extension of the standard blocks.
+</div>
+
+## References

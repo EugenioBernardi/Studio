@@ -1,0 +1,79 @@
+---
+title: "Telling astrocytic tau lesions apart"
+bibliography: references.bib
+link-citations: true
+---
+
+```{r, include=FALSE}
+source("_setup.R")
+```
+
+**The first question is where the tau sits in the cell.** Next to the nucleus suggests a tufted astrocyte. A ring of short, detached-looking fragments with an empty centre suggests an astrocytic plaque.
+
+## Side by side
+
+| | Tufted astrocyte | Astrocytic plaque | Globular astroglial inclusion | ARTAG |
+|---|---|---|---|---|
+| **Disease** | PSP | CBD | GGT | Ageing; often beside another disease |
+| **Tau in the cell** | Proximal processes, around the nucleus | Distal processes, feathery | Rounded globules | Thorn-shaped cell body, or fine granules along processes |
+| **Gallyas** | Positive | Positive | Mostly negative | Not covered by the sources read |
+| **Typical place** | Motor cortex, striatum | Cortex, striatum | Cortex | Subpial, subependymal, perivascular, white and grey matter |
+| **Source** | @roemer2022 | @dickson2002; atlas images and captions | @ahmed2013 | @kovacs2016 |
+
+## Tufted astrocyte: PSP
+
+```{r}
+grid(
+  W("WU-c84f6026", "Tau is densest at the nucleus and thins outwards."),
+  W("WU-91e60b9e", "The same pattern in the midbrain."))
+```
+
+## Astrocytic plaque: CBD
+
+```{r}
+grid(
+  W("WU-a7fdd9da", "Short, feathery fragments in a rough ring. No single cell body stands out."),
+  W("WU-33da7acb", "The same lesion with tau immunohistochemistry."))
+```
+
+The CBD criteria rest on cortical and striatal tau in neurons *and* glia, especially astrocytic plaques and threads, with neuron loss in focal cortex and the nigra [@dickson2002].
+
+## Globular inclusions: GGT
+
+```{r}
+grid(
+  W("WU-638e7e50", "Solid, rounded inclusions without radiating processes."),
+  W("WU-6ce31bea", "A dense, rounded inclusion. Nothing extends outwards, unlike a tuft."))
+```
+
+The atlas labels these globular *glial* inclusions, in astrocytes and oligodendrocytes, without saying which cell is which here. Figures in @ahmed2013 separate the two.
+
+## Ageing-related tau astrogliopathy (ARTAG)
+
+```{r}
+grid(
+  W("WU-69995828", "Thorn-shaped astrocytes: tau fills the cell body and stubby proximal processes."),
+  W("WU-36b385ef", "Granular/fuzzy astrocyte: a fine-grained halo around the nucleus."))
+```
+
+**A likely trap** is a granular/fuzzy astrocyte read as a tufted one. Look for granular rather than thread-like staining, and check whether the case has the neuronal tau that PSP requires.
+
+## Not astrocytic: the neuritic plaque
+
+```{r}
+grid(W("WU-cca93562", "Swollen, bulbous neurites in a round cluster, with tangle-bearing neurons nearby."))
+```
+
+These are dystrophic *neurites* around amyloid. An amyloid-β stain settles it: neuritic plaques are positive, astrocytic plaques are not.
+
+## How reliable is the distinction?
+
+A deep-learning classifier trained on motor cortex got every tufted astrocyte and neuritic plaque right in its test set, but misclassified 11 images of astrocytic plaques [@koga2021]. Astrocytic plaques may be the harder call for people too, though that study does not test it.
+
+**Mixed pictures are normal.** In all the primary tauopathies, several astrocytic forms can lie close together in grey matter. Fine granular tau may come first and then coarsen, either around the nucleus or in distal processes [@kovacs2018]. Judge the predominant lesion across regions, never one cell.
+
+## Test yourself
+
+Cover the captions in the [catalogue](catalogue.html): type `astrocytic plaque` or `tufted` in the search box, open images at random and commit to an answer first.
+
+## References

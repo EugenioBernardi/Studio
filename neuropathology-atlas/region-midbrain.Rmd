@@ -1,0 +1,133 @@
+---
+title: "Midbrain"
+bibliography: references.bib
+link-citations: true
+---
+
+```{r, include=FALSE}
+source("_setup.R")
+```
+
+**Why start here:** one transverse section holds the nigra, red nucleus, oculomotor complex, periaqueductal grey and tectum. PSP, Lewy body disease and multiple system atrophy each leave a different mark on it.
+
+## Orientation
+
+The landmarks in this section are standard anatomy; the sections after it cite their sources.
+
+```{r}
+grid(W("WU-7cec2fb2", "From dorsal to ventral: tectum, aqueduct in grey matter, tegmentum, the dark nigral band, then the pale cerebral peduncles."))
+```
+
+| Level | Landmarks |
+|---|---|
+| **Rostral** (superior colliculus) | Red nucleus, oculomotor nucleus, nigra; the riMLF lies just rostral, at the front pole of the red nucleus |
+| **Caudal** (inferior colliculus) | Trochlear nucleus, crossing of the superior cerebellar peduncles |
+
+## Substantia nigra
+
+- **Position:** between the red nucleus medially and the crus ventrolaterally [@nigrosome2026].
+- **Pars compacta:** dopaminergic neurons with neuromelanin, in dorsal and ventral tiers. **Pars reticulata:** GABAergic. **Pars lateralis:** a small lateral group [@nigrosome2026].
+- **Nigrosomes:** calbindin staining reveals five calbindin-poor pockets inside a calbindin-rich matrix. They hold 40% of the compacta's dopaminergic neurons; the matrix holds 60% [@damier1999a].
+- **Neuromelanin on H&E:** staining alters its size and colour, so measure pigment on unstained sections. One analysis separated free pigment (under 58.5 µm²) from pigment inside neurons (over 78.3 µm²) by area [@neuromelanin2025].
+
+**The pattern of loss differs between diseases:**
+
+| | Pattern of loss |
+|---|---|
+| Normal ageing | 4.7% per decade; the lateral ventral tier is relatively spared [@fearnley1991] |
+| Parkinson's disease | Lateral ventral tier 91%, medial ventral 71%, dorsal 56% [@fearnley1991]. By nigrosome: 98% in nigrosome 1, then 2, 4, 3 and 5 [@damier1999b] |
+| PSP | No preference for the lateral ventral tier; tends to involve medial and spare lateral parts [@fearnley1991] |
+
+At symptom onset in Parkinson's disease, estimated loss was 68% in the lateral ventral tier and 48% overall [@fearnley1991].
+
+```{r}
+grid(
+  W("WU-ee3a0a26", "Left, Parkinson's disease; right, control. The dark band is nearly gone on the left."),
+  W("WU-6beaeaa0", "Pigment released from dead neurons, free and inside macrophages."))
+```
+
+**A pale nigra is not proof of disease**, and a dark hole is not always an infarct:
+
+```{r}
+grid(
+  W("WU-5f299eba", "A pale nigra (top left) that was normal under the microscope."),
+  W("WU-052188a4", "The interpeduncular recess, a normal feature that mimics a lacunar infarct."))
+```
+
+## Red nucleus
+
+- **Magnocellular part:** caudal, with large sparse neurons projecting to the spinal cord; vestigial in humans [@basile2021].
+- **Parvocellular part:** rostral, with small to medium neurons projecting to the inferior olive [@basile2021].
+- **Neighbours:** the superior cerebellar peduncle surrounds and crosses it, and oculomotor nerve fibres run along its surface. It contains iron [@basile2021].
+
+Good open images: [Basile et al. 2021, Figure 3](https://doi.org/10.1007/s00429-020-02171-x), a myelin-stained section with a labelled diagram. It is linked, not shown, because one panel is adapted from an older book.
+
+## Oculomotor complex
+
+```{r}
+P("PF-che-8", "Follow one muscle through the four levels. The levator nucleus (central caudal nucleus) appears only at the most caudal.")
+```
+
+- **Seven subgroups** lie within the human oculomotor nucleus [@che2014].
+- **Calretinin input marks upgaze:** it surrounds motoneurons for superior rectus, inferior oblique and levator [@che2014].
+- **"Edinger--Westphal" is two populations.** The preganglionic part (EWpg) is cholinergic and projects to the ciliary ganglion. The centrally projecting part (EWcp) is peptidergic, contains urocortin 1, and is not a pupil nucleus [@kozicz2011].
+- **Vertical saccades start next door.** The riMLF lies dorsomedial to the front pole of the red nucleus and rostral to the interstitial nucleus of Cajal [@buttner1982].
+
+## What each disease does here
+
+### PSP: tau everywhere except the peduncles
+
+```{r}
+grid(
+  W("WU-227deae6", "Brown tau fills the tectum, periaqueductal grey, midline and nigra. The peduncles stay clear."),
+  W("WU-41c7fc70", "Several nigral neurons at once, each ballooned by a globose tangle."),
+  W("WU-86648869", "Oculomotor neurons with tangles, though many neurons survive."),
+  W("WU-239089b0", "The aqueduct is at the top. Tau-filled cells spread from periaqueductal grey into the oculomotor region."),
+  W("WU-784ce6ab", "Rounded, dark tangles in the red nucleus."),
+  W("WU-8beefaf3", "Tectum with almost no neurons left."))
+```
+
+More on the [PSP page](disease-psp.html).
+
+### Lewy body disease: selective loss and round inclusions
+
+```{r}
+grid(
+  W("WU-f3c9a3b4", "A pink core with a paler halo, among neuromelanin granules."),
+  W("WU-a506a4c6", "Round Lewy bodies and thread-like Lewy neurites. Compare the diffuse neuronal tau in PSP."))
+```
+
+- In the Braak scheme for Parkinson's disease, pathology begins in the lower brainstem and olfactory structures, before the nigra [@braak2003].
+- The current consensus scores Lewy pathology as present or absent in each region, and recognises amygdala-predominant and olfactory-only patterns [@attems2021]. A nigra without Lewy bodies therefore does not exclude Lewy pathology elsewhere.
+
+### Multiple system atrophy
+
+```{r}
+grid(W("WU-689e07d5", "Less nigral pigment and smaller peduncles than the control beside it."))
+```
+
+The defining lesion, the glial cytoplasmic inclusion, will be covered on the multiple system atrophy page.
+
+### Corticobasal degeneration
+
+```{r}
+grid(W("WU-a0f57b23", "Dense, rounded tau in two nigral neurons (arrows), with threads all around. Very like PSP at this site."))
+```
+
+Neuron loss in the nigra is part of the minimal criteria [@dickson2002], so nigral loss alone cannot separate CBD from PSP.
+
+## At a glance
+
+| | PSP | Lewy body disease | MSA | CBD |
+|---|---|---|---|---|
+| **Protein** | 4R tau | α-synuclein | α-synuclein | 4R tau |
+| **Characteristic inclusion** | Globose tangle | Lewy body, Lewy neurite | Glial cytoplasmic inclusion | Corticobasal inclusion |
+| **Nigral loss** | Medial, or diffuse | Lateral ventral tier first | Present, variable | Present |
+| **Tectum, periaqueductal grey** | Heavy tau and neuron loss | Not compared here | Not compared here | Not compared here |
+
+## Gaps on this page
+
+- The atlas's normal albums show the midbrain by eye but not the nigra, red nucleus or tectum under the microscope, so there is no healthy histology shown here beyond the oculomotor map.
+- Annotated whole slides that would fill the gap are in the [Munich collection](sources.html), after free registration.
+
+## References

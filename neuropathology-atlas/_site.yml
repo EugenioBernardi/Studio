@@ -1,0 +1,22 @@
+name: neuropathology-atlas
+output_dir: _site
+exclude: ["data", "scripts", "tests", "R", "images", "README.md"]
+navbar:
+  title: Neuropathology atlas
+  left:
+    - {text: Home, href: index.html}
+    - text: Normal anatomy
+      menu: [{text: Midbrain, href: region-midbrain.html}]
+    - text: Diseases
+      menu: [{text: Progressive supranuclear palsy, href: disease-psp.html}]
+    - text: Compare
+      menu: [{text: Astrocytic tau lesions, href: compare-astrocytic-tau.html}]
+    - {text: Image catalogue, href: catalogue.html}
+    - {text: Sources & reuse, href: sources.html}
+output:
+  html_document:
+    theme: default
+    toc: true
+    toc_float: {collapsed: false}
+    css: atlas.css
+    self_contained: false

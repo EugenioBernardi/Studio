@@ -1,0 +1,55 @@
+# Neuropathology atlas
+
+An R Markdown atlas of microscopic neuroanatomy and the neuropathology of neurodegenerative disease.
+It combines a searchable catalogue of the [WashU neuropathology atlas](https://neuropathologyatlas.wustl.edu/)
+with written, referenced pages. Study and teaching only.
+
+## Open it
+
+You need R with `rmarkdown`, `readr`, `htmltools` and `DT`, and an internet connection (images load from their source).
+
+```r
+setwd("neuropathology-atlas")
+rmarkdown::render_site()
+browseURL("_site/index.html")
+```
+
+## Use the catalogue as data
+
+```r
+library(dplyr)
+atlas <- readr::read_csv("data/wustl_images.csv")
+atlas |> filter(grepl("Substantia nigra", region), stain == "H&E") |> count(disease, sort = TRUE)
+```
+
+Stain, region and lesion labels are automatic, taken from titles and captions. Read the caption before relying on one.
+
+## Files
+
+| Path | What it is |
+|---|---|
+| `disease-*.Rmd`, `region-*.Rmd`, `compare-*.Rmd` | The written pages |
+| `data/wustl_images.csv` | One row per WashU image |
+| `data/paper_figures.csv` | Openly licensed figures, with licence and full legend |
+| `references.bib` | References |
+| `scripts/harvest_wustl.R`, then `scripts/build_catalogue.R` | Rebuild the catalogue (about 20 minutes, resumable) |
+| `scripts/download_images.R` | Optional local copy of the images, by disease |
+| `scripts/check_links.R` | Checks that the images still load |
+| `tests/testthat.R` | Tests |
+
+Patient histories stay at the source, because this repository is public.
+For a private copy: `KEEP_HISTORIES=yes Rscript scripts/build_catalogue.R`.
+
+## Add a page
+
+Copy `disease-psp.Rmd`, pick images by `image_id`, and add the page to `_site.yml`.
+`W("WU-…", "what to look for")` shows an image with its caption and credit; it stops with an error if the credit or link is missing.
+
+## Status
+
+Written: PSP, midbrain, astrocytic tau lesions.
+Next: other tauopathies, Alzheimer's disease, synucleinopathies, TDP-43 and ALS, then the rest.
+
+## Credit
+
+WashU images: "Image courtesy of Robert Schmidt". Other terms are on the Sources page.

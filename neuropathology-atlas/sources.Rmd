@@ -1,0 +1,31 @@
+---
+title: "Sources and reuse"
+---
+
+How each source may be used, checked on 22 December 2026. Terms change, so check again before you publish anything.
+
+## Used in this atlas
+
+| Source | What it offers | Terms as stated | How it is used here |
+|---|---|---|---|
+| [WashU atlas](https://neuropathologyatlas.wustl.edu/) (Robert E. Schmidt) | A large annotated image collection; the neurodegeneration, prion and normal albums are catalogued here | "All rights reserved", with an open invitation to use the images "in Powerpoint presentations, publications, etc." if the source is acknowledged as "Image courtesy of Robert Schmidt" | Images load from the atlas; captions are quoted with credit and a link |
+| Open-access papers | Criteria, staging schemes and micrographs with legends | Creative Commons; the licence is shown under each figure | Unmodified figures with full legends |
+
+## Worth using directly
+
+| Source | What it offers | Terms and access |
+|---|---|---|
+| [Digital Microscopy Neuropathology Collection](https://www.alzforum.org/digital-pathology), LMU Munich (Herms, Roeber) | Annotated whole slides across AD, PD, DLB, FTD, ALS, prion disease, MSA, AGD and more | Free after registering with name and email. [Alzforum reports](https://www.alzforum.org/news/community-news/seeing-knowing-introducing-digital-neuropathology-collection) that screenshots may be used without citing the source |
+| [Neuropathology: an illustrated course](https://neuropathology-web.org/) (Dimitri Agamanolis) | Well-written chapters with images and further reading | Copyrighted, so linked only |
+| [University of Pittsburgh / UPMC slides](https://image.upmc.edu/) | Whole-slide viewer with neurodegenerative cases | No reuse terms checked: link only |
+| [University of Oklahoma neuropathology](https://www.ouhsc.edu/pathologyJTY/NeuroAnat/Default.htm) | Virtual slides, gross atlas and quizzes | Copyrighted; states educational use only |
+| [WebPath, University of Utah](https://webpath.med.utah.edu/) | General pathology with a neuroanatomy tutorial | No reuse terms checked: link only |
+
+## How the catalogue was made
+
+- Captions were read from the atlas's own pages, at a slow rate and within its `robots.txt`.
+- **Stain, region and lesion labels are automatic.** They come from words in the title and caption. "No Lewy bodies" still gets the label *Lewy body*, so read the caption before relying on a label.
+- Patient histories stay at the source, because this repository is public. The catalogue marks them and links to them.
+- The atlas also has overview slides whose text is part of the image. That text is not searchable here.
+
+This is a study and teaching resource. It is not for diagnostic use.

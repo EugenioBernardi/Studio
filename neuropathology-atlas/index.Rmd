@@ -1,0 +1,44 @@
+---
+title: "Neuropathology atlas of neurodegenerative disease"
+output:
+  html_document:
+    toc: false
+---
+
+```{r, include=FALSE}
+source("_setup.R")
+```
+
+An annotated guide to microscopic neuroanatomy and the pathology of neurodegenerative disease, built from the [WashU neuropathology atlas](https://neuropathologyatlas.wustl.edu/), openly licensed papers and links to other teaching collections.
+
+**This is the first instalment.** The searchable catalogue covers every disease in the WashU neurodegeneration and prion albums. The written pages so far are progressive supranuclear palsy, the midbrain and one comparison page.
+
+- [Progressive supranuclear palsy](disease-psp.html)
+- [Midbrain: normal anatomy and what each disease does to it](region-midbrain.html)
+- [Telling astrocytic tau lesions apart](compare-astrocytic-tau.html)
+- [Image catalogue](catalogue.html): `r format(nrow(wu), big.mark = ",")` images, searchable by word, stain, region and lesion
+- [Sources and reuse terms](sources.html)
+
+## Two kinds of commentary
+
+Every figure keeps them apart:
+
+```{r}
+grid(W("WU-f138db94", "Tau close to the cell body, in a dense tuft of tapering processes."))
+```
+
+- **"Look for" and the page text** are this atlas's own commentary, written with AI help from the papers cited. They have not been reviewed by a neuropathologist.
+- **Text beside a plum-coloured rule** is the source's own caption, quoted word for word.
+
+## What the catalogue holds
+
+```{r}
+n <- sort(table(wu$disease[!startsWith(wu$album, "NORMAL")]), decreasing = TRUE)
+d <- data.frame(Disease = names(n), Images = as.integer(n))
+d <- rbind(d, data.frame(Disease = "Normal anatomy (all regions)", Images = sum(startsWith(wu$album, "NORMAL"))))
+knitr::kable(d)
+```
+
+**Known gaps in the WashU atlas:** no separate albums for FTLD-TDP or chronic traumatic encephalopathy, and no normal adult microscopy of the substantia nigra, locus coeruleus or basal forebrain. Open-access papers will have to fill these.
+
+For study and teaching. Not for diagnostic use.

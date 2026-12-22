@@ -1,0 +1,39 @@
+---
+title: "Image catalogue"
+output:
+  html_document:
+    toc: false
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE)
+source("R/render.R")
+x <- load_catalogue()
+```
+
+`r format(nrow(x), big.mark = ",")` images from the WashU atlas, all "Image courtesy of Robert Schmidt". Search any word, or filter by column. Labels are automatic: [how they were made](sources.html#how-the-catalogue-was-made).
+
+```{r table, warning=FALSE}
+options(DT.warn.size = FALSE)
+esc <- htmltools::htmlEscape
+lim <- function(s, n) ifelse(is.na(s), "", ifelse(nchar(s) > n, paste0(substr(s, 1, n), "\u2026"), s))
+d <- data.frame(
+  Image = sprintf('<a href="%s" target="_blank" rel="noopener">%s</a>', esc(x$page_url, TRUE), esc(x$title)),
+  Disease = factor(x$disease), Stain = x$stain, Region = x$region, `Lesion mentioned` = x$lesion_mentioned,
+  Caption = esc(lim(x$caption, 600)), ID = x$image_id, check.names = FALSE)
+DT::datatable(d, escape = c(2:5, 7), rownames = FALSE, filter = "top", width = "100%",
+  options = list(pageLength = 15, scrollX = TRUE, deferRender = TRUE, autoWidth = FALSE,
+                 columnDefs = list(list(width = "420px", targets = 5), list(width = "170px", targets = 0))))
+```
+
+## Use it in R
+
+```{r, eval=FALSE, echo=TRUE}
+library(dplyr)
+atlas <- readr::read_csv("data/wustl_images.csv")
+
+atlas |>
+  filter(disease == "Progressive Supranuclear Palsy (PSP)",
+         grepl("Tufted astrocyte", lesion_mentioned)) |>
+  select(image_id, stain, region, caption, page_url)
+```
