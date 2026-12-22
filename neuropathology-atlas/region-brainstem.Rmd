@@ -33,6 +33,11 @@ P("PF-brainstem-D", "The tight green cluster beside the fourth ventricle is the 
 - **Dorsal and median raphe:** serotonergic neurons along the midline, spreading laterally above the medial lemniscus [@brainstematlas2023].
 
 ```{r}
+P("AL-pons", "Healthy pons at the level of the locus coeruleus: a tight cluster of black, pigmented neurons beside the fourth ventricle.")
+P("AL-cells-coeruleus", "The same cluster close up: large, rounded neurons packed with pigment. The straight edge near the top is a join between camera tiles.")
+```
+
+```{r}
 grid(
   W("WU-495d48d2", "Two dark spots near the top corners of the slice: the locus coeruleus on each side."),
   W("WU-fafd4373", "Parkinson's disease on the left, control on the right."))
@@ -93,6 +98,7 @@ grid(
 
 ## Gaps on this page
 
-No high-power view of a healthy adult locus coeruleus is shown. The plates map its cells but at low magnification.
+- No high-power view of the healthy raphe or vagal nucleus is shown.
+- The healthy locus coeruleus comes from one adult brain [@ding2016]. The atlas's own outlines did not line up with the cells on that section, so they are left out.
 
 ## References

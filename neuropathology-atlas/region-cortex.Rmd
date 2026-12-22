@@ -98,7 +98,7 @@ In the subgenual part of area 24, most large deep-layer neurons are spindle-shap
 
 ## Explore whole atlases
 
-These cover the entire cortex but could not be shown here. Terms are on the [sources page](sources.html).
+These cover the entire cortex. The Allen atlas also supplies plates on the [forebrain](region-forebrain.html), [midbrain](region-midbrain.html) and [pons](region-brainstem.html) pages. Terms are on the [sources page](sources.html).
 
 - [Allen Human Reference Atlas](https://atlas.brain-map.org/): annotated adult human sections, cortex and subcortex
 - [BigBrain](https://bigbrainproject.org/): one whole brain, cell-body stain, 20 µm

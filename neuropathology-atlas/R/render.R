@@ -43,6 +43,6 @@ paper_figure <- function(figs, id, look_for) {
   require_fields(row, c("credit", "licence", "licence_url", "image_url"), id)
   figure_html(row$image_url, link, row$legend,
     htmltools::tagList(row$credit, ", ", row$label, ". ", htmltools::tags$a(.noWS = "outside", href = link, shown), " \u00b7 ",
-                       htmltools::tags$a(.noWS = "outside", href = row$licence_url, row$licence), ", unmodified"),
+                       htmltools::tags$a(.noWS = "outside", href = row$licence_url, row$licence), ", ", if (is.null(row$changes) || is.na(row$changes)) "unmodified" else row$changes),
     look_for, id)
 }

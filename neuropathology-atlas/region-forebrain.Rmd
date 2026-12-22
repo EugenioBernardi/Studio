@@ -1,5 +1,5 @@
 ---
-title: "Basal ganglia and thalamus"
+title: "Basal ganglia, basal forebrain and thalamus"
 bibliography: references.bib
 link-citations: true
 ---
@@ -20,6 +20,34 @@ grid(
 
 - **A useful landmark:** pencil fibres identify an unknown slide as striatum, particularly putamen.
 - **Neurons:** mostly medium-sized spiny neurons, with a few large cholinergic interneurons. This is standard anatomy.
+
+## Pallidum and nucleus basalis
+
+```{r}
+P("AL-forebrain", "Left, untouched; right, outlined. The pallidum looks paler than the putamen beside it. The nucleus basalis is the patchy dark band beneath the anterior commissure.")
+P("AL-cells-basalis", "Nucleus basalis: large, dark neurons in loose clusters, far bigger than the small round glial nuclei around them.")
+```
+
+- **Nucleus basalis of Meynert:** the main cholinergic supply to the cortex, and a target in Alzheimer's and Lewy body disease. This is standard anatomy.
+- **It is not a compact ball.** On this section it is a broken band, so one small block can miss it.
+
+## Amygdala
+
+```{r}
+P("AL-amygdala", "Outlined on the right: lateral, basolateral, basomedial, central and medial groups. The pale split through the lateral group is a tear.")
+P("AL-cells-amygdala", "Basolateral group: evenly scattered medium-sized neurons with no layers.")
+```
+
+The amygdala is a site of dense Lewy pathology, [often alongside Alzheimer change](disease-lbd.html).
+
+## Hypothalamus
+
+```{r}
+P("AL-hypothalamus", "The paraventricular nucleus lines the third ventricle on the left. The supraoptic nucleus is the small, very dark cap below.")
+P("AL-cells-supraoptic", "Supraoptic nucleus: tightly packed neurons with a sharp edge.")
+```
+
+The two dark nuclei make useful landmarks: they contain the large neurons that supply the posterior pituitary. This is standard anatomy.
 
 ## Subthalamic nucleus
 
@@ -71,6 +99,7 @@ grid(
 
 ## Gaps on this page
 
-No open, high-resolution plate was found for the normal pallidum, nucleus basalis, amygdala or hypothalamus. The [Allen Human Reference Atlas](https://atlas.brain-map.org/) shows all four at cellular resolution. Its image service was not responding when this page was written, so it is linked.
+- No cell-level view of the pallidum is shown, and the internal segment is not on the section used.
+- The atlas sections come from one adult brain [@ding2016]. They show what healthy tissue looks like, not how much people vary.
 
 ## References

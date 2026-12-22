@@ -25,7 +25,7 @@ page <- function(p) {
     name <- paste0(f, if (grepl("\\.png", src)) ".png" else ".jpg")
     jobs[[name]] <<- if (file.exists(own)) own else src
     xml_set_attr(i, "src", paste0("img/", name))
-    if (startsWith(f, "PF-")) { a <- xml_parent(i); xml_set_attr(a, "href", paste0("img/", name)); xml_set_attr(a, "class", "zoom"); xml_set_attr(xml_find_first(i, "ancestor::figure"), "class", "atlas-fig paper") }
+    if (grepl("^(PF|AL)-", f)) { a <- xml_parent(i); xml_set_attr(a, "href", paste0("img/", name)); xml_set_attr(a, "class", "zoom"); xml_set_attr(xml_find_first(i, "ancestor::figure"), "class", "atlas-fig paper") }
   }
   toc <- vapply(secs, \(s) sprintf('<a href="#%s">%s</a>', xml_attr(s, "id"), htmltools::htmlEscape(xml_text(xml_find_first(s, "./h2")))), "")
   body <- xml_find_first(d, "//div[contains(@class,'main-container')]")

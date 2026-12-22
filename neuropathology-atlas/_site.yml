@@ -9,7 +9,7 @@ navbar:
       menu:
         - {text: Cerebral cortex, href: region-cortex.html}
         - {text: Hippocampus and entorhinal cortex, href: region-hippocampus.html}
-        - {text: Basal ganglia and thalamus, href: region-forebrain.html}
+        - {text: "Basal ganglia, basal forebrain and thalamus", href: region-forebrain.html}
         - {text: Midbrain, href: region-midbrain.html}
         - {text: Pons and medulla, href: region-brainstem.html}
         - {text: Cerebellum and its nuclei, href: region-cerebellum.html}

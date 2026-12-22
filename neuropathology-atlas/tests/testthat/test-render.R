@@ -23,7 +23,14 @@ test_that("a figure from an image collection links to its page and keeps its lic
   h <- as.character(paper_figure(fig1, "PF-x", "see"))
   expect_match(h, 'href="https://e.org/page"', fixed = TRUE)
   expect_match(h, "CC BY-SA 3.0", fixed = TRUE)
+  expect_match(h, "unmodified", fixed = TRUE)
   expect_no_match(h, "doi.org|blockquote")
+})
+test_that("a changed image says what was changed", {
+  a <- fig1; a$changes <- "cropped, scale bar added"
+  h <- as.character(paper_figure(a, "PF-x", "see"))
+  expect_match(h, "cropped, scale bar added", fixed = TRUE)
+  expect_no_match(h, "unmodified")
 })
 test_that("a figure with neither doi nor link, or a paper figure without a legend, stops the build", {
   n <- fig1; n$link <- NA; expect_error(paper_figure(n, "PF-x", "see"), "missing link")

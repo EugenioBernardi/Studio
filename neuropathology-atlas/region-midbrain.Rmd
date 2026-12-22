@@ -31,6 +31,11 @@ grid(W("WU-7cec2fb2", "From dorsal to ventral: tectum, aqueduct in grey matter, 
 - **Neuromelanin on H&E:** staining alters its size and colour, so measure pigment on unstained sections. One analysis separated free pigment (under 58.5 µm²) from pigment inside neurons (over 78.3 µm²) by area [@neuromelanin2025].
 
 ```{r}
+P("AL-midbrain", "Healthy adult midbrain. The compact part of the nigra forms dark clusters; the reticular part around it is pale. The red nucleus lies above.")
+P("AL-cells-nigra", "Healthy nigra: dense groups of large neurons with brown-black pigment. Compare the empty fields in the disease images below.")
+```
+
+```{r}
 P("PF-nigrosome-3", "Panels B and C: nigrosome 1 (blue) is a pale, calbindin-poor stripe inside the dark nigra. Panels D to F show the same region on the uncut tissue face.")
 P("PF-nigrosome-4", "The five nigrosomes in three dimensions, then mapped onto MRI. Nigrosome 1 is the one lost first in Parkinson's disease.")
 ```
@@ -134,7 +139,8 @@ Neuron loss in the nigra is part of the minimal criteria [@dickson2002], so nigr
 
 ## Gaps on this page
 
-- The nigrosome plates show the healthy nigra at low power. No high-power view of healthy nigra, red nucleus or tectum is shown.
+- No high-power view of healthy red nucleus or tectum is shown.
+- The healthy nigra comes from one adult brain [@ding2016], and pigment increases with age.
 - Annotated whole slides that would fill the gap are in the [Munich collection](sources.html), after free registration.
 
 ## References

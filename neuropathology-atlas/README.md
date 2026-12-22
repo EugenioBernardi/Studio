@@ -31,6 +31,7 @@ Stain, region and lesion labels are automatic, taken from titles and captions. R
 | `disease-*.Rmd`, `region-*.Rmd`, `compare-*.Rmd` | The written pages |
 | `data/wustl_images.csv` | One row per WashU image |
 | `data/paper_figures.csv` | Openly licensed figures from papers and image collections, with licence, link and legend |
+| `plates/`, `scripts/allen_plates.py` | Plates cropped from the Allen Human Reference Atlas, and the script that makes them. Non-commercial use only |
 | `references.bib` | References |
 | `scripts/harvest_wustl.R`, then `scripts/build_catalogue.R` | Rebuild the catalogue (about 20 minutes, resumable) |
 | `scripts/download_images.R` | Optional local copy of the images, by disease |
