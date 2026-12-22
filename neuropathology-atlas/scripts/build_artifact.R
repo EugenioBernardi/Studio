@@ -62,7 +62,15 @@ writeLines(c("[", paste0(rec, c(rep(",", nrow(d) - 1), "")), "]"), file.path(out
 p <- file.path(out, "img", names(jobs)); own <- !grepl("^https", unlist(jobs))
 unlink(setdiff(list.files(file.path(out, "img"), full.names = TRUE), p))
 file.copy(unlist(jobs)[own], p[own], overwrite = TRUE)
-get <- which(!own & !(file.exists(p) & file.size(p) > 5000))
+# A cut-off download still opens in a browser, so check that each file ends the way its format should.
+whole <- function(f) {
+  if (!file.exists(f) || file.size(f) < 5000) return(FALSE)
+  b <- readBin(f, "raw", file.size(f)); end <- tail(b, 64)
+  if (identical(b[1:4], charToRaw("RIFF"))) return(length(b) >= 8 + sum(as.integer(b[5:8]) * 256^(0:3)))
+  if (identical(b[2:4], charToRaw("PNG"))) return(grepl("49454e44", paste(end, collapse = ""), fixed = TRUE))
+  grepl("ffd9", paste(end, collapse = ""), fixed = TRUE)
+}
+get <- which(!own & !vapply(p, whole, NA))
 if (length(get)) {
   r <- req_perform_parallel(lapply(unlist(jobs)[get], \(u) request(u) |> req_timeout(60) |> req_headers(Accept = "image/jpeg,image/png") |>
                                      req_retry(max_tries = 5, is_transient = \(r) resp_status(r) %in% c(429, 500, 502, 503))),
@@ -72,5 +80,5 @@ if (length(get)) {
 for (q in p) if (identical(readBin(q, "raw", 4), charToRaw("RIFF"))) stopifnot(system2("convert", c(paste0("webp:", q), "-quality", "95", paste0("jpg:", q))) == 0)
 # The home picture is panel B of PF-pentad-3, cropped.
 stopifnot(system2("convert", c(file.path(out, "img/PF-pentad-3.jpg"), "-crop", "1395x1090+1452+12", "+repage", "-quality", "93", file.path(out, "img/home.jpg"))) == 0)
-stopifnot("image missing" = all(file.size(p) > 5000), "unfilled slot" = !grepl("{{", h, fixed = TRUE))
-cat(length(ids), "pages,", length(jobs), "images,", nrow(d), "catalogue records\n")
+stopifnot("image missing or cut off" = all(vapply(p, whole, NA)), "unfilled slot" = !grepl("{{", h, fixed = TRUE))
+cat("fetched", length(get), "\n"); cat(length(ids), "pages,", length(jobs), "images,", nrow(d), "catalogue records\n")
