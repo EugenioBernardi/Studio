@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Jülich brain atlas</title>
+<meta name="claude:search" content="Interactive human brain atlas built on the Julich-Brain v3.1 cytoarchitectonic maps. Rotate a 3D cortex with deep nuclei, scroll linked MNI slices, read the probability of each area at any coordinate, and open anatomy, receptor, connectivity, pathology and clinical notes per area. Dark stage with a reading panel. Also a neuroanatomy atlas, brain map viewer or lesion localiser.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@600&family=IBM+Plex+Sans:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1424);--ink:light-dark(#1f1330,#f1ebf5);--mut:light-dark(#63566f,#b3a6bf);--line:light-dark(#ddd4e4,#3b2f49);--soft:light-dark(#f4eff7,#271d34);--acc:light-dark(#c4205f,#ff7dab);--bar:light-dark(#5b3a8c,#a98be0);--stage:#130c1c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"IBM Plex Sans Condensed","IBM Plex Sans",system-ui,sans-serif;font-weight:600;line-height:1.1;margin:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#app{display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr) 460px;height:100%}
+#stage{background:var(--stage);color:#efe6f5;display:grid;grid-template-rows:auto minmax(0,1.45fr) minmax(0,1fr);height:100%;color-scheme:dark;--acc:#ff7dab}
+#tools{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:10px 14px;font-size:14px}
+#tools label{display:flex;align-items:center;gap:6px;color:#cdbfd8}
+.seg{display:inline-flex;border:1px solid #4a3a5c;border-radius:6px;overflow:hidden}
+.seg button{background:none;border:0;padding:0 11px;min-height:36px;color:#cdbfd8}
+.seg button+button{border-left:1px solid #4a3a5c}
+.seg [aria-pressed=true]{background:#efe6f5;color:#1f1330}
+#tools select,#mni input{background:#24182f;border:1px solid #4a3a5c;border-radius:6px;min-height:36px;padding:0 8px;color:#efe6f5}
+input[type=range]{accent-color:#ff7dab;width:96px}
+#v3{position:relative;overflow:hidden}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#tip{position:absolute;pointer-events:none;background:#efe6f5;color:#1f1330;font-size:14px;padding:3px 8px;border-radius:4px;white-space:nowrap;display:none;z-index:3}
+#legend{position:absolute;left:14px;bottom:10px;font-size:13px;color:#cdbfd8;display:flex;flex-wrap:wrap;gap:3px 12px;max-width:90%;pointer-events:none}
+#legend i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+#legend .ramp{width:110px}
+#sl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(180px,.85fr);gap:1px;background:#2c1f3a;border-top:1px solid #2c1f3a}
+.pl{position:relative;background:#000;overflow:hidden}
+.pl canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.pl span{position:absolute;font-size:13px;color:#fff;pointer-events:none;text-shadow:0 0 4px #000}
+.pl .n{left:8px;top:5px}.pl .a{left:7px;top:50%}.pl .b{right:7px;top:50%}
+#here{background:var(--stage);padding:8px 12px;overflow:auto;font-size:14px}
+#mni{display:flex;gap:4px;align-items:center;margin-bottom:6px}
+#mni span{flex:none}#mni input{flex:1 1 0;width:0;min-height:32px;padding:0 4px;font-size:14px;text-align:center}
+#here button.p{display:grid;grid-template-columns:minmax(0,1fr) 38px;width:100%;background:none;border:0;padding:4px 0;text-align:left;min-height:30px;color:#efe6f5;gap:2px 6px}
+#here button.p i{grid-column:1/-1;height:4px;background:#3a2b4a;border-radius:2px;position:relative;overflow:hidden}
+#here button.p b{position:absolute;inset:0 auto 0 0;background:#ff7dab}
+#here button.p em{font-style:normal;text-align:right;color:#cdbfd8}
+#here p{margin:0;color:#cdbfd8;font-size:13px}
+#panel{display:grid;grid-template-rows:auto auto minmax(0,1fr);height:100%;border-left:1px solid var(--line)}
+#top{padding:14px 18px 10px}
+#top h1{font-size:21px;margin-bottom:9px}
+#q{width:100%;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--soft);padding:0 12px}
+nav{display:flex;gap:18px;padding:0 18px;border-bottom:1px solid var(--line);overflow-x:auto}
+nav button{flex:none;background:none;border:0;border-bottom:3px solid transparent;padding:0;min-height:44px;color:var(--mut)}
+nav [aria-selected=true]{color:var(--ink);border-color:var(--acc);font-weight:600}
+#body{overflow:auto;padding:16px 18px 48px}
+#body h2{font-size:32px;overflow-wrap:anywhere}
+#body h3{font-size:19px;margin:24px 0 6px}
+#body p{margin:0 0 8px;max-width:68ch}
+.sub{color:var(--mut);font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chips button,.act{background:var(--soft);border:1px solid var(--line);border-radius:6px;min-height:36px;padding:0 10px;font-size:14px}
+.chips [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.key{color:var(--acc);font-weight:600}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0 4px}
+.facts b{display:block;font:600 20px/1.15 "IBM Plex Sans Condensed",sans-serif;overflow-wrap:anywhere}
+.facts span{font-size:13px;color:var(--mut)}
+.clin{background:var(--soft);margin:22px -18px 0;padding:2px 18px 14px}
+.bars{display:grid;gap:3px;font-size:14px}
+.bars>*{display:grid;grid-template-columns:118px minmax(0,1fr) 88px;gap:8px;align-items:center;background:none;border:0;padding:2px 0;text-align:left;min-height:24px;width:100%}
+.bars button{min-height:32px}.bars button:hover{background:var(--soft)}
+.bars i{height:9px;background:var(--line);border-radius:2px;position:relative;overflow:hidden}
+.bars i b{position:absolute;inset:0 auto 0 0;background:var(--bar)}
+.bars em{font-style:normal;color:var(--mut);text-align:right;font-size:13px;white-space:nowrap}
+.bars span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row{display:flex;gap:9px;align-items:center;width:100%;background:none;border:0;border-bottom:1px solid var(--line);padding:6px 0;text-align:left;min-height:44px}
+.row:hover{background:var(--soft)}.row i{flex:none;width:12px;height:12px;border-radius:3px}.row small{color:var(--mut);display:block;font-size:13px}
+.row[aria-pressed=true] strong{color:var(--acc)}
+details summary{cursor:pointer;min-height:40px;display:flex;align-items:center;font-weight:600}
+ol{padding-left:20px;font-size:14px;margin:0}li{margin-bottom:6px;overflow-wrap:anywhere}a{color:var(--acc)}
+#load{position:fixed;inset:0;background:var(--stage);color:#efe6f5;display:grid;place-content:center;gap:12px;z-index:9;padding:24px;text-align:center}
+#load progress{width:min(320px,80vw);accent-color:#ff7dab;justify-self:center}
+@media(max-width:1000px){html,body{height:auto}#app{display:block;height:auto}#stage{height:auto;grid-template-rows:auto 46vh auto}#sl{grid-template-columns:repeat(3,minmax(0,1fr))}.pl{aspect-ratio:1}#here{grid-column:1/-1;max-height:none}#panel{height:auto;display:block;border:0}#body{overflow:visible}}
+@media(max-width:480px){#sl{grid-template-columns:repeat(2,minmax(0,1fr))}.pl:nth-child(3){grid-column:1/-1;aspect-ratio:1.5}.bars>*{grid-template-columns:96px minmax(0,1fr) 78px}nav{gap:14px}}
+</style></head><body>
+<div id="load"><h1>Jülich brain atlas</h1><div id="lt">Loading maps</div><progress id="lp" max="100" value="0"></progress></div>
+<main id="app">
+<section id="stage" aria-label="Brain views">
+ <div id="tools">
+  <span class="seg" id="shape"><button data-v="pial">Folded</button><button data-v="infl">Inflated</button></span>
+  <span class="seg" id="hemi"><button data-v="L">Left</button><button data-v="B">Both</button><button data-v="R">Right</button></span>
+  <span class="seg" id="view"><button data-v="lat">Lateral</button><button data-v="med">Medial</button><button data-v="top">Top</button><button data-v="bot">Base</button><button data-v="ant">Front</button></span>
+  <label>Cortex <input type="range" id="op" min="0" max="100" value="100" aria-label="Cortex opacity"></label>
+  <label>Colour <select id="mode"></select></label>
+  <span class="seg" id="conv" title="Slice orientation"><button data-v="rad">Radiological</button><button data-v="neu">Neurological</button></span>
+  <label>Overlay <input type="range" id="ov" min="0" max="100" value="55" aria-label="Slice overlay opacity"></label>
+  <span class="seg" id="slay"><button data-v="lab">Areas</button><button data-v="pm">Probability</button></span>
+ </div>
+ <div id="v3"><canvas id="gl"></canvas><div id="tip"></div><div id="legend"></div></div>
+ <div id="sl">
+  <div class="pl"><canvas data-p="2"></canvas><span class="n"></span><span class="a"></span><span class="b"></span></div>
+  <div class="pl"><canvas data-p="1"></canvas><span class="n"></span><span class="a"></span><span class="b"></span></div>
+  <div class="pl"><canvas data-p="0"></canvas><span class="n"></span><span class="a">P</span><span class="b">A</span></div>
+  <div id="here"><form id="mni"><span>MNI</span><input id="mx" inputmode="numeric" aria-label="x"><input id="my" inputmode="numeric" aria-label="y"><input id="mz" inputmode="numeric" aria-label="z"><button class="act" style="min-height:32px;background:#24182f;border-color:#4a3a5c">Go</button></form><div id="prob"></div></div>
+ </div>
+</section>
+<section id="panel" aria-label="Atlas text">
+ <div id="top"><h1>Jülich brain atlas <span class="sub">Julich-Brain v3.1</span></h1><input id="q" type="search" placeholder="Area, function, sign, disease or MNI x y z" aria-label="Search the atlas"></div>
+ <nav role="tablist" id="tabs"><button role="tab" data-v="area">Area</button><button role="tab" data-v="list">All areas</button><button role="tab" data-v="syn">Localise</button><button role="tab" data-v="about">Sources and limits</button></nav>
+ <div id="body"></div>
+</section></main>
+<script src="app.js"></script></body></html>
