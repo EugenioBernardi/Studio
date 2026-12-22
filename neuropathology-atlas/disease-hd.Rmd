@@ -1,0 +1,171 @@
+---
+title: "Huntington disease"
+bibliography: references.bib
+link-citations: true
+---
+
+```{r, include=FALSE}
+source("_setup.R")
+```
+
+**In one line:** a CAG repeat expansion in *HTT* that destroys the medium spiny neurons of the caudate and putamen, spares most interneurons, and leaves huntingtin inclusions mainly in the cortex.
+
+## Protein
+
+- **Huntingtin** with an expanded polyglutamine stretch, from more than 35 CAG repeats [@reiner2011].
+- Inclusions are found in the **nucleus** and, far more often, in the **neuropil**. They are commoner in cortex than in striatum [@gutekunst1999].
+- **Inclusions do not mark the dying cells.** They are frequent in the spared interneurons and rare (under 4%) in the vulnerable spiny neurons [@kuemmerle1999].
+
+## Gross findings
+
+```{r}
+grid(
+  W("WU-16a79417", "Left half, a control. Right half, Huntington disease: the caudate is a thin discoloured strip and the ventricle beside it is wider."),
+  W("WU-73a6059f", "A second pair. The control caudate (left) bulges into the ventricle; the diseased one (right) lies flat."),
+  W("WU-aa022276", "Whole brain section: huge ventricles, almost no caudate, thin cortex."))
+```
+
+- **The ventricular edge of the caudate is the landmark:** convex, then flat, then concave.
+- The whole brain shrinks as well, by about 25% of its weight in advanced disease [@reiner2011].
+
+## Microscopy
+
+### Basal ganglia at low power
+
+```{r}
+grid(
+  W("WU-6eef51f9", "Control: a thick, convex caudate (arrowhead) with the internal capsule and putamen beside it."),
+  W("WU-503338ab", "Huntington disease, same level: the caudate (arrowhead) is a thin rim."),
+  W("WU-393dc2dc", "GFAP, the same case: the caudate rim is the darkest part, from gliosis."),
+  W("WU-614feedc", "Myelin stain in another case: a narrow pink caudate lies along the ventricle above the blue internal capsule."))
+```
+
+### Striatal neurons
+
+```{r}
+grid(
+  W("WU-6e47757e", "Control striatum: many small neurons (arrowhead) for each large one (arrow)."),
+  W("WU-5794755e", "Huntington caudate: the small neurons have gone, and a large neuron survives (arrowhead)."),
+  W("WU-0be1b373", "Over 90% loss: what remains is mostly astrocytes and oligodendrocytes."))
+```
+
+```{r}
+grid(
+  W("WU-fe596e89", "Control, myelin stain: dense blue pencil fibres cross the caudate."),
+  W("WU-3c734788", "Huntington disease, same area: the pencil fibres have faded, while the internal capsule (lower right) stays blue."))
+```
+
+**Who dies and who survives** [@reiner2011]:
+
+| Cell | Fate |
+|---|---|
+| Medium spiny neurons to the external pallidum (enkephalin, D2) | Lost first |
+| Medium spiny neurons to the substantia nigra | Lost early |
+| Medium spiny neurons to the internal pallidum (substance P, D1) | Lost later |
+| Cholinergic, somatostatin/NPY and calretinin interneurons | Largely spared |
+| Parvalbumin interneurons | **Lost** as grade advances [@reiner2013] |
+
+At grade 1, fibres to the external pallidum had fallen to about 35% of normal, while those to the internal pallidum were still at 70--80% [@reiner2011].
+
+### Huntingtin inclusions
+
+```{r}
+P("PF-htt-1", "Panel a: a Betz cell packed with cytoplasmic inclusions. Panel b: a cluster inside a nucleus, seen mostly with more than 50 repeats.")
+```
+
+```{r}
+grid(
+  W("WU-74f69613", "The 1C2 antibody at high power: brown granular deposits in the cytoplasm around several nuclei."),
+  W("WU-ae11ec1b", "Ubiquitin: two neurons with coarse cytoplasmic deposits among unstained cells."),
+  W("WU-175ad205", "1C2 in the region of the third nerve nucleus: granular deposits well outside the striatum."))
+```
+
+- In cortex they favour **layers V, VI and III**. Their density rises with repeat length, **not** with striatal grade or disease duration [@hickman2022].
+
+```{r}
+P("PF-htt-2", "The upper panels show where each cortical sample came from. Inclusions increase from the visual cortex at the back to the prefrontal cortex at the front.")
+```
+
+### Cortex and elsewhere
+
+- **Cortex:** pyramidal neurons are lost from layers III, V and VI, mostly in advanced grades [@reiner2011].
+- **Pallidum:** shrinks, the external part more than the internal.
+- **Thalamus:** about half the neurons of the centromedian-parafascicular complex are lost in advanced disease.
+- **Substantia nigra:** about 40% loss of neurons in both parts.
+- **Cerebellum:** patchy Purkinje cell loss in grades 3 and 4, mostly in juvenile cases.
+
+The last four points are from one review [@reiner2011].
+
+## Stains
+
+| Stain | Result |
+|---|---|
+| H&E or Nissl | Neuron loss and gliosis, which set the grade |
+| Luxol fast blue | Pale pencil fibres |
+| GFAP | Striatal gliosis |
+| Huntingtin (N-terminal) or p62 | Inclusions |
+| 1C2 (polyglutamine) | Widespread in Huntington disease. **Nigra, locus coeruleus and pituitary stain in controls**, so do not use them for diagnosis [@herndon2009] |
+
+## Distribution and staging
+
+**Order of striatal loss:** tail before head, dorsal before ventral, medial before lateral [@vonsattel1985; @reiner2011].
+
+The **Vonsattel grade** is set on the caudate, putamen and accumbens [@vonsattel1985; @reiner2011]:
+
+| Grade | Naked eye | Microscope |
+|---|---|---|
+| **0** | Normal | Little or no change on routine stains |
+| **1** | Normal, convex caudate | About 50% neuron loss in the caudate head; gliosis in the tail, medial caudate and dorsal putamen |
+| **2** | Mild atrophy, still convex | More loss; lateral half of the caudate relatively spared |
+| **3** | Caudate edge **flat** | Severe loss |
+| **4** | Caudate edge **concave** | About 95% loss |
+
+```{r}
+P("PF-htt-5", "Panels a to d are the grades side by side: count the neurons (arrows) as you go from grade 1 to grade 4. Panels e to h: cortical inclusions look alike at every grade.")
+```
+
+## Diagnostic criteria
+
+- Striatal neuron loss in the pattern above, **with** huntingtin or polyglutamine inclusions, or a proven *HTT* expansion.
+- **A grade is a measure of striatal damage only.** It does not capture cortical loss or inclusion load.
+- For early cases, sample the **tail of the caudate** and the dorsal putamen.
+
+I found no separate consensus criteria. This list is a working summary.
+
+## Mimics
+
+```{r}
+W("WU-16648c0d", "This is Alzheimer's disease, not Huntington disease. The caudate is flat only because the whole brain has shrunk. The shape alone is not enough.")
+```
+
+| | What separates it |
+|---|---|
+| **General atrophy with large ventricles** | Striatal neurons are preserved under the microscope |
+| **[FTLD-FUS](disease-fus.html)** | Severe caudate atrophy, but FUS inclusions and no polyglutamine |
+| **[FTLD-TDP](disease-ftld-tdp.html) with *C9orf72*** | TDP-43 inclusions. This expansion was the commonest genetic cause found in people tested for Huntington disease with a negative result, at 2% [@hensman2014] |
+| **[Multiple system atrophy](disease-msa.html)** | Putamen more than caudate, with glial cytoplasmic inclusions |
+| **Huntington disease-like 2** | Very similar in life and at autopsy. *JPH3* expansion, reported so far in people of African ancestry; test when *HTT* is normal [@krause2024] |
+
+## Co-pathology
+
+- **Alzheimer change** is easily missed in older people, so stain for it.
+- **Developmental malformations** were 6 to 8 times commoner than in controls, most often periventricular nodular heterotopia [@hickman2021].
+
+## Clinical correlation
+
+- **Chorea early, akinesia late** fits the order of loss: the pathway to the external pallidum fails first and that to the internal pallidum last [@reiner2011].
+- **Early saccadic slowing or delay** may reflect loss of the projection to the substantia nigra pars reticulata [@reiner2011].
+- **Cortical loss tracks the phenotype:** motor cortex loss went with motor-dominant disease and cingulate loss with mood-dominant disease, in 12 cases [@thu2010].
+- **Dystonia** may relate to loss of parvalbumin interneurons [@reiner2013].
+
+<div class="inference">
+**Inference, not a finding.** Because inclusion density follows repeat length and not duration or grade, a fall in measured mutant huntingtin in a trial need not mean that fewer neurons are dying. Striatal volume or a marker of neuronal injury would be the more direct readout of the lesion that defines the grade.
+</div>
+
+## Gaps on this page
+
+- No open-licence image was found of selective interneuron survival. The clearest figure [@reiner2013] is non-commercial, so it is cited but not shown.
+- No juvenile case is shown.
+- The original grading paper was read as an abstract; the details of each grade come from a later review read in full [@reiner2011].
+
+## References

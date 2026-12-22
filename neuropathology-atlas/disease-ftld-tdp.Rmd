@@ -10,7 +10,7 @@ source("_setup.R")
 
 **In one line:** frontal and temporal degeneration with TDP-43 inclusions, sorted into five types by the shape of the lesions and the cortical layer they sit in.
 
-FTLD-TDP is the tissue diagnosis. Frontotemporal dementia is the clinical syndrome, and it can also be caused by [Pick disease](disease-pick.html), other tauopathies or FUS.
+FTLD-TDP is the tissue diagnosis. Frontotemporal dementia is the clinical syndrome, and it can also be caused by [Pick disease](disease-pick.html), other tauopathies or [FUS](disease-fus.html).
 
 ## Protein
 
@@ -119,7 +119,7 @@ Points 1 and 3 follow the classification papers above. The list as a whole is a 
 |---|---|
 | **LATE** | Older age, mostly limbic. In middle frontal gyrus, more than 15 TDP-43 lesions per ×40 field favours FTLD-TDP [@nelson2023late]. See [LATE](disease-late.html) |
 | **Pick disease** | Round dentate inclusions as in type C, but tau-positive |
-| **FTLD-FUS** | TDP-43 and tau negative. One series of 15 was young, sporadic and strongly behavioural, without clear motor signs [@neumann2009fus] |
+| **[FTLD-FUS](disease-fus.html)** | TDP-43 and tau negative. One series of 15 was young, sporadic and strongly behavioural, without clear motor signs [@neumann2009fus] |
 | **ALS with cognitive change** | A continuum with type B, not a separate disease |
 
 ## Co-pathology

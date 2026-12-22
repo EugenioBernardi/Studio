@@ -163,7 +163,7 @@ P("PF-pls-1", "Top four rows are cases with a primary lateral sclerosis picture.
 | **Sporadic, Type 2a and 2b** | Dentate inclusions and cognitive impairment. 2b adds abundant temporal neurites and a poor prognosis, despite less loss of lower motor neurons [@takeuchi2016] |
 | ***C9orf72*** | TDP-43 pathology plus dipeptide repeat inclusions. Neuron loss follows TDP-43, not the repeats, which are scarce in motor neurons [@mackenzie2013dpr; @davidson2016c9] |
 | ***SOD1*** | Ubiquitin-positive, TDP-43-negative inclusions in all 15 cases studied [@mackenzie2007sod1] |
-| ***FUS*** | Basophilic, FUS-positive inclusions. Can be very early in onset; one autopsied case had wide multisystem degeneration [@tateishi2010] |
+| ***FUS*** ([page](disease-fus.html)) | Basophilic, FUS-positive inclusions. Can be very early in onset; one autopsied case had wide multisystem degeneration [@tateishi2010] |
 | ***TIA1*** | More round and Lewy body-like inclusions [@hirsch2017tia1] |
 | ***VCP*** | Bunina bodies and TDP-43 inclusions, as in sporadic disease, in one case [@ayaki2014] |
 | **Primary lateral sclerosis** | Motor cortex and tract degenerate; lower motor neurons largely spared. TDP-43 found in most cases [@mackenzie2020pls]. Annexin A11 co-aggregated in the four TDP-43-positive cases tested [@pls2026] |
@@ -202,7 +202,7 @@ In people over 75, temporal lobe TDP-43 is common in ALS: eight of eight in one 
 
 ## Gaps on this page
 
-- No image of a *SOD1* or *FUS* inclusion, or of dipeptide repeat inclusions, is shown.
+- No image of a *SOD1* inclusion or of dipeptide repeat inclusions is shown. FUS inclusions are on the [FUS page](disease-fus.html).
 - Many papers, including both staging papers, were read as abstracts only.
 
 ## References

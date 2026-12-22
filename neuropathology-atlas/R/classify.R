@@ -14,7 +14,7 @@ STAINS <- c(
   "PAS" = "(?<!LFB-)(?<!LFB/)\\bPAS\\b", "Calbindin" = "calbindin", "Tyrosine hydroxylase" = "tyrosine hydroxylase",
   "Lymphocytes" = "\\bCD(3|4|8|20|45)\\b", "Trichrome" = "trichrome", "Toluidine blue" = "toluidine|plastic section",
   "Electron microscopy" = "\\bEM\\b|electron micro|ultrastruct", "MRI/CT" = "\\bMRI\\b|\\bCT scan\\b|\\bFLAIR\\b",
-  "Gross" = "\\bgross\\b"
+  "Nissl" = "nissl stain|cresyl", "Golgi / Cajal metal" = "golgi (stain|prep|impreg|silver)|gold sublimate|\\bAuCl\\b", "Gross" = "\\bgross\\b"
 )
 
 REGIONS <- c(
@@ -44,6 +44,9 @@ LESIONS <- c(
   "Bunina body" = "bunina", "Skein-like inclusion" = "skein", "Axonal spheroid" = "spheroid|axonal swelling", "Grumose degeneration" = "grumose",
   "Marinesco body" = "marinesco", "Spongiform change" = "spongiform|spongiosis", "Kuru plaque" = "kuru", "Corpora amylacea" = "corpora amylacea|polyglucosan",
   "Neuronal loss" = "neuron(al)? (loss|depletion|dropout)|loss of (pigmented )?neurons", "Gliosis" = "gliosis|astrocytosis",
+  "Central chromatolysis" = "(?<!no )chromatoly(?!sis was not)", "Hypoxic-ischaemic neuron" = "red neuron|hypoxic neuron|eosinophilic neuron|ischemic neuron|hypoxic[- ]ischemic (change|neuron)",
+  "Neuronophagia" = "neuronophag", "Rosenthal fibre" = "rosenthal", "Alzheimer type II astrocyte" = "type (II|2) (astro|glio)", "Gemistocyte" = "gemistocyt",
+  "Dark neuron (artefact)" = "dark (cell|neuron)", "Microglial reaction" = "microgli(a|al) (nodule|activation|prolif|reaction)|rod cell", "Lipofuscin" = "lipofuscin|lipopigment", "Mineralisation" = "mineraliz|calcifi|ferrugin",
   "Pigment incontinence" = "pigment(ary)? incontinence|extracellular (neuro)?melanin|free pigment", "Neuromelanin" = "neuromelanin"
 )
 

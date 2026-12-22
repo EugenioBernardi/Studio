@@ -97,6 +97,8 @@ grid(
   W("WU-c6d6391c", "Lewy body disease: large Lewy bodies in the thalamus."))
 ```
 
+For the classic disease of the striatum, see [Huntington disease](disease-hd.html).
+
 ## Gaps on this page
 
 - No cell-level view of the pallidum is shown, and the internal segment is not on the section used.

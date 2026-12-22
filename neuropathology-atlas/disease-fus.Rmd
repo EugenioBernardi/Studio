@@ -1,0 +1,152 @@
+---
+title: "FUS diseases: FTLD-FUS and ALS-FUS"
+bibliography: references.bib
+link-citations: true
+---
+
+```{r, include=FALSE}
+source("_setup.R")
+```
+
+**In one line:** young-onset frontotemporal degeneration or motor neuron disease in which tau and TDP-43 are negative and the inclusions stain for FUS.
+
+There are four forms. Three are frontotemporal: **aFTLD-U**, **NIFID** and **BIBD**. The fourth is **ALS caused by *FUS* mutations**.
+
+| | aFTLD-U | NIFID | BIBD | ALS-FUS |
+|---|---|---|---|---|
+| Full name | Atypical FTLD with ubiquitinated inclusions | Neuronal intermediate filament inclusion disease | Basophilic inclusion body disease | ALS with *FUS* mutation |
+| Typical onset | Mean 41 years [@urwin2010] | Mean 41 years [@cairns2004nifid] | Mean 46 years [@munoz2009]; also late-onset cases [@lee2013bibd] | Teens to late adulthood, depending on the mutation [@baumer2010; @mackenzie2011als] |
+| Usual picture | Severe behavioural change | Behaviour, language, extrapyramidal signs | Behaviour or motor neuron signs | Motor neuron disease |
+| Inclusion on H&E | Not visible | Pale to glassy, easily missed | **Blue-grey and visible** | Basophilic in early-onset cases |
+| Extra marker | None | **Alpha-internexin, neurofilament** | None | **TAF15 and EWS negative** |
+
+## Protein
+
+- **The FET family** has three members: FUS, EWS and TAF15. In FTLD-FUS the inclusions contain FUS and TAF15, and variably EWS. In ALS with *FUS* mutations they contain **FUS only** [@neumann2011fet].
+- **TAF15 forms the filaments.** In four people with FTLD-FUS the amyloid filaments were made of TAF15, not FUS [@tetter2024]. This is why recent papers use the name **FTLD-FET**.
+- **NIFID was named after the wrong protein.** Every cell with a neurofilament inclusion also had FUS, and many cells had FUS alone [@neumann2009nifid].
+- **Genetics:** *FUS* mutations cause ALS, but none were found in the aFTLD-U series [@neumann2009fus]. In 2026 a repeat expansion in ***GOLGA8A*** was found in nearly 60% of aFTLD-U cases, although almost all are sporadic [@golga2026].
+
+```{r}
+P("PF-taf15", "Panel a, one row per person. Compare the columns: FUS, TAF15 and transportin 1 mark dense cytoplasmic inclusions (magenta arrow), while EWS stays in the nuclei (cyan arrow).")
+```
+
+## Gross findings
+
+```{r}
+P("PF-aftldu", "Panel b, the brain slice: the caudate is flat against a wide ventricle, and the frontal gyri are thin. Panel a shows the same striatal atrophy on MRI in life.")
+```
+
+- **Frontal and severe caudate atrophy** in aFTLD-U and NIFID. Caudate atrophy this marked in a young person with behavioural change should bring FUS to mind [@snowden2011; @cairns2004nifid].
+- **BIBD:** marked striatal damage in cases with chorea [@kawakami2016]. Late-onset cases can show little gross atrophy [@lee2013bibd].
+
+```{r}
+P("PF-bibd-striatum", "Panel b: the caudate head (rectangle) is shrunken and flat. Panel a: the same region is dark with glial fibres on the Holzer stain. The appearance is close to Huntington disease.")
+```
+
+## Microscopy
+
+### The range of FUS inclusions
+
+```{r}
+P("PF-fus-types", "The small size hides the best morphology on this page. E: worm-like inclusions inside the nucleus, the most distinctive lesion. F: a ring in the nucleus. H and I: basophilic inclusions on H&E, and J on cresyl violet. K to M: the same disease stained for FUS.")
+```
+
+### aFTLD-U
+
+- **Round, uniform cytoplasmic inclusions** in the dentate gyrus and cortex [@mackenzie2011fus].
+- **Worm-like (vermiform) inclusions in the nucleus** of hippocampal and cortical neurons. All aFTLD-U and NIFID cases had them; in BIBD they were very rare [@mackenzie2011fus].
+- H&E is unhelpful. The inclusions cannot be seen without immunostaining [@lee2013bibd].
+
+### NIFID
+
+```{r}
+grid(
+  W("WU-62647090", "Temporal cortex, H&E. The arrows mark neurons with a faint, rounded pink-violet body. Without them you would pass over it."),
+  W("WU-5733573e", "Alpha-internexin at high power: a dense, round ball beside each nucleus."),
+  W("WU-b57aec26", "FUS on the cortex: crescents and caps that press against the nucleus."),
+  W("WU-8ebbe4a6", "TDP-43: the inclusion is a pale hole in the cytoplasm (arrow). This is what a negative stain looks like."))
+```
+
+```{r}
+grid(
+  W("WU-cf556123", "Alpha-internexin at low power: the dentate gyrus is a dark band and the pyramidal layer is speckled with inclusions."),
+  W("WU-043acff2", "The dentate gyrus closer: a dense round dot beside a large share of the granule cells."),
+  W("WU-2caf8b9d", "Pons: black-brown inclusions among normally stained axons."))
+```
+
+### BIBD
+
+```{r}
+P("PF-bibd-incl", "Panels a and b: a smooth blue-violet body in a pontine and an olivary neuron, visible without immunostaining. Panels g and h: spinal cord inclusions positive for TAF15 and EWS.")
+```
+
+- **Nigrostriatal atrophy and lower motor neuron disease** were present in all seven cases of one series, whatever the clinical label [@munoz2009].
+- FUS shows far more inclusions than H&E, ubiquitin or p62 [@munoz2009].
+
+### ALS with *FUS* mutations
+
+Two patterns [@mackenzie2011als]:
+
+| | Early onset (for example P525L) | Later onset (for example R521C) |
+|---|---|---|
+| Neurons | Round, basophilic inclusions | Tangle-like inclusions |
+| Glia | Few | Many inclusions in oligodendrocytes |
+
+## Stains
+
+| Stain | Result |
+|---|---|
+| Phospho-tau, TDP-43 | **Negative.** This is the way in to the diagnosis |
+| p62 or ubiquitin | Positive, and often the first clue |
+| FUS | Positive in all four forms. Normal nuclei stain too, so judge the cytoplasm and the shape |
+| TAF15 | Positive in FTLD-FUS, negative in ALS-FUS |
+| Alpha-internexin, neurofilament | Positive in NIFID |
+| H&E, Nissl | Show the basophilic inclusions of BIBD and early ALS-FUS |
+
+## Distribution
+
+- **aFTLD-U:** frontal and temporal cortex, hippocampus, striatum. Fewer subcortical inclusions than the other two [@mackenzie2011fus]. Hippocampal sclerosis is common [@lee2013bibd].
+- **NIFID and BIBD:** wider, with striatum, thalamus, brainstem and cord [@mackenzie2011fus].
+- **Late-onset BIBD** follows the motor and extrapyramidal systems [@lee2013bibd].
+
+No staging scheme for FTLD-FUS was found.
+
+## Diagnostic criteria
+
+I found no consensus scoring criteria. A working sequence:
+
+1. FTLD or motor neuron disease with **tau and TDP-43 negative** and p62 or ubiquitin inclusions.
+2. **Stain FUS.** In one series 34 of 37 cases negative for tau and TDP-43 were FUS positive [@urwin2010].
+3. **Stain alpha-internexin** to separate NIFID, and **look at H&E** for basophilic inclusions to separate BIBD.
+4. **Stain TAF15**, and test *FUS*, if there is motor neuron disease.
+5. FUS negative as well: think of FTLD-UPS, including *CHMP2B* [@urwin2010].
+
+## Mimics
+
+| | What separates it |
+|---|---|
+| **[FTLD-TDP](disease-ftld-tdp.html)** | TDP-43 positive |
+| **[Pick disease](disease-pick.html)** | Round inclusions in the dentate gyrus too, but strongly positive for 3-repeat tau |
+| **[Huntington disease](disease-hd.html)** | Same flat caudate. Inclusions stain for huntingtin or polyglutamine |
+| **[ALS](disease-als.html)** | TDP-43 positive in nearly every case |
+
+## Clinical correlation
+
+- **aFTLD-U is recognisable in life.** The usual picture is sporadic, very early behavioural change with marked obsessions, repetitive behaviour, hyperorality and little language or motor deficit [@snowden2011]. Psychotic symptoms were present in 36% of one series, and motor signs in 3% [@urwin2010].
+- **NIFID** is more varied: 8 of 10 cases had extrapyramidal signs, and the mean duration was 4.5 years [@cairns2004nifid].
+- **BIBD** can present as motor neuron disease, as a PSP-like syndrome [@munoz2009], or with chorea [@kawakami2016].
+- ***FUS* mutations** can cause ALS in the teens and early twenties [@baumer2010].
+
+<div class="inference">
+**Inference, not a finding.** In a person under 45 with sporadic behavioural variant frontotemporal dementia, severe caudate atrophy and no aphasia or motor signs, FTLD-FUS should rank above FTLD-tau and FTLD-TDP. The *GOLGA8A* result suggests a blood test may one day support this, but the paper reports association in confirmed cases, not diagnostic accuracy.
+</div>
+
+## Gaps on this page
+
+- WashU has one NIFID case and no labelled aFTLD-U, BIBD or ALS-FUS.
+- The best morphology figure exists only at 600 pixels wide.
+- No image of a *FUS*-mutation spinal cord is shown.
+- For most of these papers only the abstract was read. The late-onset BIBD paper was read in full.
+
+## References

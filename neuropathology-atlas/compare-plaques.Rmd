@@ -113,4 +113,6 @@ In life, the Boston criteria version 2.0 combine haemorrhagic and white-matter M
 **Inference, not a finding.** Coarse-grained plaques and capillary amyloid share amyloid-β 40, an *APOE* ε4 link and closeness to vessels. Finding many of either is a reason to check the other. Whether this combination raises the risk of amyloid-related imaging abnormalities on antibody treatment is a question worth testing; none of the papers read here answers it.
 </div>
 
+Prion plaques (kuru, florid and multicentric) are on the [prion lesions page](compare-prion.html).
+
 ## References

@@ -5,6 +5,10 @@ navbar:
   title: Neuropathology atlas
   left:
     - {text: Home, href: index.html}
+    - text: Foundations
+      menu:
+        - {text: "Stains: what each one shows", href: basics-stains.html}
+        - {text: "Basic reactions, ageing changes and artefacts", href: basics-tissue.html}
     - text: Microanatomy
       menu:
         - {text: Cerebral cortex, href: region-cortex.html}
@@ -30,12 +34,16 @@ navbar:
         - {text: Amyotrophic lateral sclerosis, href: disease-als.html}
         - {text: "Frontotemporal lobar degeneration, TDP-43", href: disease-ftld-tdp.html}
         - {text: LATE and hippocampal sclerosis, href: disease-late.html}
+        - {text: "FUS diseases: FTLD-FUS and ALS-FUS", href: disease-fus.html}
+        - {text: Huntington disease, href: disease-hd.html}
+        - {text: Prion diseases, href: disease-prion.html}
     - text: Compare
       menu:
         - {text: The tauopathies at a glance, href: compare-tauopathies.html}
         - {text: Astrocytic tau lesions, href: compare-astrocytic-tau.html}
         - {text: Synuclein lesions, href: compare-synuclein.html}
         - {text: TDP-43 lesions and diseases, href: compare-tdp.html}
+        - {text: Prion lesions, href: compare-prion.html}
         - {text: Plaques and other amyloid lesions, href: compare-plaques.html}
     - {text: Image catalogue, href: catalogue.html}
     - {text: Sources & reuse, href: sources.html}

@@ -45,7 +45,7 @@ grid(
 | **Round compact** | + | p62, ubiquitin | ALS; more frequent with *TIA1* mutations [@hirsch2017tia1] |
 | **Bunina body** | − | Cystatin C, transferrin | ALS [@okamoto2008] |
 | **Hyaline, TDP-43-negative** | − | SOD1 | *SOD1* mutation |
-| **Basophilic inclusion** | − | FUS | *FUS* mutation, or FTLD-FUS |
+| **Basophilic inclusion** | − | FUS | *FUS* mutation, or [FTLD-FUS](disease-fus.html) |
 | **Spheroid** | − | Neurofilament | Non-specific |
 
 ### In cortex and hippocampus
@@ -87,6 +87,6 @@ Steps 1 to 5 are this atlas's working order, not a published protocol.
 
 ## Gaps on this page
 
-Types D and E, *SOD1* and *FUS* inclusions, and dipeptide repeat inclusions are described but not shown.
+Types D and E, *SOD1* inclusions and dipeptide repeat inclusions are described but not shown. FUS inclusions are on the [FUS page](disease-fus.html).
 
 ## References

@@ -1,0 +1,219 @@
+---
+title: "Prion diseases"
+bibliography: references.bib
+link-citations: true
+---
+
+```{r, include=FALSE}
+source("_setup.R")
+```
+
+**In one line:** misfolded prion protein (PrP) causes vacuoles, neuron loss and gliosis; the shape of the vacuoles and of the PrP deposits tells you which disease and which subtype.
+
+| Origin | Diseases |
+|---|---|
+| **Sporadic** | Creutzfeldt-Jakob disease (CJD), sporadic fatal insomnia, variably protease-sensitive prionopathy (VPSPr) |
+| **Genetic** (*PRNP*) | Genetic CJD, Gerstmann-Sträussler-Scheinker disease (GSS), fatal familial insomnia |
+| **Acquired** | Variant CJD, iatrogenic CJD, kuru |
+
+The lesions themselves are compared on [a separate page](compare-prion.html).
+
+## Protein
+
+- **Two things define a sporadic CJD subtype:** the methionine/valine genotype at *PRNP* codon 129 (MM, MV or VV) and the size of the protease-resistant fragment on Western blot, **type 1** (21 kDa) or **type 2** (19 kDa) [@parchi1999; @ritchie2025].
+- **Variant CJD** has type 2B, in which the diglycosylated band dominates [@ritchie2025].
+- **VPSPr** gives a small fragment of about 8 kDa [@ritchie2025].
+
+## Gross findings
+
+```{r}
+grid(
+  W("WU-8b35f617", "A case with a long course: a wide ventricle and generalised atrophy. Most cases look far more normal than this."),
+  W("WU-bc185da1", "Diffusion MRI in life: bright ribbons of cortex, most visible at the back and sides."),
+  W("WU-d25dfd76", "FLAIR in another case: subtle brightness of the caudate and putamen."))
+```
+
+**The brain is usually unremarkable.** Atrophy appears when the course is long [@ritchie2025].
+
+## Microscopy
+
+### The core changes
+
+```{r}
+grid(
+  W("WU-ab871bf7", "High power: sharp-edged round holes in the neuropil around a shrunken neuron. The holes are mainly between cells, not in them."),
+  W("WU-1c7039e9", "Neocortex at lower power: fine holes scattered through the whole field."),
+  W("WU-aea5982c", "Striatum: vacuoles in the grey matter, with the fibre bundles spared."),
+  W("WU-e1686e20", "GFAP: large, dark, branching reactive astrocytes."))
+```
+
+```{r}
+P("PF-cjd-2", "The four PrP patterns to know. A: synaptic, a fine haze. B: perivacuolar, dense rims around grouped holes. C: perineuronal, outlining cells. D: plaques. E: a kuru plaque that needs no immunostain.")
+```
+
+### Sporadic CJD, common subtypes
+
+```{r}
+P("PF-cjd-4", "Read in rows. MM1: fine vacuoles with a synaptic haze, in cortex and then cerebellum. VV2: vacuoles with PrP outlining neurons. MV2: kuru plaques in the cerebellum (arrows). The published legend skips a panel letter, so its letters run one behind the pictures after D.")
+```
+
+| Subtype | Share | Mean duration | Vacuoles | PrP | Where |
+|---|---|---|---|---|---|
+| **MM1 / MV1** | 60--70% | About 4 months | Small, 2--5 µm | Synaptic | Cortex, striatum, thalamus, cerebellum; hippocampus spared |
+| **VV2** | 10--15% | About 6 months | Small to medium, deep layers | Perineuronal, plaque-like | Cerebellum and deep grey matter |
+| **MV2K** | About 10% | 17--18 months | Variable | **Kuru plaques** | Cerebellum |
+
+All figures are from one review [@ritchie2025].
+
+```{r}
+grid(
+  W("WU-c86e16c1", "PrP on a whole cerebellar section, a case suggestive of MV2: the dentate nucleus and parts of the cortex are brown."),
+  W("WU-a808a772", "Cerebellar cortex, H&E: the kuru plaque is the pale pink disc among the granule cells, below centre. The smooth violet sphere higher up is more likely a corpus amylaceum."),
+  W("WU-ca57153d", "Two round, pale pink kuru plaques among granule cells, with a finely fibrous edge."),
+  W("WU-45cab1fc", "PAS: kuru plaques are bright magenta and spiky, beside a Purkinje cell."))
+```
+
+### Sporadic CJD, rare subtypes
+
+```{r}
+P("PF-cjd-5", "A and B: sporadic fatal insomnia, where the thalamus has lost its neurons and is full of astrocytes. C and D: MM2-cortical, with large merging holes rimmed by PrP. E and F: VV1, fine holes and a synaptic haze.")
+```
+
+- **MM2-cortical:** large, confluent vacuoles with perivacuolar PrP.
+- **MM2-thalamic, or sporadic fatal insomnia:** mediodorsal and anterior thalamus and inferior olive; few vacuoles.
+- **VV1:** about 1%, young, around 21 months [@ritchie2025].
+
+```{r}
+P("PF-cjd-6", "Mixed subtypes. A to C: fine and coarse vacuoles in one cortex (MM1+2C). D to G: kuru plaques with confluent cortical vacuoles. H: tiny plaques in the molecular layer in VPSPr.")
+```
+
+**Mixed types are common:** 15--45% of cases, depending on the study [@ritchie2025]. Sample widely before naming a pure subtype.
+
+- **MM1 with plaques** is a recently described variant with plaques in white and grey matter [@cali2023].
+
+```{r}
+P("PF-pgm", "Panels a and b: target-like deposits, a centre with a separate ring. Panel e: a mature kuru plaque with radiating fibres. Panel f: florid plaques, here in a sporadic case.")
+```
+
+### Long-duration disease
+
+```{r}
+grid(
+  W("WU-502862a9", "Whole section after a five-year course: the outer cortex is pale and spongy along its full length."),
+  W("WU-ea385097", "Closer: the cortex has collapsed into a loose mesh. This is status spongiosus, not spongiform change."),
+  W("WU-6959b016", "The panencephalopathic form: white matter is damaged as well as cortex."))
+```
+
+### Variant CJD
+
+```{r}
+grid(
+  W("WU-32de0192", "The florid plaque: a fibrous amyloid core with a ring of vacuoles, like petals."),
+  W("WU-49ddc431", "A larger plaque with a ragged halo, in cortex full of holes."),
+  W("WU-c53c3b1f", "PrP in the cerebellum: many small deposits in the molecular layer. The even brown of the granule cell layer looks like background."))
+```
+
+- **Florid plaques** throughout cerebrum and cerebellum, with vacuoles worst in basal ganglia and thalamus [@imran2011].
+- **PrP in lymphoid tissue,** including tonsil, unlike sporadic CJD [@imran2011].
+- By electron microscopy the florid plaque is closer to an Alzheimer neuritic plaque than to a kuru plaque [@sikorska2009].
+
+### Genetic disease
+
+```{r}
+P("PF-gcjd-3", "Genetic CJD repeats the sporadic patterns: fine vacuoles (a), a synaptic haze (b), a laminar band in deep cortex (c) and kuru-type plaques (g, h).")
+```
+
+```{r}
+P("PF-gcjd-4", "Some mutations have their own signature. Panels b and c: stripes at right angles to the cerebellar surface, seen with extra octapeptide repeats.")
+```
+
+**GSS** is the amyloid form: large plaques with several cores, most of all in the cerebellum.
+
+```{r}
+P("PF-gss-f198s", "F198S mutation. Panels a to e: plaques glow with thioflavin S and stain for PrP, often as clusters with several cores. Panel f: fine tau-positive threads around pale plaques. Panels g to i: plaques crowd the molecular layer of the cerebellum.")
+```
+
+```{r}
+P("PF-gss-a117v", "A117V mutation: clusters of dense PrP cores in cortex, hippocampus, putamen and cerebellum.")
+```
+
+```{r}
+P("PF-prnp-r136s", "R136S, inherited from both parents: multicentric plaques through the full thickness of cortex, with tau-positive processes around them.")
+```
+
+**Tau in GSS** can be heavy. Its filaments have the same fold as in Alzheimer's disease [@hallinan2021].
+
+**Fatal familial insomnia** (D178N with methionine at codon 129): neuron loss and gliosis in the anterior and mediodorsal thalamus and the inferior olives, with few vacuoles and little PrP. Cerebral cortex can become spongiform [@manetto1992; @imran2011].
+
+### Iatrogenic disease and kuru
+
+- **Iatrogenic CJD** followed human pituitary growth hormone and dura mater grafts [@imran2011].
+- **Amyloid-beta came with it.** In 8 people who died of growth-hormone CJD aged 36 to 51, four had moderate or severe amyloid-beta deposits [@jaunmuktane2015]. Later series found the same in about half of cases, often as [amyloid angiopathy](compare-plaques.html) [@ritchie2017; @cali2018].
+- **Kuru:** numerous kuru plaques, mostly in the cerebellum. Peripheral tissues were negative for PrP in one late case, unlike variant CJD [@brandner2008].
+
+## Stains
+
+| Stain | Use |
+|---|---|
+| H&E | Vacuoles, kuru plaques, florid plaques |
+| PrP | Essential. Use at least two antibodies, after formic acid and heat or enzyme pretreatment [@ritchie2025] |
+| PAS, thioflavin S, Congo red | Kuru, florid and multicentric plaques |
+| GFAP | Gliosis, and the thalamus in fatal insomnia |
+| Amyloid-beta, tau | Co-pathology; tau in GSS |
+
+**Safety.** Prions resist routine fixation and processing. The usual steps are formic acid (96%, one hour) on tissue blocks, disposable protective equipment, sodium hydroxide 1 M for surfaces, and autoclaving at 134--138 °C [@ritchie2025]. Follow your national guidance and contact your reference centre before cutting the brain.
+
+## Distribution
+
+Sample frontal, temporal, parietal and occipital cortex, hippocampus, basal ganglia, **thalamus**, **cerebellum** and brainstem. Freeze tissue for Western blot. Without it the subtype cannot be fully assigned.
+
+There is no staging scheme in routine use. The **subtype** does the work that a stage does elsewhere.
+
+## Diagnostic criteria
+
+- **CJD:** spongiform change in cortex, cerebellum or deep grey matter, or PrP immunoreactivity of plaque, synaptic or perivacuolar type [@budka1995].
+- **Variant CJD:** the above with florid plaques.
+- **GSS:** multicentric PrP plaques in a family with ataxia or dementia, or a *PRNP* mutation [@budka1995].
+- **Fatal familial insomnia:** thalamic degeneration with a *PRNP* mutation [@budka1995].
+
+In life, RT-QuIC on spinal fluid has a specificity near 100% and a sensitivity of 73--89% [@ritchie2025].
+
+## Mimics
+
+| | What separates it |
+|---|---|
+| **Superficial cortical vacuolation** in [Alzheimer's](disease-ad.html), [CBD](disease-cbd.html) or FTLD | Confined to layers I--II, PrP negative |
+| **Focal vacuoles in temporal cortex or amygdala** in [Lewy body disease](disease-lbd.html) | Synuclein positive, PrP negative. Can be indistinguishable on H&E [@budka1995] |
+| **Status spongiosus** | Irregular cavities in scar, after severe neuron loss of any cause |
+| **Oedema, hypoxia, artefact** | Holes around cells and vessels, or in white matter. See [artefacts](basics-tissue.html#artefacts) |
+| **Rapid Alzheimer's or Lewy body disease** | Clinically similar; the tissue settles it |
+
+## Co-pathology
+
+- Alzheimer change is common in older people with sporadic CJD and does not exclude it.
+- Amyloid-beta in a young person with CJD points to an **iatrogenic** source [@jaunmuktane2015].
+
+## Clinical correlation
+
+| Picture | Think of |
+|---|---|
+| Rapid dementia with myoclonus, months | MM1 / MV1 |
+| Ataxia first, dementia later | VV2, MV2K, genetic, growth hormone, kuru |
+| Ataxia and slow dementia over years, with a family history | GSS |
+| Young, psychiatric onset, painful sensory symptoms | Variant CJD |
+| Insomnia, autonomic failure | Fatal insomnia, familial or sporadic |
+| Slow dementia, normal early tests | MM2-cortical, VV1, VPSPr |
+
+**MV2K is easily missed:** mean duration was 18 months, against 3.4 for MM1, and RT-QuIC was positive in 97% [@baiardi2023].
+
+<div class="inference">
+**Inference, not a finding.** The slower subtypes have the least typical clinical picture and are the ones most likely to be labelled as another dementia. When diffusion MRI shows cortical ribboning in someone with a year or more of decline, the length of the history should not by itself rule out CJD.
+</div>
+
+## Gaps on this page
+
+- No open-licence image was found of human kuru, tonsil PrP or fatal *familial* insomnia. The thalamus shown is the sporadic form.
+- WashU gives a subtype for few of its cases.
+- The sporadic CJD review was read in full. Most other papers were read as abstracts.
+
+## References

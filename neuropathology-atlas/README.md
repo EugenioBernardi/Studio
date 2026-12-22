@@ -55,8 +55,8 @@ Copy `disease-psp.Rmd`, pick images by `image_id`, and add the page to `_site.ym
 
 ## Status
 
-Written: Alzheimer's disease, PSP, CBD, GGT, argyrophilic grain disease, ARTAG, Pick disease, PART, CTE, midbrain, hippocampus and entorhinal cortex, and three comparison pages.
-Next: FUS, Huntington disease and prion disease.
+Written: two foundation pages (stains; basic reactions and artefacts), seven regions, seventeen diseases and six comparison pages. The navigation menu in `_site.yml` lists them.
+No pages yet: rarer diseases that are in the catalogue only.
 
 ## Credit
 

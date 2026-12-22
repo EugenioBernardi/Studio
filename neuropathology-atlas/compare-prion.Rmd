@@ -1,0 +1,100 @@
+---
+title: "Prion lesions compared"
+bibliography: references.bib
+link-citations: true
+---
+
+```{r, include=FALSE}
+source("_setup.R")
+```
+
+**In one line:** first ask whether the holes are real, then what shape they are, then what the prion protein (PrP) is doing.
+
+The diseases themselves are on the [prion page](disease-prion.html).
+
+## Step 1: is it spongiform change?
+
+```{r}
+grid(
+  W("WU-ab871bf7", "True spongiform change. Round, sharp-edged holes within the neuropil."),
+  W("WU-ea385097", "Status spongiosus. A loose mesh of scar after neurons have gone. Any severe disease can end here."),
+  W("WU-db7a9f6f", "Superficial microvacuolation in corticobasal degeneration. It hugs the surface; the deep layers are solid."))
+```
+
+| | Spongiform change | Not spongiform change |
+|---|---|---|
+| Shape | Small, round or oval, may merge | Irregular, or a halo round a cell or vessel |
+| Position | In the neuropil, often the full thickness of cortex or a deep band | Upper cortex only, white matter, or around cells |
+| Neighbours | Reactive astrocytes | Neurons lost or cells swollen |
+| PrP | **Positive** | Negative |
+
+The distinction is part of the diagnostic criteria [@budka1995]. **PrP staining settles it.**
+
+## Step 2: what kind of vacuole?
+
+```{r}
+P("PF-cjd-5", "Compare C (large holes that merge, MM2-cortical) with E (small separate holes, VV1). A shows thalamus with neuron loss and hardly any holes.")
+```
+
+| Vacuoles | Suggests |
+|---|---|
+| Small, separate, 2--5 µm | MM1 / MV1, VV1 |
+| Small to medium, in **deep** cortex | VV2 |
+| **Large, merging** | MM2-cortical, or a mixed type |
+| Few, with thalamic scarring | Fatal insomnia |
+| Ring around a plaque | Variant CJD |
+
+## Step 3: what is the PrP pattern?
+
+```{r}
+P("PF-cjd-2", "Synaptic (A), perivacuolar (B), perineuronal (C), plaques (D) and a kuru plaque on H&E (E).")
+```
+
+| Pattern | Typical of |
+|---|---|
+| Synaptic haze | MM1 / MV1, VV1 |
+| Perineuronal outline | VV2 |
+| Coarse, perivacuolar | MM2-cortical |
+| Plaques | See below |
+| Stripes in the molecular layer | Extra octapeptide repeats [@baiardi2021] |
+| Tiny plaques in the molecular layer | VPSPr |
+
+Subtype links are from one review [@ritchie2025] unless marked.
+
+## Step 4: what kind of plaque?
+
+```{r}
+grid(
+  W("WU-ca57153d", "Kuru plaque. One round core with a fine fibrous rim, in the cerebellum."),
+  W("WU-45cab1fc", "Kuru plaque, PAS. Bright magenta."),
+  W("WU-32de0192", "Florid plaque. A fibrous core ringed by vacuoles."),
+  W("WU-dc85ee85", "Not a plaque: a torpedo. On silver stain this swelling is joined to a Purkinje cell. In cross-section on H&E it can pass for a kuru plaque."))
+```
+
+```{r}
+P("PF-prnp-r136s", "Multicentric plaques. Several cores fused in one deposit, through the whole cortex.")
+```
+
+| Plaque | Shape | Main site | Suggests |
+|---|---|---|---|
+| **Kuru** | Single core, radiating rim | Cerebellum | MV2K, kuru, some genetic and iatrogenic cases |
+| **Florid** | Core with a ring of vacuoles | Cerebrum and cerebellum | Variant CJD |
+| **Multicentric** | Several cores | Cerebellum and cerebrum | GSS |
+| **Plaque-like** | No core; PrP stain only | Cerebellum, cortex | VV2, genetic |
+
+**No plaque is fully specific.** Florid plaques have been shown in a sporadic case [@cali2023]. Combine the plaque with genotype, Western blot and history.
+
+<div class="inference">
+**Inference, not a finding.** The cerebellum is the most useful single block for subtyping. Three of the patterns that matter most, kuru plaques, plaque-like deposits and molecular layer microplaques or stripes, are clearest there.
+</div>
+
+## Prion plaque or amyloid-beta plaque?
+
+Both can stain with thioflavin S and PAS, and both can occur in one brain. Stain neighbouring sections for PrP and amyloid-beta. See [plaques and other amyloid lesions](compare-plaques.html).
+
+## Gaps on this page
+
+- Superficial vacuolation in Lewy body disease is described but not shown.
+- Examples come from different cases and stains, so sizes are not directly comparable.
+
+## References

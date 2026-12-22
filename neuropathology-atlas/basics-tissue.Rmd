@@ -1,0 +1,246 @@
+---
+title: "Basic reactions: how neurons and glia respond to injury"
+bibliography: references.bib
+link-citations: true
+---
+
+```{r, include=FALSE}
+source("_setup.R")
+```
+
+**In one line:** the nervous system has a small set of responses to injury. Learn these first; most disease pages in this atlas combine them with one abnormal protein.
+
+Points without a citation are standard textbook knowledge or come from the source captions.
+
+## Neurons
+
+### Red neuron: acute, irreversible
+
+```{r}
+grid(
+  W("WU-6aea3b0f", "Hippocampus after hypoxia. Blue arrows: red neurons. Red arrows: thin, dark microglial nuclei."),
+  W("WU-88b51166", "High power: the red cells have bright pink cytoplasm, no Nissl clumps and a shrunken dark nucleus. Two paler neurons nearby are healthier."),
+  W("WU-73644776", "Later: microglia have gathered round a dying red neuron (arrow)."))
+```
+
+- **Meaning:** the cell is dead. Causes are ischaemia, hypoxia, hypoglycaemia and prolonged seizures.
+- **Timing:** visible after roughly 6 to 12 hours of survival. A person who dies within minutes shows nothing.
+- **Vulnerable places:** CA1 of the hippocampus, Purkinje cells, and cortical layers III and V.
+
+### Dark neuron: an artefact {#dark-neuron}
+
+```{r}
+grid(
+  W("WU-ed2511a3", "Dark neurons (arrows): shrunken, purple all over, with corkscrew processes. Normal neurons lie beside them."),
+  W("WU-d55f066a", "Mouse brain, toluidine blue: one dark neuron touches a normal pale one. Real disease rarely picks cells so sharply."))
+```
+
+| | Red neuron | Dark neuron |
+|---|---|---|
+| Cytoplasm | Bright **pink** | Dark **purple** |
+| Nucleus | Small, dark, may fragment | Hard to separate from the cytoplasm |
+| Neighbours | Microglia and astrocytes react, given time | No reaction |
+| Cause | Hypoxia, ischaemia | Handling the brain before it is fixed |
+
+Dark neurons are the **commonest artefact** in brain sections [@garman2011], and have often been reported as degeneration by mistake [@jortner2006].
+
+### Chromatolysis: the axon is cut
+
+```{r}
+grid(
+  W("WU-6a854c55", "Anterior horn: one swollen, round, pale neuron (arrow) among normal angular ones."),
+  W("WU-bfee0382", "The same cell: glassy centre, nucleus pushed to the edge, Nissl substance left only as a rim."),
+  W("WU-675f73db", "Normal mimic. Neurons of Clarke's column always look like this."))
+```
+
+- **Meaning:** a response to axon injury, and potentially reversible.
+- **Look-alikes:** Clarke's column, and the **ballooned neuron** of [CBD](disease-cbd.html) and [Pick disease](disease-pick.html), which sits in the *cortex* and stains for neurofilament and alpha-B-crystallin.
+
+### Simple atrophy and mineralisation
+
+```{r}
+grid(
+  W("WU-70ffdffe", "Motor neuron in ALS: a thin, dark, shrunken cell. One cell like this could also be an artefact; look for gliosis and loss of its neighbours."),
+  W("WU-ebdeda87", "Mineralised neurons at the edge of an old infarct: black, spiky, still pyramidal in shape."))
+```
+
+### Neuronophagia: the neuron is removed
+
+```{r}
+W("WU-1b379c48", "Paraneoplastic encephalitis: a purple, dying neuron at the centre, ringed by elongated microglial nuclei.")
+```
+
+A few oligodendrocytes beside a **healthy** neuron are normal. That is satellitosis, not neuronophagia.
+
+### Loss of input: transneuronal degeneration
+
+```{r}
+grid(
+  W("WU-9fefdb4c", "Lateral geniculate nucleus: one layer has small, sparse neurons (red arrow), and its neighbour is preserved (blue arrow). Each layer listens to only one eye."),
+  W("WU-d2ca5fac", "The exception. After a lesion of the brainstem or cerebellar pathway, the inferior olive enlarges (arrow). Compare the thin ribbon on the other side."),
+  W("WU-5d08c113", "The same medulla, Holzer stain: the enlarged olive is full of glial fibres."))
+```
+
+Hypertrophic olivary degeneration is the lesion behind **palatal tremor**. The damage lies in the triangle that joins the red nucleus, inferior olive and dentate nucleus.
+
+## What neurons collect with age
+
+```{r}
+grid(
+  W("WU-f52511f5", "Lipofuscin (arrows): fine yellow-brown granules in motor neurons."),
+  W("WU-c675680b", "Neuromelanin in the substantia nigra: coarse, dark brown. Loose pigment between the cells means neurons have died."),
+  W("WU-aef072e0", "Marinesco body (red arrow): a small pink ball inside the nucleus, beside the nucleolus (blue arrow)."),
+  W("WU-5676f0d6", "Colloid body: a pale, smooth pool in a hypoglossal neuron. Its neighbour is normal."),
+  W("WU-d082b8f8", "Granulovacuolar degeneration: small clear bubbles, each with a dark dot, in hippocampal neurons."),
+  W("WU-b61ffc7d", "Hirano bodies: pink rods or ovals beside CA1 neurons."))
+```
+
+| Finding | Significance |
+|---|---|
+| Lipofuscin | Undigested waste. Normal with age [@gray2005] |
+| Neuromelanin in the cell | Normal in nigra and locus coeruleus |
+| **Neuromelanin outside the cell** | **Abnormal:** neurons have died |
+| Marinesco bodies, colloid bodies | Little or no significance. Do not call them Lewy bodies |
+| **Granulovacuolar degeneration** | Few with age, many in Alzheimer's disease. The granules carry the activated necrosome, a cell-death complex, and are linked to neuron loss [@koper2020] |
+| Hirano bodies | Few with age, more in Alzheimer's disease |
+
+## Astrocytes
+
+### Normal
+
+```{r}
+grid(
+  W("WU-d77b7eb6", "Grey matter astrocytes: bushy, with many fine branches."),
+  W("WU-99542b71", "White matter astrocytes: star-shaped, with long straight fibres. This is normal density."),
+  W("WU-974eeda5", "Bergmann glia: cell bodies beside the Purkinje cells, with fibres rising straight to the surface."))
+```
+
+### Reactive
+
+```{r}
+grid(
+  W("WU-5e60c31d", "Gemistocytes: plump, glassy pink cell bodies with the nucleus pushed aside. Active for days to weeks."),
+  W("WU-e1686e20", "Reactive astrocytes on GFAP: larger, darker and crowded. Compare with the normal pictures above."),
+  W("WU-13748c91", "GFAP: swollen cell bodies with thick processes."))
+```
+
+- **Gliosis is the most reliable sign that neuron loss is real** and not a sampling accident.
+- Reactions run from mild, reversible change to a dense scar [@sofroniew2010].
+- A 2021 consensus advises **against simple labels such as A1 and A2**. Describe the change with several markers instead [@escartin2021].
+
+### Alzheimer type II astrocyte: metabolic
+
+```{r}
+grid(
+  W("WU-4285ee12", "Large, pale, nearly empty nuclei (blue arrows) beside a normal astrocyte nucleus (red arrow)."),
+  W("WU-401902e2", "GFAP: the abnormal cells (arrows) show no brown cytoplasm. Ordinary reactive astrocytes nearby do."))
+```
+
+- **Nothing to do with Alzheimer's disease** except the name of the describer.
+- **Classic setting:** hepatic encephalopathy, in cortex and basal ganglia. See also Wilson disease in the [catalogue](catalogue.html).
+- **Not specific.** At a cut-off of 5 cells in 20 high-power fields, sensitivity was 86% and specificity 69% [@agarwal2019].
+
+### Rosenthal fibres and corpora amylacea
+
+```{r}
+grid(
+  W("WU-41e307f3", "Rosenthal fibres: bright red, smooth, sausage-shaped bodies."),
+  W("WU-687b01cc", "GFAP stains only the rim of a Rosenthal fibre (arrows)."),
+  W("WU-73ffde95", "Corpora amylacea: round, blue-grey, often with a darker centre, lined up under the pia."))
+```
+
+| | Rosenthal fibre | Corpus amylaceum |
+|---|---|---|
+| Colour on H&E | Bright red | Blue-grey |
+| Shape | Irregular sausage | Round, concentric |
+| Made of | GFAP and alpha-B-crystallin [@sosunov2017] | Glucose polymers with trapped waste [@auge2017] |
+| PAS | Negative | **Strongly positive** |
+| Means | Long-standing gliosis, some tumours, Alexander disease | Ageing. Very large numbers: polyglucosan body disease |
+
+## Microglia and macrophages
+
+```{r}
+grid(
+  W("WU-ba023443", "Resting microglia on H&E: a small, dark comma (arrow). Easy to overlook."),
+  W("WU-844d4633", "On CD45 the whole cell appears, with fine branches."),
+  W("WU-c3a23b0d", "Rod cells (arrows): long, thin nuclei. Slow, chronic activation in grey matter."),
+  W("WU-80d7bfd7", "Foamy macrophages: sheets of round cells full of pale lipid. Tissue is being cleared, as in an infarct."))
+```
+
+- **Microglial nodules** point to encephalitis, above all viral or paraneoplastic.
+- **Dystrophic microglia,** with beaded, broken processes, were first described in ageing [@streit2004]. A later study linked them to Alzheimer's, Lewy body disease and LATE, and not to healthy ageing itself [@shahidehpour2021].
+- The field now advises against **"resting or activated"** and **"M1 or M2"** as opposites, because microglia are never truly at rest [@paolicelli2022]. "Resting" is used above only because the source does.
+
+## Axons and tracts
+
+### Spheroids and torpedoes
+
+```{r}
+grid(
+  W("WU-82c409e8", "Neurofilament, pons: beads and balloons (arrows) along horizontal axons, beside an infarct."),
+  W("WU-21d7a7d1", "H&E: cut across, spheroids are pale pink discs (between the arrows)."),
+  W("WU-481eca14", "Torpedo, silver stain: a black swelling on the first part of a Purkinje cell's axon."),
+  W("WU-aaf1c9ea", "Empty basket (arrow): the fibres that once wrapped a Purkinje cell remain after it has gone."))
+```
+
+- **Spheroid:** transport has been blocked at that point. Causes are trauma, infarct, toxins and genetic axonal dystrophies.
+- **Torpedoes and empty baskets** mean Purkinje cell disease: see [cerebellum](region-cerebellum.html).
+
+### Tract degeneration
+
+One pons, after a large infarct higher up had cut the internal capsule on the same side (left of the picture).
+
+```{r}
+grid(
+  W("WU-dc76103f", "H&E: the descending bundles on the left are paler. Subtle."),
+  W("WU-d278fa3d", "Bielschowsky: the axon bundles on the left are lost. The crossing fibres remain."),
+  W("WU-76c9a987", "CD68: the same bundles are picked out by macrophages. The most striking of the three."))
+```
+
+**Wallerian degeneration** follows a tract below the lesion. In [ALS](disease-als.html) the same tract degenerates without an infarct: look for loss on both sides.
+
+## Artefacts {#artefacts}
+
+Not everything abnormal happened in life. Dark neurons are covered [above](#dark-neuron).
+
+```{r}
+grid(
+  W("WU-35518db0", "Etat glace. Cerebellum, cut surface: grey, jelly-like centres in the folia. The rim (arrow) was fixed in time."),
+  W("WU-af3dc1bf", "Its microscopy: the granule layer is pale and empty (blue arrow), but Purkinje cells are present (black arrow)."),
+  W("WU-343a183c", "Freezing. Ice crystals leave long, parallel slits through a hippocampus."),
+  W("WU-6d77a01e", "Swiss cheese brain. Smooth, empty holes made by gas-forming bacteria after death."),
+  W("WU-da303b62", "Formalin pigment. Black-brown granules sit on neurons near a haemorrhage. It is not iron."),
+  W("WU-fdaf02bd", "Buscaino body (arrow): a pale, blue-grey, cloudy patch. No known meaning."),
+  W("WU-be128b6a", "Too much formic acid. Capillaries are left standing and look like fungal hyphae."),
+  W("WU-9b01c7c8", "The proof: the same structures stain for CD34, a marker of vessels."))
+```
+
+| Artefact | Mistaken for | How to tell |
+|---|---|---|
+| **Dark neurons** | Ischaemic neurons | Purple, not pink. No reaction |
+| **État glacé** | Cerebellar granule cell loss | Deep folia worst. No gliosis. Purkinje cells kept |
+| **Ice crystals** | [Spongiform change](compare-prion.html) | Slits in rows, everywhere, no gliosis |
+| **Gas-forming bacteria** | Infarcts, cysts | Smooth empty holes, bacteria in the wall, no reaction |
+| **Formalin pigment** | Haemosiderin | Iron stain negative |
+| **Halo round oligodendrocytes** | Oedema | Normal in formalin-fixed tissue |
+
+**One rule covers most of these: no reaction, no disease.** The exception is a very short survival, when real injury has had no time to provoke a reaction.
+
+## Reading a section: a short routine
+
+1. **Naked eye.** Hold the slide up. Which region? Is any area pale or thin?
+2. **Low power.** Are the layers or nuclei where they should be? Compare left with right.
+3. **Neurons.** Too few? Red, swollen, or full of something?
+4. **Neuropil.** Vacuoles, plaques, spheroids?
+5. **Glia.** Too many astrocytes or microglia? If neurons seem lost and there is no gliosis, doubt the loss.
+6. **White matter and vessels.**
+7. **Then choose the [next stain](basics-stains.html)** for the question you now have.
+
+## Gaps on this page
+
+- Developmental, tumour, infective and demyelinating pathology are outside this atlas, although some appear in the catalogue.
+- No image of dystrophic microglia or a microglial nodule is shown.
+- Timings are approximate and vary with temperature, age and treatment.
+- For most of the cited papers only the abstract was read.
+
+## References

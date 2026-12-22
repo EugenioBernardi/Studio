@@ -1,0 +1,194 @@
+---
+title: "Stains: what each one shows"
+bibliography: references.bib
+link-citations: true
+---
+
+```{r, include=FALSE}
+source("_setup.R")
+```
+
+**In one line:** H&E asks "is something wrong?", special stains ask "in which part of the tissue?", and antibodies ask "which protein?".
+
+This page is a guide to reading stains, not a laboratory protocol. Points without a citation are standard textbook knowledge.
+
+## One hippocampus, four stains
+
+The best way to learn stains is to look at the same tissue in each. These sections come from one block.
+
+```{r}
+grid(
+  W("WU-0aafc1b3", "H&E. Everything is pink or purple. You can find the hippocampus, but grey and white matter look alike."),
+  W("WU-f3cb3ed4", "Luxol fast blue with PAS. White matter turns blue, so the borders of cortex and hippocampus jump out. Vessel walls are magenta."),
+  W("WU-218eb6eb", "Bielschowsky silver. Areas rich in axons are the darkest."),
+  W("WU-62cbcca5", "NeuN, with labels. Only neurons are brown. The dentate gyrus and the CA fields can now be followed by eye."))
+```
+
+## Which stain for which question?
+
+| Question | Stain |
+|---|---|
+| First look, cell death, inflammation | **H&E** |
+| Are neurons lost? | **Nissl** (cresyl violet) or **NeuN** |
+| Is myelin lost? | **Luxol fast blue** |
+| Are axons lost or swollen? | **Bielschowsky** or **neurofilament** |
+| Is there gliosis? | **GFAP** (Holzer in older material) |
+| Microglia or macrophages? | **Iba1**, **CD68**, **CD163**, **CD45** |
+| Amyloid of any kind? | **Congo red**, **thioflavin S** |
+| Tangles, tau glia, glial synuclein, without antibodies? | **Gallyas** |
+| Which protein? | **Immunohistochemistry:** tau, amyloid-beta, alpha-synuclein, TDP-43, FUS, PrP |
+| An inclusion of unknown type? | **p62** or **ubiquitin** first, then the specific proteins |
+| Iron or old blood? | **Prussian blue** (Perls) |
+| Glycogen-like material? | **PAS** |
+
+## H&E
+
+Haematoxylin stains nuclei and ribosomes **blue**. Eosin stains protein **pink**.
+
+```{r}
+grid(
+  W("WU-d73513b6", "A normal motor neuron: a pale nucleus with one dark nucleolus. The arrow marks the start of the axon, which has no Nissl substance."),
+  W("WU-129ba96a", "A tangle on H&E: a faint, streaky flame in the neuron. Real, but easily missed."),
+  W("WU-b61ffc7d", "Hirano bodies: bright pink rods or ovals beside neurons. These are easiest to see on H&E."))
+```
+
+**Good for:** red neurons, vacuoles, classical Lewy bodies, Hirano bodies, granulovacuolar degeneration, inflammation.
+
+**Poor for:** early neuron loss, diffuse plaques, most tau and TDP-43 lesions.
+
+## Nissl and NeuN: neurons
+
+```{r}
+grid(
+  W("WU-ab95a099", "NeuN on whole cortex: the ribbon and its layers are clear, and white matter is empty."),
+  W("WU-e8d75207", "Nissl stain at high power. Red arrow: normal, with clumps throughout. Blue arrow: chromatolysis, with the centre cleared."))
+```
+
+- **Nissl** stains ribosomes, so glial and endothelial nuclei show too. It is the stain behind the classical maps of the cortex: see [cortex](region-cortex.html).
+- **NeuN** marks most mature neurons only. **Some neurons are normally negative**, including Purkinje cells, inferior olivary neurons and many nigral neurons. A blank Purkinje layer on NeuN is not cell loss.
+
+## Luxol fast blue: myelin
+
+```{r}
+grid(
+  W("WU-69da4848", "Cerebellum: the white matter core (arrow) is bright blue, the granule layer dark violet, the molecular layer pale."),
+  W("WU-9fefdb4c", "Lateral geniculate nucleus: bands of blue myelin separate the layers of neurons."),
+  W("WU-06b0247a", "The PAS half of the stain: corpora amylacea are vivid magenta along the brain surface."))
+```
+
+**Pale does not mean demyelinated.** Myelin is lost in demyelination *and* when axons die. Stain axons on the next section: if they survive, it is demyelination.
+
+## Silver stains: axons, tangles, plaques
+
+Silver works in two steps: silver ions attach to the tissue, then are reduced to visible metal. Small changes in the method change what is seen, so **the name of the silver stain matters** [@uchihara2007].
+
+```{r}
+grid(
+  W("WU-fcb9a668", "Bielschowsky, normal cerebellum (a raccoon's): fine black fibres wrap the Purkinje cells. Normal axons stain."),
+  W("WU-3225c53f", "Bielschowsky, a tangle: the same kind of lesion that was faint on H&E is now black."),
+  W("WU-fce4e66d", "Gallyas, multiple system atrophy: black crescents in oligodendrocytes on a nearly empty background. Normal axons do not stain."),
+  W("WU-fde95390", "Gallyas, corticobasal degeneration: a cluster of short black processes, an astrocytic plaque."))
+```
+
+What each method picks up [@uchihara2007]:
+
+| Lesion | Campbell-Switzer | Bodian | Bielschowsky | Gallyas |
+|---|---|---|---|---|
+| Alzheimer tangles | ++ | ++ | ++ | ++ |
+| **Pick bodies** | ++ | ++ | ++ | **--** |
+| PSP and CBD neurons | -- | + | + | ++ |
+| **PSP and CBD glia** | -- | ± | + | **++** |
+| Argyrophilic grains | -- | + | + | ++ |
+| Neuritic and cored plaques | ++ | ++ | ++ | + |
+| Diffuse amyloid-beta | ++ | -- | ± | -- |
+| **Lewy bodies** | ++ | + | ++ | **--** |
+| **Glial cytoplasmic inclusions** | ++ | + | + | **++** |
+
+Two facts are worth memorising:
+
+- **Pick bodies are Gallyas negative**, although they are full of tau.
+- **Lewy bodies are Gallyas negative and glial cytoplasmic inclusions are positive**, although both are synuclein.
+
+<div class="inference">
+**Inference, not a finding.** Gallyas seems to follow the shape of the fibril rather than the protein. Two synuclein lesions differ on it, and so do two tau lesions. Structural studies show different synuclein folds in Lewy body disease and multiple system atrophy [@schweighauser2020; @yang2022syn], and different tau folds across the tauopathies [@shi2021]. This old stain may have been showing strain differences all along.
+</div>
+
+## Amyloid stains
+
+```{r}
+grid(
+  W("WU-0ba48c0f", "Thioflavin S at low power: plaques and vessel walls glow green."),
+  W("WU-0c2bebed", "Closer: a bright ring is a vessel in cross-section, and the ragged tufts are plaques."))
+```
+
+- **Thioflavin S** and **Congo red** bind the beta-sheet structure, not one protein. Amyloid-beta, PrP, and transthyretin all stain.
+- Congo red shows apple-green birefringence under polarised light.
+- **Diffuse plaques are weak or negative.** Use amyloid-beta antibodies to count them.
+
+## Glia
+
+```{r}
+grid(
+  W("WU-d77b7eb6", "GFAP, grey matter: branching astrocytes in a dense mesh. This is a control brain."),
+  W("WU-cb6a195a", "Cajal gold chloride, the historical method for the same cell."),
+  W("WU-bd0202b5", "Holzer, now rarely used: violet glial fibres in ALS."),
+  W("WU-844d4633", "CD45: microglia with two main processes leaving opposite ends of the cell (arrow)."),
+  W("WU-6ce0a725", "CD68 stains the digestive granules inside macrophages."),
+  W("WU-d711ff88", "CD163 stains the outline of macrophages."))
+```
+
+GFAP is a marker of the filament, not of the cell. Many healthy cortical astrocytes express too little to be seen [@sofroniew2010].
+
+## Synapses
+
+```{r}
+W("WU-86ea7359", "Synaptophysin, cerebellum in PSP: the molecular layer is orange because it is packed with synapses. The dentate nucleus is the thin wavy line in the white matter.")
+```
+
+## Antibodies to disease proteins
+
+| Antibody | Shows | Take care |
+|---|---|---|
+| **Phospho-tau** (AT8, PHF1) | Tangles, threads, all tau glia | Does not tell 3R from 4R |
+| **3R and 4R tau** | Isoform: [Pick](disease-pick.html) 3R; [PSP](disease-psp.html), [CBD](disease-cbd.html) 4R; Alzheimer's both | Pretreatment is critical. Need a control |
+| **Amyloid-beta** | All plaques, vessel amyloid | Needs formic acid. Some antibodies also stain the precursor protein |
+| **Alpha-synuclein** | [Lewy bodies](disease-lbd.html), neurites, [glial inclusions](disease-msa.html) | Normal synapses stain unless an antibody to the phosphorylated form is used |
+| **TDP-43** | [ALS](disease-als.html), [FTLD-TDP](disease-ftld-tdp.html), [LATE](disease-late.html) | Normal nuclei stain. Look for the **nucleus that has lost it** |
+| **FUS** | [FTLD-FUS and ALS-FUS](disease-fus.html) | Normal nuclei stain |
+| **PrP** | [Prion disease](disease-prion.html) | Needs strong pretreatment and two antibodies |
+| **Polyglutamine (1C2)** | [Huntington disease](disease-hd.html) | False positives in controls |
+| **p62, ubiquitin** | Most inclusions of any type | Screening tools. They find it but do not name it |
+
+## Pitfalls
+
+```{r}
+grid(
+  W("WU-ad44fabd", "Two browns. The arrow marks a true tau tangle, solid and reddish-brown. The granular brown in the other neurons is their own neuromelanin."),
+  W("WU-e4d9c2a3", "Pigment that is not iron. On an iron stain, formalin pigment stays brown-black (blue arrow) and does not turn blue."),
+  W("WU-d1416d84", "True iron. Haemosiderin turns blue. Haematoidin (arrows) comes from the same old bleed but has no iron and stays yellow."))
+```
+
+- **Always look at the control.** In a comparison of European centres, quality was good or acceptable in only 53% for Bielschowsky and 57% for Gallyas, against 71% for amyloid-beta and **94% for phospho-tau** [@alafuzoff2006]. Tau immunostaining is preferred for staging for this reason.
+- **Negative means nothing without a positive control** on the same run.
+- **Long fixation** weakens many antibodies. Old archival cases may look falsely clean.
+- **Edge staining,** with everything brown at the border of the section, is drying and not disease.
+- **Lipofuscin and neuromelanin** look like brown chromogen. Compare with H&E, or use a red chromogen.
+
+## A practical order
+
+<div class="inference">
+**A working suggestion, not a guideline.** For a neurodegenerative case:
+
+1. **H&E** on every block, with **Luxol fast blue** on brainstem, cord and white matter.
+2. **Phospho-tau, amyloid-beta, alpha-synuclein and TDP-43** on the regions used for staging.
+3. **3R and 4R tau** and **Gallyas** if tau is present outside an Alzheimer pattern.
+4. **p62** if all four are negative and there is neuron loss. Then **FUS**, polyglutamine or **PrP**, as the picture suggests.
+5. **PrP first of all** if the course was rapid. That changes how the tissue must be handled.
+</div>
+
+## Gaps on this page
+
+- No Congo red image under polarised light, no Prussian blue in a neurodegenerative disease, and no electron microscopy beyond links in the catalogue.
+- Clone names, dilutions and retrieval steps are left out on purpose: follow your own laboratory.
+
+## References

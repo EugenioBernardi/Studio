@@ -10,7 +10,7 @@ How each source may be used, checked on 22 December 2026. Terms change, so check
 
 | Source | What it offers | Terms as stated | How it is used here |
 |---|---|---|---|
-| [WashU atlas](https://neuropathologyatlas.wustl.edu/) (Robert E. Schmidt) | A large annotated image collection; the neurodegeneration, prion and normal albums are catalogued here | "All rights reserved", with an open invitation to use the images "in Powerpoint presentations, publications, etc." if the source is acknowledged as "Image courtesy of Robert Schmidt" | Images load from the atlas; captions are quoted with credit and a link |
+| [WashU atlas](https://neuropathologyatlas.wustl.edu/) (Robert E. Schmidt) | A large annotated image collection; the neurodegeneration, prion, normal, basic-processes and adult hypoxia-ischaemia albums are catalogued here | "All rights reserved", with an open invitation to use the images "in Powerpoint presentations, publications, etc." if the source is acknowledged as "Image courtesy of Robert Schmidt" | Images load from the atlas; captions are quoted with credit and a link |
 | [Human Protein Atlas](https://www.proteinatlas.org/) | Antibody staining of normal human tissue at 3,000 pixels | CC BY 4.0 | Normal alpha-synuclein staining on the synuclein pages |
 | [Wikimedia Commons](https://commons.wikimedia.org/) | Individual micrographs; each has its own licence | CC BY-SA 3.0 for the image used | One plate of nigral Lewy bodies, as a 1,280-pixel copy |
 | Open-access papers | Criteria, staging schemes, micrographs and cytoarchitecture plates, with legends | Creative Commons; the licence is shown under each figure | Whole figures at full pixel size, with full legends. A few are converted from PNG or WebP to JPEG in the shared page |

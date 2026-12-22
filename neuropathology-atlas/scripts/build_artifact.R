@@ -55,7 +55,12 @@ six <- list(c("WU-f8fe7d18", "disease-ad", "Neuritic plaque", "Alzheimer's disea
   c("WU-436c5e00", "disease-als", "Bunina body", "Amyotrophic lateral sclerosis"),
   c("WU-31677c3c", "disease-als", "Axonal spheroid", "Amyotrophic lateral sclerosis"),
   c("WU-a59b16e4", "disease-late", "Dentate TDP-43 inclusions", "LATE and FTLD-TDP"),
-  c("WU-4ae791c9", "disease-late", "Hippocampal sclerosis", "Edge of the lost CA1"))
+  c("WU-4ae791c9", "disease-late", "Hippocampal sclerosis", "Edge of the lost CA1"),
+  c("WU-b57aec26", "disease-fus", "FUS inclusions", "FTLD-FUS"),
+  c("WU-32de0192", "disease-prion", "Florid plaque", "Variant Creutzfeldt-Jakob disease"),
+  c("WU-45cab1fc", "disease-prion", "Kuru plaque", "Sporadic Creutzfeldt-Jakob disease"),
+  c("WU-88b51166", "basics-tissue", "Red neurons", "Hypoxia-ischaemia"),
+  c("WU-bfee0382", "basics-tissue", "Chromatolysis", "Axon injury"))
 six <- paste(vapply(six, \(s) sprintf('<a href="#%s"><img src="img/%s.jpg" alt=""><b>%s</b><span>%s</span></a>', s[2], s[1], s[3], s[4]), ""), collapse = "")
 x <- load_catalogue()
 h <- paste(readLines("artifact/template.html", encoding = "UTF-8"), collapse = "\n")
