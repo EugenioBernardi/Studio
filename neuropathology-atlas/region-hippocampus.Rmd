@@ -80,6 +80,8 @@ grid(
 
 ### Hippocampal sclerosis and TDP-43
 
+Full pages: [LATE](disease-late.html) and [TDP-43 lesions compared](compare-tdp.html).
+
 - **Definition:** pyramidal cell loss and gliosis in CA1 and subiculum, out of proportion to the Alzheimer change in the same area [@montine2012].
 - **Usually a TDP-43 disease in old age.** In 636 autopsies, 86% of sclerosis cases had TDP-43 pathology. Sclerosis was found in 18.0% of those over 90 and 9.2% of younger people [@nag2015].
 - **It matters clinically.** The odds of dementia were 3.71 times higher. Sclerosis without TDP-43 was not significantly associated with lower function in the cognitive domains tested [@nag2015].

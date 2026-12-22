@@ -104,8 +104,8 @@ These cover the entire cortex. The Allen atlas also supplies plates on the [fore
 - [BigBrain](https://bigbrainproject.org/): one whole brain, cell-body stain, 20 µm
 - [Julich-Brain](https://julich-brain-atlas.de/): probability maps of cytoarchitectonic areas
 
-## Gaps on this page
+## Motor cortex
 
-No microscopic plate of primary motor cortex with Betz cells is shown. One will be added with motor neuron disease.
+Primary motor cortex and its Betz cells are on the [motor pathway page](region-motor.html).
 
 ## References

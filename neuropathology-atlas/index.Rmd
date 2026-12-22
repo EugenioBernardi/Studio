@@ -11,10 +11,11 @@ source("_setup.R")
 
 An annotated guide to microscopic neuroanatomy and the pathology of neurodegenerative disease, built from the [WashU neuropathology atlas](https://neuropathologyatlas.wustl.edu/), openly licensed papers, the Allen Human Reference Atlas, the Human Protein Atlas, Wikimedia Commons and links to other teaching collections.
 
-**Written so far: the main brain regions, Alzheimer's disease, the other tauopathies and the synucleinopathies.** The searchable catalogue covers every disease in the WashU neurodegeneration and prion albums. Written pages for the other diseases will follow.
+**Written so far: the main brain regions, Alzheimer's disease, the other tauopathies, the synucleinopathies and the TDP-43 diseases.** The searchable catalogue covers every disease in the WashU neurodegeneration and prion albums. Written pages for the other diseases will follow.
 
-- **Microanatomy:** [cerebral cortex](region-cortex.html), [hippocampus and entorhinal cortex](region-hippocampus.html), [basal ganglia, basal forebrain and thalamus](region-forebrain.html), [midbrain](region-midbrain.html), [pons and medulla](region-brainstem.html), [cerebellum](region-cerebellum.html)
+- **Microanatomy:** [cerebral cortex](region-cortex.html), [hippocampus and entorhinal cortex](region-hippocampus.html), [basal ganglia, basal forebrain and thalamus](region-forebrain.html), [midbrain](region-midbrain.html), [pons and medulla](region-brainstem.html), [cerebellum](region-cerebellum.html), [motor cortex, corticospinal tract and spinal cord](region-motor.html)
 - **Synucleinopathies:** [Lewy body disease](disease-lbd.html), [multiple system atrophy](disease-msa.html), [telling synuclein lesions apart](compare-synuclein.html)
+- **TDP-43 diseases:** [amyotrophic lateral sclerosis](disease-als.html), [frontotemporal lobar degeneration](disease-ftld-tdp.html), [LATE and hippocampal sclerosis](disease-late.html), [telling TDP-43 lesions apart](compare-tdp.html)
 - **Tauopathies, start here:** [at a glance](compare-tauopathies.html)
 - **4-repeat tau:** [progressive supranuclear palsy](disease-psp.html), [corticobasal degeneration](disease-cbd.html), [globular glial tauopathy](disease-ggt.html), [argyrophilic grain disease](disease-agd.html), [ageing-related tau astrogliopathy](disease-artag.html)
 - **3-repeat tau:** [Pick disease](disease-pick.html)

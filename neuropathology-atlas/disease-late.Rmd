@@ -1,0 +1,149 @@
+---
+title: "LATE and hippocampal sclerosis"
+bibliography: references.bib
+link-citations: true
+---
+
+```{r, include=FALSE}
+source("_setup.R")
+```
+
+**In one line:** TDP-43 inclusions that begin in the amygdala in old age, spread to the hippocampus and then the frontal lobe, and cause an amnestic dementia easily mistaken for Alzheimer's disease.
+
+LATE stands for limbic-predominant age-related TDP-43 encephalopathy. LATE-NC is the tissue change.
+
+## Protein
+
+- **TDP-43,** phosphorylated. The lesions can resemble type A, or less often type B, FTLD-TDP [@nelson2023late].
+- **A genetic link:** *TMEM106B* risk variants are more frequent in all the patterns of LATE-NC described [@nelson2023late].
+
+## Gross findings
+
+```{r}
+grid(
+  W("WU-2b662c7b", "A small hippocampus with an enlarged temporal horn beside it."),
+  W("WU-7dc0be64", "Whole section, H&E. Hippocampal sclerosis without Alzheimer's disease."))
+```
+
+Severe sclerosis can shrink the hippocampus dramatically, and is **often one-sided**. In 31 cases, 45% were bilateral, 32% left and 23% right, so sampling one side misses some [@zarow2012].
+
+## Microscopy
+
+### TDP-43 lesions
+
+```{r}
+P("PF-late-1", "The best single figure on the subject. The coloured dots link each lesion type (d to h) to where it is found in the amygdala and hippocampal blocks (b, c).")
+```
+
+| Lesion | Where to look |
+|---|---|
+| **Tangle-like inclusions** | Amygdala, entorhinal cortex, subiculum; TDP-43 in a neuron with a tangle shape |
+| **Granular or compact inclusions** | Amygdala, dentate granule cells |
+| **Fine threads** | CA1 and subiculum |
+| **Processes under the pia** | Near corpora amylacea; probably glial in part |
+| **Around capillaries** | Small deposits called Lin bodies |
+
+```{r}
+grid(
+  W("WU-a59b16e4", "Dentate gyrus: five or so dense brown dots among many normal granule cells."),
+  W("WU-7b427d6f", "Two inclusions at high power (arrows), hugging the nucleus."),
+  W("WU-1f806255", "Several small inclusions, from a case that also had Alzheimer change."),
+  W("WU-aaf35ff0", "Dentate inclusions in a case with argyrophilic grain disease."))
+```
+
+### Hippocampal sclerosis
+
+```{r}
+grid(
+  W("WU-1656a06a", "Low power: the hippocampus is small, with pale CA1 and subiculum."),
+  W("WU-4ae791c9", "The abrupt edge (arrowhead): neurons to the left, none to the right."),
+  W("WU-8442a2a3", "Another case, at the margin of the damaged CA1."),
+  W("WU-69cb3f38", "The centre of the damage: glia and a few stray cells."))
+```
+
+Neuron loss and gliosis out of proportion to tangles, in CA1 and subiculum. It can be segmental [@nelson2023late].
+
+**Sclerosis is not the diagnosis.** It is neither necessary nor sufficient for LATE-NC, though it should be reported [@nelson2019].
+
+## Stains
+
+| Stain | Result |
+|---|---|
+| Phospho-TDP-43 | The key stain. Some antibodies also stain granulovacuolar degeneration, which does **not** count [@nelson2023late] |
+| Total TDP-43 | Shows nuclear loss; slightly less sensitive |
+| Phospho-tau | To judge whether tangles explain the neuron loss |
+| H&E | Sclerosis. Inclusions are not visible |
+
+## Distribution and staging
+
+Three blocks: amygdala at the level of the uncus, hippocampus at the lateral geniculate nucleus, and middle frontal gyrus [@nelson2023late].
+
+| Stage | Where neuronal inclusions are found |
+|---|---|
+| **1** | Amygdala region |
+| **2** | Amygdala and hippocampal regions |
+| **3** | Both, plus middle frontal gyrus |
+
+Optional subdivision of stage 1 [@nelson2023late]:
+
+- **1a:** inclusions in the amygdala only, the usual pattern
+- **1b:** inclusions in the hippocampus only; under 2% of cases
+- **1c:** TDP-43-positive processes only, no neuronal inclusions
+
+Rules that catch people out [@nelson2023late]:
+
+- Inclusions **anywhere on the amygdala section** count, not just in the nucleus itself.
+- Stage 2 needs **at least one neuronal inclusion in each** region.
+- Temporal or orbitofrontal inclusions do not make stage 3. Only the middle frontal gyrus does.
+
+A finer five-stage scheme adds the **anterior temporal pole**, the neocortical area most often involved, between hippocampus and other neocortex [@nag2018].
+
+## Diagnostic criteria
+
+LATE-NC is staged as above. **Do not use the term** when [@nelson2023late]:
+
+- the pattern is FTLD-TDP type C, D or E
+- there is a known pathogenic mutation such as *GRN*, *C9orf72* or *VCP*
+- the person has ALS
+- the middle frontal gyrus has more than 15 TDP-43 lesions per ×40 field
+
+If middle frontal pathology is heavy, sample basal ganglia, medulla and cord. TDP-43 there supports FTLD-TDP or ALS.
+
+## Mimics
+
+| | What separates it |
+|---|---|
+| **Alzheimer's disease** | Plaques and tangles. The two often coexist, so stain for both |
+| **FTLD-TDP** | Younger, neocortical, with neuron loss there. See the [comparison](compare-tdp.html) |
+| **Sclerosis from epilepsy** | No TDP-43 |
+| **Hypoxic-ischaemic loss of CA1** | No TDP-43 inclusions in the dentate gyrus. In one series none of the vascular dementia cases without sclerosis had them [@zarow2012] |
+
+## Co-pathology
+
+- **Alzheimer's disease:** TDP-43 inclusions occur in up to 57% of cases [@meneses2021].
+- **Hippocampal sclerosis:** 75--90% of sclerosis cases in ageing have LATE-NC [@nelson2023late]. Dentate TDP-43 inclusions were present in 93% of sclerosis cases, against 55% of Alzheimer cases without it [@zarow2012].
+- **Lewy body disease** and **ARTAG** are common companions. Report each on its own line.
+- **Annexin A11** joins TDP-43 in about 6% of LATE-NC. Seven of those eight cases also had amygdala-predominant Lewy pathology [@robinson2024anxa11].
+
+```{r}
+P("PF-anxa11-2", "Panel a, top left: round annexin A11 inclusions in the amygdala in LATE-NC. Panel b: annexin A11 follows TDP-43 region by region, at a lower level.")
+```
+
+## Clinical correlation
+
+- **Common:** about a quarter of brains in community autopsy series had enough LATE-NC to be linked to cognitive impairment [@nelson2019].
+- **The syndrome is amnestic** and mimics Alzheimer's disease. In one community cohort LATE-NC accounted for over 15% of the amnestic dementia risk that could be attributed [@nelson2023late].
+- **Stage 1** can be compatible with normal cognition. **Stages 2 and 3** usually go with impairment, more so with sclerosis [@nelson2023late].
+- **Age runs in opposite directions:** in LATE more advanced pathology goes with older age, in FTLD-TDP with younger [@young2023tdp].
+
+<div class="inference">
+**Inference, not a finding.** An older person with a slowly progressive amnestic syndrome, marked or one-sided hippocampal atrophy and negative amyloid markers is a strong candidate for LATE, with or without primary age-related tauopathy. A positive amyloid scan does not exclude it, which matters when judging the response to amyloid-lowering treatment.
+</div>
+
+## Gaps on this page
+
+- **The WashU cases are labelled hippocampal sclerosis, not LATE.** One caption describes inclusions in amygdala and dentate gyrus but not frontal lobe, which would fit stage 2.
+- The amygdala, where the disease starts, is shown only in paper figures.
+- Vascular mimics are not illustrated.
+
+## References

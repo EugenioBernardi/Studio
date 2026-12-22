@@ -1,0 +1,92 @@
+---
+title: "Telling TDP-43 lesions and diseases apart"
+bibliography: references.bib
+link-citations: true
+---
+
+```{r, include=FALSE}
+source("_setup.R")
+```
+
+Two questions, in order: **what shape is the lesion, and where is it?** Shape gives the type. Site separates ALS, FTLD-TDP and LATE.
+
+## The three diseases
+
+| | [ALS](disease-als.html) | [FTLD-TDP](disease-ftld-tdp.html) | [LATE](disease-late.html) |
+|---|---|---|---|
+| **Starts in** | Motor cortex, brainstem motor nuclei, cord | Orbitofrontal cortex and amygdala (behavioural variant) | Amygdala |
+| **Usual age** | Mid to late adult life | Often under 65 | Usually over 80 |
+| **Motor neurons** | Affected | Affected in some, chiefly with type B | Not reported to be affected |
+| **Middle frontal gyrus** | From stage 2 | Heavy | Late and light |
+| **Hippocampal sclerosis** | Uncommon | In some | Common |
+| **Syndrome** | Weakness, with or without FTD | Behaviour or language | Memory |
+
+Starting sites are from the staging papers [@brettschneider2013; @brettschneider2014ftd; @nelson2023late]. The age row is general guidance, not a cut-off.
+
+**The most useful single rule:** more than 15 TDP-43 lesions per ×40 field in the middle frontal gyrus favours FTLD-TDP over LATE [@nelson2023late].
+
+## The lesions
+
+### In motor neurons
+
+```{r}
+grid(
+  W("WU-794abc24", "Skein: a tangle of threads filling the cell."),
+  W("WU-2b212983", "Round compact inclusion in the lower cell: a dense ball beside a nucleus with no brown stain."),
+  W("WU-c12d78fb", "Granular: fine dots across the whole of the right-hand cell."),
+  W("WU-436c5e00", "Bunina body (arrow): bright pink on H&E, and TDP-43-negative."),
+  W("WU-1dbe731b", "Hyaline inclusion (arrow): large, pale pink, inside the cell body."),
+  W("WU-31677c3c", "Spheroid: a swollen axon beside the neuron, not inside it."))
+```
+
+| Lesion | TDP-43 | Other marker | Means |
+|---|---|---|---|
+| **Skein** | + | p62, ubiquitin | ALS |
+| **Round compact** | + | p62, ubiquitin | ALS; more frequent with *TIA1* mutations [@hirsch2017tia1] |
+| **Bunina body** | − | Cystatin C, transferrin | ALS [@okamoto2008] |
+| **Hyaline, TDP-43-negative** | − | SOD1 | *SOD1* mutation |
+| **Basophilic inclusion** | − | FUS | *FUS* mutation, or FTLD-FUS |
+| **Spheroid** | − | Neurofilament | Non-specific |
+
+### In cortex and hippocampus
+
+```{r}
+P("PF-tdp-types", "Read the top row for neurite length and the bottom row for the dentate gyrus. Type C is the easiest to recognise; A and B are the ones observers confuse.")
+P("PF-tdp-lesions", "Panels a to c show the key normal finding too: healthy nuclei are brown. A blue nucleus beside a brown inclusion means TDP-43 has left the nucleus.")
+```
+
+| See this | Think of |
+|---|---|
+| Short curved neurites and compact inclusions, layer II | Type A |
+| Grainy cytoplasm in all layers | Type B, ALS |
+| Long, thick, ropy neurites | Type C: confirm with annexin A11 |
+| Many lens-shaped nuclear inclusions | Type D, *VCP* |
+| Grains, granular threads and glia everywhere, short illness | Type E |
+| Tangle-shaped TDP-43 in the amygdala | LATE with Alzheimer change |
+| Coiled body-like glial inclusions outnumbering neuronal ones | Facial-onset sensory and motor neuronopathy [@fosmn2019] |
+
+## Look-alikes
+
+| | Trap | Check |
+|---|---|---|
+| **Granulovacuolar degeneration** | Stains with some phospho-TDP-43 antibodies [@nelson2023late] | Vacuoles on H&E |
+| **Pigment** | Neuromelanin and lipofuscin are brown | Compare with an unstained or red-chromogen section |
+| **Pick bodies** | Round dentate inclusions, as in type C | Tau |
+| **Lewy bodies** | Round, sometimes with a halo, in motor neurons | α-synuclein |
+| **Tufted astrocytes, coiled bodies** | Glial inclusions | Tau |
+
+## A working sequence
+
+1. **Phospho-TDP-43** on amygdala, hippocampus, middle frontal gyrus, and medulla with the hypoglossal nucleus.
+2. **All negative:** if FTLD or ALS is still suspected, stain p62, then FUS and SOD1.
+3. **Limbic only:** stage as LATE, then look for Alzheimer and Lewy pathology.
+4. **Frontal positive:** count per ×40 field, assign a type, add striatum, motor cortex and cord.
+5. **p62 on cerebellum** to screen for *C9orf72* when no genetic result is available [@nelson2023late].
+
+Steps 1 to 5 are this atlas's working order, not a published protocol.
+
+## Gaps on this page
+
+Types D and E, *SOD1* and *FUS* inclusions, and dipeptide repeat inclusions are described but not shown.
+
+## References

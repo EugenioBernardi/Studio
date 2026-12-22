@@ -1,0 +1,119 @@
+---
+title: "Motor cortex, corticospinal tract and spinal cord"
+bibliography: references.bib
+link-citations: true
+---
+
+```{r, include=FALSE}
+source("_setup.R")
+```
+
+**Why it matters:** motor neuron disease is read along one pathway: Betz cells, corticospinal tract, brainstem motor nuclei, anterior horn, ventral root, muscle. Each step has its own normal look and its own way of failing.
+
+## Primary motor cortex
+
+```{r}
+P("PF-betz-1", "Panel C: Betz cells (black arrows) dwarf the ordinary pyramidal cells around them (red arrows). Dendrites leave the cell body all the way round, not just from the apex and base.")
+```
+
+- **Where area 4 is:** mostly buried on the posterior bank of the precentral gyrus, and only partly on its crest. Its posterior border lies near the floor of the central sulcus. Gyral landmarks do not mark its edges exactly [@nolan2024betz].
+- **What defines it:** Betz cells in layer Vb [@nolan2024betz].
+- **What a Betz cell looks like:** very large, with coarse Nissl substance, lipofuscin packed at one pole, and dendrites around the whole circumference [@nolan2024betz].
+- **They are a minority.** About a tenth of layer Vb pyramidal cells, and about 2--3% of pyramidal tract neurons [@rivara2003; @nolan2024betz].
+- **They vary by site.** The largest lie medially [@rivara2003].
+- **They are not strictly "motor neurons".** They are giant pyramidal neurons that contact motor neurons directly. Rodents have no true equivalent, which limits mouse models of ALS [@nolan2024betz].
+
+## Spinal cord
+
+```{r}
+grid(
+  W("WU-3d425746", "Thoracic cord: slim anterior horns, and Clarke's columns (arrowheads) at the base of the dorsal horns."),
+  W("WU-7fce9a9d", "Healthy anterior horn: large multipolar neurons with plenty of neuropil between them."),
+  W("WU-d73513b6", "One motor neuron: central pale nucleus, single nucleolus, speckled Nissl substance, and a pale axon hillock (arrow)."))
+```
+
+| Structure | Where | Why check it |
+|---|---|---|
+| **Lamina IX motor neurons** | Anterior horn; largest at the cervical and lumbosacral enlargements | Lost in ALS |
+| **Clarke's column** | Base of the dorsal horn, about T1--L2 | TDP-43 inclusions in 30.6% of ALS cases [@brettschneider2014cord] |
+| **Intermediolateral column** | Lateral horn, about T1--L2 | Rarely affected in ALS [@brettschneider2014cord]; degenerates in [MSA](disease-msa.html) |
+| **Onuf's nucleus** | Sacral anterior horn | Preserved in ALS, severely affected in Shy-Drager syndrome, now called MSA [@mannen1982] |
+| **Lateral corticospinal tract** | Lateral white matter, medial to the dorsal spinocerebellar tract | Pale in ALS |
+| **Dorsal columns** | Between the dorsal horns | The built-in control: compare the lateral tract with them |
+
+## Following the pathway in disease
+
+### Motor cortex
+
+```{r}
+P("PF-betz-2", "Compare f (control) with g to i (ALS): the thick, smooth apical dendrite becomes thin, broken and vacuolated. In Alzheimer's disease (j) it looks normal.")
+P("PF-betz-3", "Arrows mark vacuoles in apical dendrites in ALS (a to j). Control (k, l) and Alzheimer (m, n) dendrites are intact.")
+```
+
+Vacuolated apical dendrites were seen in sporadic ALS, familial ALS and FTD-ALS, with fewer synapses, but not in Alzheimer's disease or controls [@genc2017].
+
+```{r}
+grid(
+  W("WU-1fe0d377", "Whole section of an atrophic precentral gyrus."),
+  W("WU-8959b241", "The same gyrus at higher power: no large neurons are left."),
+  W("WU-7f3cd11b", "Seen from above: the precentral gyri are shrunken and dark (arrows)."))
+```
+
+Visible atrophy like this is the exception. It is mostly limited to people with a primary lateral sclerosis picture [@nolan2024betz].
+
+### Corticospinal tract
+
+```{r}
+grid(
+  W("WU-2f94a2cc", "Pons and midbrain from a case of ALS. The caption describes pallor where the corticospinal fibres descend."),
+  W("WU-9d0d9f6a", "Medulla, myelin stain: judge the two pyramids at the bottom of the section."),
+  W("WU-2d100610", "Control pyramid, silver stain: many round, dark axons."),
+  W("WU-e35894c7", "ALS pyramid, same stain: few normal axons, and swollen ones among the debris."),
+  W("WU-cc8e28cf", "Cord, silver stain. The source reads axon loss in the lateral corticospinal tract, which is subtle at this power."),
+  W("WU-36b6c476", "Same case, CD68: macrophages pick out both lateral tracts and one anterior tract (arrow)."))
+```
+
+**Add CD68.** The last two images are one case. The source was surprised by how much more the tracts stood out on CD68 than on the myelin stain.
+
+### Anterior horn and roots
+
+```{r}
+grid(
+  W("WU-5cb44b99", "ALS anterior horn: hardly any motor neurons, and many plump pink cells, reactive astrocytes."),
+  W("WU-32b22f99", "Dorsal roots combed up, ventral roots combed down. The ventral roots are thin and grey."),
+  W("WU-7f8ac6fe", "Dorsal root: packed with axons."),
+  W("WU-1cee16fa", "Ventral root, same case: almost none. The arrow marks a survivor."))
+```
+
+## What each disease does here
+
+| | Upper motor neuron | Lower motor neuron | Page |
+|---|---|---|---|
+| **ALS** | Betz cell loss, tract degeneration; degree varies | Severe loss, Bunina bodies, TDP-43 inclusions | [ALS](disease-als.html) |
+| **Primary lateral sclerosis** | Motor cortex and tract degeneration | Largely spared | [ALS variants](disease-als.html#subtypes) |
+| **FTLD-TDP** | Tract may degenerate | May be spared, or affected with ALS | [FTLD-TDP](disease-ftld-tdp.html) |
+| **Globular glial tauopathy** | Motor cortex and tract, tau-positive | May be involved | [GGT](disease-ggt.html) |
+| **MSA** | Motor cortex can carry inclusions | Onuf's nucleus and intermediolateral column lost | [MSA](disease-msa.html) |
+
+## Why some motor neurons survive
+
+Eye movement and sphincter neurons are characteristically spared in ALS. Oculomotor neurons express a different set of genes from spinal motor neurons, with more inhibitory and less calcium-permeable excitatory current [@brockington2013].
+
+The sparing is relative. Severe, stage 4 cases sometimes involved Onuf's nucleus, and three of 36 had aggregates in the oculomotor nucleus [@brettschneider2014cord]. A study using a sensitive antibody found oculomotor inclusions in 13 of 27 ALS cases, and in 16% of people with other disorders [@mizuno2012].
+
+## Blocks to take
+
+1. **Precentral gyrus,** across the central sulcus so that area 4 on the posterior bank is included. Ink the gyrus before slicing.
+2. **Medulla** at the level of the hypoglossal nucleus and pyramids.
+3. **Cord** at cervical, thoracic, lumbar and sacral levels, with roots.
+4. **Muscle,** if weakness is part of the question.
+
+This list is a working summary, not a published protocol.
+
+## Gaps on this page
+
+- **No open-licence cell-stain atlas of the normal human cord was found.** The normal cord images are three H&E views; the cervical and lumbosacral enlargements are not shown.
+- Rexed's laminae are not illustrated, and the levels given for the cell columns are standard anatomy without a citation.
+- Onuf's nucleus is not shown.
+
+## References

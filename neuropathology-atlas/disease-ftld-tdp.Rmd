@@ -1,0 +1,146 @@
+---
+title: "Frontotemporal lobar degeneration with TDP-43"
+bibliography: references.bib
+link-citations: true
+---
+
+```{r, include=FALSE}
+source("_setup.R")
+```
+
+**In one line:** frontal and temporal degeneration with TDP-43 inclusions, sorted into five types by the shape of the lesions and the cortical layer they sit in.
+
+FTLD-TDP is the tissue diagnosis. Frontotemporal dementia is the clinical syndrome, and it can also be caused by [Pick disease](disease-pick.html), other tauopathies or FUS.
+
+## Protein
+
+- **TDP-43,** as in [ALS](disease-als.html): phosphorylated, ubiquitinated and truncated, with loss of the normal nuclear staining [@neumann2006].
+- **Filament folds differ by type.** Type A has a chevron-shaped fold [@arseni2023]. ALS with FTLD, which goes with type B, has a double spiral [@arseni2022].
+- **Type C is a two-protein disease.** Its filaments are built from TDP-43 and annexin A11 together [@arseni2024]. Annexin A11 aggregates were found in every type C case tested, including all 34 in the screening series [@robinson2024anxa11].
+
+## Gross findings
+
+```{r}
+grid(
+  W("WU-eaf0fa9a", "FTLD-TDP with hippocampal sclerosis: widened ventricle and a small hippocampus."),
+  W("WU-1dff5e18", "FTLD with ALS: shrunken frontal and temporal gyri around an open Sylvian fissure."),
+  W("WU-14af2bfd", "ALS with FTLD: only mild widening of the frontal and temporal horns."))
+```
+
+| Type | Typical atrophy |
+|---|---|
+| **A** | Dorsal frontal and temporal [@robinson2024anxa11] |
+| **B** | Fairly symmetrical, frontoinsular and thalamic [@robinson2024anxa11] |
+| **C** | Temporal pole, prominent [@robinson2024anxa11] |
+
+## Microscopy
+
+### The three common types side by side
+
+```{r}
+P("PF-tdp-types", "Top row, cortex: short curved neurites with compact inclusions (A), grainy cytoplasmic staining (B), long thick neurites (C). Bottom row, dentate gyrus: the dense round bodies in C could pass for Pick bodies until you stain for tau.")
+```
+
+### The five types
+
+| Type | Lesions | Layers | Clinical picture | Gene |
+|---|---|---|---|---|
+| **A** | Many compact cytoplasmic inclusions, many short thick neurites, some lens-shaped nuclear inclusions | II--III | Behavioural variant FTD, non-fluent aphasia | *GRN* |
+| **B** | Many diffuse granular cytoplasmic inclusions, few neurites | All | Behavioural variant FTD, FTD with ALS | *C9orf72* |
+| **C** | Long thick neurites, few cortical inclusions; compact round inclusions in dentate gyrus and striatum | Upper, or all | Semantic aphasia, behavioural variant FTD | Usually sporadic |
+| **D** | Many lens-shaped nuclear inclusions, short neurites | All | Inclusion body myopathy with Paget disease and FTD | *VCP* |
+| **E** | Granulofilamentous inclusions, abundant grains, oligodendroglial inclusions | Widespread | Rapid: death within about three years | None established here |
+
+Types A to D follow the harmonised scheme [@mackenzie2011tdp], with details from @tan2013, @mackenzie2017tdp and @meneses2021. Type E was described from seven cases. Its aggregates are ubiquitin-negative [@lee2017typee].
+
+### Type C and annexin A11
+
+```{r}
+P("PF-anxa11-1", "Panel a: thick, ropy neurites in temporal cortex and dense round inclusions in dentate granule cells. Panel c: annexin A11 and TDP-43 in the same neurites.")
+```
+
+### FTLD with ALS
+
+```{r}
+grid(
+  W("WU-c5f925e3", "Low power: staining is heaviest in the superficial layers."),
+  W("WU-7d59cc59", "Dense cytoplasmic inclusions in superior frontal cortex."),
+  W("WU-1c45d19d", "Substantia nigra: inclusions (arrows) among neurons containing brown pigment. Do not count the pigment."))
+```
+
+### Hippocampus
+
+```{r}
+grid(
+  W("WU-58fa329a", "FTLD-TDP with severe sclerosis: the dentate gyrus stands out as a blue line, while CA1 and subiculum are empty."),
+  W("WU-d12ada84", "Same case: a few dense inclusions in dentate granule cells."),
+  W("WU-b2d41d4b", "Same case, frontal cortex: inclusions and short threads. This cortical spread is what argues against LATE."))
+```
+
+## Stains
+
+| Stain | Result |
+|---|---|
+| Phospho-TDP-43 | Best for typing: observers agreed more often than with the total antibody [@tan2013] |
+| Total TDP-43 | Shows the emptied nucleus |
+| p62 | On cerebellum, a screen for the *C9orf72* expansion [@nelson2023late] |
+| Annexin A11 | Marks type C |
+| Ubiquitin | Marks A to D, misses E, and undercounts the granular inclusions of B [@mackenzie2017tdp; @lee2017typee] |
+| Tau, FUS | Needed to exclude the other causes of FTLD |
+
+## Distribution and staging
+
+In 39 cases of behavioural variant FTD, four patterns suggested an order [@brettschneider2014ftd]:
+
+| Pattern | Newly involved |
+|---|---|
+| **I** | Orbital gyri, gyrus rectus, amygdala |
+| **II** | Middle frontal and anterior cingulate, medial temporal lobe, striatum, red nucleus, thalamus, precerebellar nuclei |
+| **III** | Motor cortex, bulbar motor nuclei, anterior horn |
+| **IV** | Visual cortex |
+
+Compare ALS, which starts where this scheme arrives at pattern III. A data-driven model separated ALS, FTLD-TDP and LATE by regional severity alone with 85.9% accuracy, rising to 92.3% with age and stage added [@young2023tdp].
+
+## Diagnostic criteria
+
+1. TDP-43 neuronal inclusions and neurites in frontal and temporal cortex
+2. Neuron loss and gliosis there
+3. Assign a type by lesion shape and layer, and say so if it is mixed
+4. Examine motor cortex, medulla and cord, and state whether motor neuron disease is present
+5. In older people, consider LATE: see [below](#mimics)
+
+Points 1 and 3 follow the classification papers above. The list as a whole is a working summary.
+
+**Typing is imperfect.** Mixed A and B is common in *C9orf72*: 12 of the 15 hard-to-type cases in one series of 78 carried the expansion [@mackenzie2017tdp]. Agreement between A and B is low [@nelson2023late].
+
+## Mimics
+
+| | What separates it |
+|---|---|
+| **LATE** | Older age, mostly limbic. In middle frontal gyrus, more than 15 TDP-43 lesions per ×40 field favours FTLD-TDP [@nelson2023late]. See [LATE](disease-late.html) |
+| **Pick disease** | Round dentate inclusions as in type C, but tau-positive |
+| **FTLD-FUS** | TDP-43 and tau negative. One series of 15 was young, sporadic and strongly behavioural, without clear motor signs [@neumann2009fus] |
+| **ALS with cognitive change** | A continuum with type B, not a separate disease |
+
+## Co-pathology
+
+- **Hippocampal sclerosis** occurs in FTLD-TDP as well as LATE, so it does not settle the diagnosis.
+- **The corticospinal tract** can degenerate without lower motor neuron loss. In ten such cases, FTLD began at a mean of 54 years and lasted 12 [@kosaka2010].
+
+## Clinical correlation
+
+- **Semantic aphasia predicts type C** better than most clinical syndromes predict a pathology, but the reverse check matters: annexin A11 in a type C pattern also turns up in rare *ANXA11* mutation carriers.
+- **A family history points away from type C,** which is typically sporadic [@robinson2024anxa11].
+- **Fast decline** should raise type E [@lee2017typee].
+
+<div class="inference">
+**Inference, not a finding.** If type C is defined by a heteromeric TDP-43 and annexin A11 filament, it may deserve separation from the other types in trials aimed at TDP-43. A ligand or antibody shaped to the type A or ALS fold may not bind it.
+</div>
+
+## Gaps on this page
+
+- **No image of type D or type E.** The only open plate of type E found includes a panel under a non-commercial licence.
+- The WashU atlas has no FTLD-TDP album. The cases shown are labelled FTLD with ALS or FTLD-TDP with hippocampal sclerosis, without a type.
+- The classification and staging papers were read as abstracts, or through later papers that describe them.
+
+## References

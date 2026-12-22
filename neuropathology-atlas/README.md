@@ -56,7 +56,7 @@ Copy `disease-psp.Rmd`, pick images by `image_id`, and add the page to `_site.ym
 ## Status
 
 Written: Alzheimer's disease, PSP, CBD, GGT, argyrophilic grain disease, ARTAG, Pick disease, PART, CTE, midbrain, hippocampus and entorhinal cortex, and three comparison pages.
-Next: synucleinopathies, TDP-43 and ALS, then the rest.
+Next: FUS, Huntington disease and prion disease.
 
 ## Credit
 

@@ -1,0 +1,208 @@
+---
+title: "Amyotrophic lateral sclerosis"
+bibliography: references.bib
+link-citations: true
+---
+
+```{r, include=FALSE}
+source("_setup.R")
+```
+
+**In one line:** loss of upper and lower motor neurons with TDP-43 inclusions in nearly every case; mutations in *SOD1* and *FUS* are the important exceptions.
+
+Start with the [normal motor pathway](region-motor.html).
+
+## Protein
+
+- **TDP-43** is a nuclear RNA-binding protein. In disease it leaves the nucleus and collects in the cytoplasm, phosphorylated, ubiquitinated and cut into C-terminal fragments. ALS and FTLD-TDP share it [@neumann2006].
+- **The filament has its own fold:** a double spiral, found in ALS with FTLD [@arseni2022]. Type A FTLD-TDP has a different one, shaped like a chevron [@arseni2023].
+- **Lost and gained.** Look for the empty nucleus as well as the inclusion.
+
+## Gross findings
+
+```{r}
+grid(
+  W("WU-23d370b4", "One ventral root (arrow) is a thin grey strand beside a plump dorsal root (arrowhead)."),
+  W("WU-32b22f99", "The lower end of the cord, roots combed out: thick dorsal roots above, thin ventral roots below."),
+  W("WU-627369e5", "Cervical cord slices. The contour is distorted by loss of the anterior horns and lateral tracts."),
+  W("WU-7f3cd11b", "Atrophy of the precentral gyri (arrows), visible in a minority of cases."))
+```
+
+The brain often looks normal. The roots are the most reliable naked-eye clue.
+
+## Microscopy
+
+### Neuron loss
+
+```{r}
+grid(
+  W("WU-c1400c25", "Anterior horn with only a few small, shrunken neurons."),
+  W("WU-5cb44b99", "Plump reactive astrocytes where motor neurons should be."),
+  W("WU-1f10607a", "Hypoglossal nuclei, either side of the midline, with few neurons left."),
+  W("WU-393c7912", "Muscle: groups of tiny, angular fibres beside normal ones, the mark of denervation."))
+```
+
+### Bunina bodies
+
+Small, bright pink inclusions, often in short chains. They are regarded as specific to ALS [@okamoto2008].
+
+```{r}
+P("PF-bunina", "A is H&E; the rest are cystatin C. Note how the bodies vary from single dots to clusters, and can sit out in a process (H).")
+grid(
+  W("WU-436c5e00", "A chain of red-pink bodies in one motor neuron (arrow)."),
+  W("WU-4881a4d5", "Higher power. The colour is close to that of the red cells nearby."),
+  W("WU-120761c9", "A single small body at the edge of the cell (arrow). Easy to miss."))
+```
+
+- **Cystatin C-positive, TDP-43-negative.** Transferrin is the other protein found in them [@okamoto2008].
+- **Common but not universal:** present in 88 of 102 sporadic cases, whereas skein or round inclusions were found in all 102 [@piao2003].
+- **They do not track neuron loss;** skein-like inclusions do, in the spinal cord [@vanwelsem2002].
+
+### TDP-43 inclusions
+
+```{r}
+P("PF-tdp-lesions", "Motor neurons, bottom two rows: granular (e), filamentous or skein-like (f), and round compact (g, h) forms, sometimes together (i). Cells with inclusions have pale, blue nuclei; their neighbours' nuclei are brown.")
+grid(
+  W("WU-794abc24", "A skein filling a motor neuron."),
+  W("WU-2b212983", "Two forms side by side: a skein in the upper cell, a dense round body in the lower."),
+  W("WU-c12d78fb", "Fine dots in the right-hand cell, a coarser skein in the left. The source reads the dots as an early stage."),
+  W("WU-740f0561", "Hypoglossal nucleus: a dense ball in the lower neuron, a darker clump at the edge of the upper one."))
+```
+
+These images come from cases with *TIA1* mutations (upper plate) and from other cases of ALS (lower four). *TIA1* cases have more round inclusions than sporadic ALS [@hirsch2017tia1].
+
+### Round hyaline inclusions and spheroids
+
+```{r}
+grid(
+  W("WU-1dbe731b", "A small inclusion (arrowhead), and one filling most of a cell (arrow)."),
+  W("WU-31677c3c", "An axonal spheroid larger than the motor neuron beside it."),
+  W("WU-9dcadce3", "Spheroids (arrows) stain strongly for neurofilament."))
+```
+
+Do not mistake a **spheroid** (a swollen axon, neurofilament-positive) for a **hyaline inclusion** (inside the cell body, TDP-43-positive).
+
+### Motor cortex and glia
+
+```{r}
+P("PF-als-m1", "Panel a: neuronal inclusions (arrows) and oligodendroglial inclusions (arrowheads), some of them in glia touching a neuron.")
+grid(
+  W("WU-78b1e1d8", "Precentral gyrus: many small inclusions, visible at low power."),
+  W("WU-fe6cb875", "One neuron with staining that runs up its process, and several small glial inclusions."))
+```
+
+Apical dendrites of Betz cells also degenerate: see [motor cortex](region-motor.html#motor-cortex).
+
+### Corticospinal tract
+
+```{r}
+grid(
+  W("WU-7d0f6fb1", "Myelin stain, three cord levels: pale lateral tracts (arrows) beside deep blue dorsal columns, and shrunken anterior horns (arrowheads)."),
+  W("WU-2f87e569", "Lateral tract at high power: foamy macrophages clearing debris."),
+  W("WU-36b6c476", "CD68 shows both lateral tracts and one anterior tract (arrow) in a case where the myelin stain showed much less."))
+```
+
+## Stains
+
+| Stain | Result |
+|---|---|
+| Phospho-TDP-43 | The key stain. Shows inclusions on a clean background, but cannot show the emptied nucleus |
+| Total TDP-43 | Slightly less sensitive, but shows loss of nuclear staining |
+| p62, ubiquitin | Also mark inclusions; essential when TDP-43 is negative |
+| Cystatin C | Bunina bodies |
+| CD68 | Tract degeneration, more sensitive than myelin |
+| Myelin, silver | Tract pallor and axon loss |
+| SOD1, FUS | When TDP-43 is negative, or the onset is very early |
+
+The trade-off between the two TDP-43 antibodies is set out by @nelson2023late.
+
+## Distribution
+
+- **In the cord,** the earliest foci may be the dorsolateral motor columns of the lower cervical and lumbosacral segments. Severity follows the limb first affected [@brettschneider2014cord].
+- **Oligodendrocytes may be early.** Grey matter glial inclusions occurred where neurons were still free of them [@brettschneider2014cord].
+- **Outside the motor system,** 33 of 96 sporadic cases had inclusions in dentate granule cells. These were the people with cognitive impairment [@takeuchi2016].
+
+## Staging
+
+Four stages of phospho-TDP-43, from 76 cases [@brettschneider2013]:
+
+| Stage | Newly involved |
+|---|---|
+| **1** | Agranular motor cortex; motor nuclei of V, VII and X--XII; spinal motor neurons |
+| **2** | Prefrontal cortex, reticular formation, precerebellar nuclei, red nucleus |
+| **3** | Orbital and other prefrontal areas, then postcentral cortex and striatum |
+| **4** | Anteromedial temporal lobe, including the hippocampus |
+
+*C9orf72* cases followed the same order with a heavier burden [@brettschneider2013]. A later data-driven model of 141 ALS cases complements and extends this scheme [@young2023tdp].
+
+<div class="inference">
+**A pattern is not a film.** Each brain is seen once, so "spread along axons" is an interpretation of cross-sectional data. The 96-case study argues the other way for one point: moving from its Type 1 to Type 2 during life looked unlikely [@takeuchi2016].
+</div>
+
+## Diagnostic criteria
+
+I found no consensus neuropathological criteria with a scoring system equivalent to those for Alzheimer's disease. In practice the diagnosis rests on:
+
+1. Loss of motor neurons in the cord or brainstem, with gliosis
+2. TDP-43 inclusions, or Bunina bodies, in surviving motor neurons
+3. The degree of upper motor neuron and tract involvement, stated separately
+4. Frontotemporal involvement, stated separately
+
+If TDP-43 is negative, test for SOD1 and FUS. This list is a working summary.
+
+## Subtypes
+
+```{r}
+P("PF-als-types", "The sorting question is the dentate gyrus (panel b), then dystrophic neurites in temporal cortex (panel c).")
+P("PF-pls-1", "Top four rows are cases with a primary lateral sclerosis picture. Annexin A11 (middle column) marks the same lesions as TDP-43, but is absent in ordinary ALS (bottom row).")
+```
+
+| | What sets it apart |
+|---|---|
+| **Sporadic, Type 1** | No dentate inclusions, no cognitive impairment [@takeuchi2016] |
+| **Sporadic, Type 2a and 2b** | Dentate inclusions and cognitive impairment. 2b adds abundant temporal neurites and a poor prognosis, despite less loss of lower motor neurons [@takeuchi2016] |
+| ***C9orf72*** | TDP-43 pathology plus dipeptide repeat inclusions. Neuron loss follows TDP-43, not the repeats, which are scarce in motor neurons [@mackenzie2013dpr; @davidson2016c9] |
+| ***SOD1*** | Ubiquitin-positive, TDP-43-negative inclusions in all 15 cases studied [@mackenzie2007sod1] |
+| ***FUS*** | Basophilic, FUS-positive inclusions. Can be very early in onset; one autopsied case had wide multisystem degeneration [@tateishi2010] |
+| ***TIA1*** | More round and Lewy body-like inclusions [@hirsch2017tia1] |
+| ***VCP*** | Bunina bodies and TDP-43 inclusions, as in sporadic disease, in one case [@ayaki2014] |
+| **Primary lateral sclerosis** | Motor cortex and tract degenerate; lower motor neurons largely spared. TDP-43 found in most cases [@mackenzie2020pls]. Annexin A11 co-aggregated in the four TDP-43-positive cases tested [@pls2026] |
+| **Progressive muscular atrophy** | 84.6% of 13 clinically pure lower motor neuron cases also had upper motor neuron degeneration at autopsy [@riku2014] |
+
+```{r}
+P("PF-als-tia1", "Panels c to e: round inclusions on H&E, with a core and halo that recall a Lewy body. Panel a: pallor of the corticospinal tract (CST).")
+P("PF-anxa11-3", "ALS from an ANXA11 mutation: the inclusions stain for annexin A11, though many in motor neurons are TDP-43-positive only (bottom row of c).")
+```
+
+## Mimics
+
+| | What separates it |
+|---|---|
+| **Facial-onset sensory and motor neuronopathy** | Also a TDP-43 disease, but in one autopsy glial inclusions outnumbered neuronal ones and dorsal root ganglia were involved [@fosmn2019] |
+| **FTLD-TDP with tract degeneration** | Tract involved, but no lower motor neuron loss or Bunina bodies [@kosaka2010] |
+| **Globular glial tauopathy** | Can present as motor neuron disease; inclusions are tau-positive. See [GGT](disease-ggt.html) |
+| **PSP** | Was the autopsy diagnosis in one of five people who met criteria for primary lateral sclerosis [@pls2024] |
+| **LATE** | Limbic TDP-43 in old age, with motor neurons free of it. The current advice is not to use the term LATE in someone with ALS [@nelson2023late] |
+
+```{r}
+P("PF-fosmn", "Facial-onset sensory and motor neuronopathy. Skein and globular forms as in ALS (B, C), but many coiled body-like glial inclusions (G to I).")
+```
+
+## Co-pathology
+
+In people over 75, temporal lobe TDP-43 is common in ALS: eight of eight in one study cited by @nelson2023late. Whether that is extended ALS or added LATE cannot yet be told.
+
+## Clinical correlation
+
+- **Site of onset** predicts where the cord is worst [@brettschneider2014cord].
+- **Bulbar onset** was linked to temporal lobe and striatal inclusions [@piao2003].
+- **Cognitive change** goes with dentate and temporal pathology [@takeuchi2016].
+- **Eye movements and sphincters** are usually spared; see [why some motor neurons survive](region-motor.html#why-some-motor-neurons-survive).
+- **Clinically silent tract disease is common,** as the progressive muscular atrophy figures above show.
+
+## Gaps on this page
+
+- No image of a *SOD1* or *FUS* inclusion, or of dipeptide repeat inclusions, is shown.
+- Many papers, including both staging papers, were read as abstracts only.
+
+## References
