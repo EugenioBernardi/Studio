@@ -23,6 +23,14 @@ self.REFS={
 "Trends Neurosci",
 "10.1016/0166-2236(92)90344-8"
 ],
+"1456101": [
+"Ebeling U",
+2,
+"1992",
+"Subcortical topography and proportions of the pyramidal tract.",
+"Acta Neurochir (Wien)",
+"10.1007/BF01401303"
+],
 "1486461": [
 "Hodges JR",
 4,
@@ -30,6 +38,14 @@ self.REFS={
 "Semantic dementia. Progressive fluent aphasia with temporal lobe atrophy.",
 "Brain",
 "10.1093/brain/115.6.1783"
+],
+"1486477": [
+"Aboitiz F",
+4,
+"1992",
+"Fiber composition of the human corpus callosum.",
+"Brain Res",
+"10.1016/0006-8993(92)90178-c"
 ],
 "1759558": [
 "Braak H",
@@ -175,6 +191,14 @@ self.REFS={
 "Neurology",
 "10.1212/wnl.38.7.1075"
 ],
+"3407471": [
+"Ebeling U",
+2,
+"1988",
+"Neurosurgical topography of the optic radiation in the temporal lobe.",
+"Acta Neurochir (Wien)",
+"10.1007/BF01401969"
+],
 "3415199": [
 "Berthier M",
 3,
@@ -303,6 +327,14 @@ self.REFS={
 "Cognition",
 "10.1016/0010-0277(94)90018-3"
 ],
+"8144218": [
+"Biaggioni I",
+5,
+"1994",
+"Baroreflex failure in a patient with central nervous system lesions involving the nucleus tractus solitarii.",
+"Hypertension",
+"10.1161/01.hyp.23.4.491"
+],
 "8492952": [
 "Donnan GA",
 5,
@@ -359,6 +391,14 @@ self.REFS={
 "Brain",
 "10.1093/brain/120.1.141"
 ],
+"9217690": [
+"Urban PP",
+5,
+"1997",
+"Impaired cortico-bulbar tract function in dysarthria due to hemispheric stroke. Functional testing using transcranial magnetic stimulation.",
+"Brain",
+"10.1093/brain/120.6.1077"
+],
 "9225689": [
 "Minoshima S",
 6,
@@ -382,6 +422,14 @@ self.REFS={
 "The cerebellar cognitive affective syndrome.",
 "Brain",
 "10.1093/brain/121.4.561"
+],
+"9621267": [
+"Eggenberger E",
+1,
+"1998",
+"Eight-and-a-half syndrome: one-and-a-half syndrome plus cranial nerve VII palsy.",
+"J Neuroophthalmol",
+""
 ],
 "9690407": [
 "May A",
@@ -526,6 +574,14 @@ self.REFS={
 "Neural activity in human primary motor cortex areas 4a and 4p is modulated differentially by attention to action.",
 "J Neurophysiol",
 "10.1152/jn.2002.88.1.514"
+],
+"12468774": [
+"Lee H",
+9,
+"2002",
+"Sudden deafness and anterior inferior cerebellar artery infarction.",
+"Stroke",
+"10.1161/01.str.0000038692.17290.24"
 ],
 "12498954": [
 "Braak H",
@@ -687,6 +743,22 @@ self.REFS={
 "J Neuropsychiatry Clin Neurosci",
 "10.1176/jnp.16.3.367"
 ],
+"15590909": [
+"Makris N",
+7,
+"2005",
+"Segmentation of subcomponents within the superior longitudinal fascicle in humans: a quantitative, in vivo, DT-MRI study.",
+"Cereb Cortex",
+"10.1093/cercor/bhh186"
+],
+"15597383": [
+"Catani M",
+3,
+"2005",
+"Perisylvian language networks of the human brain.",
+"Ann Neurol",
+"10.1002/ana.20319"
+],
 "15664543": [
 "Frohman EM",
 5,
@@ -702,6 +774,14 @@ self.REFS={
 "Bilateral deep-brain stimulation of the globus pallidus in primary generalized dystonia.",
 "N Engl J Med",
 "10.1056/NEJMoa042187"
+],
+"15705610": [
+"Duffau H",
+6,
+"2005",
+"New insights into the anatomo-functional connectivity of the semantic system: a study using cortico-subcortical electrostimulations.",
+"Brain",
+"10.1093/brain/awh423"
 ],
 "15718541": [
 "Smith E",
@@ -782,6 +862,14 @@ self.REFS={
 "Somatosensory and pain responses to stimulation of the second somatosensory area (SII) in humans. A comparison with SI and insular responses.",
 "Cereb Cortex",
 "10.1093/cercor/bhj038"
+],
+"16195465": [
+"Thiebaut de Schotten M",
+7,
+"2005",
+"Direct evidence for a parietal-frontal pathway subserving spatial awareness in humans.",
+"Science",
+"10.1126/science.1116251"
 ],
 "16207933": [
 "Levy R",
@@ -1007,6 +1095,14 @@ self.REFS={
 "Neuron",
 "10.1016/j.neuron.2007.10.012"
 ],
+"17989279": [
+"Wahl M",
+9,
+"2007",
+"Human motor corpus callosum: topography, somatotopy, and link between microstructure and function.",
+"J Neurosci",
+"10.1523/JNEUROSCI.2320-07.2007"
+],
 "18026167": [
 "Patterson K",
 3,
@@ -1087,6 +1183,14 @@ self.REFS={
 "Cortex",
 "10.1016/j.cortex.2008.05.003"
 ],
+"18614162": [
+"Catani M",
+2,
+"2008",
+"The arcuate fasciculus and the disconnection theme in language and aphasia: history and current state.",
+"Cortex",
+"10.1016/j.cortex.2008.04.002"
+],
 "18636551": [
 "Hömke L",
 7,
@@ -1135,6 +1239,14 @@ self.REFS={
 "Neuroimage",
 "10.1016/j.neuroimage.2009.01.045"
 ],
+"19460796": [
+"Yogarajah M",
+11,
+"2009",
+"Defining Meyer's loop-temporal lobe resections, visual field deficits and diffusion tensor tractography.",
+"Brain",
+"10.1093/brain/awp114"
+],
 "19508444": [
 "Grinberg LT",
 10,
@@ -1150,6 +1262,14 @@ self.REFS={
 "Cerebellum and nonmotor function.",
 "Annu Rev Neurosci",
 "10.1146/annurev.neuro.31.060407.125606"
+],
+"19762709": [
+"Kattah JC",
+5,
+"2009",
+"HINTS to diagnose stroke in the acute vestibular syndrome: three-step bedside oculomotor examination more sensitive than early MRI diffusion-weighted imaging.",
+"Stroke",
+"10.1161/STROKEAHA.109.551234"
 ],
 "19773352": [
 "Zerr I",
@@ -1239,6 +1359,14 @@ self.REFS={
 "J Neurosci",
 "10.1523/JNEUROSCI.5664-09.2010"
 ],
+"20489171": [
+"Kim HA",
+2,
+"2010",
+"Isolated vestibular nucleus infarction mimicking acute peripheral vestibulopathy.",
+"Stroke",
+"10.1161/STROKEAHA.110.582783"
+],
 "20512369": [
 "Seeley WW",
 1,
@@ -1294,6 +1422,14 @@ self.REFS={
 "Deep brain stimulation of the nucleus accumbens for treatment-refractory obsessive-compulsive disorder.",
 "Arch Gen Psychiatry",
 "10.1001/archgenpsychiatry.2010.122"
+],
+"21115469": [
+"Schwarzacher SW",
+3,
+"2011",
+"Neuroanatomical characteristics of the human pre-Bötzinger complex and its involvement in neurodegenerative brainstem diseases.",
+"Brain",
+"10.1093/brain/awq327"
 ],
 "21325651": [
 "Gorno-Tempini ML",
@@ -1367,6 +1503,22 @@ self.REFS={
 "Front Neurol",
 "10.3389/fneur.2011.00053"
 ],
+"21926985": [
+"Thiebaut de Schotten M",
+7,
+"2011",
+"A lateralized brain network for visuospatial attention.",
+"Nat Neurosci",
+"10.1038/nn.2905"
+],
+"21996273": [
+"Lee H",
+1,
+"2012",
+"Audiovestibular loss in anterior inferior cerebellar artery territory infarction: a window to early detection?",
+"J Neurol Sci",
+"10.1016/j.jns.2011.08.039"
+],
 "22002422": [
 "Braak H",
 4,
@@ -1407,6 +1559,14 @@ self.REFS={
 "Front Neurol Neurosci",
 "10.1159/000333602"
 ],
+"22404852": [
+"Mielke MM",
+10,
+"2012",
+"Fornix integrity and hippocampal volume predict memory decline and progression to Alzheimer's disease.",
+"Alzheimers Dement",
+"10.1016/j.jalz.2011.05.2416"
+],
 "22488096": [
 "Caspers J",
 6,
@@ -1438,6 +1598,14 @@ self.REFS={
 "Thalamic sensory strokes with and without pain: differences in lesion patterns in the ventral posterior thalamus.",
 "J Neurol Neurosurg Psychiatry",
 "10.1136/jnnp-2011-301936"
+],
+"22782432": [
+"Makris N",
+11,
+"2013",
+"Human middle longitudinal fascicle: variations in patterns of anatomical connections.",
+"Brain Struct Funct",
+"10.1007/s00429-012-0441-2"
 ],
 "23100414": [
 "Parvizi J",
@@ -1471,6 +1639,22 @@ self.REFS={
 "N Engl J Med",
 "10.1056/NEJMoa1205158"
 ],
+"23649697": [
+"Von Der Heide RJ",
+4,
+"2013",
+"Dissecting the uncinate fasciculus: disorders, controversies and a hypothesis.",
+"Brain",
+"10.1093/brain/awt094"
+],
+"23686576": [
+"Makris N",
+9,
+"2013",
+"Human middle longitudinal fascicle: segregation and behavioral-clinical implications of two distinct fiber connections linking temporal pole and superior temporal gyrus with the angular gyrus or superior parietal lobule using multi-tensor tractography.",
+"Brain Imaging Behav",
+"10.1007/s11682-013-9235-2"
+],
 "23692496": [
 "Blümcke I",
 22,
@@ -1486,6 +1670,14 @@ self.REFS={
 "Cytoarchitecture, probability maps and functions of the human frontal pole.",
 "Neuroimage",
 "10.1016/j.neuroimage.2013.05.052"
+],
+"23820597": [
+"Catani M",
+11,
+"2013",
+"A novel frontal pathway underlies verbal fluency in primary progressive aphasia.",
+"Brain",
+"10.1093/brain/awt163"
 ],
 "23852922": [
 "Mesulam MM",
@@ -1519,6 +1711,14 @@ self.REFS={
 "Nat Neurosci",
 "10.1038/nn.3606"
 ],
+"25404310": [
+"Yeatman JD",
+6,
+"2014",
+"The vertical occipital fasciculus: a century of controversy resolved by in vivo measurements.",
+"Proc Natl Acad Sci U S A",
+"10.1073/pnas.1418503111"
+],
 "25521376": [
 "Rudebeck PH",
 2,
@@ -1535,6 +1735,14 @@ self.REFS={
 "Brain Struct Funct",
 "10.1007/s00429-015-1009-8"
 ],
+"25776214": [
+"Iglesias JE",
+10,
+"2015",
+"Bayesian segmentation of brainstem structures in MRI.",
+"Neuroimage",
+"10.1016/j.neuroimage.2015.02.065"
+],
 "25814404": [
 "Sankar T",
 11,
@@ -1550,6 +1758,14 @@ self.REFS={
 "Co-Activation-Based Parcellation of the Lateral Prefrontal Cortex Delineates the Inferior Frontal Junction Area.",
 "Cereb Cortex",
 "10.1093/cercor/bhv073"
+],
+"25936807": [
+"Iglesias JE",
+13,
+"2015",
+"A computational atlas of the hippocampal formation using ex vivo, ultra-high resolution MRI: Application to adaptive segmentation of in vivo MRI.",
+"Neuroimage",
+"10.1016/j.neuroimage.2015.04.042"
 ],
 "25937490": [
 "Palomero-Gallagher N",
@@ -1615,6 +1831,22 @@ self.REFS={
 "Cortex",
 "10.1016/j.cortex.2015.11.006"
 ],
+"26751508": [
+"Morales H",
+2,
+"2015",
+"Middle cerebellar peduncles: Magnetic resonance imaging and pathophysiologic correlate.",
+"World J Radiol",
+"10.4329/wjr.v7.i12.438"
+],
+"27132500": [
+"Konno T",
+5,
+"2016",
+"Hypertrophic olivary degeneration: A clinico-radiologic study.",
+"Parkinsonism Relat Disord",
+"10.1016/j.parkreldis.2016.04.008"
+],
 "27142103": [
 "Gudrunardottir T",
 12,
@@ -1622,6 +1854,14 @@ self.REFS={
 "Consensus paper on post-operative pediatric cerebellar mutism syndrome: the Iceland Delphi results.",
 "Childs Nerv Syst",
 "10.1007/s00381-016-3093-3"
+],
+"27418273": [
+"Ding SL",
+40,
+"2016",
+"Comprehensive cellular-resolution atlas of the adult human brain.",
+"J Comp Neurol",
+"10.1002/cne.24080"
 ],
 "27513978": [
 "Theofilas P",
@@ -1655,6 +1895,14 @@ self.REFS={
 "Neuropathol Appl Neurobiol",
 "10.1111/nan.12387"
 ],
+"28165876": [
+"Starkey J",
+4,
+"2017",
+"Cytotoxic Lesions of the Corpus Callosum That Show Restricted Diffusion: Mechanisms, Causes, and Manifestations.",
+"Radiographics",
+"10.1148/rg.2017160085"
+],
 "28213120": [
 "Rosenke M",
 7,
@@ -1678,6 +1926,14 @@ self.REFS={
 "Clinical diagnosis of progressive supranuclear palsy: The movement disorder society criteria.",
 "Mov Disord",
 "10.1002/mds.26987"
+],
+"28479476": [
+"Saygin ZM",
+13,
+"2017",
+"High-resolution magnetic resonance imaging reveals nuclei of the human amygdala: manual segmentation to automatic atlas.",
+"Neuroimage",
+"10.1016/j.neuroimage.2017.04.046"
 ],
 "28539812": [
 "Corrow SL",
@@ -1711,6 +1967,14 @@ self.REFS={
 "Ann Neurol",
 "10.1002/ana.25010"
 ],
+"28866840": [
+"Maffei C",
+7,
+"2018",
+"Topography of the human acoustic radiation as revealed by ex vivo fibers micro-dissection and in vivo diffusion-based tractography.",
+"Brain Struct Funct",
+"10.1007/s00429-017-1471-6"
+],
 "28960543": [
 "Thevathasan W",
 20,
@@ -1719,6 +1983,14 @@ self.REFS={
 "Mov Disord",
 "10.1002/mds.27098"
 ],
+"29116093": [
+"Maier-Hein KH",
+77,
+"2017",
+"The challenge of mapping the human connectome based on diffusion tractography.",
+"Nat Commun",
+"10.1038/s41467-017-01285-x"
+],
 "29145186": [
 "Lanska DJ",
 1,
@@ -1726,6 +1998,14 @@ self.REFS={
 "The Klüver-Bucy Syndrome.",
 "Front Neurol Neurosci",
 "10.1159/000475721"
+],
+"29159193": [
+"Stinear CM",
+6,
+"2017",
+"PREP2: A biomarker-based algorithm for predicting upper limb function after stroke.",
+"Ann Clin Transl Neurol",
+"10.1002/acn3.488"
 ],
 "29188378": [
 "Kedo O",
@@ -1751,6 +2031,14 @@ self.REFS={
 "Handb Clin Neurol",
 "10.1016/B978-0-444-63622-5.00020-6"
 ],
+"29608536": [
+"Green KE",
+3,
+"2018",
+"Eight Syndrome: Horizontal Gaze Palsy Plus Ipsilateral Seventh Nerve Palsy.",
+"J Neuroophthalmol",
+"10.1097/WNO.0000000000000651"
+],
 "29664465": [
 "Pauli WM",
 3,
@@ -1759,6 +2047,14 @@ self.REFS={
 "Sci Data",
 "10.1038/sdata.2018.63"
 ],
+"29753752": [
+"Bubb EJ",
+3,
+"2018",
+"The cingulum bundle: Anatomy, function, and dysfunction.",
+"Neurosci Biobehav Rev",
+"10.1016/j.neubiorev.2018.05.008"
+],
 "30187192": [
 "Ruan J",
 8,
@@ -1766,6 +2062,30 @@ self.REFS={
 "Cytoarchitecture, probability maps, and functions of the human supplementary and pre-supplementary motor areas.",
 "Brain Struct Funct",
 "10.1007/s00429-018-1738-6"
+],
+"30283306": [
+"Herbet G",
+3,
+"2018",
+"Functional Anatomy of the Inferior Longitudinal Fasciculus: From Historical Reports to Current Hypotheses.",
+"Front Neuroanat",
+"10.3389/fnana.2018.00077"
+],
+"30481666": [
+"Dick AS",
+4,
+"2019",
+"The frontal aslant tract (FAT) and its role in speech, language and executive function.",
+"Cortex",
+"10.1016/j.cortex.2018.10.015"
+],
+"30542766": [
+"Panesar SS",
+4,
+"2019",
+"Structure, asymmetry, and connectivity of the human temporo-parietal aslant and vertical occipital fasciculi.",
+"Brain Struct Funct",
+"10.1007/s00429-018-1812-0"
 ],
 "30561508": [
 "Richter M",
@@ -1855,6 +2175,14 @@ self.REFS={
 "Brain",
 "10.1093/brain/awz332"
 ],
+"31803130": [
+"Jang SH",
+2,
+"2019",
+"Corticoreticular Tract in the Human Brain: A Mini Review.",
+"Front Neurol",
+"10.3389/fneur.2019.01188"
+],
 "31955294": [
 "Palomero-Gallagher N",
 5,
@@ -1862,6 +2190,22 @@ self.REFS={
 "Multimodal mapping and analysis of the cyto- and receptorarchitecture of the human hippocampus.",
 "Brain Struct Funct",
 "10.1007/s00429-019-02022-4"
+],
+"31997069": [
+"Coenen VA",
+8,
+"2020",
+"The dentato-rubro-thalamic tract as the potential common deep brain stimulation target for tremor of various origin: an observational case series.",
+"Acta Neurochir (Wien)",
+"10.1007/s00701-020-04248-2"
+],
+"32042469": [
+"Kim JY",
+3,
+"2020",
+"Ataxic Hemiparesis after Corona Radiata Infarct: Diffusion Tensor Imaging Correlation of Corticoponto-cerebellar Tract Injury.",
+"Transl Neurosci",
+"10.1515/tnsci-2020-0001"
 ],
 "32116573": [
 "Wojtasik M",
@@ -2015,6 +2359,14 @@ self.REFS={
 "Neuroimage",
 "10.1016/j.neuroimage.2022.119453"
 ],
+"35995773": [
+"Yeh FC",
+1,
+"2022",
+"Population-based tract-to-region connectome of the human brain and its hierarchical topology.",
+"Nat Commun",
+"10.1038/s41467-022-32595-4"
+],
 "36032993": [
 "Bruno A",
 4,
@@ -2038,6 +2390,14 @@ self.REFS={
 "Bilateral fornix infarction as a cause of acute amnesia.",
 "Acta Neurol Belg",
 "10.1007/s13760-022-02159-w"
+],
+"36741219": [
+"Ko N",
+6,
+"2021",
+"Role of Cortico-ponto-cerebellar Tract from Supplementary Motor Area in Ataxic Hemiparesis of Supratentorial Stroke Patients.",
+"Brain Neurorehabil",
+"10.12786/bn.2021.14.e22"
 ],
 "36943319": [
 "Rosenzopf H",
@@ -2063,6 +2423,14 @@ self.REFS={
 "Front Hum Neurosci",
 "10.3389/fnhum.2023.1087026"
 ],
+"37976151": [
+"Shin RK",
+3,
+"2024",
+"Wilbrand Knee Revisited.",
+"J Neuroophthalmol",
+"10.1097/WNO.0000000000002044"
+],
 "38455685": [
 "Bruno A",
 5,
@@ -2078,6 +2446,14 @@ self.REFS={
 "Multimodal MRI reveals brainstem connections that sustain wakefulness in human consciousness.",
 "Sci Transl Med",
 "10.1126/scitranslmed.adj4303"
+],
+"39333089": [
+"Nettekoven C",
+7,
+"2024",
+"A hierarchical atlas of the human cerebellum for functional precision mapping.",
+"Nat Commun",
+"10.1038/s41467-024-52371-w"
 ],
 "40496135": [
 "Zhao C",
@@ -2095,6 +2471,14 @@ self.REFS={
 "Commun Biol",
 "10.1038/s42003-025-08528-4"
 ],
+"41193801": [
+"Casamitjana A",
+24,
+"2025",
+"A probabilistic histological atlas of the human brain for MRI segmentation.",
+"Nature",
+"10.1038/s41586-025-09708-2"
+],
 "41427492": [
 "Han X",
 10,
@@ -2102,5 +2486,13 @@ self.REFS={
 "The symmetrical claustrum sign in pediatric febrile infection-related epilepsy syndrome: Diagnostic value and clinical implications.",
 "Epilepsia",
 "10.1002/epi.70064"
+],
+"43020034": [
+"Ding SL",
+39,
+"2026",
+"Harmonized brain ontology and 3D atlases for human, macaque, and marmoset basal ganglia.",
+"Cell",
+"10.1016/j.cell.2026.10.033"
 ]
 };

@@ -1,6 +1,6 @@
-"""Resolve every PubMed ID cited in site/content.js and content_ext.js to its citation -> site/refs.js. Fails if an ID does not exist."""
+"""Resolve every PubMed ID cited in site/content.js, content_ext.js and content_tracts.js to its citation -> site/refs.js. Fails if an ID does not exist."""
 import re, json, requests, os, time
-S=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../site/'); t=open(S+'content.js').read()+open(S+'content_ext.js').read()
+S=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../site/'); t=open(S+'content.js').read()+open(S+'content_ext.js').read()+' r:[35995773,29116093]'+open(S+'content_tracts.js').read()
 ids=sorted({i for b in re.findall(r'\b[rp]:\[([\d,\s]+)\]|,\[([\d,]+)\]\)|gap\.r=\[(\d+)\]',t) for b in b for i in re.findall(r'\d+',b)},key=int)
 D={}
 for k in range(0,len(ids),100):

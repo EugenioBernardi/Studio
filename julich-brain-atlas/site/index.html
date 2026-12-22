@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Jülich brain atlas</title>
-<meta name="claude:search" content="Interactive human brain atlas built on the Julich-Brain v3.1 cytoarchitectonic maps, with basal ganglia, hypothalamus, brainstem, cerebellum and uncharted cortex added from other open atlases. Rotate a 3D cortex with deep nuclei, scroll linked MNI slices, read the probability of each area at any coordinate, and open anatomy, receptor, connectivity, pathology and clinical notes per area. Dark stage with a reading panel. Also a neuroanatomy atlas, brain map viewer or lesion localiser.">
+<meta name="claude:search" content="Interactive human brain atlas built on the Julich-Brain v3.1 cytoarchitectonic maps, with basal ganglia, hypothalamus, brainstem nuclei, cerebellum, uncharted cortex and 87 white matter tracts added from other open atlases. Rotate a 3D cortex with deep nuclei, scroll linked MNI slices or fill the screen with one, read the probability of each area at any coordinate, and open anatomy, receptor, connectivity, pathology and clinical notes per area. Dark stage with a reading panel. Also a neuroanatomy atlas, brain map viewer or lesion localiser.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@600&family=IBM+Plex+Sans:wght@400;600&display=swap">
 <style>
@@ -35,6 +35,14 @@ input[type=range]{accent-color:#ff7dab;width:96px}
 .pl canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
 .pl span{position:absolute;font-size:13px;color:#fff;pointer-events:none;text-shadow:0 0 4px #000}
 .pl .n{left:8px;top:5px}.pl .a{left:7px;top:50%}.pl .b{right:7px;top:50%}
+.bigb{position:absolute;right:5px;top:5px;width:36px;height:36px;display:grid;place-items:center;background:#130c1ccc;border:0;border-radius:6px;color:#efe6f5}
+.pl.big{position:fixed;inset:0;z-index:8;aspect-ratio:auto!important}.pl.big .bigb{display:none}
+.pl.big span{font-size:18px}.pl.big .n{top:14px;left:16px}.pl.big .a{left:16px}.pl.big .b{right:16px}
+#bar{position:fixed;left:0;right:0;bottom:0;z-index:9;display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;justify-content:center;padding:10px 14px;background:#130c1cd9;font-size:14px}
+#bar[hidden]{display:none}#bar .act{background:#24182f;border:1px solid #4a3a5c;color:#efe6f5;min-width:36px}#pos{width:min(300px,40vw)}
+#under{max-width:min(420px,90vw);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#tip2{position:fixed;pointer-events:none;background:#efe6f5;color:#1f1330;font-size:14px;padding:3px 8px;border-radius:4px;display:none;z-index:10;max-width:320px}
+#tools #ly{max-width:210px}
 #here{background:var(--stage);padding:8px 12px;overflow:auto;font-size:14px}
 #mni{display:flex;gap:4px;align-items:center;margin-bottom:6px}
 #mni span{flex:none}#mni input{flex:1 1 0;width:0;min-height:32px;padding:0 4px;font-size:14px;text-align:center}
@@ -42,6 +50,7 @@ input[type=range]{accent-color:#ff7dab;width:96px}
 #here button.p i{grid-column:1/-1;height:4px;background:#3a2b4a;border-radius:2px;position:relative;overflow:hidden}
 #here button.p b{position:absolute;inset:0 auto 0 0;background:#ff7dab}
 #here button.p em{font-style:normal;text-align:right;color:#cdbfd8}
+#here .o{margin-top:8px}#here .o b{font-weight:600;color:#efe6f5}
 #here p{margin:0;color:#cdbfd8;font-size:13px}
 #panel{display:grid;grid-template-rows:auto auto minmax(0,1fr);height:100%;border-left:1px solid var(--line)}
 #top{padding:14px 18px 10px}
@@ -95,19 +104,28 @@ ol{padding-left:20px;font-size:14px;margin:0}li{margin-bottom:6px;overflow-wrap:
   <label>Colour <select id="mode"></select></label>
   <span class="seg" id="conv" title="Slice orientation"><button data-v="rad">Radiological</button><button data-v="neu">Neurological</button></span>
   <label>Overlay <input type="range" id="ov" min="0" max="100" value="55" aria-label="Slice overlay opacity"></label>
+  <label>Slice atlas <select id="ly"></select></label>
   <span class="seg" id="slay"><button data-v="lab">Areas</button><button data-v="pm">Probability</button></span>
  </div>
  <div id="v3"><canvas id="gl"></canvas><div id="tip"></div><div id="legend"></div></div>
  <div id="sl">
-  <div class="pl"><canvas data-p="2"></canvas><span class="n"></span><span class="a"></span><span class="b"></span></div>
-  <div class="pl"><canvas data-p="1"></canvas><span class="n"></span><span class="a"></span><span class="b"></span></div>
-  <div class="pl"><canvas data-p="0"></canvas><span class="n"></span><span class="a">P</span><span class="b">A</span></div>
+  <div class="pl"><canvas data-p="2"></canvas><button class="bigb" data-big="2" title="Fill the screen" aria-label="Fill the screen with the axial slice"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/></svg></button><span class="n"></span><span class="a"></span><span class="b"></span></div>
+  <div class="pl"><canvas data-p="1"></canvas><button class="bigb" data-big="1" title="Fill the screen" aria-label="Fill the screen with the coronal slice"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/></svg></button><span class="n"></span><span class="a"></span><span class="b"></span></div>
+  <div class="pl"><canvas data-p="0"></canvas><button class="bigb" data-big="0" title="Fill the screen" aria-label="Fill the screen with the sagittal slice"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/></svg></button><span class="n"></span><span class="a">P</span><span class="b">A</span></div>
   <div id="here"><form id="mni"><span>MNI</span><input id="mx" inputmode="numeric" aria-label="x"><input id="my" inputmode="numeric" aria-label="y"><input id="mz" inputmode="numeric" aria-label="z"><button class="act" style="min-height:32px;background:#24182f;border-color:#4a3a5c">Go</button></form><div id="prob"></div></div>
  </div>
+ <div id="bar" hidden role="toolbar" aria-label="Large slice">
+  <span class="seg" id="plane"><button data-v="2">Axial</button><button data-v="1">Coronal</button><button data-v="0">Sagittal</button></span>
+  <button class="act" data-step="-1" aria-label="Previous slice">−</button><input type="range" id="pos" aria-label="Slice position"><button class="act" data-step="1" aria-label="Next slice">+</button>
+  <span class="seg" id="zoom"><button data-z="-1" aria-label="Zoom out">Zoom −</button><button data-z="1" aria-label="Zoom in">Zoom +</button></span>
+  <button class="act" id="under"></button>
+  <button class="act" id="shut">Close</button>
+ </div>
+ <div id="tip2"></div>
 </section>
 <section id="panel" aria-label="Atlas text">
- <div id="top"><h1>Jülich brain atlas <span class="sub">Julich-Brain v3.1, gaps filled</span></h1><input id="q" type="search" placeholder="Area, function, sign, disease or MNI x y z" aria-label="Search the atlas"></div>
- <nav role="tablist" id="tabs"><button role="tab" data-v="area">Area</button><button role="tab" data-v="list">All areas</button><button role="tab" data-v="syn">Localise</button><button role="tab" data-v="about">Sources and limits</button></nav>
+ <div id="top"><h1>Jülich brain atlas <span class="sub">Julich-Brain v3.1, gaps filled</span></h1><input id="q" type="search" placeholder="Area, tract, sign, disease or MNI x y z" aria-label="Search the atlas"></div>
+ <nav role="tablist" id="tabs"><button role="tab" data-v="area">Area</button><button role="tab" data-v="list">All areas</button><button role="tab" data-v="tract">Tracts</button><button role="tab" data-v="syn">Localise</button><button role="tab" data-v="about">Sources and limits</button></nav>
  <div id="body"></div>
 </section></main>
 <script src="app.js"></script></body></html>
