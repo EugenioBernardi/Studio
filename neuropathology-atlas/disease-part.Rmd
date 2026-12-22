@@ -88,7 +88,7 @@ The shared filament fold was reported later. It fits the second view but does no
 
 | Mimic | What points away from PART |
 |---|---|
-| Alzheimer's disease | Amyloid-β plaques, with neuritic plaques |
+| [Alzheimer's disease](disease-ad.html) | Amyloid-β plaques, with neuritic plaques |
 | [Argyrophilic grain disease](disease-agd.html) | 4R-only grains in the neuropil. Often coexists |
 | [CTE](disease-cte.html) | Perivascular foci at sulcal depths |
 

@@ -1,0 +1,128 @@
+---
+title: "Hippocampus and entorhinal cortex"
+bibliography: references.bib
+link-citations: true
+---
+
+```{r, include=FALSE}
+source("_setup.R")
+```
+
+**Why it matters:** one coronal block at the level of the lateral geniculate nucleus shows where Alzheimer's tangles begin, where neurons are lost, and most of what imitates it.
+
+## Orientation
+
+```{r}
+P("PF-pentad-3", "The dark line is the dentate gyrus. Follow the pyramidal layer out of CA4: CA3 and CA2 are dark and compact, then the layer broadens and pales into CA1.")
+```
+
+The same landmarks with the neighbouring cortex, in the WashU atlas:
+
+```{r}
+grid(
+  W("WU-62cbcca5", "Follow the ribbon: dentate gyrus around CA4, then CA3, CA2 and CA1, then subiculum and entorhinal area, ending at the collateral sulcus. The atlas author is confident of CA2 to CA4 but not of the exact CA1 borders."),
+  W("WU-498c2838", "Myelin stain, a different case: white matter is blue, so the pink cortical ribbon stands out."))
+```
+
+**The shape changes from front to back,** so check the level before you compare two brains:
+
+```{r}
+P("PF-pentad-7", "Read A to I, front to back. The uncus and its medial subfields (marked u) shrink and disappear, leaving the simple rolled body in I.")
+```
+
+## Subfields
+
+One protocol, applied to 22 hippocampi, separates the subfields by staining intensity, neuron size, packing, clustering and alignment [@pentad2023]:
+
+| Subfield | What the neurons look like |
+|---|---|
+| **CA1** | Smallest pyramidal neurons of the CA fields; lighter and more loosely packed than CA2 |
+| **CA2** | Large, dark, densely packed and clustered |
+| **CA3** | Large, dark, densely packed, and the most neatly aligned |
+| **CA4** | Slightly larger than CA3 and more loosely packed; lies inside the hilus of the dentate gyrus |
+| **Subiculum** | Loosely packed. Its border with the presubiculum is oblique, like a staircase |
+
+```{r}
+P("PF-pentad-2", "Compare CA1 (E) with CA2 (F): the step from pale and sparse to dark and crowded is the easiest border to find.")
+```
+
+**The CA1 to subiculum border is not agreed.** This protocol recognises a separate prosubiculum between them [@pentad2023], and the WashU author found that references differ. State which scheme you used when you report counts.
+
+```{r}
+P("PF-pentad-5", "In C, islands of small dark cells (arrowheads) overlie the subiculum. They make the staircase border with the presubiculum.")
+```
+
+## Entorhinal cortex
+
+- **Six layers, eight subfields.** Layer IV is a cell-poor zone, the lamina dissecans, and is not present everywhere [@insausti1995].
+- **Layer II forms islands** of large neurons, the pre-alpha clusters. They give rise to the perforant pathway to the hippocampus. Do not mistake the gaps between islands for neuron loss.
+
+```{r}
+grid(
+  W("WU-754bcdaa", "Rounded cell islands just beneath the pial surface."),
+  W("WU-a1a105b1", "Closer view: large, dark neurons grouped in clusters, with paler neuropil between them."))
+```
+
+## What disease does here
+
+### Alzheimer's disease
+
+- **Tangles start in the transentorhinal cortex,** in the pre-alpha neurons, then reach the entorhinal cortex, CA1 and subiculum, and later CA4 [@braak1991; @deture2019].
+- **Layer II is lost early.** Normal brains had about 650,000 layer II neurons. With very mild impairment (CDR 0.5), layer II was already down by 60%; in severe dementia, by about 90% [@gomezisla1996].
+- **CA1 loss separates disease from ageing.** CA1 held 4.40 million neurons in Alzheimer's disease against 14.08 million in normal ageing, where there was almost no CA1 loss [@west1994].
+- **The result is disconnection.** Damage to the subiculum and to entorhinal layers II and IV cuts the hippocampus off from its main inputs and outputs [@hyman1984].
+
+```{r}
+grid(
+  W("WU-cf644e6f", "Tau follows the cortical ribbon through CA1, subiculum and entorhinal cortex into the temporal neocortex."),
+  W("WU-7f76ea9a", "Tangles are dense in CA1 (arrow) and present but fewer in CA4 (arrowhead)."))
+```
+
+### Hippocampal sclerosis and TDP-43
+
+- **Definition:** pyramidal cell loss and gliosis in CA1 and subiculum, out of proportion to the Alzheimer change in the same area [@montine2012].
+- **Usually a TDP-43 disease in old age.** In 636 autopsies, 86% of sclerosis cases had TDP-43 pathology. Sclerosis was found in 18.0% of those over 90 and 9.2% of younger people [@nag2015].
+- **It matters clinically.** The odds of dementia were 3.71 times higher. Sclerosis without TDP-43 was not significantly associated with lower function in the cognitive domains tested [@nag2015].
+- **It can be focal,** so one clear section does not exclude it [@montine2012].
+
+```{r}
+grid(
+  W("WU-91059252", "CA1 is empty and pale. The arrow marks the abrupt edge where neurons stop."),
+  W("WU-7b427d6f", "Small TDP-43 inclusions (arrows) in dentate granule cells. They are easy to miss at low power."))
+```
+
+### Other diseases in the same block
+
+| Finding | Think of |
+|---|---|
+| Tangles with no plaques, CA2 more than CA1 | [PART](disease-part.html) |
+| 4R grains in CA1 and entorhinal cortex | [Argyrophilic grain disease](disease-agd.html) |
+| Round 3R inclusions in dentate granule cells | [Pick disease](disease-pick.html) |
+| Tau in subpial and perivascular astrocytes | [ARTAG](disease-artag.html) |
+
+## Common findings of uncertain meaning
+
+- **Granulovacuolar degeneration:** vacuoles that each hold a dense granule, in neurons [@deture2019].
+- **Hirano bodies:** bright pink, actin-rich rods, most common in CA1. More numerous in Alzheimer's disease, but also seen in normal older people [@deture2019; @goldman1983].
+
+```{r}
+P("PF-deture-6", "Left, neurons with granule-filled vacuoles. Right, Hirano bodies: bright pink rods beside neurons.")
+grid(
+  W("WU-85bcb32a", "Neurons with granule-filled vacuoles, one Hirano body (arrow) and one tangle (arrowhead)."),
+  W("WU-4036b53f", "Three lesions in one field: Hirano body (blue arrowhead), tangle (blue arrow) and plaque (red arrow)."))
+```
+
+## Reading the block
+
+A suggested order, not a published protocol:
+
+1. **H&E:** is CA1 empty? Compare the loss with the number of tangles.
+2. **Phospho-tau:** entorhinal, CA1, CA2 and dentate gyrus, in that order.
+3. **Amyloid-β:** plaques present or absent.
+4. **TDP-43:** dentate granule cells, always if CA1 is depleted.
+
+<div class="inference">
+**Inference, not a finding.** Hippocampal volume on MRI cannot say which of these processes is at work, because Alzheimer change, sclerosis with TDP-43 and grains all converge on the same tissue. In an amnestic patient in their late eighties, atrophy out of proportion to tau or amyloid biomarkers is a reason to consider TDP-43.
+</div>
+
+## References

@@ -25,7 +25,7 @@ P("PF-kovacs2018-1", "Three diseases, three astrocytes: tufted (PSP), plaque (CB
 | [ARTAG](disease-artag.html) | 4R | Resembles CBD | Not covered by the sources read |
 | [Pick disease](disease-pick.html) | 3R | Its own | **Negative** |
 | [PART](disease-part.html) | 3R + 4R | Same as Alzheimer's | Expected positive |
-| Alzheimer's disease | 3R + 4R | Alzheimer | Positive |
+| [Alzheimer's disease](disease-ad.html) | 3R + 4R | Alzheimer | Positive |
 | [CTE](disease-cte.html) | 3R + 4R | Its own | Not covered by the sources read |
 
 Folds from @shi2021, @falcon2018, @falcon2019 and @zhang2020; Gallyas from @uchihara2007, @roemer2022 and @ahmed2013. The PART isoform and Gallyas entries are inferred from its shared fold with Alzheimer's disease.

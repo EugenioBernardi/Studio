@@ -21,7 +21,11 @@ page <- function(p) {
   for (n in xml_find_all(d, "//*[@id]")) xml_set_attr(n, "id", paste0(p, "--", xml_attr(n, "id")))
   for (i in xml_find_all(d, "//figure//img")) {
     f <- sub(paste0("^", p, "--"), "", xml_attr(xml_find_first(i, "ancestor::figure"), "id"))
-    jobs[[f]] <<- xml_attr(i, "src"); xml_set_attr(i, "src", paste0("img/", f, ".jpg"))
+    src <- xml_attr(i, "src"); own <- file.path("images/originals", paste0(f, ".jpg"))
+    name <- paste0(f, if (grepl("\\.png", src)) ".png" else ".jpg")
+    jobs[[name]] <<- if (file.exists(own)) own else src
+    xml_set_attr(i, "src", paste0("img/", name))
+    if (startsWith(f, "PF-")) { a <- xml_parent(i); xml_set_attr(a, "href", paste0("img/", name)); xml_set_attr(a, "class", "zoom"); xml_set_attr(xml_find_first(i, "ancestor::figure"), "class", "atlas-fig paper") }
   }
   toc <- vapply(secs, \(s) sprintf('<a href="#%s">%s</a>', xml_attr(s, "id"), htmltools::htmlEscape(xml_text(xml_find_first(s, "./h2")))), "")
   body <- xml_find_first(d, "//div[contains(@class,'main-container')]")
@@ -29,9 +33,7 @@ page <- function(p) {
   xml_remove(drop)
   main <- xml_find_first(body, ".//div[contains(@class,'toc-content')]"); if (inherits(main, "xml_missing")) main <- body
   html <- paste(vapply(xml_children(main), as.character, ""), collapse = "\n")
-  html <- gsub(", unmodified", ", resized only", html, fixed = TRUE)
-  html <- gsub("Images load from the atlas;", "Images shown on the written pages are copies, resized only; the catalogue links to the rest;", html, fixed = TRUE)
-  html <- gsub("Unmodified figures with full legends", "Figures, resized only, with full legends", html, fixed = TRUE)
+  html <- gsub("Images load from the atlas;", "Images shown on the written pages are unaltered copies; the catalogue links to the rest;", html, fixed = TRUE)
   sprintf('<div id="%s" data-page="%s" class="band" hidden><article><h1>%s</h1><nav class="toc" aria-label="On this page">%s</nav>\n%s</article></div>',
           p, title, title, paste(toc, collapse = ""), html)
 }
@@ -39,7 +41,8 @@ pages <- paste(vapply(ids, page, ""), collapse = "\n")
 link <- \(m) sprintf('<a href="#%s">%s</a>', slug(m$href), m$text)
 lists <- paste(vapply(groups, \(g) sprintf("<div><h2>%s</h2>%s</div>", g$text, paste(vapply(g$menu, link, ""), collapse = "")), ""), collapse = "")
 menu <- paste0(lists, '<div><h2>Reference</h2><a href="#catalogue">Image catalogue</a><a href="#sources">Sources and reuse</a></div>')
-six <- list(c("WU-c84f6026", "disease-psp", "Tufted astrocyte", "Progressive supranuclear palsy"),
+six <- list(c("WU-f8fe7d18", "disease-ad", "Neuritic plaque", "Alzheimer's disease"),
+  c("WU-c84f6026", "disease-psp", "Tufted astrocyte", "Progressive supranuclear palsy"),
   c("WU-6c7fb0a0", "disease-cbd", "Astrocytic plaque", "Corticobasal degeneration"),
   c("WU-c2c8d99f", "disease-pick", "Pick bodies", "Pick disease"),
   c("WU-8dc19581", "disease-agd", "Argyrophilic grains", "Argyrophilic grain disease"),
@@ -55,13 +58,19 @@ z <- function(v) ifelse(is.na(v), "", v)
 d <- data.frame(id = x$image_id, title = z(x$title), disease = z(x$disease), stain = z(x$stain), region = z(x$region), lesion = z(x$lesion_mentioned), caption = z(x$caption), url = x$page_url)
 rec <- vapply(split(d, seq_len(nrow(d))), \(r) as.character(jsonlite::toJSON(as.list(r), auto_unbox = TRUE)), "")
 writeLines(c("[", paste0(rec, c(rep(",", nrow(d) - 1), "")), "]"), file.path(out, "catalogue.json"), useBytes = TRUE)
-todo <- jobs[!file.exists(file.path(out, "img", paste0(names(jobs), ".jpg")))]
-raw <- file.path(out, ".raw"); dir.create(raw, showWarnings = FALSE)
-if (length(todo)) {
-  f <- file.path(raw, names(todo))
-  r <- req_perform_parallel(lapply(todo, \(u) request(u) |> req_timeout(30) |> req_retry(max_tries = 3)), paths = f, pool = curl::new_pool(host_con = 4), progress = FALSE)
-  for (i in seq_along(todo)) stopifnot(system2("convert", shQuote(c(f[i], "-resize", "1500x>", "-quality", "86", file.path(out, "img", paste0(names(todo)[i], ".jpg"))))) == 0)
+# Images are stored byte for byte, so nothing is lost to resizing or recompression.
+p <- file.path(out, "img", names(jobs)); own <- !grepl("^https", unlist(jobs))
+unlink(setdiff(list.files(file.path(out, "img"), full.names = TRUE), p))
+file.copy(unlist(jobs)[own], p[own], overwrite = TRUE)
+get <- which(!own & !(file.exists(p) & file.size(p) > 5000))
+if (length(get)) {
+  r <- req_perform_parallel(lapply(unlist(jobs)[get], \(u) request(u) |> req_timeout(60) |> req_headers(Accept = "image/jpeg,image/png") |>
+                                     req_retry(max_tries = 5, is_transient = \(r) resp_status(r) %in% c(429, 500, 502, 503))),
+                            paths = p[get], pool = curl::new_pool(host_con = 4), progress = FALSE)
 }
-unlink(raw, recursive = TRUE)
-stopifnot("image missing" = all(file.exists(file.path(out, "img", paste0(names(jobs), ".jpg")))), "unfilled slot" = !grepl("{{", h, fixed = TRUE))
+# Some publishers send WebP under a .jpg name; store those as real JPEG.
+for (q in p) if (identical(readBin(q, "raw", 4), charToRaw("RIFF"))) stopifnot(system2("convert", c(paste0("webp:", q), "-quality", "95", paste0("jpg:", q))) == 0)
+# The home picture is panel B of PF-pentad-3, cropped.
+stopifnot(system2("convert", c(file.path(out, "img/PF-pentad-3.jpg"), "-crop", "1395x1090+1452+12", "+repage", "-quality", "93", file.path(out, "img/home.jpg"))) == 0)
+stopifnot("image missing" = all(file.size(p) > 5000), "unfilled slot" = !grepl("{{", h, fixed = TRUE))
 cat(length(ids), "pages,", length(jobs), "images,", nrow(d), "catalogue records\n")

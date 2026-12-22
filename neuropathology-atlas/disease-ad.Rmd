@@ -1,0 +1,194 @@
+---
+title: "Alzheimer's disease"
+bibliography: references.bib
+link-citations: true
+---
+
+```{r, include=FALSE}
+source("_setup.R")
+```
+
+**In one line:** amyloid-β plaques outside cells and mixed 3R/4R tau tangles inside them, each spreading in its own order.
+
+## Protein
+
+- **Tau:** 3R and 4R. Paired helical and straight filaments share one core fold (residues 306--378) and differ in how the two halves pack [@fitzpatrick2017]. The same fold occurs in [PART](disease-part.html) [@shi2021].
+- **Amyloid-β 42:** two filament folds. Type I is found mostly in sporadic Alzheimer's disease; type II in familial Alzheimer's disease and other conditions [@yang2022].
+
+## Gross findings
+
+Widened sulci, narrowed gyri, enlarged frontal and temporal horns, medial temporal atrophy, and a pale locus coeruleus. None of these is specific [@deture2019].
+
+```{r}
+P("PF-deture-1", "Compare top and bottom: sulci (arrowheads), ventricles (arrows) and the locus coeruleus (circles).")
+grid(
+  W("WU-c77be71f", "Severe frontal, temporal and parietal atrophy, with the occipital lobe and sensorimotor strip better preserved."),
+  W("WU-c94e7a2f", "The temporal horn is wide and the hippocampus is a remnant."))
+```
+
+## Microscopy
+
+### Tangles
+
+They progress from pretangle to mature tangle to ghost tangle, which stays behind after the neuron dies [@deture2019].
+
+```{r}
+P("PF-deture-4", "In C, pretangles: tau fills neurons that still look healthy. In D, mature tangles and threads. In A, silver shows mature tangles (arrows) and a ghost (asterisk).")
+grid(
+  W("WU-28d924ef", "Mature tangle on H&E: a sheaf of bluish fibrils beside the nucleus."),
+  W("WU-897a93b4", "The same kind of tangle in silver. Its flame shape follows the shape of the pyramidal neuron."),
+  W("WU-81dfa255", "Black tangles sit in surviving neurons; pale brown ones are ghosts."))
+```
+
+In rounded neurons, such as those of the locus coeruleus, raphe and nucleus basalis, tangles are globose:
+
+```{r}
+grid(
+  W("WU-e1e795c9", "Locus coeruleus: a ball-of-yarn tangle pushes the brown pigment aside."),
+  W("WU-9376c4c5", "The same lesion with a tau antibody."))
+```
+
+A globose tangle alone does not mean [PSP](disease-psp.html).
+
+### Plaques
+
+```{r}
+P("PF-deture-2", "A, diffuse plaques: soft and coreless. B, dense plaques, one with a clear central core. C, silver shows the swollen neurites. D, thioflavin S shows the core.")
+grid(
+  W("WU-f8fe7d18", "Neuritic plaque: a crowd of swollen black and brown neurites."),
+  W("WU-cc22841b", "Double stain: tau-positive neurites (brown) inside amyloid plaques (red), with tangles nearby."))
+```
+
+Dense neuritic plaques with tau-positive neurites are the ones linked to neuronal loss and cognitive decline [@deture2019]. The [plaque comparison page](compare-plaques.html) covers the other types.
+
+### Threads
+
+```{r}
+grid(W("WU-be949d46", "Fine tau threads fill the cortex between the tangles. They are thinner than the swollen neurites of a plaque."))
+```
+
+### Synapses
+
+In a small quantitative study (15 patients, 9 controls), synapse loss was the major correlate of cognitive impairment, ahead of plaques and tangles [@terry1991].
+
+## Stains
+
+| Stain | Shows |
+|---|---|
+| Amyloid-β antibody | All plaques, including diffuse; vessel amyloid. **Preferred for plaque phase** |
+| Phospho-tau antibody | Pretangles, tangles, threads, neurites. **Preferred for tangle stage** |
+| Thioflavin S or modified Bielschowsky | Neuritic plaques. **Preferred for the neuritic score**; tangles too |
+| Gallyas | Tangles and neuritic threads, not amyloid [@uchihara2007] |
+
+Preferred methods from @montine2012. An amyloid-β antibody cannot tell a neuritic plaque from a diffuse one, so the neuritic score needs its own stain.
+
+## Where it goes
+
+**Tau and amyloid travel in different directions.** Tau begins in the medial temporal lobe and moves out to neocortex. Amyloid begins in neocortex and moves inwards and downwards.
+
+```{r}
+grid(
+  W("WU-6d241e50", "One section, two stains. Tau (brown) is concentrated in the hippocampus and medial cortex; amyloid-beta (red) is spread through the neocortex."),
+  W("WU-3f859345", "Amyloid-beta fills the neocortical ribbon and stops at the white matter."),
+  W("WU-2745070a", "Amyloid-beta in the striatum: Thal phase 3."),
+  W("WU-9da05241", "Amyloid-beta in the cerebellar molecular layer: Thal phase 5."))
+```
+
+**The locus coeruleus shrinks early but loses neurons late.** Its volume fell by 8.4% with each Braak stage, but neuronal loss began only midway through the disease [@theofilas2017].
+
+## Staging
+
+### Tangles: Braak stage
+
+| Stage | Reaches |
+|---|---|
+| I--II | Transentorhinal, then entorhinal cortex |
+| III--IV | Hippocampus and limbic areas |
+| V--VI | Neocortex, then primary areas |
+
+From @braak1991, adapted for tau antibodies by @braak2006.
+
+### Plaques: Thal phase
+
+| Phase | Adds |
+|---|---|
+| 1 | Neocortex |
+| 2 | Allocortex |
+| 3 | Diencephalon, striatum, basal forebrain |
+| 4 | Brainstem |
+| 5 | Cerebellum |
+
+In the original series, people with clinical Alzheimer's disease were in phases 3--5, and those without dementia with plaques were in phases 1--3 [@thal2002].
+
+## Diagnostic criteria
+
+**Step 1. Score A, B and C** [@montine2012]:
+
+| Score | A: Thal phase | B: Braak stage | C: neuritic plaques (CERAD) |
+|---|---|---|---|
+| 0 | 0 | None | None |
+| 1 | 1--2 | I--II | Sparse |
+| 2 | 3 | III--IV | Moderate |
+| 3 | 4--5 | V--VI | Frequent |
+
+**Step 2. Read off the level of Alzheimer change:**
+
+| A | C | B0--1 | B2 | B3 |
+|---|---|---|---|---|
+| 0 | 0 | Not | Not | Not |
+| 1 | 0--1 | Low | Low | Low |
+| 1 | 2--3 | Low | Intermediate | Intermediate |
+| 2 | Any | Low | Intermediate | Intermediate |
+| 3 | 0--1 | Low | Intermediate | Intermediate |
+| 3 | 2--3 | Low | Intermediate | **High** |
+
+**Step 3. Interpret.** In someone with cognitive impairment, intermediate or high is an adequate explanation; low is not. Whatever the level, look for other diseases [@montine2012].
+
+The guide flags three patterns for a second look [@montine2012]:
+
+- **Widespread tangles but few neuritic plaques:** consider another tauopathy.
+- **Many plaques but a low Braak stage:** consider vascular injury, Lewy body disease or hippocampal sclerosis.
+- **Many neuritic plaques at a low Thal phase:** check that they really are neuritic.
+
+The 2024 clinical criteria define the disease biologically, so an abnormal core biomarker is enough for diagnosis in life [@jack2024].
+
+## Subtypes
+
+In 889 autopsied cases [@murray2011]:
+
+| Subtype | Share | Tangle pattern |
+|---|---|---|
+| Typical | 75% | Hippocampus and cortex in the expected balance |
+| Limbic predominant | 14% | Mostly hippocampal. Older, slower decline |
+| Hippocampal sparing | 11% | Mostly cortical. Younger, faster decline; about 30% present atypically [@deture2019] |
+
+**Tangle distribution follows the syndrome.** Superior temporal tangles were denser in logopenic aphasia, and motor cortex tangles in corticobasal syndrome, than in amnestic cases [@petersen2019].
+
+## Mimics
+
+| Mimic | What points away from Alzheimer's disease |
+|---|---|
+| [PART](disease-part.html) | Few or no plaques; tangles stay medial temporal |
+| [CTE](disease-cte.html) | Perivascular tau at sulcal depths |
+| [Corticobasal degeneration](disease-cbd.html) | 4R only; astrocytic plaques contain no amyloid |
+| [Pick disease](disease-pick.html) | 3R only; round inclusions |
+| Hippocampal sclerosis with TDP-43 | CA1 loss out of proportion to tangles |
+
+## Co-pathology
+
+**Pure disease is the exception in old age.** Of 50 people with dementia in a community series, 38% had Alzheimer's disease with infarcts, 30% had pure Alzheimer's disease and 12% had it with Lewy bodies. More than one diagnosis nearly tripled the odds of dementia [@schneider2007].
+
+- **LATE:** limbic TDP-43 change, staged from amygdala to hippocampus to middle frontal gyrus. Found in about a quarter of brains in community cohorts [@nelson2019].
+- **Amyloid angiopathy:** some degree in an estimated 85--95% of cases [@deture2019]. It is not part of the ABC score and must be reported separately [@montine2012].
+- **Amygdala-predominant Lewy bodies** typically accompany advanced Alzheimer change [@montine2012].
+
+## Clinical correlation
+
+- **Syndromes:** amnestic, logopenic, posterior cortical, dysexecutive and corticobasal presentations can all be Alzheimer's disease [@deture2019; @petersen2019].
+- **After amyloid antibodies:** five patients treated with aducanumab came to autopsy. Amyloid was cleared from cortical layer I but not significantly from deeper layers [@adu2025]. This is a very small series.
+
+<div class="inference">
+**Inference, not a finding.** If clearance after antibody treatment is mainly superficial, a large fall in amyloid PET signal need not mean that the whole cortical thickness is clear, and Thal phase may still read as advanced. Reports on treated brains should give the drug, the dose and the time since the last infusion, and describe amyloid by cortical layer.
+</div>
+
+## References

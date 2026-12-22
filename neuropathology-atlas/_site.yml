@@ -6,9 +6,12 @@ navbar:
   left:
     - {text: Home, href: index.html}
     - text: Normal anatomy
-      menu: [{text: Midbrain, href: region-midbrain.html}]
+      menu:
+        - {text: Hippocampus and entorhinal cortex, href: region-hippocampus.html}
+        - {text: Midbrain, href: region-midbrain.html}
     - text: Diseases
       menu:
+        - {text: Alzheimer's disease, href: disease-ad.html}
         - {text: Progressive supranuclear palsy, href: disease-psp.html}
         - {text: Corticobasal degeneration, href: disease-cbd.html}
         - {text: Globular glial tauopathy, href: disease-ggt.html}
@@ -21,6 +24,7 @@ navbar:
       menu:
         - {text: The tauopathies at a glance, href: compare-tauopathies.html}
         - {text: Astrocytic tau lesions, href: compare-astrocytic-tau.html}
+        - {text: Plaques and other amyloid lesions, href: compare-plaques.html}
     - {text: Image catalogue, href: catalogue.html}
     - {text: Sources & reuse, href: sources.html}
 output:

@@ -1,0 +1,116 @@
+---
+title: "Plaques and other amyloid lesions"
+bibliography: references.bib
+link-citations: true
+---
+
+```{r, include=FALSE}
+source("_setup.R")
+```
+
+**The question that matters most:** are there swollen neurites? That separates the plaques that count towards the neuritic score from those that do not.
+
+```{r}
+P("PF-boon-3", "Read across each row. Coarse-grained: several cores and pores. Cotton wool: one sharp-edged ball with almost no Congo red. Cored: a central core with a halo and swollen tau neurites.")
+```
+
+## Side by side
+
+| Lesion | Amyloid-β stain | Core | Swollen neurites | Seen in |
+|---|---|---|---|---|
+| **Diffuse** | Amorphous, soft edge | No | No | Ageing and Alzheimer's disease |
+| **Neuritic, cored** | Core with halo | Yes | Yes, tau-positive | Alzheimer's disease |
+| **Coarse-grained** | Large (about 80 µm), several cores, pores | Several | Yes, less swollen | Mostly early-onset disease |
+| **Cotton wool** | Large, round, sharp edge | No | Few or none | Some *PSEN1* mutations |
+| **Fleecy** | Broad, faint sheet | No | No | Entorhinal cortex |
+| **Subpial** | Band under the pia | No | No | With other deposits |
+
+Sources: @deture2019 for diffuse and neuritic; @boon2020 for coarse-grained, cotton wool and cored; @fernandez2024 for the *PSEN1* link. The fleecy and subpial rows rest on the WashU images and captions alone.
+
+## Diffuse plaques
+
+Nearly invisible on H&E, so they need an amyloid-β stain. Whether they are part of ageing or an early stage of neuritic plaques is not settled [@deture2019].
+
+```{r}
+grid(
+  W("WU-d191af3c", "H&E: two diffuse plaques, visible only as a slight change in texture."),
+  W("WU-e6a118f9", "Amyloid-beta: the soft, coreless deposits become obvious."),
+  W("WU-9da05241", "Cerebellum: plaques here are of the diffuse type."))
+```
+
+## Neuritic and cored plaques
+
+Often surrounded by activated microglia and reactive astrocytes [@deture2019]. Swollen neurites are thought to mature in order: APP-positive first, then neurofilament, then phospho-tau. The tau-positive ones are associated with cognitive decline [@neuriticreview2024].
+
+```{r}
+grid(
+  W("WU-890139f2", "H&E: a compact pink core with cells around it."),
+  W("WU-5b899eec", "Amyloid-beta: dense, with small unstained holes where neurites pass through."),
+  W("WU-3b3019f5", "Silver: at the arrow, a thin normal neurite swells into a black bulb."),
+  W("WU-4214cfc8", "Phospho-tau: the swollen neurites stain strongly. The amyloid does not."))
+```
+
+**Do not confuse with an astrocytic plaque.** That lesion, in [corticobasal degeneration](compare-astrocytic-tau.html), is tau in astrocyte processes with no amyloid at the centre.
+
+## Coarse-grained plaques
+
+- Seen almost only in people with dementia, and more often in early- than late-onset disease [@boon2020].
+- Linked to two copies of *APOE* ε4 and to vessel amyloid. Mostly amyloid-β 40, like vessel amyloid and unlike cored plaques, which are mostly amyloid-β 42 [@boon2020].
+
+```{r}
+P("PF-boon-1", "Left, several cores with clear pores. Middle, clusters at the bottom of a sulcus. Right, clusters around amyloid-laden vessels.")
+```
+
+## Cotton wool plaques
+
+Visible on H&E as round pink balls that push into the tissue. They lack a core and do not fluoresce with thioflavin S [@fernandez2024].
+
+```{r}
+grid(
+  W("WU-9c9d16a2", "H&E at low power: many pale pink discs across the cortex."),
+  W("WU-219849ea", "Amyloid-beta: large round deposits without a core."),
+  W("WU-e3b5c77c", "Silver: the plaques look smudged, without swollen black neurites."))
+```
+
+**Sources differ on tau.** The WashU case and @boon2020 found no tau-positive swollen neurites; @fernandez2024 report that tau-positive neurites may be present.
+
+## Fleecy and subpial amyloid
+
+```{r}
+grid(
+  W("WU-d8f4f4f6", "Left of the arrow, discrete plaques. Right, the pale fleecy sheet."),
+  W("WU-725e45fc", "Subpial band (arrowhead) and perivascular amyloid (arrow), beside heavily affected vessels."))
+```
+
+## Vessel amyloid (cerebral amyloid angiopathy)
+
+| | Type 1 | Type 2 |
+|---|---|---|
+| **Cortical capillaries** | Involved | Spared |
+| **Arteries and arterioles** | Involved | Involved |
+| ***APOE* association** | ε4, more than 4 times as frequent as in type 2 | ε2 more frequent than in type 1 |
+
+From @thal2002caa, who regard these as two entities, not early and late stages of one. Capillary amyloid was associated with microinfarcts in CA1 and with cognitive decline [@caa1thal2018].
+
+```{r}
+P("PF-deture-3", "Amyloid replaces the vessel wall: a brown ring with the antibody, a green ring with thioflavin S. Plaques lie nearby.")
+grid(
+  W("WU-1c360940", "H&E: vessel walls are thick, glassy and pink."),
+  W("WU-0baa48c1", "Amyloid-beta: leptomeningeal and cortical vessels both stain."),
+  W("WU-48ca8a9f", "Capillary amyloid spilling into the surrounding tissue. It can be mistaken for plaques."),
+  W("WU-f5c0f411", "Thioflavin S: bright vessel rings on the right, fainter plaques on the left."))
+```
+
+In life, the Boston criteria version 2.0 combine haemorrhagic and white-matter MRI markers [@charidimou2022].
+
+## Practical order
+
+1. **Amyloid-β** finds everything and gives the Thal phase.
+2. **Thioflavin S or modified Bielschowsky** picks out the neuritic plaques for the CERAD score [@montine2012].
+3. **Look at the vessels** in the same section, capillaries included.
+
+<div class="inference">
+**Inference, not a finding.** Coarse-grained plaques and capillary amyloid share amyloid-β 40, an *APOE* ε4 link and closeness to vessels. Finding many of either is a reason to check the other. Whether this combination raises the risk of amyloid-related imaging abnormalities on antibody treatment is a question worth testing; none of the papers read here answers it.
+</div>
+
+## References

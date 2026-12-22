@@ -46,10 +46,16 @@ For a private copy: `KEEP_HISTORIES=yes Rscript scripts/build_catalogue.R`.
 Copy `disease-psp.Rmd`, pick images by `image_id`, and add the page to `_site.yml`.
 `W("WU-…", "what to look for")` shows an image with its caption and credit; it stops with an error if the credit or link is missing.
 
+## Image quality
+
+- Paper figures are used at the publisher's full size.
+- WashU images are the atlas's 595-pixel previews. Its `robots.txt` closes the full-size originals to scripts.
+- To use an original you have permission for, save it as `images/originals/<image_id>.jpg`. `scripts/build_artifact.R` uses it in place of the preview.
+
 ## Status
 
-Written: PSP, CBD, GGT, argyrophilic grain disease, ARTAG, Pick disease, PART, CTE, midbrain, and two comparison pages.
-Next: Alzheimer's disease, synucleinopathies, TDP-43 and ALS, then the rest.
+Written: Alzheimer's disease, PSP, CBD, GGT, argyrophilic grain disease, ARTAG, Pick disease, PART, CTE, midbrain, hippocampus and entorhinal cortex, and three comparison pages.
+Next: synucleinopathies, TDP-43 and ALS, then the rest.
 
 ## Credit
 

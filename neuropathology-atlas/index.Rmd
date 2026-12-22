@@ -11,14 +11,16 @@ source("_setup.R")
 
 An annotated guide to microscopic neuroanatomy and the pathology of neurodegenerative disease, built from the [WashU neuropathology atlas](https://neuropathologyatlas.wustl.edu/), openly licensed papers and links to other teaching collections.
 
-**Written so far: the tauopathies other than Alzheimer's disease.** The searchable catalogue covers every disease in the WashU neurodegeneration and prion albums. Written pages for the other diseases will follow.
+**Written so far: Alzheimer's disease and the other tauopathies.** The searchable catalogue covers every disease in the WashU neurodegeneration and prion albums. Written pages for the other diseases will follow.
 
 - **Start here:** [the tauopathies at a glance](compare-tauopathies.html)
 - **4-repeat tau:** [progressive supranuclear palsy](disease-psp.html), [corticobasal degeneration](disease-cbd.html), [globular glial tauopathy](disease-ggt.html), [argyrophilic grain disease](disease-agd.html), [ageing-related tau astrogliopathy](disease-artag.html)
 - **3-repeat tau:** [Pick disease](disease-pick.html)
-- **Mixed 3- and 4-repeat tau:** [primary age-related tauopathy](disease-part.html), [chronic traumatic encephalopathy](disease-cte.html)
+- **Mixed 3- and 4-repeat tau:** [Alzheimer's disease](disease-ad.html), [primary age-related tauopathy](disease-part.html), [chronic traumatic encephalopathy](disease-cte.html)
+- [Hippocampus and entorhinal cortex: normal anatomy and what each disease does to it](region-hippocampus.html)
 - [Midbrain: normal anatomy and what each disease does to it](region-midbrain.html)
 - [Telling astrocytic tau lesions apart](compare-astrocytic-tau.html)
+- [Telling plaques and other amyloid lesions apart](compare-plaques.html)
 - [Image catalogue](catalogue.html): `r format(nrow(wu), big.mark = ",")` images, searchable by word, stain, region and lesion
 - [Sources and reuse terms](sources.html)
 
