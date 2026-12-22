@@ -271,6 +271,7 @@ for(const k of ['shape','hemi','view','conv','slay'])$(k).onclick=e=>{const b=e.
 $('op').oninput=e=>{S.op=+e.target.value;paint3();shape3()};$('ov').oninput=e=>{S.ov=+e.target.value;slices()};
 $('fill').onchange=e=>{const v=e.target.checked;autoOff=false;setFill(v);if(!v&&S.sel>=NJ||v&&RG[S.sel].name.includes('GapMap')){S.syn=null;{const l=(v?D.lab1:D.lab0)[vox(...S.xyz.map((c,k)=>c-ORG[k]))];select(...(l?[l%HB-1,l>=HB?'R':'L',S.xyz]:[by['44'].id,'L']))}}else if(!v&&S.syn!=null&&self.SYNDROMES[S.syn].r.some(m=>by[m]?.id>=NJ)){S.syn=null;ui();paint();here();text()}else{ui();paint();here()}};
 $('tabs').onclick=e=>{const b=e.target.closest('button');if(b){S.tab=b.dataset.v;if(S.tab!=='list'&&S.q){S.q='';$('q').value=''}text()}};
+$('gotr').onclick=()=>{$('tabs').querySelector('[data-v=tract]').click();const r=$('tabs').getBoundingClientRect();if(r.top<0||r.top>innerHeight*.6)$('tabs').scrollIntoView({behavior:'smooth'})};
 $('mni').onsubmit=e=>{e.preventDefault();const p=['mx','my','mz'].map(i=>parseFloat($(i).value));if(p.every(isFinite))goTo(p)};
 $('q').oninput=e=>{S.q=e.target.value.trim();S.tab='list';text()};
 $('q').onkeydown=e=>{if(e.key!=='Enter')return;const m=S.q.match(/^(-?\d+(?:\.\d+)?)[,\s]+(-?\d+(?:\.\d+)?)[,\s]+(-?\d+(?:\.\d+)?)$/);if(m){goTo(m.slice(1).map(Number));return}const f=find();if(S.q&&f.length){S.syn=S.tract=null;select(f[0].id,S.h)}};

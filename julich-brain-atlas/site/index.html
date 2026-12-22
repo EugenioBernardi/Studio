@@ -22,6 +22,7 @@ button{cursor:pointer}
 .seg button{background:none;border:0;padding:0 11px;min-height:36px;color:#cdbfd8}
 .seg button+button{border-left:1px solid #4a3a5c}
 .seg [aria-pressed=true]{background:#efe6f5;color:#1f1330}
+#gotr{background:#ff7dab;color:#1f1330;border:0;border-radius:6px;min-height:36px;padding:0 14px;font-weight:600}
 #tools select,#mni input{background:#24182f;border:1px solid #4a3a5c;border-radius:6px;min-height:36px;padding:0 8px;color:#efe6f5}
 input[type=range]{accent-color:#ff7dab;width:96px}
 #v3{position:relative;overflow:hidden}
@@ -96,6 +97,7 @@ ol{padding-left:20px;font-size:14px;margin:0}li{margin-bottom:6px;overflow-wrap:
 <main id="app">
 <section id="stage" aria-label="Brain views">
  <div id="tools">
+  <button id="gotr">Tracts</button>
   <span class="seg" id="shape"><button data-v="pial">Folded</button><button data-v="infl">Inflated</button></span>
   <span class="seg" id="hemi"><button data-v="L">Left</button><button data-v="B">Both</button><button data-v="R">Right</button></span>
   <span class="seg" id="view"><button data-v="lat">Lateral</button><button data-v="med">Medial</button><button data-v="top">Top</button><button data-v="bot">Base</button><button data-v="ant">Front</button></span>
