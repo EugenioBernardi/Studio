@@ -1,5 +1,5 @@
 ---
-title: "Neuropathology atlas of neurodegenerative disease"
+title: "Atlas of microscopic neuroanatomy and neurodegenerative disease"
 output:
   html_document:
     toc: false
@@ -9,16 +9,16 @@ output:
 source("_setup.R")
 ```
 
-An annotated guide to microscopic neuroanatomy and the pathology of neurodegenerative disease, built from the [WashU neuropathology atlas](https://neuropathologyatlas.wustl.edu/), openly licensed papers and links to other teaching collections.
+An annotated guide to microscopic neuroanatomy and the pathology of neurodegenerative disease, built from the [WashU neuropathology atlas](https://neuropathologyatlas.wustl.edu/), openly licensed papers, the Human Protein Atlas, Wikimedia Commons and links to other teaching collections.
 
-**Written so far: Alzheimer's disease and the other tauopathies.** The searchable catalogue covers every disease in the WashU neurodegeneration and prion albums. Written pages for the other diseases will follow.
+**Written so far: the main brain regions, Alzheimer's disease, the other tauopathies and the synucleinopathies.** The searchable catalogue covers every disease in the WashU neurodegeneration and prion albums. Written pages for the other diseases will follow.
 
-- **Start here:** [the tauopathies at a glance](compare-tauopathies.html)
+- **Microanatomy:** [cerebral cortex](region-cortex.html), [hippocampus and entorhinal cortex](region-hippocampus.html), [basal ganglia and thalamus](region-forebrain.html), [midbrain](region-midbrain.html), [pons and medulla](region-brainstem.html), [cerebellum](region-cerebellum.html)
+- **Synucleinopathies:** [Lewy body disease](disease-lbd.html), [multiple system atrophy](disease-msa.html), [telling synuclein lesions apart](compare-synuclein.html)
+- **Tauopathies, start here:** [at a glance](compare-tauopathies.html)
 - **4-repeat tau:** [progressive supranuclear palsy](disease-psp.html), [corticobasal degeneration](disease-cbd.html), [globular glial tauopathy](disease-ggt.html), [argyrophilic grain disease](disease-agd.html), [ageing-related tau astrogliopathy](disease-artag.html)
 - **3-repeat tau:** [Pick disease](disease-pick.html)
 - **Mixed 3- and 4-repeat tau:** [Alzheimer's disease](disease-ad.html), [primary age-related tauopathy](disease-part.html), [chronic traumatic encephalopathy](disease-cte.html)
-- [Hippocampus and entorhinal cortex: normal anatomy and what each disease does to it](region-hippocampus.html)
-- [Midbrain: normal anatomy and what each disease does to it](region-midbrain.html)
 - [Telling astrocytic tau lesions apart](compare-astrocytic-tau.html)
 - [Telling plaques and other amyloid lesions apart](compare-plaques.html)
 - [Image catalogue](catalogue.html): `r format(nrow(wu), big.mark = ",")` images, searchable by word, stain, region and lesion
@@ -44,6 +44,6 @@ d <- rbind(d, data.frame(Disease = "Normal anatomy (all regions)", Images = sum(
 knitr::kable(d)
 ```
 
-**Known gaps in the WashU atlas:** no separate albums for FTLD-TDP or chronic traumatic encephalopathy, and no normal adult microscopy of the substantia nigra, locus coeruleus or basal forebrain. Open-access papers will have to fill these.
+**Known gaps in the WashU atlas:** no separate albums for FTLD-TDP or chronic traumatic encephalopathy, and no normal adult microscopy of the substantia nigra, locus coeruleus or basal forebrain. Plates from open-access papers fill part of this.
 
 For study and teaching. Not for diagnostic use.

@@ -29,14 +29,20 @@ atlas_figure <- function(catalogue, id, look_for) {
     look_for, id)
 }
 
-#' One figure from an openly licensed paper, listed in data/paper_figures.csv.
+#' One openly licensed figure listed in data/paper_figures.csv: from a paper (doi) or an image collection (link).
 paper_figure <- function(figs, id, look_for) {
   row <- as.list(figs[figs$figure_id == id, ])
   if (length(row$figure_id) != 1) stop("figure_id not found exactly once: ", id, call. = FALSE)
-  require_fields(row, c("credit", "licence", "licence_url", "doi", "image_url", "legend"), id)
-  link <- paste0("https://doi.org/", row$doi)
+  if (isTRUE(!is.na(row$doi) && nzchar(row$doi))) {
+    require_fields(row, "legend", id)
+    link <- paste0("https://doi.org/", row$doi); shown <- row$doi
+  } else {
+    require_fields(row, "link", id)
+    link <- row$link; shown <- "source page"
+  }
+  require_fields(row, c("credit", "licence", "licence_url", "image_url"), id)
   figure_html(row$image_url, link, row$legend,
-    htmltools::tagList(row$credit, ", ", row$label, ". ", htmltools::tags$a(.noWS = "outside", href = link, row$doi), " \u00b7 ",
+    htmltools::tagList(row$credit, ", ", row$label, ". ", htmltools::tags$a(.noWS = "outside", href = link, shown), " \u00b7 ",
                        htmltools::tags$a(.noWS = "outside", href = row$licence_url, row$licence), ", unmodified"),
     look_for, id)
 }

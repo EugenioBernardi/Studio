@@ -1,0 +1,206 @@
+---
+title: "Lewy body disease"
+bibliography: references.bib
+link-citations: true
+---
+
+```{r, include=FALSE}
+source("_setup.R")
+```
+
+**In one line:** neurons fill with misfolded α-synuclein, as Lewy bodies in the cell body and Lewy neurites in its processes. Parkinson's disease (PD), Parkinson's disease dementia (PDD) and dementia with Lewy bodies (DLB) share this pathology.
+
+## Protein
+
+- **Normally a synaptic protein.** On a healthy brain, α-synuclein staining is a diffuse haze over the neuropil, not a mark inside cell bodies.
+- **One fold in all three diseases.** Filaments from PD, PDD and DLB brains are built from a single protofilament, the Lewy fold. It is markedly different from the folds in [multiple system atrophy](disease-msa.html) [@yang2022syn].
+- **Layers within the Lewy body.** In nigral Lewy bodies, C-terminally truncated α-synuclein sits in the core and Ser129-phosphorylated α-synuclein at the edge, in a cage with tubulin and neurofilament [@moors2021].
+
+```{r}
+P("PF-hpa-cortex", "Normal cortex: even brown staining between the cells, with pale, unstained cell bodies. Learn this before calling anything abnormal.")
+```
+
+## Gross findings
+
+```{r}
+grid(
+  W("WU-006192a9", "Left, pale nigra; right, the dark band of a control."),
+  W("WU-b8184f9c", "Midbrains with little pigment left."),
+  W("WU-fafd4373", "The same comparison in the pons: the locus coeruleus is pale on the left and dark on the right."))
+```
+
+- **Pallor of the nigra and locus coeruleus** is the main clue. The cerebral hemispheres can look near normal.
+- **The hippocampus is relatively spared.** Absent or minimal medial temporal atrophy fits DLB and is unusual in Alzheimer's disease [@mckeith2017].
+
+## Microscopy
+
+### Nigral cell loss
+
+```{r}
+grid(
+  W("WU-a1d94c2f", "Pigmented neurons should be evenly spread. Here they survive in patches."),
+  W("WU-6beaeaa0", "Neuromelanin spilled from dead neurons, beside a surviving pigmented neuron."))
+```
+
+Loss is greatest in the lateral ventral tier. The figures are on the [midbrain page](region-midbrain.html#substantia-nigra).
+
+### Brainstem Lewy bodies
+
+```{r}
+P("PF-commons-lewy", "Top: Lewy bodies filling two nigral neurons. Bottom, at lower power: round inclusions, sausage-shaped swellings and thin, thread-like neurites.")
+```
+
+```{r}
+grid(
+  W("WU-6ae6a6e2", "The classic form: a smooth pink sphere surrounded by neuromelanin."),
+  W("WU-5dee3ea3", "Three Lewy bodies in one neuron, each with a pale halo."),
+  W("WU-cb6e4d82", "Concentric layers within the inclusion."),
+  W("WU-99b60cb2", "A pale body on the left: glassy, without a core or halo. Lewy bodies lie to its right."))
+```
+
+### How a Lewy body may form
+
+```{r}
+P("PF-moors-8", "Read the six stages in order: a fine network in the cytoplasm, then a uniform inclusion, then a ring. The scheme in b is the authors' hypothesis.")
+P("PF-clem-3", "From a to d the inclusion gains structure: a loose pale body, then one, two and three layers.")
+```
+
+Cytoplasmic networks without an inclusion were linked to early disease [@moors2021]. Electron microscopy found no significant difference in Lewy body ultrastructure between PD and DLB [@clem2026].
+
+### Cortical Lewy bodies
+
+They are easy to miss on H&E: no core, usually no halo, and an eccentric or absent nucleus.
+
+```{r}
+grid(
+  W("WU-588bdf7e", "The clearest example here: a pink globule that has displaced the nucleus, with no halo."),
+  W("WU-6e60aab3", "The usual appearance on H&E."),
+  W("WU-04c772f9", "The same lesion on alpha-synuclein staining, with fine neurites around it."),
+  W("WU-1a70611a", "Several cortical neurons involved in one field."))
+P("PF-clem-1", "Left to right, fibrils pack more tightly and organelles disappear from the inclusion. Green marks alpha-synuclein.")
+```
+
+### Lewy neurites
+
+```{r}
+grid(
+  W("WU-858dc2b7", "A dense band of stained neurites in the hippocampus, with the dentate gyrus spared."),
+  W("WU-733b10d9", "Neurites and inclusions of several shapes in the nigra."))
+P("PF-clem-4", "Neurites vary too: some are packed with membranes and vesicles (a, d), others are solid fibrils (c, f).")
+```
+
+### Astrocytes
+
+```{r}
+P("PF-altay-5", "Brown, star-shaped or clumped staining beside pale astrocyte nuclei. The dense round bodies are neuronal Lewy bodies.")
+```
+
+Astrocytic α-synuclein occurs in limbic cortex in Lewy body disorders. **Routine stains can miss it:** it was negative for Ser129-phosphorylated α-synuclein, p62 and ubiquitin, and seen only with antibodies to residues 34--99 [@astrosyn2022].
+
+## Stains
+
+| Stain | Result | Watch out for |
+|---|---|---|
+| H&E | Good for nigral Lewy bodies | Cortical Lewy bodies and neurites are easily missed |
+| α-synuclein, phospho-Ser129 | Lewy bodies and neurites; little normal synaptic staining | Dot-like artefact; misses astrocytic pathology |
+| α-synuclein, total | Lewy pathology plus normal synapses | Background haze |
+| p62, ubiquitin | Positive | Not specific: tau and TDP-43 inclusions also stain |
+
+```{r}
+P("PF-attems-2", "Dots (circled in a and b) do not count. A single thin neurite (arrows in c and d) does.")
+```
+
+## Distribution
+
+```{r}
+grid(
+  W("WU-97b708e4", "Dorsal motor nucleus of the vagus on H&E. Little looks wrong."),
+  W("WU-e1b87488", "The same area on alpha-synuclein staining: many Lewy bodies and neurites."),
+  W("WU-7cb69969", "Locus coeruleus on H&E."),
+  W("WU-fbef81e1", "The next section, stained for alpha-synuclein."),
+  W("WU-9a1d9d44", "Amygdala: numerous inclusions and neurites."))
+P("PF-andersen-1", "The panels in c run from cortex and amygdala down to the vagal nucleus, then out to sympathetic trunk, heart, adrenal, oesophagus and skin.")
+```
+
+- **Within the amygdala,** the parahippocampal-amygdaloid transition area and basal nucleus carry the most α-synuclein pathology [@amygsyn2026].
+- **Two overall patterns.** One is caudo-rostral, with most pathology in the brainstem. The other centres on the amygdala, with less in the lower brainstem and autonomic nuclei. They may match the proposed "body-first" and "brain-first" subtypes [@borghammer2021].
+- **Beyond the brain.** A study of 173 cases across 16 regions split body-first disease further, into sympathetic and parasympathetic subtypes [@andersen2025].
+
+Where these nuclei lie: [brainstem](region-brainstem.html).
+
+## Staging
+
+| System | Idea | Limitation |
+|---|---|---|
+| **Braak** [@braak2003] | Six stages rising from lower brainstem and olfactory structures to neocortex | Often not followed in DLB or in people without neurological signs [@burke2008] |
+| **Beach** [@beach2009] | I olfactory bulb; IIa brainstem or IIb limbic; III both; IV neocortical | Inter-rater agreement 0.41 [@attems2021] |
+| **McKeith** [@mckeith2017] | Brainstem, limbic or neocortical, by graded severity | 26.5% of test cases unclassifiable [@attems2021] |
+| **Lewy pathology consensus criteria** [@attems2021] | Present or absent per region; adds olfactory-only and amygdala-predominant | A single neocortical Lewy neurite makes a case neocortical |
+
+```{r}
+P("PF-attems-1", "Red squares must be positive, yellow may be either. Read across one row to classify a case.")
+```
+
+**How the systems compared** (16 raters, 34 cases) [@attems2021]:
+
+| | Agreement (Krippendorff's α) | Unclassifiable |
+|---|---|---|
+| Consensus criteria | 0.59 | 0% |
+| McKeith | 0.59 | 26.5% |
+| Leverenz | 0.59 | 11.8% |
+| Beach | 0.41 | 2.9% |
+| Braak | 0.39 | 29.4% |
+
+Despite the low threshold, neocortical pathology carried higher odds of dementia than limbic pathology: 3.14 in one brain bank and 5.0 in the other [@attems2021].
+
+## Diagnostic criteria
+
+**How likely is it that the pathology explains a typical DLB syndrome?** [@mckeith2017]
+
+| Lewy pathology | Alzheimer change none or low | Intermediate | High |
+|---|---|---|---|
+| Diffuse neocortical | High | High | Intermediate |
+| Limbic | High | Intermediate | Low |
+| Brainstem-predominant | Low | Low | Low |
+| Amygdala-predominant | Low | Low | Low |
+| Olfactory bulb only | Low | Low | Low |
+
+Nigral neuron loss is graded separately, from none to severe, to estimate the likelihood of parkinsonism [@mckeith2017].
+
+**PD dementia and DLB** are separated by timing, not by the microscope. DLB is diagnosed when dementia comes before parkinsonism or within a year of it [@yang2022syn].
+
+## Mimics
+
+| Looks like a Lewy body | What separates it |
+|---|---|
+| **Marinesco body** | Pink, but inside the nucleus of a pigmented neuron |
+| **Corpora amylacea** | Round and basophilic, not inside a neuron cell body |
+| **Globose tangle** | Fibrillary texture; tau-positive. See [PSP](disease-psp.html) |
+| **Pick body** | Tau-positive; crowds the dentate granule cells. See [Pick disease](disease-pick.html) |
+
+Images are on the [synuclein comparison page](compare-synuclein.html).
+
+## Co-pathology
+
+- **Alzheimer change is common.** Amyloid PET is raised in more than half of people with DLB [@mckeith2017]. Amygdala-predominant Lewy pathology should prompt a search for [Alzheimer's disease](disease-ad.html).
+- **It works both ways:** up to half of people with research-diagnosed Alzheimer's disease have unsuspected Lewy pathology [@mckeith2017].
+- **Multiple system atrophy:** Lewy body disease was found in 11 of 230 MSA cases (5%) [@msalbd2020].
+
+## Clinical correlation
+
+| Finding | Clinical link |
+|---|---|
+| Nigral loss | Parkinsonism; reduced dopamine transporter uptake |
+| Minimal nigral loss | Can explain a normal transporter scan in autopsy-confirmed DLB [@mckeith2017] |
+| Lewy pathology of any type | REM sleep behaviour disorder confirmed by sleep study carries a likelihood of at least 90% for a synucleinopathy [@mckeith2017] |
+| Ventromedial amygdala | α-synuclein here correlated mainly with dementia, hallucinations and anxiety [@amygsyn2026] |
+
+<div class="inference">
+**Inference, not from a single source:** if dementia looks like DLB but the transporter scan is normal, brainstem sections may underestimate the disease. Amygdala, cingulate and temporal cortex should be stained for α-synuclein before excluding it.
+</div>
+
+## Further reading elsewhere
+
+[Agamanolis's chapter on Parkinson's disease](https://neuropathology-web.org/chapter9/chapter9dPD.html) treats PD as a systemic disorder. It lists Lewy bodies in sympathetic ganglia and the gut plexus as well as brain, and notes that cognitive decline tracks cortical and limbic Lewy bodies better than nigral loss. It is copyrighted, so it is summarised here and linked.
+
+## References

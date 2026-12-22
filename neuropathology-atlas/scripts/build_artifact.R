@@ -47,7 +47,10 @@ six <- list(c("WU-f8fe7d18", "disease-ad", "Neuritic plaque", "Alzheimer's disea
   c("WU-c2c8d99f", "disease-pick", "Pick bodies", "Pick disease"),
   c("WU-8dc19581", "disease-agd", "Argyrophilic grains", "Argyrophilic grain disease"),
   c("WU-638e7e50", "disease-ggt", "Globular inclusion", "Globular glial tauopathy"),
-  c("WU-69995828", "disease-artag", "Thorn-shaped astrocytes", "Ageing-related tau astrogliopathy"))
+  c("WU-69995828", "disease-artag", "Thorn-shaped astrocytes", "Ageing-related tau astrogliopathy"),
+  c("WU-6ae6a6e2", "disease-lbd", "Lewy body", "Lewy body disease"),
+  c("WU-588bdf7e", "disease-lbd", "Cortical Lewy body", "Dementia with Lewy bodies"),
+  c("WU-7b47a2df", "disease-msa", "Glial cytoplasmic inclusions", "Multiple system atrophy"))
 six <- paste(vapply(six, \(s) sprintf('<a href="#%s"><img src="img/%s.jpg" alt=""><b>%s</b><span>%s</span></a>', s[2], s[1], s[3], s[4]), ""), collapse = "")
 x <- load_catalogue()
 h <- paste(readLines("artifact/template.html", encoding = "UTF-8"), collapse = "\n")
@@ -58,7 +61,7 @@ z <- function(v) ifelse(is.na(v), "", v)
 d <- data.frame(id = x$image_id, title = z(x$title), disease = z(x$disease), stain = z(x$stain), region = z(x$region), lesion = z(x$lesion_mentioned), caption = z(x$caption), url = x$page_url)
 rec <- vapply(split(d, seq_len(nrow(d))), \(r) as.character(jsonlite::toJSON(as.list(r), auto_unbox = TRUE)), "")
 writeLines(c("[", paste0(rec, c(rep(",", nrow(d) - 1), "")), "]"), file.path(out, "catalogue.json"), useBytes = TRUE)
-# Images are stored byte for byte, so nothing is lost to resizing or recompression.
+# Images keep every pixel; most are stored byte for byte (exceptions below).
 p <- file.path(out, "img", names(jobs)); own <- !grepl("^https", unlist(jobs))
 unlink(setdiff(list.files(file.path(out, "img"), full.names = TRUE), p))
 file.copy(unlist(jobs)[own], p[own], overwrite = TRUE)
@@ -72,12 +75,19 @@ whole <- function(f) {
 }
 get <- which(!own & !vapply(p, whole, NA))
 if (length(get)) {
-  r <- req_perform_parallel(lapply(unlist(jobs)[get], \(u) request(u) |> req_timeout(240) |> req_headers(Accept = "image/jpeg,image/png") |>
+  r <- req_perform_parallel(lapply(unlist(jobs)[get], \(u) request(u) |> req_timeout(240) |> req_headers(Accept = "image/png,image/jpeg,*/*;q=0.1") |>
                                      req_retry(max_tries = 5, is_transient = \(r) resp_status(r) %in% c(429, 500, 502, 503))),
                             paths = p[get], pool = curl::new_pool(host_con = 4), progress = FALSE)
 }
 # Some publishers send WebP under a .jpg name; store those as real JPEG.
 for (q in p) if (identical(readBin(q, "raw", 4), charToRaw("RIFF"))) stopifnot(system2("convert", c(paste0("webp:", q), "-quality", "95", paste0("jpg:", q))) == 0)
+# Very large PNGs would stall a page on a phone: same pixels, stored as high-quality JPEG without colour subsampling.
+for (i in which(grepl("\\.png$", p) & file.size(p) > 3e6)) {
+  stopifnot(whole(p[i])); j <- sub("\\.png$", ".jpg", p[i])
+  stopifnot(system2("convert", c(p[i], "-background", "white", "-flatten", "-sampling-factor", "4:4:4", "-quality", "95", j)) == 0)
+  unlink(p[i]); h <- gsub(paste0("img/", basename(p[i])), paste0("img/", basename(j)), h, fixed = TRUE); p[i] <- j
+}
+writeLines(h, file.path(out, "index.html"), useBytes = TRUE)
 # The home picture is panel B of PF-pentad-3, cropped.
 stopifnot(system2("convert", c(file.path(out, "img/PF-pentad-3.jpg"), "-crop", "1395x1090+1452+12", "+repage", "-quality", "93", file.path(out, "img/home.jpg"))) == 0)
 stopifnot("image missing or cut off" = all(vapply(p, whole, NA)), "unfilled slot" = !grepl("{{", h, fixed = TRUE))

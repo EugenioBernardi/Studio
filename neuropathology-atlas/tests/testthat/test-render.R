@@ -16,3 +16,16 @@ test_that("an uncaptioned image is shown without a quotation", {
   n <- cat1; n$caption <- NA_character_
   expect_no_match(as.character(atlas_figure(n, "WU-1", "x")), "blockquote")
 })
+
+fig1 <- tibble::tibble(figure_id = "PF-x", credit = "A. Author, Commons", label = "copy", doi = NA_character_, licence = "CC BY-SA 3.0",
+  licence_url = "https://l.org", image_url = "https://e.org/i.jpg", legend = NA_character_, link = "https://e.org/page")
+test_that("a figure from an image collection links to its page and keeps its licence", {
+  h <- as.character(paper_figure(fig1, "PF-x", "see"))
+  expect_match(h, 'href="https://e.org/page"', fixed = TRUE)
+  expect_match(h, "CC BY-SA 3.0", fixed = TRUE)
+  expect_no_match(h, "doi.org|blockquote")
+})
+test_that("a figure with neither doi nor link, or a paper figure without a legend, stops the build", {
+  n <- fig1; n$link <- NA; expect_error(paper_figure(n, "PF-x", "see"), "missing link")
+  p <- fig1; p$doi <- "10.1/x"; expect_error(paper_figure(p, "PF-x", "see"), "missing legend")
+})

@@ -1,0 +1,111 @@
+---
+title: "Cerebral cortex"
+bibliography: references.bib
+link-citations: true
+---
+
+```{r, include=FALSE}
+source("_setup.R")
+```
+
+**How to use this page:** learn the cells first, then the layers, then how the layers change between areas. Disease acts on all three.
+
+## Cells on a Nissl stain
+
+```{r}
+P("PF-cells-4", "Match the arrow colours: black for large neurons, orange for small neurons, green for astrocytes, outlined arrows for oligodendrocytes, black arrowheads for microglia.")
+```
+
+| Cell | Nucleus | Cytoplasm |
+|---|---|---|
+| **Large neuron** | Large, looks "empty", one distinct nucleolus | Plentiful, often with lipofuscin in older people |
+| **Small neuron** | Some dark chromatin granules; often a fold in the envelope | A thin but complete rim. This is the key to separating it from an astrocyte |
+| **Astrocyte** | Ovoid, smooth, pale, "like a potato" | Unstained; often a pocket of yellowish granules |
+| **Oligodendrocyte** | Small, round, dark | Sometimes a faint crescent; a halo when beside a neuron |
+| **Microglia** | Elongated or irregular | Unstained |
+
+Source: @glianeuron2016. In that study, agreement between experienced raters was high (α = 0.92). The hard pairs were small neurons with astrocytes, and oligodendrocytes with microglia.
+
+**On H&E,** the oligodendrocyte's halo is a reliable fixation artefact:
+
+```{r}
+grid(
+  W("WU-cacd06cd", "Small round nuclei with clear halos (arrowheads) in white matter."),
+  W("WU-e9a6f4d7", "NeuN picks out neurons only. Apical dendrites point towards the surface."),
+  W("WU-ab3bbeaf", "The same stain at low power shows the layers without any glia."))
+```
+
+## The six layers
+
+| Layer | Main content |
+|---|---|
+| **I** | Few neurons; dendrites and axons |
+| **II** | Small, densely packed neurons |
+| **III** | Pyramidal neurons that grow larger with depth |
+| **IV** | Small granular neurons; the main target of thalamic input |
+| **V** | Large pyramidal neurons projecting below the cortex |
+| **VI** | Mixed, spindle-shaped neurons, many projecting to the thalamus |
+
+This table is standard anatomy and has no single citation.
+
+## Cortical types: a gradient, not a patchwork
+
+Areas can be graded by how clearly their layers are separated, from the simplest beside allocortex to the most elaborate in primary sensory cortex [@cortexprotocol2020].
+
+| Type | Layer IV | Balance of layers | Example |
+|---|---|---|---|
+| **Agranular** | Absent | Deep layers dominate; layer I--II border irregular | Posterior orbitofrontal, anterior cingulate beside hippocampal tissue |
+| **Dysgranular** | Rudimentary | Deep layers slightly dominate | Just anterior to these |
+| **Eulaminate I** | Thin but continuous | Balanced | Farther forward or dorsal |
+| **Eulaminate II--III** | Thicker | Large pyramids in layer III | Dorsolateral prefrontal; area 18 |
+| **Koniocortex** | Thickest and densest | Superficial layers crowded with small neurons | Primary visual cortex |
+
+```{r}
+P("PF-cortex-2", "Compare C to G. Layer IV is missing in C and becomes a clear band by the right-hand panels.")
+P("PF-cortex-4", "The same progression along the anterior cingulate and medial prefrontal cortex.")
+```
+
+## Primary visual cortex
+
+```{r}
+P("PF-cortex-7", "Panel A: the dashed line marks the sharp border where the split layer IV of area 17 stops.")
+grid(
+  W("WU-05f2c4dd", "The white line of Gennari is visible by eye (arrowhead)."),
+  W("WU-b9079581", "The same stripe on a whole-mount H&E section (arrowheads)."))
+```
+
+## von Economo neurons
+
+```{r}
+P("PF-cells-6", "Long, slender, spindle-shaped neurons in layers V and VI, with a prominent nucleolus.")
+```
+
+In the subgenual part of area 24, most large deep-layer neurons are spindle-shaped and large pyramids are scarce [@glianeuron2016].
+
+## What each disease does here
+
+| Disease | Where in the cortex | Page |
+|---|---|---|
+| **Alzheimer's disease** | Tangles in entorhinal cortex first, neocortex late; plaques across neocortex | [Alzheimer's disease](disease-ad.html) |
+| **Lewy body disease** | Deep-layer neurons, especially limbic cortex | [Lewy body disease](disease-lbd.html) |
+| **CBD** | Astrocytic plaques, ballooned neurons, threads | [CBD](disease-cbd.html) |
+| **PSP** | Tufted astrocytes, often in motor cortex | [PSP](disease-psp.html) |
+| **Pick disease** | Frontal and temporal; Pick bodies and ballooned neurons | [Pick disease](disease-pick.html) |
+| **CTE** | Perivascular tau at the depths of sulci | [CTE](disease-cte.html) |
+| **MSA** | Neuronal nuclear and glial inclusions, including motor cortex | [MSA](disease-msa.html) |
+
+**Why type matters:** areas with the simplest layering are reported to be more vulnerable to disease. The authors suggest that their greater plasticity is the reason [@cortexprotocol2020].
+
+## Explore whole atlases
+
+These cover the entire cortex but could not be shown here. Terms are on the [sources page](sources.html).
+
+- [Allen Human Reference Atlas](https://atlas.brain-map.org/): annotated adult human sections, cortex and subcortex
+- [BigBrain](https://bigbrainproject.org/): one whole brain, cell-body stain, 20 µm
+- [Julich-Brain](https://julich-brain-atlas.de/): probability maps of cytoarchitectonic areas
+
+## Gaps on this page
+
+No microscopic plate of primary motor cortex with Betz cells is shown. One will be added with motor neuron disease.
+
+## References

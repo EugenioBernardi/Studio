@@ -1,0 +1,84 @@
+---
+title: "Telling synuclein lesions apart"
+bibliography: references.bib
+link-citations: true
+---
+
+```{r, include=FALSE}
+source("_setup.R")
+```
+
+**Three questions settle most cases:** Which cell? Where in the cell? Does tau stain it instead?
+
+## Side by side
+
+| Lesion | Cell | Site | Shape | Phospho-Ser129 | Points to |
+|---|---|---|---|---|---|
+| **Brainstem Lewy body** | Neuron | Cytoplasm | Sphere, core and halo | + | Lewy body disease |
+| **Pale body** | Neuron | Cytoplasm | Glassy, ill-defined, no halo | + | Lewy body disease |
+| **Cortical Lewy body** | Neuron | Cytoplasm | Rounded, no halo | + | Lewy body disease |
+| **Lewy neurite** | Neuron | Axon or dendrite | Thread or swelling | + | Lewy body disease |
+| **Glial cytoplasmic inclusion** | Oligodendrocyte | Cytoplasm | Cap, sickle, flame | + | MSA |
+| **Neuronal nuclear inclusion** | Neuron | Nucleus | Fibrils, ring or rod | + | MSA |
+| **Astrocytic synuclein** | Astrocyte | Body and processes | Star or clump | −, needs antibodies to residues 34--99 [@astrosyn2022] | Lewy body disease; absent from the main MSA regions [@astrosyn2022] |
+
+## Start with normal
+
+```{r}
+P("PF-hpa-hippocampus", "Normal hippocampus. The neuropil stains; the neurons stand out as pale shapes.")
+P("PF-hpa-cerebellum", "Normal cerebellum. The molecular layer is strongly stained, the granule layer weaker and speckled, and Purkinje cell bodies are pale.")
+```
+
+These use an antibody to total α-synuclein. Disease-specific antibodies, such as phospho-Ser129, leave most of this background out.
+
+## Neuron or oligodendrocyte?
+
+```{r}
+grid(
+  W("WU-6ae6a6e2", "Lewy body: a sphere within a large, pigmented neuron."),
+  W("WU-c3678587", "Glial cytoplasmic inclusion: a cap on a small, round nucleus in white matter."))
+```
+
+## Pale body or Lewy body?
+
+```{r}
+grid(W("WU-99b60cb2", "Pale body on the left, Lewy bodies on the right."))
+P("PF-clem-3", "Panel a is a pale body: loose fibrils mixed with mitochondria. Panels b to d are Lewy bodies with increasing layering.")
+```
+
+## Cytoplasm or nucleus?
+
+```{r}
+grid(
+  W("WU-588bdf7e", "Cortical Lewy body: cytoplasmic, with the nucleus pushed aside."),
+  W("WU-6449b120", "MSA: the inclusion is inside the nucleus."),
+  W("WU-7da1314c", "Marinesco body: a pink sphere in the nucleus of a pigmented neuron. Of little or no significance."))
+```
+
+## Lewy body or corpora amylacea?
+
+A pair from the same area of thalamus. The source notes that these were taken for corpora amylacea until stained.
+
+```{r}
+grid(
+  W("WU-2abb70c7", "On H&E the round bodies are easy to misread."),
+  W("WU-c6d6391c", "Alpha-synuclein staining shows that they are Lewy bodies."))
+```
+
+## Astrocytic synuclein
+
+```{r}
+P("PF-altay-5", "Top left shows the star shape best. Compare the solid, dark neuronal inclusions in b and c.")
+```
+
+## Stain order
+
+1. **Phospho-synuclein** first.
+2. **If the lesions are in oligodendrocytes or nuclei,** examine putamen, pons, cerebellum and olive for MSA.
+3. **If synuclein is negative,** stain for tau: coiled bodies and globose tangles are the usual look-alikes. See the [tauopathies at a glance](compare-tauopathies.html).
+
+<div class="inference">
+This order is the atlas's working suggestion, not a published protocol.
+</div>
+
+## References

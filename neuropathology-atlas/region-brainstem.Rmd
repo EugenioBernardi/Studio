@@ -1,0 +1,98 @@
+---
+title: "Pons and medulla"
+bibliography: references.bib
+link-citations: true
+---
+
+```{r, include=FALSE}
+source("_setup.R")
+```
+
+**Why it matters:** several of the earliest targets of Lewy body disease lie here, as do the pontine nuclei and olive lost in multiple system atrophy.
+
+## How to read the plates
+
+The four large plates come from one human brainstem [@brainstematlas2023]. Each pairs MRI (left) with a Nissl section (right). Click to see them at full size.
+
+| Dot | Marker | Cells |
+|---|---|---|
+| **Orange** | ChAT | Cholinergic, including motor nuclei |
+| **Pink** | TpOH | Serotonergic, the raphe |
+| **Bright green** | TH | Catecholaminergic |
+| **Dark green** | Melanin without TH | Pigmented, TH-negative |
+
+**Neither pigment nor TH alone finds every catecholamine neuron.** Many medullary cells carry one without the other, so the authors counted both [@brainstematlas2023].
+
+## Rostral pons: locus coeruleus and raphe
+
+```{r}
+P("PF-brainstem-D", "The tight green cluster beside the fourth ventricle is the locus coeruleus (LC). Pink raphe neurons line the midline.")
+```
+
+- **Locus coeruleus:** tightly clustered, strongly TH-positive neurons [@brainstematlas2023]. Pigment makes it visible by eye.
+- **Dorsal and median raphe:** serotonergic neurons along the midline, spreading laterally above the medial lemniscus [@brainstematlas2023].
+
+```{r}
+grid(
+  W("WU-495d48d2", "Two dark spots near the top corners of the slice: the locus coeruleus on each side."),
+  W("WU-fafd4373", "Parkinson's disease on the left, control on the right."))
+```
+
+## Base of the pons
+
+```{r}
+grid(
+  W("WU-812509e3", "Whole section: tegmentum above, striped base below."),
+  W("WU-cec2e313", "Pontine neurons between transverse fibres and a rounded descending bundle."),
+  W("WU-a16a067a", "Large pontine neurons with plentiful purple Nissl substance."))
+```
+
+Pontine nuclei send crossing fibres through the middle cerebellar peduncle to the cerebellum. In MSA these neurons and fibres are lost.
+
+## Ponto-medullary junction
+
+```{r}
+P("PF-brainstem-G", "Two orange motor nuclei: abducens (VI) by the ventricle and facial (VII) below it. The folded ribbon of the inferior olive (IO) lies ventrally.")
+```
+
+## Rostral medulla
+
+```{r}
+P("PF-brainstem-H", "The cerebellar nuclei are outlined above; the inferior olive and pyramid lie below.")
+grid(W("WU-955f5961", "By eye: the olive is the wavy outline just behind each pyramid."))
+```
+
+## Mid-medulla: the vagal complex
+
+```{r}
+P("PF-brainstem-I", "At the lower centre, find DMX, then XII below it, and the green cells of the solitary nucleus (NTS) above.")
+```
+
+- **Dorsal motor nucleus of the vagus (DMX) and hypoglossal nucleus (XII):** the medial cholinergic groups [@brainstematlas2023].
+- **Solitary nucleus:** densely packed catecholaminergic neurons. Most of its TH-positive cells do not contain melanin [@brainstematlas2023].
+- **Area postrema:** serotonergic, just medial to them [@brainstematlas2023].
+
+## What each disease does here
+
+| Structure | Lewy body disease | MSA | PSP | Alzheimer's disease |
+|---|---|---|---|---|
+| **Locus coeruleus** | Pale; Lewy bodies and neurites | Pale | About half the pigmented neurons lost | Shrinks early, loses neurons late |
+| **Pontine nuclei** | Not a main site | GCIs, neuronal inclusions, loss | Tau | Not covered |
+| **Inferior olive** | Not a main site | Neuron loss, GCIs | Not covered | Not covered |
+| **Vagal nucleus** | Early in the Braak scheme | Can be affected | Not covered | Not covered |
+
+Figures and citations: [Lewy body disease](disease-lbd.html), [MSA](disease-msa.html), [PSP](disease-psp.html), [Alzheimer's disease](disease-ad.html).
+
+```{r}
+grid(
+  W("WU-97b708e4", "DMX in Lewy body disease, H&E."),
+  W("WU-e1b87488", "The same area stained for alpha-synuclein."),
+  W("WU-fbef81e1", "Locus coeruleus in Lewy body disease, alpha-synuclein."),
+  W("WU-808ed121", "Inferior olive in MSA: almost no neurons left."))
+```
+
+## Gaps on this page
+
+No high-power view of a healthy adult locus coeruleus is shown. The plates map its cells but at low magnification.
+
+## References

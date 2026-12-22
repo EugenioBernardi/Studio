@@ -1,0 +1,76 @@
+---
+title: "Basal ganglia and thalamus"
+bibliography: references.bib
+link-citations: true
+---
+
+```{r, include=FALSE}
+source("_setup.R")
+```
+
+**The page to use for parkinsonism beyond the nigra.** The striatum, subthalamic nucleus and motor thalamus separate the parkinsonian disorders better than the nigra does.
+
+## Striatum
+
+```{r}
+grid(
+  W("WU-3b6dc994", "Rounded bundles of myelinated fibres scattered through grey matter: the pencil fibres of Wilson."),
+  W("WU-1fa67901", "The same bundles at higher power."))
+```
+
+- **A useful landmark:** pencil fibres identify an unknown slide as striatum, particularly putamen.
+- **Neurons:** mostly medium-sized spiny neurons, with a few large cholinergic interneurons. This is standard anatomy.
+
+## Subthalamic nucleus
+
+```{r}
+P("PF-stn-1", "Panel C is the Nissl stain. Compare the varied cell shapes, and how few cells stain for calretinin (H) compared with NeuN (E).")
+```
+
+- **Small but dense.** Published neuron counts range from 270,000 to 550,000 [@stn2021].
+- **Not uniform.** Neurons positive for nNOS were the densest population, estimated at about 281,000. Calbindin was the only one of eight markers not found [@stn2021].
+- **Clinical use:** it is a target of deep brain stimulation for Parkinson's disease [@stn2021].
+
+## Motor thalamus
+
+| Territory | Input | Cells [@motorthal2018] |
+|---|---|---|
+| **VL** | Cerebellum | Large to medium neurons, widely spaced, with groups of very small cells between them |
+| **VA, pallidal part** | Globus pallidus | Neurons of varied size, in groups split by fibre bundles; few very small cells |
+| **VA, nigral part** | Substantia nigra | Boundary with the pallidal part is subtle on Nissl |
+
+**The surgical names overlap.** By inhibitory-terminal staining, Hassler's Vim and most of Vop both belong to the cerebellar territory [@motorthal2018]. The [colour-coded sagittal maps](https://doi.org/10.1523/ENEURO.0060-18.2018) are open access; they are linked because the available copies are small.
+
+## Lateral geniculate nucleus
+
+```{r}
+grid(
+  W("WU-ed004770", "Curved cell layers separated by blue myelin."),
+  W("WU-b09307dc", "The same nucleus on H&E."))
+```
+
+## What each disease does here
+
+| Disease | Striatum | Subthalamic nucleus | Pallidum |
+|---|---|---|---|
+| **MSA** | Putaminal neuron loss, GCIs in pencil fibres | Not covered | Can be discoloured |
+| **PSP** | Tufted astrocytes | Globose tangles; shrunken | Globose tangles |
+| **CBD** | Astrocytic plaques, threads | Less affected than in PSP | Tau pathology |
+| **Lewy body disease** | Loss of dopamine terminals, neurons largely kept | Not a main site | Not a main site |
+
+Citations: [MSA](disease-msa.html), [PSP](disease-psp.html), [CBD](disease-cbd.html), [Lewy body disease](disease-lbd.html).
+
+```{r}
+grid(
+  W("WU-0840b962", "MSA: GCIs crowd the pencil fibres."),
+  W("WU-c81d4f19", "MSA: a dark, slightly shrunken putamen."),
+  W("WU-26fe5225", "PSP: globose tangles in the subthalamic nucleus."),
+  W("WU-351d356b", "PSP: a shrunken subthalamic nucleus (arrow)."),
+  W("WU-c6d6391c", "Lewy body disease: large Lewy bodies in the thalamus."))
+```
+
+## Gaps on this page
+
+No open, high-resolution plate was found for the normal pallidum, nucleus basalis, amygdala or hypothalamus. The [Allen Human Reference Atlas](https://atlas.brain-map.org/) shows all four at cellular resolution. Its image service was not responding when this page was written, so it is linked.
+
+## References

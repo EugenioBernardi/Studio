@@ -1,5 +1,7 @@
 ---
 title: "Sources and reuse"
+bibliography: references.bib
+link-citations: true
 ---
 
 How each source may be used, checked on 22 December 2026. Terms change, so check again before you publish anything.
@@ -9,14 +11,27 @@ How each source may be used, checked on 22 December 2026. Terms change, so check
 | Source | What it offers | Terms as stated | How it is used here |
 |---|---|---|---|
 | [WashU atlas](https://neuropathologyatlas.wustl.edu/) (Robert E. Schmidt) | A large annotated image collection; the neurodegeneration, prion and normal albums are catalogued here | "All rights reserved", with an open invitation to use the images "in Powerpoint presentations, publications, etc." if the source is acknowledged as "Image courtesy of Robert Schmidt" | Images load from the atlas; captions are quoted with credit and a link |
-| Open-access papers | Criteria, staging schemes and micrographs with legends | Creative Commons; the licence is shown under each figure | Unmodified figures with full legends |
+| [Human Protein Atlas](https://www.proteinatlas.org/) | Antibody staining of normal human tissue at 3,000 pixels | CC BY 4.0 | Normal alpha-synuclein staining on the synuclein pages |
+| [Wikimedia Commons](https://commons.wikimedia.org/) | Individual micrographs; each has its own licence | CC BY-SA 3.0 for the image used | One plate of nigral Lewy bodies, as a 1,280-pixel copy |
+| Open-access papers | Criteria, staging schemes, micrographs and cytoarchitecture plates, with legends | Creative Commons; the licence is shown under each figure | Whole figures at full pixel size, with full legends. A few are converted from PNG or WebP to JPEG in the shared page |
+
+## Microanatomy atlases
+
+| Source | What it offers | Terms and access |
+|---|---|---|
+| [Human Brainstem and Cerebellum Atlas](https://doi.org/10.1523/JNEUROSCI.0587-22.2022) | Ten levels, MRI beside Nissl, with transmitter maps | CC BY 4.0. Four plates are shown here |
+| [Allen Human Reference Atlas](https://atlas.brain-map.org/) | Annotated adult human sections at cellular resolution | Non-commercial display allowed with credit and link. The image service was unavailable when checked, so it is linked |
+| [BigBrain](https://bigbrainproject.org/) | One whole brain, 20 µm, cell-body stain | The website states CC BY-SA for its images; the data have a [separate licence](https://bigbrainproject.org/maps-and-models.html). Linked |
+| [Julich-Brain](https://julich-brain-atlas.de/) | Probability maps of cytoarchitectonic areas | CC BY-NC-SA 4.0. Linked |
+| [Michigan State brain collections](https://brains.anatomy.msu.edu/) | Stained whole human sections | Terms not confirmed. Linked |
+| von Economo and Koskinas, 1925 | The classic photographic atlas of cortical areas | Probably still in copyright in Europe. Its scheme is summarised through @cortexprotocol2020 |
 
 ## Worth using directly
 
 | Source | What it offers | Terms and access |
 |---|---|---|
 | [Digital Microscopy Neuropathology Collection](https://www.alzforum.org/digital-pathology), LMU Munich (Herms, Roeber) | Annotated whole slides across AD, PD, DLB, FTD, ALS, prion disease, MSA, AGD and more | Free after registering with name and email. [Alzforum reports](https://www.alzforum.org/news/community-news/seeing-knowing-introducing-digital-neuropathology-collection) that screenshots may be used without citing the source |
-| [Neuropathology: an illustrated course](https://neuropathology-web.org/) (Dimitri Agamanolis) | Well-written chapters with images and further reading | Copyrighted, so linked only |
+| [Neuropathology: an illustrated course](https://neuropathology-web.org/) (Dimitri Agamanolis) | Well-written chapters with images and further reading | Copyrighted, so its commentary is summarised with credit and linked |
 | [University of Pittsburgh / UPMC slides](https://image.upmc.edu/) | Whole-slide viewer with neurodegenerative cases | No reuse terms checked: link only |
 | [University of Oklahoma neuropathology](https://www.ouhsc.edu/pathologyJTY/NeuroAnat/Default.htm) | Virtual slides, gross atlas and quizzes | Copyrighted; states educational use only |
 | [WebPath, University of Utah](https://webpath.med.utah.edu/) | General pathology with a neuroanatomy tutorial | No reuse terms checked: link only |
@@ -29,3 +44,5 @@ How each source may be used, checked on 22 December 2026. Terms change, so check
 - The atlas also has overview slides whose text is part of the image. That text is not searchable here.
 
 This is a study and teaching resource. It is not for diagnostic use.
+
+## References

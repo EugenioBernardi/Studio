@@ -1,0 +1,66 @@
+---
+title: "Cerebellum and its nuclei"
+bibliography: references.bib
+link-citations: true
+---
+
+```{r, include=FALSE}
+source("_setup.R")
+```
+
+**Two parts to know:** a cortex with the same three layers everywhere, and four pairs of deep nuclei that carry its output.
+
+## Cortex
+
+```{r}
+grid(
+  W("WU-e6001619", "Pale molecular layer (arrowhead) outside, dark granule layer (arrow) inside."),
+  W("WU-80c44274", "Purkinje cells form a single row at the border between the two layers."))
+```
+
+| Layer | Contents |
+|---|---|
+| **Molecular** | Purkinje dendrites, parallel fibres, few cell bodies |
+| **Purkinje cell** | One row of large neurons; the only output of the cortex |
+| **Granular** | Very dense, small, dark nuclei |
+
+This table is standard anatomy and has no single citation.
+
+## Deep nuclei
+
+```{r}
+P("PF-cerebnuclei-1", "Left: the four nuclei outlined from front to back. Right: their cells side by side. Use the colour key in the legend.")
+```
+
+| Nucleus | Position | Cells [@cerebnuclei2015] |
+|---|---|---|
+| **Dentate** | Most lateral; a folded band with a medial hilus | Mostly large, rounded, multipolar. The dorsal part is denser than the ventral |
+| **Emboliform** | Medial to the dentate | Less densely packed than the globose |
+| **Globose** | Between emboliform and fastigial; the smallest | Small, densely packed; often elongated rather than round |
+| **Fastigial** | Most medial | See plate |
+
+```{r}
+grid(
+  W("WU-9ee9fd1c", "The dentate is the folded grey ribbon in the central white matter."),
+  W("WU-599c6b3a", "Synaptophysin fills the dentate ribbon with brown synapses."),
+  W("WU-4244aed2", "Silver stain of a normal dentate: smooth axons run between neurons."))
+P("PF-brainstem-H", "The dentate (DT), emboliform (Emb), globose (Glo) and fastigial (Fas) nuclei in place above the medulla.")
+```
+
+## What each disease does here
+
+| Disease | Cortex | Nuclei and white matter |
+|---|---|---|
+| **MSA** | Patchy Purkinje loss, swollen axons | Many GCIs in white matter. [MSA](disease-msa.html) |
+| **PSP** | Relatively spared | Dentate tau and grumose degeneration. [PSP](disease-psp.html) |
+| **Alzheimer's disease** | Amyloid late in the Thal phases | [Alzheimer's disease](disease-ad.html) |
+
+```{r}
+grid(
+  W("WU-b04fa14d", "MSA: few Purkinje cells, with swollen axons (arrows) in the granule layer."),
+  W("WU-819fb246", "MSA: shrunken folia and poorly visible white matter."))
+```
+
+**Purkinje loss is not specific.** Prion disease, hypoxia, alcohol and hereditary ataxias can all cause it.
+
+## References

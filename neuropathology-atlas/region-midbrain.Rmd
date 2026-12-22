@@ -30,6 +30,11 @@ grid(W("WU-7cec2fb2", "From dorsal to ventral: tectum, aqueduct in grey matter, 
 - **Nigrosomes:** calbindin staining reveals five calbindin-poor pockets inside a calbindin-rich matrix. They hold 40% of the compacta's dopaminergic neurons; the matrix holds 60% [@damier1999a].
 - **Neuromelanin on H&E:** staining alters its size and colour, so measure pigment on unstained sections. One analysis separated free pigment (under 58.5 µm²) from pigment inside neurons (over 78.3 µm²) by area [@neuromelanin2025].
 
+```{r}
+P("PF-nigrosome-3", "Panels B and C: nigrosome 1 (blue) is a pale, calbindin-poor stripe inside the dark nigra. Panels D to F show the same region on the uncut tissue face.")
+P("PF-nigrosome-4", "The five nigrosomes in three dimensions, then mapped onto MRI. Nigrosome 1 is the one lost first in Parkinson's disease.")
+```
+
 **The pattern of loss differs between diseases:**
 
 | | Pattern of loss |
@@ -100,13 +105,15 @@ grid(
 - In the Braak scheme for Parkinson's disease, pathology begins in the lower brainstem and olfactory structures, before the nigra [@braak2003].
 - The current consensus scores Lewy pathology as present or absent in each region, and recognises amygdala-predominant and olfactory-only patterns [@attems2021]. A nigra without Lewy bodies therefore does not exclude Lewy pathology elsewhere.
 
+More on the [Lewy body disease page](disease-lbd.html).
+
 ### Multiple system atrophy
 
 ```{r}
 grid(W("WU-689e07d5", "Less nigral pigment and smaller peduncles than the control beside it."))
 ```
 
-The defining lesion, the glial cytoplasmic inclusion, will be covered on the multiple system atrophy page.
+The defining lesion, the glial cytoplasmic inclusion, is on the [multiple system atrophy page](disease-msa.html).
 
 ### Corticobasal degeneration
 
@@ -127,7 +134,7 @@ Neuron loss in the nigra is part of the minimal criteria [@dickson2002], so nigr
 
 ## Gaps on this page
 
-- The atlas's normal albums show the midbrain by eye but not the nigra, red nucleus or tectum under the microscope, so there is no healthy histology shown here beyond the oculomotor map.
+- The nigrosome plates show the healthy nigra at low power. No high-power view of healthy nigra, red nucleus or tectum is shown.
 - Annotated whole slides that would fill the gap are in the [Munich collection](sources.html), after free registration.
 
 ## References

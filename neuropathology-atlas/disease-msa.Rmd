@@ -1,0 +1,147 @@
+---
+title: "Multiple system atrophy"
+bibliography: references.bib
+link-citations: true
+---
+
+```{r, include=FALSE}
+source("_setup.R")
+```
+
+**In one line:** α-synuclein collects in oligodendrocytes as glial cytoplasmic inclusions (GCIs), with neuron loss in the striatonigral system, the olivopontocerebellar system, or both.
+
+## Protein
+
+- **Same protein as Lewy body disease, different folds.** Filaments from MSA brains come in two types, each made of two different protofilaments [@schweighauser2020]. Lewy filaments have a single, distinct one [@yang2022syn].
+- **The surprise is the cell type.** α-synuclein is mainly a synaptic protein, yet here it accumulates in oligodendrocytes.
+
+## Gross findings
+
+```{r}
+grid(
+  W("WU-c81d4f19", "The putamen is darker and slightly shrunken."),
+  W("WU-84322aea", "Tan-orange discolouration of putamen and pallidum."),
+  W("WU-65b4c28f", "Pons slices with a narrow, beaked base and pale locus coeruleus."),
+  W("WU-819fb246", "Cerebellar atrophy, with the branching white matter hard to see."),
+  W("WU-502b7670", "A small medulla with a shrunken inferior olive."),
+  W("WU-50a6ae7d", "Pale nigra in a shrunken midbrain."))
+```
+
+| System | Look at |
+|---|---|
+| **Striatonigral** | Putamen (shrunken, discoloured), substantia nigra (pale) |
+| **Olivopontocerebellar** | Base of pons, middle cerebellar peduncle, cerebellum, inferior olive |
+
+Compare the [normal pons and medulla](region-brainstem.html).
+
+## Microscopy
+
+### Glial cytoplasmic inclusions
+
+```{r}
+grid(
+  W("WU-c3678587", "The cap shape that gives the inclusion its nickname, sitting over an oligodendrocyte nucleus."),
+  W("WU-7b47a2df", "Flame, sickle and cap shapes along the transverse fibres of the pons."),
+  W("WU-b8c81bb5", "How dense they can become in white matter."),
+  W("WU-8bf67771", "On H&E: only a faint pink crescent beside the nucleus."),
+  W("WU-a0c66e9b", "GCIs in the putamen."),
+  W("WU-0840b962", "The small myelinated bundles of the putamen, outlined by GCIs."))
+```
+
+**Ultrastructure:** long, unbranched, linear fibrils averaging 21 nm wide, mixed with lysosomes and peroxisomes [@msaclem2024].
+
+### Neuronal inclusions
+
+They occur in the cytoplasm (NCI) and, unlike in Lewy body disease, often in the nucleus (NII).
+
+```{r}
+grid(
+  W("WU-6449b120", "Inclusions inside neuronal nuclei in motor cortex."),
+  W("WU-88b2c69d", "Pontine neurons: nuclear staining, with GCIs around them."),
+  W("WU-2a670891", "GCIs, NCIs, NIIs and threads in one field of pons."),
+  W("WU-3e540f81", "Confluent staining of pontine neurons and their processes."))
+```
+
+By electron microscopy, NCIs may be fibrillar or made mostly of packed membranes [@msaclem2024].
+
+### Neuron loss
+
+```{r}
+grid(
+  W("WU-808ed121", "Inferior olive with almost no neurons left."),
+  W("WU-b04fa14d", "Patchy Purkinje cell loss, with swollen axons (arrows) in the granule layer."),
+  W("WU-5517e2ac", "Nigra with a single pigmented cell in view."),
+  W("WU-e0ed2f22", "Half a medulla on alpha-synuclein staining: the folded ribbon of the olive is picked out in brown."))
+```
+
+## Stains
+
+| Stain | Result |
+|---|---|
+| α-synuclein | The key stain: GCIs, NCIs, NIIs and threads |
+| H&E | GCIs are subtle |
+| Gallyas silver | GCIs positive; so are 4-repeat tau lesions, so confirm with α-synuclein |
+| Myelin stain | Pallor of transverse pontine fibres and middle cerebellar peduncle |
+| Tau | Negative in GCIs. Coiled bodies are the tau-positive look-alike |
+
+## Distribution
+
+In 100 cases [@ozawa2004]:
+
+| Pattern | Share |
+|---|---|
+| Striatonigral-predominant | 34% |
+| Olivopontocerebellar-predominant | 17% |
+| Equal | 49% |
+
+GCI frequency correlated with neuron loss and with disease duration. In the striatonigral system the authors suggest that rapid neuron loss may also occur independently of GCIs [@ozawa2004].
+
+<div class="inference">
+**Sources disagree.** The [Agamanolis textbook](https://neuropathology-web.org/chapter9/chapter9hAtaxia.html) states that GCI density does not correlate with neuron loss, whereas the 100-case series found that it did [@ozawa2004].
+</div>
+
+## Staging
+
+There is no staging scheme in the consensus criteria read for this page. Cases are described by pattern, as above.
+
+## Diagnostic criteria
+
+**Neuropathologically established MSA** needs both [@wenning2022; @trojanowski2007]:
+
+1. Widespread, abundant α-synuclein-positive GCIs in the central nervous system
+2. Neurodegenerative change in striatonigral or olivopontocerebellar structures
+
+The clinical levels are clinically established, clinically probable and possible prodromal MSA. "Clinically established" requires a supportive MRI marker [@wenning2022].
+
+## Subtypes
+
+| | Features |
+|---|---|
+| **MSA-P** | Parkinsonism predominates |
+| **MSA-C** | Cerebellar syndrome predominates |
+| **"Minimal change" MSA** | Widespread GCIs, but little or no neuron loss in the wider striatonigral and olivopontocerebellar systems. In two such cases Lewy body disease was judged the primary pathology and MSA coincidental [@msalbd2020] |
+
+## Mimics
+
+| | What separates it |
+|---|---|
+| **Lewy body disease** | Neuronal inclusions; GCIs absent |
+| **PSP and CBD** | Oligodendroglial coiled bodies are tau-positive |
+| **Globular glial tauopathy** | Round oligodendroglial inclusions, tau-positive. See [GGT](disease-ggt.html) |
+| **Hereditary ataxias** | Can also cause olivopontocerebellar atrophy, so the gross pattern alone is not diagnostic |
+
+## Co-pathology
+
+Lewy body disease was present in 11 of 230 MSA cases (5%): seven brainstem, three transitional and one diffuse [@msalbd2020].
+
+## Clinical correlation
+
+```{r}
+P("PF-lvmsa-3", "Compare columns. Case 1 responded to levodopa and keeps its putaminal neurons and D1/D2 receptors; cases 2 and 3 did not respond and have lost both.")
+```
+
+- **Why levodopa usually fails:** the putaminal target neurons are lost. In a responder, putaminal neurons and dopamine receptors were well preserved, though nigral loss was severe in all three [@lvmsa2023]. This is a comparison of three patients.
+- **Autonomic failure** has a clear anatomical basis: the autonomic nuclei of the hypothalamus, brainstem and spinal cord also degenerate ([Agamanolis textbook](https://neuropathology-web.org/chapter9/chapter9hAtaxia.html)).
+- **Clinical diagnosis is imperfect:** the previous consensus criteria were 62--79% accurate at autopsy [@wenning2022].
+
+## References
