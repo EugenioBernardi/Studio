@@ -72,7 +72,7 @@ whole <- function(f) {
 }
 get <- which(!own & !vapply(p, whole, NA))
 if (length(get)) {
-  r <- req_perform_parallel(lapply(unlist(jobs)[get], \(u) request(u) |> req_timeout(60) |> req_headers(Accept = "image/jpeg,image/png") |>
+  r <- req_perform_parallel(lapply(unlist(jobs)[get], \(u) request(u) |> req_timeout(240) |> req_headers(Accept = "image/jpeg,image/png") |>
                                      req_retry(max_tries = 5, is_transient = \(r) resp_status(r) %in% c(429, 500, 502, 503))),
                             paths = p[get], pool = curl::new_pool(host_con = 4), progress = FALSE)
 }
