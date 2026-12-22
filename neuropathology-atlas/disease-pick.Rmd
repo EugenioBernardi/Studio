@@ -1,0 +1,123 @@
+---
+title: "Pick disease"
+bibliography: references.bib
+link-citations: true
+---
+
+```{r, include=FALSE}
+source("_setup.R")
+```
+
+**In one line:** the 3-repeat tauopathy, with severe frontotemporal atrophy and round, sharply outlined Pick bodies.
+
+"Pick disease" here means this pathology. It was once used loosely for frontotemporal dementia as a whole.
+
+## Protein
+
+- **3R tau.** In sporadic cases most neuronal and glial inclusions are 3R-positive and 4R-negative [@irwin2016].
+- **Its own filament fold,** which only 3R tau can adopt. That explains why Pick bodies take up 3R tau selectively [@falcon2018].
+- **Genetics run opposite to PSP and CBD.** The *MAPT* H2 haplotype, protective in the 4R diseases, raises the risk of Pick disease (odds ratio 1.35, 95% CI 1.12--1.64; 338 cases, all of European ancestry) [@pickgen2024].
+
+## Gross findings
+
+```{r}
+grid(
+  W("WU-f5ca8f08", "One side thinned to knife-edge gyri while the opposite hemisphere keeps its shape."),
+  W("WU-f214c0c2", "The arrow marks a spared stretch of posterior superior temporal gyrus beside shrunken neighbours."),
+  W("WU-49b2d5e8", "A knife-edge gyrus under the microscope: the cortical ribbon is reduced to a thin rim."))
+```
+
+## Microscopy
+
+### Neurons: Pick bodies
+
+Round, smooth-edged and faintly basophilic on H&E. Look first at the dentate gyrus, where small, crowded neurons make them easy to find.
+
+```{r}
+grid(
+  W("WU-5eb6f8be", "Pale lilac spheres beside the nuclei of dentate granule cells."),
+  W("WU-78125373", "Larger Pick bodies in CA1 pyramidal neurons (arrows)."),
+  W("WU-c2c8d99f", "Bielschowsky turns each one into a solid black ball."),
+  W("WU-9e31e07d", "The dentate band is picked out by tau-positive dots."))
+```
+
+### Neurons: Pick cells
+
+```{r}
+grid(W("WU-ff8a5b94", "A swollen neuron with glassy cytoplasm and a displaced nucleus. This one has no Pick body."))
+```
+
+Pick cells are ballooned neurons, as seen in CBD. Alone they do not make the diagnosis.
+
+### The isoform test: 3R positive, 4R negative
+
+```{r}
+grid(
+  W("WU-9cb3ca25", "3R tau, dentate gyrus: the Pick bodies stain."),
+  W("WU-6bf44857", "3R tau, CA1: the Pick bodies stain."),
+  W("WU-9f06acb7", "4R tau, CA1: nothing stains. The neurons show only blue counterstain."))
+```
+
+### Glia
+
+Glial tau is easily overlooked. Astrocytes take a *ramified* form, and coiled bodies occur in white matter.
+
+```{r}
+grid(W("WU-78bd6b95", "Small coiled bodies and threads in the white matter beneath the parahippocampal gyrus."))
+```
+
+```{r}
+P("PF-kovacs2018-1", "Bottom two rows: ramified astrocytes of Pick disease. Compare tufted astrocytes (PSP) and astrocytic plaques (CBD) above.")
+```
+
+## Stains
+
+| Stain | Pick bodies | Note |
+|---|---|---|
+| H&E | Faintly basophilic | Easy to miss outside the dentate gyrus |
+| Bielschowsky, Bodian | Positive | Also stain Alzheimer tangles |
+| **Gallyas** | **Negative** | Positive in CBD, PSP and Alzheimer tangles |
+| Campbell--Switzer | Positive | Negative in CBD and PSP |
+| 3R tau / 4R tau | Positive / negative | Alzheimer tangles contain both |
+
+Silver profiles from @uchihara2005 and @uchihara2007. A round inclusion that is Gallyas-positive should make you doubt the diagnosis.
+
+## Where it goes, and staging
+
+@irwin2016 described four phases in 21 cases:
+
+| Phase | What is added |
+|---|---|
+| I | Frontotemporal limbic and paralimbic cortex, and neocortex |
+| II | Basal ganglia, locus coeruleus and raphe |
+| III | Primary motor cortex and precerebellar nuclei |
+| IV | Visual cortex, in the most severe cases |
+
+Phase rose with disease duration and with falling brain weight. The sequence is inferred from cross-sectional cases.
+
+## Diagnostic criteria
+
+There is no consensus document among the papers read for this page. The WashU atlas notes that some current studies *require* 3R-positive Pick bodies and Pick cells for a strict diagnosis. In practice, the combination is:
+
+1. Frontotemporal degeneration.
+2. Round neuronal inclusions that are 3R-positive, 4R-negative and Gallyas-negative.
+
+## Mimics
+
+| Mimic | What points away from Pick disease |
+|---|---|
+| [CBD](disease-cbd.html) | 4R tau, astrocytic plaques, dense threads |
+| [GGT](disease-ggt.html) | 4R tau. Round, Pick-like neuronal inclusions do occur in GGT [@ferrer2020], so shape alone can mislead |
+| Alzheimer's disease | Tangles stain for 3R *and* 4R; neuritic plaques |
+| FTLD-TDP | Same gross pattern, but inclusions are TDP-43-positive and tau-negative |
+
+## Co-pathology
+
+TDP-43 inclusions were absent in all 12 cases of one series [@uryu2008]. Alzheimer-type change can coexist, as in this atlas case, where [Pick bodies and tangles lie side by side](`r wu$page_url[wu$image_id == "WU-cf8c526d"]`).
+
+## Clinical correlation
+
+- **Behavioural variant frontotemporal dementia** was the main phenotype in 18 of 21 cases, and all patients eventually developed a disorder of social behaviour [@irwin2016].
+- **Tau phase tracked** the evolution of symptoms and of atrophy on serial scans [@irwin2016].
+
+## References

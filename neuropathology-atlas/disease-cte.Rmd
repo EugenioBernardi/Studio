@@ -1,0 +1,107 @@
+---
+title: "Chronic traumatic encephalopathy (CTE)"
+bibliography: references.bib
+link-citations: true
+---
+
+```{r, include=FALSE}
+source("_setup.R")
+```
+
+**In one line:** a tauopathy linked to repeated head impacts, defined by tau in neurons around small vessels at the depths of cortical sulci.
+
+The WashU atlas has no CTE album. The images here come from the openly licensed consensus paper [@mckee2016].
+
+## Protein
+
+- **All six tau isoforms, 3R and 4R,** as in Alzheimer's disease [@falcon2019].
+- **But a different fold.** It has a hydrophobic cavity, absent in Alzheimer filaments, holding a density that is not tau [@falcon2019].
+
+## Gross findings
+
+Changes appear mainly in later stages: cerebral atrophy, enlarged ventricles and an abnormal septum pellucidum by stage III, then medial temporal and diencephalic atrophy in stage IV [@bieniek2021]. Marked third-ventricle dilatation, mammillary body atrophy and old contusions also support the diagnosis [@mckee2016]. The minimum criterion is microscopic.
+
+## Microscopy
+
+### The pathognomonic lesion
+
+```{r}
+P("PF-mckee-1", "Start at low power. The tau is patchy, and densest at the bottom of the sulci.")
+```
+
+```{r}
+P("PF-mckee-2", "Then find the vessel at the centre. Neurons, astrocytes and rounded neurites surround it.")
+```
+
+### Supporting features, not specific
+
+- Tangles in superficial cortical layers II--III.
+- Tangles in CA2; pretangles and swollen proximal dendrites in CA4.
+- Neuronal and astrocytic tau in subcortical nuclei.
+- Thorn-shaped astrocytes beneath the pia and around the ventricles.
+- TDP-43 inclusions in hippocampus, anteromedial temporal cortex and amygdala.
+
+All from @mckee2016.
+
+### What does *not* count
+
+```{r}
+P("PF-mckee-5", "Panels a, b: subpial astrocytes only, so not CTE. Panel c: a perivascular focus (arrowhead) is also present, so CTE.")
+```
+
+## Stains
+
+Phospho-tau (AT8) is the stain used in both consensus papers. Add phospho-TDP-43 for the supporting features, and amyloid-β to look for Alzheimer's disease.
+
+**Sampling decides the result.** Blocks must include the *depths* of sulci. If only subpial or non-specific sulcal tau is found, the panel advises resampling [@bieniek2021].
+
+## Diagnostic criteria
+
+The second consensus [@bieniek2021] sets a minimum: **one pathognomonic lesion in the cortex**. It must have:
+
+1. Tau aggregates in **neurons**, with or without astrocytes;
+2. around a small blood vessel;
+3. at the depth of a sulcus;
+4. in deeper cortical layers, not only the subpial and superficial zone.
+
+Agreement was good in the first round, on 25 cases (κ 0.67 between raters, 0.78 with the reference diagnosis) [@mckee2016].
+
+## Staging
+
+| McKee stage | Outline | Consensus grade |
+|---|---|---|
+| I | One or two isolated perivascular foci, most often frontal | Low CTE |
+| II | Three or more foci in several cortical regions | Low CTE |
+| III | Larger, confluent patches; hippocampal tangles | High CTE |
+| IV | Severe, widespread tauopathy | High CTE |
+
+Stages from @mckee2013, as summarised by @bieniek2021. The match between stages and grades is rough, and the panel calls the Low/High scheme provisional. High CTE means tangles are widespread in regions such as the hippocampus, amygdala, entorhinal cortex, thalamus and mammillary bodies.
+
+## Mimics
+
+| Mimic | What points away from CTE |
+|---|---|
+| [ARTAG](disease-artag.html) | Astrocytes only, subpial or in white matter |
+| [Argyrophilic grain disease](disease-agd.html) | Grains spread through limbic neuropil, less dense, not centred on vessels |
+| Alzheimer's disease, [PART](disease-part.html) | Tangles follow a regional hierarchy without perivascular foci |
+
+## Co-pathology
+
+In the 68 cases of @mckee2013:
+
+| Finding | Cases |
+|---|---|
+| TDP-43 | 85% |
+| CTE as the only diagnosis | 43 (63%) |
+| Lewy body disease | 11 (16%) |
+| Motor neuron disease | 8 (12%) |
+| Alzheimer's disease | 7 (11%, as printed) |
+| Frontotemporal lobar degeneration | 4 (6%) |
+
+## Clinical correlation
+
+- **Exposure:** in 34 American football players, stage correlated with length of career, survival after football and age at death [@mckee2013].
+- **Reported symptoms** ran from headache and poor concentration (stage I), through depression, explosivity and memory loss (II) and executive dysfunction (III), to dementia (IV) [@mckee2013].
+- **Read these with care.** All 68 cases were male, and brains came from people with known head-impact exposure. Such a sample cannot give the prevalence of CTE or show how specific the symptoms are.
+
+## References

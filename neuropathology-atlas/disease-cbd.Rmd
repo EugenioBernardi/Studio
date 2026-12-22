@@ -1,0 +1,124 @@
+---
+title: "Corticobasal degeneration"
+bibliography: references.bib
+link-citations: true
+---
+
+```{r, include=FALSE}
+source("_setup.R")
+```
+
+**In one line:** a 4-repeat tauopathy of cortex, striatum and nigra, recognised by astrocytic plaques and by dense tau threads in both grey and white matter.
+
+CBD is the pathology. Corticobasal *syndrome* is a clinical picture with several possible causes, and the two overlap poorly (see [clinical correlation](#clinical-correlation)).
+
+## Protein
+
+- **4R tau.** Insoluble 4R tau is found in grey and white matter of frontal, temporal and parietal cortex and in the basal ganglia. Soluble tau keeps its normal 4R:3R ratio, so there is no gross splicing fault [@forman2002].
+- **A four-layered filament fold,** identical in the three brains studied and different from Alzheimer's disease, Pick disease and CTE. It encloses a large density that is not protein [@zhang2020].
+- **Genetics.** The *MAPT* H1 haplotype is more frequent than in controls [@zhang2020].
+
+## Gross findings
+
+Circumscribed cortical atrophy is typical, and where it falls shapes the clinical presentation [@kouri2011].
+
+```{r}
+grid(
+  W("WU-e1e3cf35", "Widened frontal sulci; the temporal lobe is relatively spared."),
+  W("WU-30235627", "A pale nigra in a midbrain that keeps its bulk. Compare the shrunken tegmentum of PSP."))
+```
+
+## Microscopy
+
+### Neurons: ballooned neurons, pretangles and corticobasal inclusions
+
+Ballooned (achromasic) neurons support the diagnosis but are not specific: they also occur in Pick disease and in the amygdala in argyrophilic grain disease [@ferrer2008].
+
+```{r}
+grid(
+  W("WU-cc2d40b7", "A swollen, pale, glassy cell body. The nucleus is pushed to one side and Nissl substance is gone."),
+  W("WU-a40f9913", "The same kind of cell stained for neurofilament, which fills the whole cell body."),
+  W("WU-9470cb0e", "A nigral neuron with neuromelanin pushed to the rim by a pale inclusion."),
+  W("WU-a0f57b23", "Nigral neurons with skeins of tau: corticobasal inclusions."))
+```
+
+### Astrocytes: astrocytic plaques
+
+The most useful single lesion. Tau sits in the distal processes, so no cell body stands out.
+
+```{r}
+grid(
+  W("WU-6c7fb0a0", "A loose cloud of short, separate fragments with no central cell body."),
+  W("WU-251d8a33", "At low power, Gallyas shows many plaques as patches scattered through the cortex."),
+  W("WU-a7fdd9da", "At higher power, the fragments look feathery."))
+```
+
+See [how they differ from tufted astrocytes](compare-astrocytic-tau.html).
+
+### White matter: threads and coiled bodies
+
+```{r}
+grid(
+  W("WU-7b5a95ba", "Fine threads throughout the white matter, with a few thicker coiled bodies among them."),
+  W("WU-4604f62b", "One coiled body curving around a small, round oligodendrocyte nucleus."))
+```
+
+Coiled bodies look alike across tauopathies [@ferrer2014]. The density of the *threads* is what points to CBD.
+
+## Stains
+
+| Stain | What it adds | Limits |
+|---|---|---|
+| H&E | Ballooned neurons, neuron loss, superficial microvacuolation | Misses astrocytic plaques and threads |
+| Phospho-tau | All lesion types | Does not separate 3R from 4R |
+| Gallyas silver | Plaques, threads and coiled bodies; accepted by the criteria as an alternative to tau immunohistochemistry [@dickson2002] | |
+| Campbell--Switzer silver | Negative, as in PSP: the reverse of Pick bodies [@uchihara2005] | Rarely available |
+| Neurofilament | Ballooned neurons | Not specific |
+
+## Where it goes
+
+- **Extensive** in the cortex, basal ganglia, diencephalon and rostral brainstem, in grey and white matter [@kouri2011].
+- **Both hemispheres carry a similar tau burden** in frontal, temporal and parietal lobes and basal ganglia, even though the clinical picture is often lopsided. Cerebellar white matter is affected less [@forman2002].
+
+## Staging
+
+None of the papers read for this page proposes a staging scheme like the one for PSP. One clue to sequence comes from cases of different length: the ratio of neuronal tau to astrocytic plaques rises with disease duration in frontal cortex and caudate, and astrocytic plaques predominated in people who died before symptoms. Both suggest that astrocytic plaques are an early change [@ling2020].
+
+## Diagnostic criteria
+
+The Office of Rare Diseases criteria [@dickson2002] require:
+
+1. Tau-positive lesions in neurons **and** glia of cortex and striatum, especially astrocytic plaques and threads, in grey and white matter.
+2. Neuron loss in focal cortical regions and in the substantia nigra.
+
+They cannot exclude inherited disease: some *MAPT* mutations look the same, so family history or sequencing matters.
+
+## Mimics
+
+| Mimic | What points away from CBD |
+|---|---|
+| [PSP](disease-psp.html) | Tufted astrocytes; tangles concentrated in subthalamic nucleus, nigra and pallidum; sparser threads |
+| [Pick disease](disease-pick.html) | Round 3R-positive, 4R-negative, Gallyas-negative Pick bodies. Both have ballooned neurons |
+| [Globular glial tauopathy](disease-ggt.html) | Rounded glial globules; astrocytic ones mostly Gallyas-negative |
+| Alzheimer's disease | Neuritic plaques contain amyloid-β; astrocytic plaques do not |
+
+## Co-pathology
+
+**TDP-43** is the one to look for. It was present in 45% of 187 cases, most often in the midbrain tegmentum. When it was severe, 80% had been diagnosed in life as PSP, against about 30% of the others, and tectal TDP-43 was strongly associated with downgaze palsy [@koga2018].
+
+An earlier series found TDP-43 in 15.4% of 39 cases, mostly in glia, some of it in structures resembling astrocytic plaques [@uryu2008]. The two studies sampled different regions, so the figures are not directly comparable.
+
+## Clinical correlation
+
+- **Four phenotypes** were drawn from 267 confirmed cases: corticobasal syndrome, frontal behavioural-spatial syndrome, nonfluent/agrammatic aphasia and a PSP-like syndrome [@armstrong2013].
+- **Behaviour and cognition often come first:** in 15 of 18 patients. Fewer than half had early motor findings [@lee2011].
+- **The syndrome is a poor guide to the pathology.** At Queen Square, only 5 of 21 people with corticobasal syndrome had CBD, and only 5 of 19 with CBD had been correctly diagnosed in life [@ling2010].
+- **The 2013 criteria lack specificity.** All 14 people with corticobasal syndrome but *without* CBD pathology still met them [@alexander2014].
+- **Gaze can help.** In CBD presenting as Richardson syndrome, vertical gaze palsy came late, more than 3 years after onset, and was seldom mainly downward [@ling2010].
+- **A fast form exists:** 6 of 124 cases (4.8%) died of advanced disease within 3 years, with mainly neuronal rather than astrocytic tau [@ling2020].
+
+<div class="inference">
+**Inference, not a finding.** @ling2010 found that downgaze palsy was uncommon in CBD, and @koga2018 linked it to TDP-43 in the tectum. Together they suggest that an early or predominant downgaze palsy in confirmed CBD should prompt TDP-43 staining of the midbrain.
+</div>
+
+## References

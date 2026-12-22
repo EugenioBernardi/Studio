@@ -8,9 +8,19 @@ navbar:
     - text: Normal anatomy
       menu: [{text: Midbrain, href: region-midbrain.html}]
     - text: Diseases
-      menu: [{text: Progressive supranuclear palsy, href: disease-psp.html}]
+      menu:
+        - {text: Progressive supranuclear palsy, href: disease-psp.html}
+        - {text: Corticobasal degeneration, href: disease-cbd.html}
+        - {text: Globular glial tauopathy, href: disease-ggt.html}
+        - {text: Argyrophilic grain disease, href: disease-agd.html}
+        - {text: Pick disease, href: disease-pick.html}
+        - {text: Primary age-related tauopathy, href: disease-part.html}
+        - {text: Ageing-related tau astrogliopathy, href: disease-artag.html}
+        - {text: Chronic traumatic encephalopathy, href: disease-cte.html}
     - text: Compare
-      menu: [{text: Astrocytic tau lesions, href: compare-astrocytic-tau.html}]
+      menu:
+        - {text: The tauopathies at a glance, href: compare-tauopathies.html}
+        - {text: Astrocytic tau lesions, href: compare-astrocytic-tau.html}
     - {text: Image catalogue, href: catalogue.html}
     - {text: Sources & reuse, href: sources.html}
 output:

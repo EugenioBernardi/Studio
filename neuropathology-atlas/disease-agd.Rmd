@@ -1,0 +1,100 @@
+---
+title: "Argyrophilic grain disease"
+bibliography: references.bib
+link-citations: true
+---
+
+```{r, include=FALSE}
+source("_setup.R")
+```
+
+**In one line:** a common, age-related 4-repeat tauopathy of the medial temporal lobe, with tiny grains in the neuropil that H&E does not show.
+
+## Protein
+
+- **4R tau.** Grains stain for 4R and not 3R tau, and insoluble tau is enriched in 4R [@togo2002].
+- **The filament fold resembles the four-layered CBD fold,** not the PSP fold [@shi2021].
+- **Not acetylated.** Of the tauopathies tested, AGD was the only one without tau acetylated at lysine 274 [@acetyl2013].
+
+## Gross findings
+
+Often unremarkable. Medial temporal atrophy with an enlarged temporal horn can occur, and looks like Alzheimer's disease or hippocampal sclerosis [@deture2019].
+
+## Microscopy
+
+### Neurites: argyrophilic grains
+
+Spindle- or comma-shaped bodies in the neuropil of entorhinal cortex, hippocampus and amygdala [@togo2002]. They lie in dendritic appendages [@ferrer2008].
+
+```{r}
+grid(
+  W("WU-8dc19581", "Hundreds of separate brown dots and commas *between* the cells, not in them."),
+  W("WU-39049528", "Gallyas shows the same grains in black."),
+  W("WU-1dd024c6", "With Bielschowsky, grains (arrows) are visible but harder to separate from the background."),
+  W("WU-d79c3749", "At low power, only a diffuse brown blush over the amygdala. The grains need magnification."))
+```
+
+### Neurons: pretangles and ballooned neurons
+
+Limbic neurons often carry diffuse, pre-tangle tau. Ballooned neurons in the amygdala are a non-specific accompaniment [@ferrer2008]. They are still a useful prompt to stain for grains.
+
+### Glia: coiled bodies and limbic astrocytes
+
+```{r}
+grid(
+  W("WU-52968c22", "A coiled body with tapering tails beside a round nucleus."),
+  W("WU-bb0405ad", "Many small, bushy tau-positive astrocytes in white matter."))
+```
+
+## Stains
+
+| Stain | What it adds |
+|---|---|
+| H&E | Neuron loss and ballooned neurons, but not the grains |
+| Phospho-tau | Grains, pretangles and glia |
+| 4R tau | Separates grains from the mixed 3R/4R threads of Alzheimer's disease |
+| Gallyas silver | Positive, as for other 4R lesions [@uchihara2007] |
+
+## Where it goes, and staging
+
+From 1,405 consecutive autopsies [@saito2004]:
+
+| Stage | Grains |
+|---|---|
+| I | Ambient gyrus and its surroundings |
+| II | Anterior and posterior medial temporal lobe, including temporal pole, subiculum and entorhinal cortex |
+| III | Abundant in septum, insula and anterior cingulate, with spongy change in the ambient gyrus |
+
+Grains were found only in people older than 56. @ferrer2008 propose four stages instead.
+
+**For sampling:** the ambient gyrus lies on the medial surface next to the amygdala. A routine block of posterior hippocampus can miss stage I.
+
+## Diagnostic criteria
+
+There is no consensus document among the papers read for this page. Diagnosis rests on finding 4R-positive or Gallyas-positive grains in the medial temporal lobe, then giving a stage. Because grains so often accompany other diseases, report them even when they are not the main diagnosis.
+
+## Mimics
+
+| Mimic | What points away from AGD |
+|---|---|
+| Alzheimer threads | Thread-like rather than dot- or comma-shaped; contain 3R as well as 4R tau |
+| [CBD](disease-cbd.html) | Astrocytic plaques and neocortical spread |
+| [CTE](disease-cte.html) | Rounded neurites crowd around small vessels at sulcal depths, more densely than grains [@mckee2016] |
+
+## Co-pathology
+
+- **Other tauopathies are the rule:** mainly Alzheimer's disease, PSP and CBD [@ferrer2008]. Grains were present in 40% of PSP cases in one series [@kovacs2020].
+- **TDP-43** was present in 9 of 15 cases (60%) and went with higher stage [@agdtdp2009]. The link also holds in cognitively normal elderly people: grains in 40% of those with TDP-43 against 18.6% of those without [@arnold2013].
+
+## Clinical correlation
+
+- AGD accounts for about 5% of dementia cases [@ferrer2008].
+- **Stage matters.** Of 65 stage III cases without another dementing pathology, 63 had a clinical dementia rating of at least 0.5 [@saito2004].
+- Personality change and emotional imbalance are described alongside memory problems [@togo2002].
+- *APOE* genotype was not associated [@saito2004].
+
+<div class="inference">
+**Inference, not a finding.** In an older person with slowly progressive amnesia or late personality change and negative amyloid biomarkers, AGD belongs in the differential with [PART](disease-part.html) and TDP-43 pathology. None of the papers read here offers a way to confirm it in life.
+</div>
+
+## References

@@ -11,9 +11,12 @@ source("_setup.R")
 
 An annotated guide to microscopic neuroanatomy and the pathology of neurodegenerative disease, built from the [WashU neuropathology atlas](https://neuropathologyatlas.wustl.edu/), openly licensed papers and links to other teaching collections.
 
-**This is the first instalment.** The searchable catalogue covers every disease in the WashU neurodegeneration and prion albums. The written pages so far are progressive supranuclear palsy, the midbrain and one comparison page.
+**Written so far: the tauopathies other than Alzheimer's disease.** The searchable catalogue covers every disease in the WashU neurodegeneration and prion albums. Written pages for the other diseases will follow.
 
-- [Progressive supranuclear palsy](disease-psp.html)
+- **Start here:** [the tauopathies at a glance](compare-tauopathies.html)
+- **4-repeat tau:** [progressive supranuclear palsy](disease-psp.html), [corticobasal degeneration](disease-cbd.html), [globular glial tauopathy](disease-ggt.html), [argyrophilic grain disease](disease-agd.html), [ageing-related tau astrogliopathy](disease-artag.html)
+- **3-repeat tau:** [Pick disease](disease-pick.html)
+- **Mixed 3- and 4-repeat tau:** [primary age-related tauopathy](disease-part.html), [chronic traumatic encephalopathy](disease-cte.html)
 - [Midbrain: normal anatomy and what each disease does to it](region-midbrain.html)
 - [Telling astrocytic tau lesions apart](compare-astrocytic-tau.html)
 - [Image catalogue](catalogue.html): `r format(nrow(wu), big.mark = ",")` images, searchable by word, stain, region and lesion

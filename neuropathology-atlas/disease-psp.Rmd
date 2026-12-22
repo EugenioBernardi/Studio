@@ -147,9 +147,9 @@ P("PF-roemer-1", "Blue: regions that need tangles. Green: regions that need tuft
 
 | Mimic | What points away from PSP |
 |---|---|
-| Corticobasal degeneration | Astrocytic plaques, and abundant threads in grey *and* white matter; ballooned neurons support it [@dickson2002] |
-| Globular glial tauopathy | Globular astrocytic and oligodendroglial inclusions; the astrocytic ones are mostly Gallyas-negative [@ahmed2013] |
-| Ageing-related tau astrogliopathy | Thorn-shaped or granular/fuzzy astrocytes, often subpial, perivascular or subependymal [@kovacs2016] |
+| [Corticobasal degeneration](disease-cbd.html) | Astrocytic plaques, and abundant threads in grey *and* white matter; ballooned neurons support it [@dickson2002] |
+| [Globular glial tauopathy](disease-ggt.html) | Globular astrocytic and oligodendroglial inclusions; the astrocytic ones are mostly Gallyas-negative [@ahmed2013] |
+| [Ageing-related tau astrogliopathy](disease-artag.html) | Thorn-shaped or granular/fuzzy astrocytes, often subpial, perivascular or subependymal [@kovacs2016] |
 | Alzheimer's disease | Flame-shaped tangles [@roemer2022] and neuritic plaques |
 
 **Unsettled:** whether GGT type II and atypical PSP are separate diseases [@roemer2022].

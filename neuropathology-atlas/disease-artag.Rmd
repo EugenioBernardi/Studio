@@ -1,0 +1,94 @@
+---
+title: "Ageing-related tau astrogliopathy (ARTAG)"
+bibliography: references.bib
+link-citations: true
+---
+
+```{r, include=FALSE}
+source("_setup.R")
+```
+
+**In one line:** tau in the astrocytes of older brains, usually beneath the pia, around vessels or in white matter. It is a finding to record, not a disease with an established clinical picture.
+
+## Protein
+
+- Detected by phospho-tau and 4R-specific antibodies [@kovacs2016].
+- The filament fold resembles that of AGD and CBD [@shi2021].
+
+## Gross findings
+
+None are specific.
+
+## Microscopy: two cell shapes
+
+```{r}
+grid(
+  W("WU-69995828", "**Thorn-shaped:** tau fills the cell body and short, stubby processes."),
+  W("WU-e89e1a7f", "**Granular/fuzzy:** a dense centre with a fine, dusty halo (arrow)."),
+  W("WU-e79e7883", "Granular/fuzzy astrocytes beside a vessel. The staining is speckled rather than fibrous."))
+```
+
+## Five types, by location
+
+| Type | Where | Usual shape |
+|---|---|---|
+| Subpial | Glia limitans, at the brain surface | Thorn-shaped |
+| Subependymal | Beneath the ventricular lining | Thorn-shaped |
+| Perivascular | Around vessels | Thorn-shaped |
+| White matter | White matter | Thorn-shaped |
+| Grey matter | Cortex and nuclei | Granular/fuzzy |
+
+Types from @kovacs2016, which places thorn-shaped astrocytes at the glia limitans and in white matter, and granular/fuzzy ones typically in grey matter.
+
+```{r}
+grid(
+  W("WU-760cc57e", "**Subpial:** staining hugs the sulcal surface and fades within the superficial cortex."),
+  W("WU-5a3bfc52", "The same surface pattern at higher power."),
+  W("WU-84a8e46e", "**Perivascular and subependymal:** a cuff around a vessel and a band under the ventricular lining."),
+  W("WU-5625372a", "ARTAG patches (arrow) next to Alzheimer-type tangles (arrowhead) in one section."))
+```
+
+## Stains
+
+Phospho-tau immunohistochemistry is what finds it, and 4R tau is also positive. H&E does not show it reliably.
+
+## Where it goes
+
+- **The amygdala is a hotspot** for all types [@kovacs2017].
+- It was present in 455 of 687 brains with diverse disorders [@kovacs2018] and in 222 of 504 (44%) in a US multicentre sample [@artag2024]. Both are brain-bank samples, so neither gives the population frequency.
+
+## Staging
+
+@kovacs2018 describe sequences rather than one scale. Without a primary tauopathy, the main patterns are:
+
+- **Subpial:** amygdala and basal forebrain first, then lobes and brainstem.
+- **White matter:** the same start, then lobes or, less often, brainstem.
+- **Grey matter:** striatum first, then amygdala, cortex or brainstem.
+
+## How to record it
+
+The harmonised strategy [@kovacs2016] has four steps:
+
+1. **Type:** which of the five.
+2. **Region:** medial temporal, lobar, subcortical or brainstem.
+3. **Severity.**
+4. **Subregions** involved.
+
+## Mimics
+
+| Mimic | What points away from ARTAG |
+|---|---|
+| Tufted astrocytes ([PSP](disease-psp.html)) | Thread-like tau radiating from the nucleus, together with the neuronal tau PSP requires |
+| Astrocytic plaques ([CBD](disease-cbd.html)) | Separate distal fragments and no stained cell body |
+| [CTE](disease-cte.html) | **Neuronal** tau around a small vessel, deep in the sulcus. Subpial astrocytes alone do not count [@bieniek2021] |
+
+## Co-pathology
+
+- **Associated with** age, male sex and primary tauopathies [@kovacs2017], TDP-43 pathology of the LATE type, and cerebrovascular disease [@artag2024].
+- **Alzheimer's disease: the evidence differs.** @kovacs2017 linked Alzheimer-related variables to several types, particularly lobar white-matter ARTAG. @artag2024 found no association with severe Alzheimer change or with PART. The second study could not separate ARTAG types, which may explain the difference.
+
+## Clinical correlation
+
+**Uncertain** [@kovacs2016]. In PART, ARTAG was associated with cognitive impairment (p = 0.03) [@partcog2021]. In the US sample the trend for MMSE did not reach significance (p = 0.07) [@artag2024].
+
+## References

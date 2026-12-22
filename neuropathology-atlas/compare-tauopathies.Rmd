@@ -1,0 +1,77 @@
+---
+title: "The tauopathies at a glance"
+bibliography: references.bib
+link-citations: true
+---
+
+```{r, include=FALSE}
+source("_setup.R")
+```
+
+**Three questions, in order:** which isoform, which cell, and where.
+
+```{r}
+P("PF-kovacs2018-1", "Three diseases, three astrocytes: tufted (PSP), plaque (CBD) and ramified (Pick disease). Each row runs from early, fine granules to the typical lesion.")
+```
+
+## Protein
+
+| Disease | Isoform | Filament fold | Gallyas silver |
+|---|---|---|---|
+| [PSP](disease-psp.html) | 4R | Three-layered | Positive |
+| [GGT](disease-ggt.html) | 4R | Similar to PSP | Oligodendroglial positive; astrocytic mostly negative |
+| [CBD](disease-cbd.html) | 4R | Four-layered | Positive |
+| [Argyrophilic grain disease](disease-agd.html) | 4R | Resembles CBD | Positive |
+| [ARTAG](disease-artag.html) | 4R | Resembles CBD | Not covered by the sources read |
+| [Pick disease](disease-pick.html) | 3R | Its own | **Negative** |
+| [PART](disease-part.html) | 3R + 4R | Same as Alzheimer's | Expected positive |
+| Alzheimer's disease | 3R + 4R | Alzheimer | Positive |
+| [CTE](disease-cte.html) | 3R + 4R | Its own | Not covered by the sources read |
+
+Folds from @shi2021, @falcon2018, @falcon2019 and @zhang2020; Gallyas from @uchihara2007, @roemer2022 and @ahmed2013. The PART isoform and Gallyas entries are inferred from its shared fold with Alzheimer's disease.
+
+## Lesions and distribution
+
+| Disease | Neurons | Astrocytes | Oligodendrocytes | Look first in |
+|---|---|---|---|---|
+| PSP | Globose tangles | Tufted | Coiled bodies | Subthalamic nucleus, nigra, putamen, motor cortex |
+| CBD | Ballooned neurons, pretangles, corticobasal inclusions | Astrocytic plaques | Coiled bodies, dense threads | Frontoparietal cortex *with* white matter, striatum, nigra |
+| GGT | Granular to globular | Globular | Globular | Motor and frontotemporal cortex, white matter |
+| Argyrophilic grain disease | Pretangles; **grains** in neuropil | Limbic, bushy | Coiled bodies | Ambient gyrus, amygdala |
+| ARTAG | None of its own | Thorn-shaped, granular/fuzzy | None of its own | Amygdala, brain surface, vessels |
+| Pick disease | **Pick bodies**, Pick cells | Ramified | Coiled bodies | Dentate gyrus, frontotemporal cortex |
+| PART | Tangles, ghost tangles | None of its own | None of its own | Entorhinal cortex, hippocampus including CA2 |
+| CTE | Perivascular tangles | Perivascular, subpial | Not a defining feature | Sulcal depths, frontal cortex first |
+
+Sources are on each disease page.
+
+## Pairs that are easily confused
+
+| Pair | What settles it |
+|---|---|
+| PSP or CBD | Astrocyte type, then thread density in white matter. [Side by side](compare-astrocytic-tau.html) |
+| CBD or Pick disease (both have ballooned neurons) | 3R and 4R stains; Gallyas |
+| Pick disease or GGT (both can have round neuronal inclusions) | 3R and 4R stains |
+| PSP or GGT | Gallyas on the astrocytes; the boundary is not fully settled |
+| PART or early Alzheimer's disease | Amyloid-β stain |
+| Grains or Alzheimer threads | Shape, and the 4R-only profile |
+| CTE or ARTAG | Neuronal tau around a deep sulcal vessel |
+
+## A small stain panel that separates most of them
+
+1. **Phospho-tau** to find the lesions and their distribution.
+2. **3R and 4R tau** to split the field into three groups.
+3. **Amyloid-β** to separate Alzheimer's disease from PART.
+4. **Gallyas,** where available, for Pick disease and GGT.
+5. **TDP-43,** because it is common in CBD, grain disease and CTE and changes the clinical picture in CBD.
+
+<div class="inference">
+**Inference, not a finding.** This order is assembled from the pages in this atlas. It has not been tested as a protocol.
+</div>
+
+## Two cautions
+
+- **Mixtures are common.** Grains in PSP, TDP-43 in CBD and ARTAG in almost anything. Name the main pathology, then list the rest.
+- **Inherited disease can copy any of these.** *MAPT* mutations can reproduce CBD [@dickson2002] and GGT [@ferrer2020].
+
+## References

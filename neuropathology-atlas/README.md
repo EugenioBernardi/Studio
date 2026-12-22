@@ -47,8 +47,8 @@ Copy `disease-psp.Rmd`, pick images by `image_id`, and add the page to `_site.ym
 
 ## Status
 
-Written: PSP, midbrain, astrocytic tau lesions.
-Next: other tauopathies, Alzheimer's disease, synucleinopathies, TDP-43 and ALS, then the rest.
+Written: PSP, CBD, GGT, argyrophilic grain disease, ARTAG, Pick disease, PART, CTE, midbrain, and two comparison pages.
+Next: Alzheimer's disease, synucleinopathies, TDP-43 and ALS, then the rest.
 
 ## Credit
 

@@ -17,3 +17,4 @@ blockquote.source-words { font-size: 14px; margin: 0 0 8px; padding: 4px 0 4px 1
 .inference { background: #fff8e6; border-left: 4px solid #c08a1c; padding: 10px 16px; margin: 1em 0; }
 table { font-size: 14.5px; }
 @media (max-width: 767px) { .main-container table { display: block; overflow-x: auto; } }
+.csl-entry a, .references a { overflow-wrap: anywhere; }

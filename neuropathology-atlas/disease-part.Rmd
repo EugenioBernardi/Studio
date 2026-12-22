@@ -1,0 +1,108 @@
+---
+title: "Primary age-related tauopathy (PART)"
+bibliography: references.bib
+link-citations: true
+---
+
+```{r, include=FALSE}
+source("_setup.R")
+```
+
+**In one line:** Alzheimer-type tangles in the medial temporal lobe, with little or no amyloid-β.
+
+## Protein
+
+- **The filament fold is the same as in Alzheimer's disease** [@shi2021].
+- The tangles themselves cannot be told apart from those of Alzheimer's disease [@crary2014]. What differs is the *absence of plaques* and the restricted distribution.
+
+## Gross findings
+
+Often normal for age. Hippocampal atrophy occurs, and is associated with cognitive impairment [@partcog2021].
+
+```{r}
+grid(W("WU-b2b4b1d3", "A hippocampus of normal size, despite the tangles seen under the microscope in this case."))
+```
+
+## Microscopy
+
+### Tangles, including ghost tangles
+
+```{r}
+grid(
+  W("WU-914db008", "Tangle-bearing neurons follow the pyramidal layer; the dentate gyrus stays blue."),
+  W("WU-8fd10d75", "Closer view: dense tangles across CA1 and the subiculum."),
+  W("WU-72665b52", "Tangles, pretangles and threads in the parahippocampal gyrus, with no plaque-like clusters."))
+```
+
+### No plaques: the finding that makes the diagnosis
+
+```{r}
+grid(W("WU-adcf4b8c", "The same field as the first tangle image, stained for amyloid-beta. It is empty."))
+```
+
+Always read tau and amyloid-β together. Tau alone cannot separate PART from early Alzheimer's disease.
+
+## Stains
+
+| Stain | Result in PART |
+|---|---|
+| Phospho-tau, Gallyas, Bielschowsky | Tangles and threads positive |
+| 3R and 4R tau | Both, as in Alzheimer's disease |
+| Amyloid-β | Absent or sparse |
+
+The 3R/4R and Gallyas entries are inferred from the shared filament fold and from Alzheimer tangles [@uchihara2007]; the papers read here did not test them in PART separately.
+
+## Where it goes
+
+Mostly the medial temporal lobe, basal forebrain, brainstem and olfactory areas [@crary2014]. It does not spread extensively into neocortex [@partcog2021].
+
+**CA2 is a clue.** In 914 brains, tangle burden in PART was greater in CA2 than CA1. In intermediate-to-high Alzheimer change, CA2 was relatively spared until late [@ca2part2021].
+
+```{r}
+P("PF-iida-1", "Read each column downwards. Left, Alzheimer's disease: heavy tau and red plaques. Middle and right, PART: tau in the medial temporal lobe and no plaques.")
+```
+
+## Staging
+
+Braak stage is used, but fits poorly. It did not correlate with cognition in PART [@ca2part2021; @partcog2021], whereas measured tau burden did [@partcog2021].
+
+## Diagnostic criteria
+
+| Category | Tangles | Amyloid |
+|---|---|---|
+| Definite PART | Present | None |
+| Possible PART | Present | Low plaque score |
+
+Categories from @crary2014 as set out by @duyckaerts2015. A later autopsy study used Braak stage 0--IV and no diffuse or neuritic plaques [@partcog2021].
+
+## Is it a separate disease?
+
+**This is contested.**
+
+- **For:** plaques are absent, spread is limited, and the CA2 pattern differs [@crary2014; @ca2part2021].
+- **Against:** entorhinal-hippocampal tau is an invariable part of Alzheimer's disease, and nothing about the tangles predicts who will go on to develop it. @duyckaerts2015 prefer to report tangle stage and amyloid phase without naming a disease.
+
+The shared filament fold was reported later. It fits the second view but does not settle the matter.
+
+## Mimics
+
+| Mimic | What points away from PART |
+|---|---|
+| Alzheimer's disease | Amyloid-β plaques, with neuritic plaques |
+| [Argyrophilic grain disease](disease-agd.html) | 4R-only grains in the neuropil. Often coexists |
+| [CTE](disease-cte.html) | Perivascular foci at sulcal depths |
+
+## Co-pathology
+
+In 174 cases of PART, cognitive impairment was associated most strongly with cerebrovascular disease (p < 0.0001), and also with ARTAG and hippocampal atrophy. Argyrophilic grains, incidental Lewy bodies, *APOE* and sex were not associated [@partcog2021].
+
+## Clinical correlation
+
+- **Almost universal in old age.** Most people range from normal to mild amnestic change; only a minority are severely impaired [@crary2014].
+- **It cannot be specifically identified in life,** according to the 2014 consensus [@crary2014].
+
+<div class="inference">
+**Inference, not a finding.** A person with amnestic impairment and negative amyloid biomarkers may have PART, argyrophilic grains, TDP-43 pathology or a mixture. On these data, vascular burden deserves particular attention before the tangles are held responsible.
+</div>
+
+## References

@@ -1,0 +1,96 @@
+---
+title: "Globular glial tauopathy"
+bibliography: references.bib
+link-citations: true
+---
+
+```{r, include=FALSE}
+source("_setup.R")
+```
+
+**In one line:** a rare 4-repeat tauopathy with round, solid tau globules in oligodendrocytes and astrocytes, and marked white-matter degeneration.
+
+**A note on the evidence.** The WashU atlas has a single case, so the images show one subtype at most.
+
+## Protein
+
+- **4R tau** in both oligodendroglial and astrocytic inclusions [@ahmed2013].
+- **The filament fold is similar to PSP** [@shi2021].
+- **Some cases are inherited.** *MAPT* P301T and K317M mutations can produce the same picture [@ferrer2020].
+
+## Gross findings
+
+Atrophy follows the subtype: frontotemporal, motor or both. In the atlas case, the nigra and locus coeruleus were [normally pigmented](`r wu$page_url[wu$image_id == "WU-f3e603a4"]`), which would be unusual in PSP or CBD.
+
+## Microscopy
+
+### Globular glial inclusions
+
+```{r}
+grid(
+  W("WU-e23619e9", "At low power, small dark dots gathered in the white matter, with few in the cortex."),
+  W("WU-638e7e50", "Solid, smooth globules with no radiating processes."),
+  W("WU-4aa7d604", "Globules vary in size, but keep their rounded outline."),
+  W("WU-320fba85", "The arrow marks a globular inclusion, the arrowhead a bluer corpus amylaceum. The caption says PHF immunohistochemistry, but the section looks like H&E."))
+```
+
+The atlas captions do not separate the two cell types. Published descriptions do:
+
+- **Globular oligodendroglial inclusions (GOIs):** globules beside small, round nuclei, mainly in white matter.
+- **Globular astrocytic inclusions (GAIs):** globules in the cell body and proximal processes, mainly in cortex. They are not tufted astrocytes [@ahmed2013].
+
+```{r}
+P("PF-ferrer-2", "Short black arrows: globular astrocytic inclusions. Panel i shows structures resembling astrocytic plaques, a reminder that patterns mix.")
+```
+
+### Neurons
+
+Neuronal tau ranges from fine granules to globular tangles and round, Pick-like bodies [@ferrer2020].
+
+## Stains
+
+| Stain | Oligodendroglial (GOI) | Astrocytic (GAI) |
+|---|---|---|
+| 4R tau | Positive | Positive |
+| 3R tau | Negative | Negative |
+| Gallyas silver | Positive | **Negative or nearly so** |
+
+4R from @ahmed2013. Isoform and Gallyas results from the cases in @ferrer2020; the consensus paper also reports astrocytic inclusions as predominantly Gallyas-negative [@ahmed2013].
+
+## Where it goes: three subtypes
+
+GGT has subtypes rather than stages.
+
+| Type | Main regions | Inclusions | Typical presentation |
+|---|---|---|---|
+| I | Frontotemporal cortex and white matter | Many GOIs; few GAIs and coiled bodies | Frontotemporal dementia |
+| II | Motor cortex and corticospinal tract | Many GOIs and coiled bodies; few GAIs | Pyramidal signs |
+| III | Frontotemporal and motor cortex, corticospinal tract, anterior horn | Many GAIs in cortex; GOIs and coiled bodies in white matter | Frontotemporal dementia with motor neuron disease |
+
+Regions and presentation from @ahmed2013; inclusions and anterior horn from @ferrer2020. Extrapyramidal features can occur in types II and III.
+
+## Diagnostic criteria
+
+The 2013 recommendations set the name and the subtypes, after a panel reviewed 22 cases. They say that formal diagnostic research criteria were still to come [@ahmed2013].
+
+## Mimics
+
+| Mimic | What points away from GGT |
+|---|---|
+| [PSP](disease-psp.html) | Tufted, Gallyas-positive astrocytes. The boundary with type II is unsettled [@roemer2022] |
+| [CBD](disease-cbd.html) | Astrocytic plaques and dense threads |
+| [Pick disease](disease-pick.html) | 3R-positive, 4R-negative inclusions |
+| Motor neuron disease with TDP-43 | TDP-43-positive, tau-negative inclusions |
+| Corpora amylacea | Bluish on H&E |
+
+## Co-pathology
+
+Too few cases have been described in the papers read here to give reliable frequencies.
+
+## Clinical correlation
+
+GGT is a tau cause of **frontotemporal dementia with motor neuron signs**, a combination that usually suggests TDP-43. Tau staining of motor cortex and white matter is therefore worthwhile when TDP-43 is negative.
+
+In inherited cases, pathology varied between members of the same family with the same mutation, regardless of age at onset, sex or duration [@ferrer2020].
+
+## References
