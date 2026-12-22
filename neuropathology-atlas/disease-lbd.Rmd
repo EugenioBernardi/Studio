@@ -25,7 +25,7 @@ P("PF-hpa-cortex", "Normal cortex: even brown staining between the cells, with p
 ```{r}
 grid(
   W("WU-006192a9", "Left, pale nigra; right, the dark band of a control."),
-  W("WU-b8184f9c", "Midbrains with little pigment left."),
+  W("WU-b8184f9c", "The black band is gone. The orange-brown tint left behind comes from spilled pigment and gliosis."),
   W("WU-fafd4373", "The same comparison in the pons: the locus coeruleus is pale on the left and dark on the right."))
 ```
 

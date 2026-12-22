@@ -43,7 +43,7 @@ P("PF-cerebnuclei-1", "Left: the four nuclei outlined from front to back. Right:
 grid(
   W("WU-9ee9fd1c", "The dentate is the folded grey ribbon in the central white matter."),
   W("WU-599c6b3a", "Synaptophysin fills the dentate ribbon with brown synapses."),
-  W("WU-4244aed2", "Silver stain of a normal dentate: smooth axons run between neurons."))
+  W("WU-4244aed2", "Neurofilament stain of a normal dentate: smooth axons run between neurons, without the grumose terminals of PSP."))
 P("PF-brainstem-H", "The dentate (DT), emboliform (Emb), globose (Glo) and fastigial (Fas) nuclei in place above the medulla.")
 ```
 

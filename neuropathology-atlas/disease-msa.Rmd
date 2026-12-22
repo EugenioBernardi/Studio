@@ -42,7 +42,7 @@ Compare the [normal pons and medulla](region-brainstem.html).
 grid(
   W("WU-c3678587", "The cap shape that gives the inclusion its nickname, sitting over an oligodendrocyte nucleus."),
   W("WU-7b47a2df", "Flame, sickle and cap shapes along the transverse fibres of the pons."),
-  W("WU-b8c81bb5", "How dense they can become in white matter."),
+  W("WU-b8c81bb5", "Two inclusions at higher power, each filling the cytoplasm beside a nucleus."),
   W("WU-8bf67771", "On H&E: only a faint pink crescent beside the nucleus."),
   W("WU-a0c66e9b", "GCIs in the putamen."),
   W("WU-0840b962", "The small myelinated bundles of the putamen, outlined by GCIs."))
