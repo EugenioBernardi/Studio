@@ -4,7 +4,7 @@ title: "Self-test"
 
 ```{r, include=FALSE}
 source("_setup.R"); source("R/selftest.R")
-quiz <- selftest_questions(wu, img = NULL, link = \(page, id) paste0(page, ".html#", id))
+quiz <- selftest_questions(quiz_images(), img = NULL, link = \(page, id) paste0(page, ".html#", id))
 ```
 
 Name what you see, then read why. Every image is also on one of the atlas pages, and each answer links to it.
@@ -20,7 +20,8 @@ cat("<style>", readLines("selftest/selftest.css"), "</style>", selftest_data(qui
 ## About the questions
 
 - **Every image can be answered as shown.** Where the stain or site matters, the question gives it. Images that need several fields or stains were left out.
-- **The answers follow the source.** Each was compared with the WashU caption. The wrong choices and explanations are this atlas's own, and no neuropathologist has reviewed them.
+- **The answers follow the source.** Each was compared with the caption or label at the source, except where a normal image has no detailed caption. The wrong choices and explanations are this atlas's own, and no neuropathologist has reviewed them.
+- **Normal anatomy is its own topic.** The images come from WashU and, for the cell-stained brainstem and hypothalamus, the Allen Human Reference Atlas.
 - **Naming it yourself is harder.** You see no choices, and mark your own answer.
 - **Scores are not kept.** They disappear when you close or reload the page.
 - **Keyboard:** press 1 to 4 to choose.

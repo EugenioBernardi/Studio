@@ -55,9 +55,9 @@ Copy `disease-psp.Rmd`, pick images by `image_id`, and add the page to `_site.ym
 
 ## Status
 
-Written: two foundation pages (stains; basic reactions and artefacts), seven regions, twenty-one diseases and six comparison pages. The navigation menu in `_site.yml` lists them.
-Self-test: the questions are rows in `data/selftest.csv`; add a row to add a question. Its image must already be on the page named in the `page` column.
-No pages yet: autoimmune encephalitis and other non-degenerative albums, which are in the catalogue only. The spinocerebellar ataxias have neither a page nor a WashU album.
+Written: two foundation pages (stains; basic reactions and artefacts), seven regions, twenty-two diseases and six comparison pages. The navigation menu in `_site.yml` lists them.
+Self-test: the questions are rows in `data/selftest.csv`; add a row to add a question. The image can be any `image_id` from the WashU catalogue or `figure_id` from `data/paper_figures.csv`. It must already be on the page named in the `page` column.
+No pages yet: autoimmune encephalitis and other non-degenerative albums, which are in the catalogue only. The spinocerebellar ataxia page uses paper figures, because WashU has no album for them.
 
 ## Credit
 

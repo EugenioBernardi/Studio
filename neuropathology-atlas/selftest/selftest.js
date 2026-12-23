@@ -52,7 +52,7 @@ function ask() {
   if (at || document.activeElement === document.body) { stem.focus({ preventScroll: true }); root.scrollIntoView({ block: 'start' }) }
 }
 function reveal(q, box, ...buttons) {
-  box.append(el('p', {}, q.why), el('p', { className: 's' }, link('See it in the atlas', q.more), '. Image courtesy of Robert Schmidt, ', link('WashU atlas', q.src), '.'), el('div', { className: 'st-row' }, ...buttons));
+  box.append(el('p', {}, q.why), el('p', { className: 's' }, link('See it in the atlas', q.more), `. ${q.credit}, `, link(q.source, q.src), '.'), el('div', { className: 'st-row' }, ...buttons));
   buttons[0].focus({ preventScroll: true });
   box.lastChild.scrollIntoView({ block: 'nearest' });
 }

@@ -144,6 +144,7 @@ W("WU-16648c0d", "This is Alzheimer's disease, not Huntington disease. The cauda
 | **[FTLD-FUS](disease-fus.html)** | Severe caudate atrophy, but FUS inclusions and no polyglutamine |
 | **[FTLD-TDP](disease-ftld-tdp.html) with *C9orf72*** | TDP-43 inclusions. This expansion was the commonest genetic cause found in people tested for Huntington disease with a negative result, at 2% [@hensman2014] |
 | **[Multiple system atrophy](disease-msa.html)** | Putamen more than caudate, with glial cytoplasmic inclusions |
+| **[SCA17 and DRPLA](disease-sca.html)** | Chorea and dementia in life, but the cerebellum or dentate nucleus is clearly damaged |
 | **Huntington disease-like 2** | Very similar in life and at autopsy. *JPH3* expansion, reported so far in people of African ancestry; test when *HTT* is normal [@krause2024] |
 
 ## Co-pathology

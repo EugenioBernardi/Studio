@@ -1,4 +1,13 @@
 # The self-test: questions live in data/selftest.csv, one row each.
+# Every image a question may use, with its own credit: the WashU catalogue and the paper and Allen figures.
+quiz_images <- function(root = ".") {
+  read <- \(f) readr::read_csv(file.path(root, "data", f), show_col_types = FALSE)
+  w <- read("wustl_images.csv"); p <- read("paper_figures.csv")
+  rbind(data.frame(image_id = w$image_id, image_url = w$image_url, page_url = w$page_url,
+                   credit = "Image courtesy of Robert Schmidt", source = "WashU atlas"),
+        data.frame(image_id = p$figure_id, image_url = p$image_url,
+                   page_url = ifelse(is.na(p$link), paste0("https://doi.org/", p$doi), p$link), credit = p$credit, source = p$label))
+}
 # Returns one row per question with the image, source link and atlas link filled in.
 # `img` and `link` say how the current build addresses an image and a figure on a page.
 selftest_questions <- function(catalogue, img, link, file = "data/selftest.csv") {
@@ -14,7 +23,7 @@ selftest_questions <- function(catalogue, img, link, file = "data/selftest.csv")
   data.frame(id = q$image_id, set = q$set, q = q$question, a = q$answer,
              w1 = q$wrong_1, w2 = q$wrong_2, w3 = q$wrong_3, why = q$why,
              img = if (is.null(img)) catalogue$image_url[i] else img(q$image_id),
-             src = catalogue$page_url[i], more = link(q$page, q$image_id))
+             src = catalogue$page_url[i], credit = catalogue$credit[i], source = catalogue$source[i], more = link(q$page, q$image_id))
 }
 # The questions as a JSON script element; "</" is escaped so that no text can close it early.
 selftest_data <- function(q) {

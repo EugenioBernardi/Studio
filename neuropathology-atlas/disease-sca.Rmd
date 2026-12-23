@@ -1,0 +1,194 @@
+---
+title: "Spinocerebellar ataxias, with Friedreich ataxia and CANVAS"
+bibliography: references.bib
+link-citations: true
+---
+
+```{r, include=FALSE}
+source("_setup.R")
+```
+
+**In one line:** a large family of dominant diseases that share Purkinje cell and brainstem damage. The gross pattern overlaps heavily; the inclusions, a few distinctive extras and above all the gene tell them apart [@seidel2012].
+
+**Two groups to keep in mind.** In most of the **polyglutamine** ataxias the damage reaches far beyond the cerebellum [@seidel2012; @rub2013]; SCA6 is the main exception. In several of the others, such as SCA14, SCA27B and SCA31, it is mostly the Purkinje cells.
+
+## Protein
+
+| Disease | Gene and protein | What aggregates, and where |
+|---|---|---|
+| **SCA1** | *ATXN1*, ataxin-1 | Polyglutamine, mostly in nuclei |
+| **SCA2** | *ATXN2*, ataxin-2 | **Mainly granular staining in the cytoplasm**; fewer nuclear inclusions than SCA3 [@seidel2017]. TDP-43 pathology too [@toyoshima2011] |
+| **SCA3** (Machado-Joseph disease) | *ATXN3*, ataxin-3 | **Many nuclear inclusions** [@seidel2017], plus inclusions in axons [@seidel2010] |
+| **SCA6** | *CACNA1A*, a calcium channel | **Cytoplasm of Purkinje cells only, and not ubiquitinated** [@ishikawa1999] |
+| **SCA7** | *ATXN7*, ataxin-7 | Polyglutamine, mostly in nuclei |
+| **SCA17** | *TBP*, TATA-binding protein | Nuclear inclusions **much more widespread than in other SCAs** [@rolfs2003] |
+| **DRPLA** | *ATN1*, atrophin-1 | Small nuclear inclusions in neurons and some glia [@hayashi1998]; diffuse nuclear build-up is the commoner change [@drpla2012] |
+| **SCA14** | *PRKCG*, protein kinase C gamma | The kinase itself, in Purkinje cell cytoplasm [@wong2018] |
+| **SCA27B** | *FGF14*, intronic GAA repeat | No specific inclusion given in the abstracts I read |
+| **SCA31** | Intronic TGGAA repeat [@yoshida2014] | No classic inclusion; a **halo** around Purkinje cells |
+
+The first seven are polyglutamine diseases, like [Huntington disease](disease-hd.html).
+
+## Gross findings
+
+- **Olivopontocerebellar atrophy:** small pons, olives and cerebellum. Expect it in SCA1, SCA2 and SCA7. SCA3 usually has a small pons too.
+- **Pale substantia nigra:** consistent in SCA3 [@bettencourt2011], and also seen in SCA2.
+- **Cerebellar cortex alone:** SCA6, SCA14, SCA27B and SCA31. In SCA27B the loss is worst in the vermis, above all its anterior part [@sca27bus2024].
+- **Small caudate as well as cerebellum:** think of SCA17.
+
+## Microscopy
+
+### First, know what a dying Purkinje cell leaves behind
+
+These three changes occur in ataxias, but **none is specific**. The images are from other settings.
+
+```{r}
+grid(
+  W("WU-481eca14", "Torpedo: the black swelling below the Purkinje cell is its own axon."),
+  W("WU-5bad9b5c", "The same change on H&E: a smooth pink swelling, joined to the cell above by a thin stalk."),
+  W("WU-6f11e497", "Empty baskets (arrows): the nerve fibres remain, but the Purkinje cell has gone. Compare the two surviving cells at upper left."),
+  W("WU-d2a78d5e", "Grumose degeneration in the dentate nucleus, here in PSP: brown clouds of nerve endings around a pale neuron. SCA3 and Friedreich ataxia show it too."))
+```
+
+- **Swollen dendrites** also occur across SCA1, 2, 3, 6, 7 and 8, but torpedoes are about ten times commoner [@ds2024].
+- **Climbing fibres:** in SCA1 they lose synapses and retreat from the outer molecular layer. MSA does the same [@kuo2017].
+
+### SCA17: cerebellum and caudate
+
+One autopsy, with both cerebellar and Huntington-like features [@sca17stub1].
+
+```{r}
+P("PF-sca17-2", "Panel f: the Purkinje row is replaced by glia (arrows); compare the control beside it. Panel g: calbindin is almost gone. Panel h: polyglutamine fills many nuclei in CA1. Panels a and b: the caudate is damaged as well. This person had an intermediate TBP repeat plus a STUB1 variant, not classic SCA17.")
+```
+
+### SCA14: the kinase clumps inside the cell
+
+```{r}
+P("PF-sca14-2", "Panel B: one region, mainly the tonsil, keeps its Purkinje cells (arrowheads). Panel D: the normal cell is outlined in brown; the SCA14 cells have lost the outline and hold dark clumps (red arrowheads).")
+```
+
+### SCA31: a halo around the Purkinje cell
+
+```{r}
+P("PF-sca31-4", "Go to panel h, left: a shrunken Purkinje cell with a folded nucleus sits in a wide, pale pink halo. The rest of the figure shows that mitochondrial protein is preserved.")
+```
+
+The halo is thought to be made of sprouts from the Purkinje cell body together with nerve endings from other cells. Cells with a halo have bent, folded nuclei; cells without one simply shrink [@yoshida2014].
+
+### Bergmann glia react, but not in every type
+
+```{r}
+P("PF-berg-1", "Top two rows: brown nuclei line up along the Purkinje layer (arrowheads) in SCA1, SCA2 and SCA7, but hardly at all in the control or SCA3. The marker is phosphorylated c-Jun, a sign of glial activation.")
+```
+
+Blocking this pathway in SCA1 mice eased the disease, so the glia may add to the damage [@bergmann2023].
+
+### SCA3: does the cerebellar cortex survive?
+
+**Sources disagree.**
+
+- A series of 12 proven cases found **all layers of the cortex normal**, with the dentate nucleus hit hard and showing grumose change [@koeppen2018].
+- A study of thick serial sections found **consistent Purkinje cell loss**, along with loss in all four deep nuclei [@scherzed2012].
+
+The method may explain part of this: serial thick sections can show modest loss that a single slide misses. That explanation is mine. Either way, look at the **dentate nucleus and nigra first** in SCA3.
+
+## Stains
+
+| Stain | Result |
+|---|---|
+| H&E | Purkinje loss, Bergmann glia, torpedoes, the SCA31 halo |
+| Bielschowsky or neurofilament | Empty baskets and torpedoes |
+| Calbindin | Purkinje cells and their dendrites |
+| **1C2** (expanded polyglutamine) | Groups the polyglutamine ataxias together; does not name the gene. Some normal nuclei stain, see the [Huntington page](disease-hd.html) |
+| p62, ubiquitin | Nuclear and axonal inclusions. **Negative in SCA6** (ubiquitin) and in the one [CANVAS](#look-alikes-that-are-not-scas) brain tested for p62 |
+| Phosphorylated tau | Positive in SCA11 [@seidel2012] and in two of four SCA8 brains [@sca8tau2023] |
+| TDP-43 | Worth adding in SCA2 [@toyoshima2011] |
+
+## Distribution
+
+| | Purkinje cells | Dentate | Pons and olive | Nigra | The extra clue |
+|---|---|---|---|---|---|
+| **SCA1** | Loss | Loss | Loss | Affected | Motor cortex, basal forebrain and thalamus also involved [@rub2012sca1] |
+| **SCA2** | Loss [@scherzed2012] | Loss | Loss | **Severe loss** [@schols2015] | TDP-43 |
+| **SCA3** | Disputed, see above | **Severe loss** | Pons yes; olive often spared, though reports conflict [@bettencourt2011] | **Severe loss** [@schols2015] | Motor nuclei, Clarke's column |
+| **SCA6** | **Severe loss** | Not stated | Olive only mildly affected [@takahashi1999sca6] | Not stated | No ubiquitin-positive nuclear inclusions |
+| **SCA7** | Loss | Loss | Olive | Not stated | **Retina**; also anterior horn and posterior columns [@horton2013] |
+| **SCA8** | Loss | Not stated | Not stated | **Severe loss** [@sca8tau2023] | Tau in some |
+| **SCA17** | Loss | Variable | Olive in some | Variable | Caudate; nuclear inclusions widespread |
+| **SCA27B** | Loss, vermis worst | Not stated | Not stated | Not stated | Late onset, episodes |
+| **DRPLA** | Inclusions | **Loss** | Inclusions | Not stated | **Pallidum (outer part), subthalamic nucleus, red nucleus** |
+
+"Not stated" means that the abstract I read did not say; it does not mean spared.
+
+**Inclusions do not mark the dying cells.** In the SCA3 thalamus, nuclear inclusions were everywhere, whether or not neurons were lost [@rub2006]. In the brainstem, regions with more nuclear inclusions had *less* degeneration, whereas granular staining in the cytoplasm tracked the damage [@seidel2017].
+
+## Diagnostic criteria
+
+**The diagnosis is genetic.** I found no consensus neuropathology criteria. A working order for an unexplained ataxia at autopsy:
+
+1. Map the loss: Purkinje cells, dentate, pons, olive, nigra, caudate, cord and, if available, retina.
+2. Rule out the common mimic with alpha-synuclein (MSA).
+3. Stain 1C2 and p62, then phosphorylated tau and TDP-43.
+4. Look at the Purkinje layer for halos.
+5. Send frozen tissue for repeat-expansion testing. **Standard exome sequencing can miss repeats**, especially the intronic ones in SCA27B, SCA31, Friedreich ataxia and CANVAS.
+
+## Look-alikes that are not SCAs
+
+### CANVAS (*RFC1*)
+
+Cerebellar ataxia with neuropathy and vestibular areflexia, from a recessive intronic repeat.
+
+```{r}
+P("PF-canvas-1", "Read it by column. A: Purkinje loss with empty baskets (A4, arrows). B: flattened, pale posterior columns. C: fewer motor neurons. D: damaged vestibular nuclei, and no p62 inclusions (D3).")
+```
+
+- **Posterior columns plus Purkinje cells, with no inclusions,** is the pattern to remember [@canvasmnd2022].
+- Motor neuron signs were found in 63% of those assessed in one series, so this is not a purely sensory disease. The one brain in that study also had widespread Lewy bodies [@canvashuin2022].
+
+### Friedreich ataxia (*FXN*)
+
+I found no open-licence figure, so this is text only.
+
+- **It starts outside the brain:** small, damaged dorsal root ganglia explain the thin dorsal roots and the loss in the posterior columns, Clarke's column and dorsal spinocerebellar tract [@koeppen2013; @koeppen2009].
+- **Dentate nucleus:** large neurons are lost, with grumose degeneration. Total iron in the dentate was not raised [@koeppen2007].
+- **Betz cells and the corticospinal tract** are damaged too [@koeppen2013].
+
+## Mimics
+
+| | What separates it |
+|---|---|
+| **[Multiple system atrophy](disease-msa.html)** | **Glial cytoplasmic inclusions.** The gross olivopontocerebellar atrophy can look the same |
+| **[Huntington disease](disease-hd.html)** | Striatum far worse than cerebellum. SCA17 and DRPLA can both look like it in life |
+| **[Prion disease, GSS form](disease-prion.html)** | Multicentric prion plaques in the cerebellum |
+| **[PSP](disease-psp.html)** | Shares dentate grumose change and nigral loss, but has tufted astrocytes and tangles |
+| **[FXTAS](disease-niid.html)** | Nuclear inclusions in astrocytes as well as neurons, with white matter damage |
+| **Alcohol** | Superior vermis worst, no inclusions. **SCA27B also favours the anterior vermis**, so the site alone does not settle it |
+| **Hypoxia or phenytoin** | Purkinje loss with a relevant history |
+
+## Co-pathology
+
+- **Alzheimer-type and Lewy pathology** can be present by chance in older people.
+- **SCA27B** has been found together with other diseases, including PSP at autopsy. These second diseases were a major cause of worse disability [@sca27beu2023].
+
+## Clinical correlation
+
+- **Nigral loss without parkinsonism.** The nigra is badly damaged in SCA2 and SCA3, yet only 4 of 19 people scanned had parkinsonism. In the autopsy group, the subthalamic nucleus was also severely damaged in all but one person, and that person had parkinsonism. The authors suggest that the second lesion works like deep brain stimulation [@schols2015].
+- **SCA2 and ALS** share a gene: *ATXN2* repeats of intermediate length (27 to 33 glutamines) raise the risk of [ALS](disease-als.html) [@elden2010].
+- **SCA7:** visual loss with ataxia points here before any other SCA.
+- **SCA17:** psychiatric change and dementia with ataxia [@rolfs2003].
+- **SCA27B:** onset around 60, often with episodes. In a US series 75% reported benefit from 4-aminopyridine [@sca27bus2024], and in a European one 86% [@sca27beu2023]. Neither figure comes from a randomised trial.
+
+<div class="inference">
+**Inference, not a finding.** In someone with late-onset ataxia and "alcoholic" vermis atrophy on MRI, I would test for SCA27B before accepting alcohol as the whole explanation, particularly if there are episodes. Both conditions favour the anterior or superior vermis, and SCA27B may be treatable. I have not found a study that measures how often it is missed in this way.
+</div>
+
+## Gaps on this page
+
+- **Most of it rests on abstracts.** For the papers whose figures appear here, one SCA31 study and one SCA3 review, I also read the relevant sections and legends.
+- **WashU has no album for these diseases.** The WashU images show general reactions from other conditions.
+- **No open-licence plates** were found of SCA2, SCA3 or SCA6 nuclear or cytoplasmic inclusions, the SCA7 retina, DRPLA or Friedreich ataxia.
+- The CANVAS figure exists only at 709 pixels wide.
+- More than 40 SCA types exist; this page covers those with useful autopsy data.
+- Points without a citation are standard teaching or come from the images shown.
+
+## References

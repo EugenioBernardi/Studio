@@ -63,7 +63,7 @@ six <- list(c("WU-f8fe7d18", "disease-ad", "Neuritic plaque", "Alzheimer's disea
   c("WU-bfee0382", "basics-tissue", "Chromatolysis", "Axon injury"))
 six <- paste(vapply(six, \(s) sprintf('<a href="#%s"><img src="img/%s.jpg" alt=""><b>%s</b><span>%s</span></a>', s[2], s[1], s[3], s[4]), ""), collapse = "")
 x <- load_catalogue()
-quiz <- selftest_questions(x, img = \(id) paste0("img/", id, ".jpg"), link = \(page, id) paste0("#", page, "--", id))
+quiz <- selftest_questions(quiz_images(), img = \(id) paste0("img/", id, ".jpg"), link = \(page, id) paste0("#", page, "--", id))
 txt <- \(f) paste(readLines(f, encoding = "UTF-8"), collapse = "\n")
 h <- paste(readLines("artifact/template.html", encoding = "UTF-8"), collapse = "\n")
 for (k in list(c("{{MENU}}", menu), c("{{LISTS}}", lists), c("{{SIX}}", six), c("{{PAGES}}", pages), c("{{N}}", format(nrow(x), big.mark = ",")),

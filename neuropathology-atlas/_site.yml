@@ -41,6 +41,7 @@ navbar:
         - {text: Neuronal intranuclear inclusion disease, href: disease-niid.html}
         - {text: Adult polyglucosan body disease, href: disease-pgbd.html}
         - {text: Wilson disease, href: disease-wilson.html}
+        - {text: Spinocerebellar ataxias, href: disease-sca.html}
     - text: Compare
       menu:
         - {text: The tauopathies at a glance, href: compare-tauopathies.html}

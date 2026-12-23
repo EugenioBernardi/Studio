@@ -53,6 +53,7 @@ P("PF-brainstem-H", "The dentate (DT), emboliform (Emb), globose (Glo) and fasti
 |---|---|---|
 | **MSA** | Patchy Purkinje loss, swollen axons | Many GCIs in white matter. [MSA](disease-msa.html) |
 | **PSP** | Relatively spared | Dentate tau and grumose degeneration. [PSP](disease-psp.html) |
+| **Hereditary ataxias** | Purkinje loss in most, severe in SCA6 | Dentate in SCA3, DRPLA and Friedreich ataxia. [Ataxias](disease-sca.html) |
 | **Alzheimer's disease** | Amyloid late in the Thal phases | [Alzheimer's disease](disease-ad.html) |
 
 ```{r}

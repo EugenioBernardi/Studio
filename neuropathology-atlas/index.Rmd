@@ -13,14 +13,14 @@ An annotated guide to microscopic neuroanatomy and the pathology of neurodegener
 
 **New to neuropathology? Start with [stains](basics-stains.html), then [basic reactions, ageing changes and artefacts](basics-tissue.html).**
 
-Written pages cover the main brain regions, the common neurodegenerative diseases and four rarer ones. The searchable catalogue goes further: it also holds autoimmune encephalitis, basic tissue reactions and adult hypoxia-ischaemia.
+Written pages cover the main brain regions, the common neurodegenerative diseases, the hereditary ataxias and four rarer diseases. The searchable catalogue goes further: it also holds autoimmune encephalitis, basic tissue reactions and adult hypoxia-ischaemia.
 
 - **Foundations:** [stains](basics-stains.html), [basic reactions, ageing changes and artefacts](basics-tissue.html)
 - **Microanatomy:** [cerebral cortex](region-cortex.html), [hippocampus and entorhinal cortex](region-hippocampus.html), [basal ganglia, basal forebrain and thalamus](region-forebrain.html), [midbrain](region-midbrain.html), [pons and medulla](region-brainstem.html), [cerebellum](region-cerebellum.html), [motor cortex, corticospinal tract and spinal cord](region-motor.html)
 - **Synucleinopathies:** [Lewy body disease](disease-lbd.html), [multiple system atrophy](disease-msa.html), [telling synuclein lesions apart](compare-synuclein.html)
 - **TDP-43 diseases:** [amyotrophic lateral sclerosis](disease-als.html), [frontotemporal lobar degeneration](disease-ftld-tdp.html), [LATE and hippocampal sclerosis](disease-late.html), [telling TDP-43 lesions apart](compare-tdp.html)
 - **FUS diseases:** [FTLD-FUS and ALS-FUS](disease-fus.html)
-- **Polyglutamine:** [Huntington disease](disease-hd.html)
+- **Polyglutamine and other ataxias:** [Huntington disease](disease-hd.html), [spinocerebellar ataxias, Friedreich ataxia and CANVAS](disease-sca.html)
 - **Prion diseases:** [Creutzfeldt-Jakob disease and the rest](disease-prion.html), [telling prion lesions apart](compare-prion.html)
 - **Rarer diseases:** [brain iron accumulation](disease-nbia.html), [neuronal intranuclear inclusion disease](disease-niid.html), [adult polyglucosan body disease](disease-pgbd.html), [Wilson disease](disease-wilson.html)
 - **Tauopathies, start here:** [at a glance](compare-tauopathies.html)

@@ -128,7 +128,7 @@ The clinical levels are clinically established, clinically probable and possible
 | **Lewy body disease** | Neuronal inclusions; GCIs absent |
 | **PSP and CBD** | Oligodendroglial coiled bodies are tau-positive |
 | **Globular glial tauopathy** | Round oligodendroglial inclusions, tau-positive. See [GGT](disease-ggt.html) |
-| **Hereditary ataxias** | Can also cause olivopontocerebellar atrophy, so the gross pattern alone is not diagnostic |
+| **[Hereditary ataxias](disease-sca.html)** | Can also cause olivopontocerebellar atrophy, so the gross pattern alone is not diagnostic |
 
 ## Co-pathology
 
