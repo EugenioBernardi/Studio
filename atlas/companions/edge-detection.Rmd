@@ -1,0 +1,87 @@
+---
+title: "Edge detection: Marr and Hildreth"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(message = FALSE, warning = FALSE, fig.width = 8, fig.height = 5, dpi = 120)
+library(ggplot2)
+theme_set(theme_minimal(base_size = 13))
+```
+
+Blur the image, take its second derivative, and mark the places where the result crosses zero. Marr and Hildreth (1980) proposed this as the first step of seeing. The scene, the noise and the threshold are the atlas's own.
+
+## Model
+
+```{r model}
+size <- 72
+make_scene <- function(scene = 2, contrast = 0.6, texture = 0) {
+  y <- row(diag(size)) - 1; x <- col(diag(size)) - 1
+  disc <- (x - 47.5)^2 + (y - 42.5)^2 < 17^2; box <- x >= 10 & x < 34 & y >= 12 & y < 40
+  part <- if (scene == 1) (x >= size / 2) * 1 else ifelse(disc, 2, ifelse(box, 1, 0))
+  lum <- if (scene == 1) 0.5 + contrast * (part - 0.5) else 0.5 + contrast * (part / 2 - 0.5)
+  if (scene == 3) lum <- lum + 0.25 * (y / size - 0.5)
+  checks <- ifelse((x %/% 2 + y %/% 2) %% 2 == 1, 0.5, -0.5)
+  list(lum = lum + texture * checks * (part > 0), part = part)
+}
+log_filter <- function(img, sigma) {                       # sigma^2 times the Laplacian of the blurred image
+  r <- ceiling(4 * sigma); d <- -r:r; g <- exp(-d^2 / (2 * sigma^2)); h <- (d^2 / sigma^2 - 1) * g
+  h <- (h - mean(h)) / sum(g); g <- g / sum(g)
+  as_matrix <- function(k) { K <- matrix(0, size, size)    # convolution with mirrored borders
+    for (i in 1:size) for (j in seq_along(d)) { m <- (i - 1 + d[j]) %% (2 * size); m <- if (m < size) m else 2 * size - 1 - m; K[i, m + 1] <- K[i, m + 1] + k[j] }
+    K }
+  G <- as_matrix(g); H <- as_matrix(h)
+  G %*% img %*% t(H) + H %*% img %*% t(G)
+}
+zero_crossings <- function(R, sigma, threshold) {          # a clean step of contrast c has strength c
+  unit <- sigma * sqrt(2 * pi); out <- matrix(FALSE, size, size)
+  mark <- function(a, b, ia, ib) { hit <- a * b < 0 & abs(a - b) * unit > threshold; first <- abs(a) <= abs(b)
+    out[ia[hit & first]] <<- TRUE; out[ib[hit & !first]] <<- TRUE }
+  id <- matrix(seq_along(R), size); n <- size
+  mark(R[, -n], R[, -1], id[, -n], id[, -1]); mark(R[-n, ], R[-1, ], id[-n, ], id[-1, ])
+  out
+}
+widen <- function(m) { w <- which(m, arr.ind = TRUE); out <- matrix(FALSE, size, size)   # everything within 2 pixels
+  for (a in -2:2) for (b in -2:2) { q <- cbind(w[, 1] + a, w[, 2] + b); out[q[q[, 1] %in% 1:size & q[, 2] %in% 1:size, , drop = FALSE]] <- TRUE }
+  out }
+find_edges <- function(sigma = 2, contrast = 0.6, noise = 0.05, texture = 0, threshold = 0.2, agree = FALSE, scene = 2) {
+  s <- make_scene(scene, contrast, texture); image <- s$lum + noise * rnorm(size^2); R <- log_filter(image, sigma)
+  edges <- zero_crossings(R, sigma, threshold)
+  if (agree) edges <- edges & widen(zero_crossings(log_filter(image, 2 * sigma), 2 * sigma, threshold))
+  p <- s$part; truth <- cbind(p[, -size] != p[, -1], FALSE) | rbind(p[-size, ] != p[-1, ], FALSE)
+  list(image = image, response = R, edges = edges, found = mean(widen(edges)[truth]), count = sum(edges),
+       false_share = if (any(edges)) mean(!widen(truth)[edges]) else 0)
+}
+```
+
+## Key numbers
+
+The atlas checks these against its own JavaScript version of the model.
+
+```{r metrics}
+set.seed(5)
+clean <- find_edges(noise = 0)
+textured <- function(agree) mean(replicate(8, find_edges(noise = 0.05, texture = 0.5, sigma = 1, agree = agree)$false_share))
+noisy <- function(sigma) mean(replicate(8, find_edges(noise = 0.25, sigma = sigma)$false_share))
+metrics <- c(clean_count = clean$count, clean_found = clean$found, response = clean$response[31, 12],
+             texture_false = textured(FALSE), agree_false = textured(TRUE),
+             noise_fine = noisy(1), noise_coarse = noisy(4))
+print(round(metrics, 3))
+```
+
+## Figure
+
+```{r figure}
+long <- function(m, name) data.frame(x = c(col(m)), y = c(row(m)), v = c(m), panel = name)
+r <- find_edges(noise = 0.15); f <- function(m) (m - min(m)) / diff(range(m))
+d <- rbind(long(f(r$image), "Image"), long(f(r$response), "Filtered"), long(r$edges * 1, "Edges"))
+d$panel <- factor(d$panel, c("Image", "Filtered", "Edges"))
+ggplot(d, aes(x, y, fill = v)) + geom_raster() + facet_wrap(~panel) + scale_y_reverse() + coord_equal() +
+  scale_fill_gradient(low = "#f1ecfa", high = "#3d2482", guide = "none") + theme_void(base_size = 13)
+```
+
+## Things to try
+
+- Replace `make_scene()` with a greyscale picture of your own, as a 72 by 72 matrix between 0 and 1.
+- Plot `false_share` against `sigma` at several noise levels.
+- Subtract two Gaussians, the wider 1.6 times the narrower, and compare the result with `log_filter()`.

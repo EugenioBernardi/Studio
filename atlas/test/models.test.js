@@ -13,6 +13,8 @@ import { simCoherence, cohGain } from '../models/coherence.js';
 import { simSyntax } from '../models/syntax.js';
 import { simGamma, qifRate } from '../models/gamma.js';
 import { simKuramoto, kuramotoExact } from '../models/kuramoto.js';
+import { simCerebellum, adaptationExact } from '../models/cerebellum.js';
+import { simEdges, logGain, bestGrating, VIEW } from '../models/edge-detection.js';
 const near = (a, b, tol) => assert.ok(Math.abs(a - b) <= tol, `${a} is not within ${tol} of ${b}`);
 
 test('Hodgkin-Huxley: silent, repetitive, and blocked regimes', () => {
@@ -96,4 +98,19 @@ test('Kuramoto: metastability lasts, and peaks between mixed and separate commun
   const f = (modular, T, seed) => simKuramoto({ spread: 0.02, lag: 84 * Math.PI / 180, noise: 0.05, modular, T, seed }).metastability;
   for (const seed of [1, 2, 3]) { const mid = f(0.5, 240, seed); assert.ok(mid > 0.12 && mid > 2 * f(0, 240, seed) && mid > 2 * f(0.8, 240, seed)); }
   assert.ok(f(0.5, 600, 6) > 0.12);
+});
+test('Cerebellum: learning follows the exact curve; sparse codes keep it local', () => {
+  for (const q of [{}, { climbing: 0.6 }, { purkinje: 0.6 }, { rate: 0.3, sparse: 0.4 }]) { const a = simCerebellum({ ...q, noise: 0 }).errors, b = adaptationExact(q); a.forEach((v, i) => near(v, b[i], 1e-9)); }
+  near(20 * 0.01 / (0.01 + 0.12), adaptationExact()[79], 0.01); // steady error in closed form
+  for (const seed of [1, 2, 3]) assert.ok(simCerebellum({ noise: 0, seed }).spread < 0.35 && simCerebellum({ noise: 0, sparse: 0.7, seed }).spread > 0.7);
+});
+test('Edge detection: a step gives the exact profile and crosses zero at the edge', () => {
+  for (const sigma of [2, 3, 5]) { const r = simEdges({ scene: 1, noise: 0, contrast: 1, sigma });
+    for (let x = 20; x < 52; x++) { const d = x - 35.5; near(r.response[36 * VIEW + x], -d / sigma * Math.exp(-d * d / (2 * sigma ** 2)) / Math.sqrt(2 * Math.PI), 0.03 / sigma ** 2); } // pixel sampling error shrinks with filter size
+    assert.equal(r.found, 1); assert.equal(r.falseShare, 0); }
+  near(logGain(bestGrating(2), 2), 1, 1e-12);
+});
+test('Edge detection: coarse filters resist noise, and agreement across sizes removes texture', () => {
+  assert.ok(simEdges({ noise: 0.25, sigma: 4 }).falseShare < 0.5 * simEdges({ noise: 0.25, sigma: 1 }).falseShare);
+  const t = { texture: 0.5, sigma: 1 }; assert.ok(simEdges({ ...t, agree: 1 }).falseShare < 0.3 * simEdges(t).falseShare);
 });

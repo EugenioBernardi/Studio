@@ -18,7 +18,7 @@ function drawGrids(g, w, h, spec) {
     const x = x0 + k * (s + gap);
     if (!spec.bare) { g.fillStyle = css('--soft'); g.font = '14px ' + css('--font'); g.textAlign = 'left'; g.textBaseline = 'top'; g.fillText(name, x, 0); }
     g.fillStyle = css('--off'); g.fillRect(x, top, s, s); g.fillStyle = css('--s1');
-    px.forEach((v, i) => { if (v > 0) { const a = Math.round(x + (i % spec.side) * cell), b = Math.round(top + Math.floor(i / spec.side) * cell); g.fillRect(a, b, Math.round(x + (i % spec.side + 1) * cell) - a, Math.round(top + (Math.floor(i / spec.side) + 1) * cell) - b); } });
+    px.forEach((v, i) => { if (v > 0) { g.globalAlpha = Math.min(1, v); const a = Math.round(x + (i % spec.side) * cell), b = Math.round(top + Math.floor(i / spec.side) * cell); g.fillRect(a, b, Math.round(x + (i % spec.side + 1) * cell) - a, Math.round(top + (Math.floor(i / spec.side) + 1) * cell) - b); } }); g.globalAlpha = 1;
   });
 }
 export function drawPlot(cv, spec, h) {

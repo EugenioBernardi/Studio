@@ -69,7 +69,7 @@ function charts(specs, set) {
   }
   $$('figure', box).forEach((f, i) => { const s = specs[i], c = $('canvas', f); c._spec = s; c._set = set; c.style.cursor = s.click ? 'crosshair' : '';
     $('b', f).textContent = s.title; $('.key', f).innerHTML = [s.y && !s.noY ? `<span>${esc(s.y)}</span>` : '', ...(s.series && s.series.length > 1 ? s.series.map(q => `<span><i class="k${q.c}"></i>${esc(q.name)}</span>`) : [])].join('');
-    c.setAttribute('aria-label', s.title + (s.series ? '. ' + s.x + ' against ' + s.y + ': ' + s.series.map(q => q.name).join(', ') : '. Three pictures: stored, shown and recalled'));
+    c.setAttribute('aria-label', s.title + (s.series ? '. ' + s.x + ' against ' + s.y + ': ' + s.series.map(q => q.name).join(', ') : '. Pictures: ' + s.grids.map(q => q[0]).join(', ')));
     c._geo = drawPlot(c, s, s.grids ? Math.min(250, c.clientWidth / 3 + 16) : s.h); });
 }
 function copyBtn(b, text) { const was = b.textContent; b.addEventListener('click', async () => { let ok = true; try { await navigator.clipboard.writeText(text()); } catch { ok = false; } b.textContent = ok ? 'Copied' : 'Copying is blocked here'; setTimeout(() => { b.textContent = was; }, 1600); }); }

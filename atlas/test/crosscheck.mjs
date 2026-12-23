@@ -15,6 +15,8 @@ import { simCoherence, cohGain } from '../models/coherence.js';
 import { simSyntax } from '../models/syntax.js';
 import { simGamma, qifRate } from '../models/gamma.js';
 import { simKuramoto, kuramotoExact } from '../models/kuramoto.js';
+import { simCerebellum, adaptationExact } from '../models/cerebellum.js';
+import { simEdges, logGain, bestGrating, VIEW } from '../models/edge-detection.js';
 
 const run = promisify(execFile), here = p => fileURLToPath(new URL(p, import.meta.url));
 // Each entry: [JavaScript value, absolute tolerance]. Tight where the model is deterministic, wider where noise differs.
@@ -43,6 +45,10 @@ const js = {
     return { exact_rate: [qifRate(0.15), 1e-9], one_rate: [one.rateE, 1.1], peak: [r.peak, 1], strength: [r.strength, 0.08], rate_e: [r.rateE, 2], rate_i: [r.rateI, 2], slow_peak: [slow.peak, 1], off_strength: [off.strength, 0.12], hard_rate_e: [hard.rateE, 1.5], alone_peak: [alone.peak, 2] }; },
   'kuramoto': () => { const m = { spread: 0.02, lag: 84 * Math.PI / 180, noise: 0.05, T: 240 }, f = modular => simKuramoto({ ...m, modular }); return { exact: [kuramotoExact({ K: 4, spread: 1 }), 1e-9], exact_lag: [kuramotoExact({ K: 4, spread: 0.02, lag: m.lag }), 1e-9],
     order: [simKuramoto().order, 0.02], weak: [simKuramoto({ K: 1 }).order, 0.03], meta_mixed: [f(0).metastability, 0.02], meta_middle: [f(0.5).metastability, 0.04], meta_cut: [f(0.8).metastability, 0.02] }; },
+  'cerebellum': () => { const r = simCerebellum({ noise: 0 }), l = simCerebellum({ noise: 0, climbing: 0.8 }), many = sparse => { let s = 0; for (let k = 1; k <= 10; k++) s += simCerebellum({ noise: 0, sparse, seed: k * 31 }).spread / 10; return s; };
+    return { exact_late: [adaptationExact()[79], 1e-9], learned: [r.learned, 1e-9], late: [r.late, 1e-9], after: [r.after, 1e-9], lesion_late: [l.late, 1e-9], spread_sparse: [many(0.05), 0.05], spread_dense: [many(0.5), 0.03] }; },
+  'edge-detection': () => { const c = simEdges({ noise: 0 }), many = q => { let s = 0; for (let k = 1; k <= 8; k++) s += simEdges({ ...q, seed: k * 17 }).falseShare / 8; return s; }, t = { noise: 0.05, texture: 0.5, sigma: 1 };
+    return { clean_count: [c.count, 2], clean_found: [c.found, 0.01], response: [c.response[30 * VIEW + 11], 1e-9], texture_false: [many(t), 0.02], agree_false: [many({ ...t, agree: 1 }), 0.02], noise_fine: [many({ noise: 0.25, sigma: 1 }), 0.02], noise_coarse: [many({ noise: 0.25, sigma: 4 }), 0.08] }; },
 };
 let bad = 0;
 const only = process.argv.slice(2); // optional: names of the models to compare

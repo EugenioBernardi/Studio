@@ -10,8 +10,8 @@ One task at a time. A task is ticked only when every step below is done.
 
 ## To do
 - [x] 1. Marr's three levels on the 13 existing pages
-- [ ] 2. Marr-Albus cerebellum (new row, "Systems")
-- [ ] 3. Marr-Hildreth edge detection
+- [x] 2. Marr-Albus cerebellum (new row, "Systems")
+- [x] 3. Marr-Hildreth edge detection
 - [ ] 4. Dopamine and reward prediction error
 - [ ] 5. Predictive coding
 - [ ] 6. Neural mass models

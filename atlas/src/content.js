@@ -11,6 +11,8 @@ import { simCoherence, cohGain } from '../models/coherence.js';
 import { simSyntax } from '../models/syntax.js';
 import { simGamma } from '../models/gamma.js';
 import { simKuramoto, kuramotoExact } from '../models/kuramoto.js';
+import { simCerebellum, adaptationExact } from '../models/cerebellum.js';
+import { simEdges, logGain, bestGrating, VIEW } from '../models/edge-detection.js';
 
 const seq = (a, b, n) => Array.from({ length: n }, (_, i) => a + (b - a) * i / (n - 1));
 const fx = (x, d = 1) => Number.isFinite(x) ? x.toFixed(d) : 'none';
@@ -80,6 +82,15 @@ export const REFS = {
   hellyer: ['Hellyer PJ, et al.', 2015, 'Cognitive flexibility through metastable neural dynamics is disrupted by damage to the structural connectome', 'J Neurosci 35:9050', '10.1523/JNEUROSCI.4648-14.2015', '26085630'],
   tass: ['Tass PA', 2003, 'A model of desynchronizing deep brain stimulation with a demand-controlled coordinated reset of neural subpopulations', 'Biol Cybern 89:81', '10.1007/s00422-003-0425-7', '12905037'],
   adamchic: ['Adamchic I, et al.', 2014, 'Coordinated reset neuromodulation for Parkinson\u2019s disease: proof-of-concept study', 'Mov Disord 29:1679', '10.1002/mds.25923', '24976001'],
+  marr69: ['Marr D', 1969, 'A theory of cerebellar cortex', 'J Physiol 202:437', '10.1113/jphysiol.1969.sp008820', '5784296'],
+  ito: ['Ito M, Sakurai M, Tongroach P', 1982, 'Climbing fibre induced depression of both mossy fibre responsiveness and glutamate sensitivity of cerebellar Purkinje cells', 'J Physiol 324:113', '10.1113/jphysiol.1982.sp014103', '7097592'],
+  raymond: ['Raymond JL, Medina JF', 2018, 'Computational principles of supervised learning in the cerebellum', 'Annu Rev Neurosci 41:233', '10.1146/annurev-neuro-080317-061948', '29986160'],
+  martinprism: ['Martin TA, et al.', 1996, 'Throwing while looking through prisms. I. Focal olivocerebellar lesions impair adaptation', 'Brain 119:1183', '10.1093/brain/119.4.1183', '8813282'],
+  tseng: ['Tseng YW, et al.', 2007, 'Sensory prediction errors drive cerebellum-dependent adaptation of reaching', 'J Neurophysiol 98:54', '10.1152/jn.00266.2007', '17507504'],
+  marrhildreth: ['Marr D, Hildreth E', 1980, 'Theory of edge detection', 'Proc R Soc Lond B 207:187', '10.1098/rspb.1980.0020', '6102765'],
+  enroth: ['Enroth-Cugell C, Robson JG', 1966, 'The contrast sensitivity of retinal ganglion cells of the cat', 'J Physiol 187:517', '10.1113/jphysiol.1966.sp008107', '16783910'],
+  regan: ['Regan D, Silver R, Murray TJ', 1977, 'Visual acuity and contrast sensitivity in multiple sclerosis: hidden visual loss', 'Brain 100:563', '10.1093/brain/100.3.563', '589432'],
+  bodis: ['Bodis-Wollner I, et al.', 1987, 'Visual dysfunction in Parkinson\u2019s disease: loss in spatiotemporal contrast sensitivity', 'Brain 110:1675', '10.1093/brain/110.6.1675', '3427405'],
 };
 
 export const COLS = ['Biophysics', 'Dynamics', 'Computation', 'Disease'];
@@ -88,6 +99,7 @@ export const ROWS = [ // a string is a finished model, a pair is a planned one
   ['Neuron', 'hodgkin-huxley', 'fitzhugh-nagumo', 'integrate-and-fire', ['Channelopathies', 'From a changed channel to a changed neuron']],
   ['Circuit', 'ei-balance', 'gamma', 'attractor-memory', 'parkinson-beta'],
   ['Between regions', ['Conduction delays', 'How distance and myelin time the traffic between regions'], 'coherence', 'syntax', ['Hippocampal diffusion', 'Recall as guided noise, and how dementias might break it']],
+  ['Systems', 'edge-detection', 'cerebellum', ['Predictive coding', 'Perception as a guess, corrected by its errors'], ['Dopamine and reward', 'Learning from the gap between hoped and had']],
   ['Whole brain and behaviour', ['Neural mass models', 'Averaged tissue that produces an EEG'], 'kuramoto', 'drift-diffusion', 'epileptor'],
 ];
 export const ROUTES = [
@@ -343,6 +355,43 @@ export const MODELS = {
     clinic: [['Plausible', 'The same word stream, played at the bedside with EEG, may help with prognosis after acute brain injury. Of 28 unresponsive patients with traumatic injury, 17 were followed to three months and 16 to six. Stronger tracking of phrases and sentences went with better outcome and added to clinical predictors.', ['sokoliuk']], ['Plausible', 'In patients with disorders of consciousness, EEG measures from this kind of task were associated with diagnosis and predicted later outcome in individuals.', ['gui']], ['Speculative', 'Slow tracking might be used to measure syntax itself, for example in aphasia. This page shows why that needs care: a word-level response can produce the same peaks.', ['ding', 'frankyang']]],
     links: [['coherence', 'covers rhythms as a way to share a pathway'], ['attractor-memory', 'is one way the words themselves could be stored']],
     refs: ['ding', 'frankyang', 'martin', 'murphy'] },
+
+  'cerebellum': {
+    title: 'Cerebellar learning', tag: 'Marr and Albus on skill',
+    lead: 'Throw at a target while a prism shifts your view. Each miss sends a signal up the climbing fibres, and the synapses that were active change a little. A few dozen throws later you hit again, until the prism comes off.',
+    sliders: [S('rate', 'Learning rate', 0.01, 0.4, 0.01, 0.12), S('climbing', 'Climbing fibre signal lost', 0, 1, 0.05, 0), S('purkinje', 'Purkinje cell output lost', 0, 0.95, 0.05, 0), S('sparse', 'Granule cells active at once', 0.01, 0.95, 0.01, 0.05), S('noise', 'Motor noise', 0, 6, 0.5, 1.5, '\u00b0')],
+    presets: [['Healthy', {}], ['Climbing fibres silenced', { climbing: 0.9 }], ['Purkinje cells lost', { purkinje: 0.8 }], ['Too many granule cells active', { sparse: 0.7 }], ['Clumsy but able to learn', { noise: 5 }]],
+    run: p => { const r = simCerebellum(p), exact = adaptationExact(p), n = r.errors.map((_, i) => i + 1), share = exact[79] / 20, spread = r.spread; return {
+      say: share > .95 ? 'No learning: every throw through the prism misses by the same amount, and there is no after-effect.' : share > .35 ? 'Learning is slow and incomplete, and the after-effect is smaller too.' : p.sparse >= .4 ? 'The target is relearned, but the correction spills over to throws in other directions.' : p.noise >= 4 ? 'Throws scatter widely, yet learning is intact. Clumsiness and failure to adapt are separate problems.' : 'The error fades over the throws, then reappears in the opposite direction when the prism comes off.',
+      read: [['Miss after 60 prism throws', fx(exact[79], 1) + '\u00b0'], ['After-effect', fx(Math.abs(exact[80]), 1) + '\u00b0'], ['Spread to a target 30\u00b0 away', share > .95 ? 'nothing learned' : pct(spread)]],
+      charts: [
+        { title: 'Miss on every throw', x: 'Throw', y: 'Degrees', h: 260, xr: [0, 121], yr: [-32, 32], band: [20.5, 80.5, 'prism on'], series: [{ name: 'throws', x: n, y: r.errors, c: 1, points: true }, { name: 'exact, without noise', x: n, y: exact, c: 2 }] },
+        { title: 'What was learned, by target direction', x: 'Target direction (degrees, trained at 0)', y: 'Correction (degrees)', h: 200, xr: [-90, 90], yr: [Math.min(-2, ...r.turn) * 1.05, Math.max(22, ...r.turn) * 1.05], series: [{ name: 'correction', x: r.dirs, y: r.turn, c: 1 }] }] }; },
+    eq: [['\\text{granule cell } i \\text{ fires if } \\sum_{j=1}^{4} a_{ij}\\,m_j(\\theta) \\text{ is among the largest}', 'Each granule cell mixes four mossy fibres. Golgi inhibition lets only the strongest fraction through'], ['x = \\sum_i w_i\\,g_i,\\qquad e = \\text{shift} - x + \\text{noise}', 'Purkinje cells read the active granule cells. The climbing fibre reports the miss e'], ['w_i \\leftarrow 0.99\\,w_i + \\beta\\,e\\,g_i', 'Only synapses that were active change, and learning fades slightly between throws'], ['e_\\infty = \\text{shift}\\cdot\\frac{0.01}{0.01+\\beta(1-c)(1-p)}', 'Exact error left after long practice, with a share c of climbing fibre signal and p of Purkinje output lost']],
+    explains: ['Why adaptation leaves an after-effect: the correction is stored, not improvised.', 'Why the cerebellum needs so many granule cells. Sparse activity keeps what is learned for one situation from disturbing another.', 'Why adaptation is slower and stops short after partial damage.', 'Why ataxia and failure to adapt can come apart.'],
+    fails: ['Marr predicted that these synapses strengthen. Albus argued for weakening, and Ito\u2019s recordings in rabbits supported that. The model tracks only the net correction, so it is silent on the sign.', 'Plasticity is placed at one synapse. Current views include several sites and several timescales.', 'Loss of climbing fibres and loss of Purkinje output give the same learning curve here. The task cannot tell them apart.', 'Granule cells may be less sparsely active in behaving animals than the theory assumed.', 'There is no timing, no strategy and no forward model, and all numbers were chosen for the atlas.'],
+    clinic: [['Established', 'Damage to the olivocerebellar system impairs prism adaptation. It was reduced or absent with cerebellar atrophy, inferior olive hypertrophy, and infarcts of the inferior cerebellar territory or the peduncles that feed it.', ['martinprism']], ['Established', 'Ataxia and adaptation can dissociate. Infarcts in the posterior inferior cerebellar artery territory usually impaired adaptation with little ataxia. Superior cerebellar artery damage did the reverse.', ['martinprism']], ['Plausible', 'What drives learning is the gap between predicted and seen outcome, not the corrective movement. People with hereditary ataxia adapted poorly whether or not they could correct mid-reach.', ['tseng']]],
+    links: [['stdp', 'learns from timing alone, without a teacher'], ['attractor-memory', 'uses the same trick of storing patterns in synapses, for recall instead of action']],
+    refs: ['marr69', 'ito', 'raymond'] },
+
+  'edge-detection': {
+    title: 'Edge detection', tag: 'Marr and Hildreth on seeing',
+    lead: 'An outline is where brightness changes fastest. Blur the picture, take its second derivative, and the outlines appear where the result crosses zero. The blur decides which outlines you get.',
+    sliders: [S('sigma', 'Filter size (blur)', 1, 6, 0.25, 2, 'px'), S('contrast', 'Contrast of the shapes', 0.05, 1, 0.05, 0.6), S('noise', 'Noise', 0, 0.4, 0.05, 0.05), S('texture', 'Fine texture on the shapes', 0, 0.8, 0.1, 0), S('threshold', 'Weakest edge accepted', 0.02, 0.6, 0.02, 0.2), S('agree', 'Edge must also exist at twice the size (1 = yes)', 0, 1, 1, 0), S('scene', 'Scene (1 step, 2 shapes, 3 shapes in shadow)', 1, 3, 1, 2)],
+    presets: [['Clean view', {}], ['Fine filter in noise', { sigma: 1, noise: 0.2 }], ['Coarse filter in noise', { sigma: 5, noise: 0.2 }], ['Fine filter on texture', { sigma: 1, texture: 0.5 }], ['Two sizes must agree', { sigma: 1, texture: 0.5, agree: 1 }], ['Low contrast', { contrast: 0.15 }], ['Uneven light', { scene: 3 }]],
+    run: p => { const r = simEdges(p), top = Math.max(...r.response.map(Math.abs)) || 1, x = seq(0, VIEW - 1, VIEW), row = a => Array.from(a.slice(30 * VIEW, 31 * VIEW)), f = seq(0, .5, 201), best = bestGrating(p.sigma), lum = row(r.image), low = Math.min(-.6, ...row(r.response)), high = Math.max(1.05, ...lum); return {
+      say: r.found < .5 ? 'Most outlines are too faint to pass and are missed.' : r.falseShare > .4 ? 'The outlines are there, buried among false edges.' : r.falseShare > .06 ? 'The outlines stand out, with some false edges left.' : r.found < .9 ? 'What is found is right, but parts of the outlines are missing.' : 'The outlines are found almost perfectly.',
+      read: [['True outline found', pct(r.found)], ['Marked edges that are false', r.count ? pct(r.falseShare) : 'none marked'], ['Grating this filter sees best', fx(1 / best, 1) + ' px per cycle']],
+      charts: [
+        { title: 'From image to outline', x: '', y: '', side: VIEW, grids: [['Image', Array.from(r.image, v => Math.max(0, Math.min(1, v)))], ['Filtered', Array.from(r.response, v => .5 + v / top / 2)], ['Zero crossings', Array.from(r.edges)]] },
+        { title: 'One row through both shapes', x: 'Position (px)', y: 'Brightness', h: 200, xr: [0, VIEW - 1], yr: [low * 1.05, high * 1.02], hline: [0, ''], series: [{ name: 'image', x, y: lum, c: 2 }, { name: 'filtered', x, y: row(r.response), c: 1 }] },
+        { title: 'Sensitivity of the filter to gratings', x: 'Fineness (cycles per px)', y: 'Relative sensitivity', h: 180, xr: [0, .5], yr: [0, 1.12], series: [{ name: 'this filter', x: f, y: f.map(q => logGain(q, p.sigma)), c: 1 }], dots: [[best, 1, true, 'best grating']] }] }; },
+    eq: [['R(x,y) = \\sigma^2\\,\\nabla^2 G_\\sigma * I(x,y)', 'Blur the image I with a Gaussian of size \u03c3 and take the Laplacian, in one step'], ['\\text{edge where } R \\text{ changes sign and } \\sqrt{2\\pi}\\,\\sigma\\,|\\nabla R| > \\text{threshold}', 'The strength is scaled so that a clean step returns its own contrast'], ['R_{step}(x) = -\\,\\frac{c\\,x}{\\sqrt{2\\pi}\\,\\sigma}\\,e^{-x^2/2\\sigma^2}', 'Exact response to a step of contrast c: zero at the edge, with a peak on either side'], ['f_{best} = \\frac{1}{\\sqrt2\\,\\pi\\,\\sigma}', 'Each filter size prefers one fineness of grating']],
+    explains: ['Why centre-surround cells are useful: they ignore slow changes in light and respond to local change.', 'Why vision needs several filter sizes at once. Fine filters catch detail and noise, coarse ones catch only large forms.', 'Why an edge seen at two sizes is more likely to be a real object. Marr and Hildreth built their combination rule on this.', 'Why contrast sensitivity has a peak at medium detail.'],
+    fails: ['The brain does not mark zero crossings as such. No cell type is known to do exactly this.', 'It finds changes in brightness, not objects. A shadow counts as an edge.', 'It has one orientation-free filter, whereas most cells in primary visual cortex prefer an orientation.', 'It works in one direction only, with no expectation about what is in the picture.', 'The scene, the threshold and the agreement rule used here are simplified for the atlas.'],
+    clinic: [['Established', 'Letter charts can miss visual loss in multiple sclerosis. In 48 patients, gratings revealed a neural defect in 20. In 11 of these, only medium detail was affected.', ['regan']], ['Plausible', 'Dopamine may shape receptive fields in human vision. In Parkinson\u2019s disease, contrast sensitivity was reduced near its peak. In patients with on\u2013off fluctuations it switched together with the motor symptoms.', ['bodis']], ['Speculative', 'Losing one filter size could explain a selective loss of medium detail. The model makes this easy to picture, but the data do not single it out.', ['regan', 'marrhildreth']]],
+    links: [['cerebellum', 'is Marr\u2019s theory of another structure, built from the cells up'], ['attractor-memory', 'can complete an outline that this model leaves broken']],
+    refs: ['marrhildreth', 'enroth'] },
 };
 
 // Small previews on the map, drawn from the real models.
@@ -360,4 +409,6 @@ export const THUMBS = {
   'kuramoto': () => { const r = simKuramoto({ spread: .02, lag: 84 * Math.PI / 180, modular: .5, noise: .05 }); return { xr: [0, 40], yr: [0, 1.05], series: [0, 3, 6].map((c, i) => ({ x: r.t, y: r.local[c], c: i + 1 })) }; },
   'coherence': () => { const g = seq(0, 100, 201), v = (q, d) => g.map(t => 1 + d * Math.cos(2 * Math.PI * t / 33 + q)); return { xr: [0, 100], yr: [-.1, 2.1], series: [{ x: g, y: v(0, .85), c: 1 }, { x: g, y: v(Math.PI, .85), c: 3 }, { x: g, y: v(0, .6), c: 2, dash: true }] }; },
   'syntax': () => { const r = simSyntax({ noise: .4 }); return { xr: [0, 4.6], yr: [0, .62], series: [{ x: r.freq, y: r.amp, c: 1 }] }; },
+  'cerebellum': () => { const y = simCerebellum({}).errors, x = y.map((_, i) => i); return { xr: [0, 120], yr: [-26, 26], series: [{ x, y: adaptationExact({}), c: 2 }, { x, y, c: 1, points: true }] }; },
+  'edge-detection': () => { const r = simEdges({ noise: .1 }); return { grids: [['', Array.from(r.image, v => Math.max(0, Math.min(1, v)))], ['', Array.from(r.edges)]], side: VIEW }; },
 };

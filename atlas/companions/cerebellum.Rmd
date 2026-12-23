@@ -1,0 +1,70 @@
+---
+title: "Cerebellar learning: Marr, Albus and the prism"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(message = FALSE, warning = FALSE, fig.width = 8, fig.height = 5, dpi = 120)
+library(ggplot2)
+theme_set(theme_minimal(base_size = 13))
+```
+
+Someone throws at a target straight ahead. From throw 21 to 80 a prism shifts the view by 20 degrees. Climbing fibres report each miss, and the synapses of the granule cells that were active change a little. The circuit follows Marr (1969); the task and all numbers are the atlas's own.
+
+## Model
+
+```{r model}
+adaptation_exact <- function(rate = 0.12, climbing = 0, purkinje = 0, shift = 20, keep = 0.99) {
+  b <- rate * (1 - climbing) * (1 - purkinje); x <- 0; error <- numeric(120)
+  for (n in 1:120) { error[n] <- (if (n > 20 && n <= 80) shift else 0) - x; x <- keep * x + b * error[n] }
+  error
+}
+simulate_cerebellum <- function(rate = 0.12, climbing = 0, purkinje = 0, sparse = 0.05, noise = 1.5, shift = 20,
+                                cells = 4000, keep = 0.99) {
+  centre <- 0:24 * 10 - 120; k <- max(1, round(sparse * cells))
+  from <- matrix(sample(25, cells * 4, TRUE), cells); mix <- matrix(runif(cells * 4, 0.5, 1.5), cells)
+  code <- function(deg) {                                  # granule cells that beat Golgi inhibition
+    mossy <- exp(-(deg - centre)^2 / (2 * 25^2))
+    order(rowSums(mix * matrix(mossy[from], cells)), decreasing = TRUE)[1:k]
+  }
+  w <- numeric(cells); read <- function(set) (1 - purkinje) * sum(w[set]) / sqrt(k)
+  target <- code(0); dirs <- seq(-90, 90, 5); error <- numeric(120)
+  for (n in 1:120) {
+    if (n == 81) turn <- sapply(dirs, function(d) read(code(d)))
+    error[n] <- (if (n > 20 && n <= 80) shift else 0) - read(target) + noise * rnorm(1)
+    w <- keep * w; w[target] <- w[target] + rate * (1 - climbing) * error[n] / sqrt(k)
+  }
+  list(error = error, dirs = dirs, turn = turn, learned = turn[dirs == 0], late = mean(error[71:80]),
+       after = error[81], spread = turn[dirs == 30] / turn[dirs == 0])
+}
+```
+
+## Key numbers
+
+The atlas checks these against its own JavaScript version of the model.
+
+```{r metrics}
+set.seed(2)
+healthy <- simulate_cerebellum(noise = 0)
+lesion <- simulate_cerebellum(noise = 0, climbing = 0.8)
+many <- function(sparse) mean(replicate(10, simulate_cerebellum(noise = 0, sparse = sparse)$spread))
+metrics <- c(exact_late = adaptation_exact()[80], learned = healthy$learned, late = healthy$late, after = healthy$after,
+             lesion_late = lesion$late, spread_sparse = many(0.05), spread_dense = many(0.5))
+print(round(metrics, 3))
+```
+
+## Figure
+
+```{r figure}
+d <- rbind(data.frame(throw = 1:120, error = simulate_cerebellum()$error, exact = adaptation_exact(), who = "Healthy"),
+           data.frame(throw = 1:120, error = simulate_cerebellum(climbing = 0.8)$error, exact = adaptation_exact(climbing = 0.8), who = "Climbing fibres 80% silent"))
+ggplot(d, aes(throw)) + annotate("rect", xmin = 20.5, xmax = 80.5, ymin = -Inf, ymax = Inf, fill = "#fbe3ec") +
+  geom_line(aes(y = exact), colour = "#0e8fa8", linewidth = 1) + geom_point(aes(y = error), colour = "#6a3fb5") +
+  facet_wrap(~who) + labs(x = "Throw", y = "Miss (degrees)")
+```
+
+## Things to try
+
+- Fit `rate` and `keep` to a patient's own throws with `optim()` and `adaptation_exact()`.
+- Raise `sparse` towards 1 and see learning at one target leak into all the others.
+- Compare `climbing = 0.6` with `purkinje = 0.6`. The error curves are identical: this task cannot tell them apart.
