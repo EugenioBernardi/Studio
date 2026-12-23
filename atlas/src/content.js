@@ -1,0 +1,222 @@
+import { simHH } from '../models/hodgkin-huxley.js';
+import { simFHN, fhnV, fhnW } from '../models/fitzhugh-nagumo.js';
+import { simLIF, lifRate } from '../models/integrate-and-fire.js';
+import { simSTDP, stdpWindow } from '../models/stdp.js';
+import { simEI } from '../models/ei-balance.js';
+import { simHopfield, SIDE } from '../models/attractor-memory.js';
+import { simDDM, ddmExact } from '../models/drift-diffusion.js';
+import { simEpileptor } from '../models/epileptor.js';
+
+const seq = (a, b, n) => Array.from({ length: n }, (_, i) => a + (b - a) * i / (n - 1));
+const fx = (x, d = 1) => Number.isFinite(x) ? x.toFixed(d) : 'none';
+const pct = x => Number.isFinite(x) ? Math.round(x * 100) + '%' : 'none';
+const hist = (xs, lo, hi, n) => { const y = new Array(n).fill(0), w = (hi - lo) / n; for (const x of xs) { const i = Math.floor((x - lo) / w); if (i >= 0 && i < n) y[i]++; } return { x: y.map((_, i) => lo + (i + .5) * w), y, w }; };
+
+// PubMed-checked references. "note" flags what could not be checked.
+export const REFS = {
+  hh52: ['Hodgkin AL, Huxley AF', 1952, 'A quantitative description of membrane current and its application to conduction and excitation in nerve', 'J Physiol 117:500', '10.1113/jphysiol.1952.sp004764', '12991237'],
+  claes: ['Claes L, et al.', 2001, 'De novo mutations in the sodium-channel gene SCN1A cause severe myoclonic epilepsy of infancy', 'Am J Hum Genet 68:1327', '10.1086/320609', '11359211'],
+  yu: ['Yu FH, et al.', 2006, 'Reduced sodium current in GABAergic interneurons in a mouse model of severe myoclonic epilepsy in infancy', 'Nat Neurosci 9:1142', '10.1038/nn1754', '16921370', 'A correction to this article was published in 2007.'],
+  rasminsky: ['Rasminsky M', 1973, 'The effects of temperature on conduction in demyelinated single nerve fibers', 'Arch Neurol 28:287', '10.1001/archneur.1973.00490230023001', '4696011', 'PubMed has no abstract; only the citation was checked.'],
+  fitzhugh: ['FitzHugh R', 1961, 'Impulses and physiological states in theoretical models of nerve membrane', 'Biophys J 1:445', '10.1016/s0006-3495(61)86902-6', '19431309'],
+  dahlem: ['Dahlem MA, Isele TM', 2013, 'Transient localized wave patterns and their application to migraine', 'J Math Neurosci 3:7', '10.1186/2190-8567-3-7', '23718283'],
+  lapicque: ['Brunel N, van Rossum MCW', 2007, 'Lapicque\u2019s 1907 paper: from frogs to integrate-and-fire', 'Biol Cybern 97:337', '10.1007/s00422-007-0190-0', '17968583'],
+  gerstner: ['Gerstner W, Naud R', 2009, 'How good are neuron models?', 'Science 326:379', '10.1126/science.1181936', '19833951', 'PubMed has no abstract; only the citation was checked.'],
+  vucic: ['Vucic S, Kiernan MC', 2006, 'Novel threshold tracking techniques suggest that cortical hyperexcitability is an early feature of motor neuron disease', 'Brain 129:2436', '10.1093/brain/awl172', '16835248'],
+  bipoo: ['Bi GQ, Poo MM', 1998, 'Synaptic modifications in cultured hippocampal neurons: dependence on spike timing, synaptic strength, and postsynaptic cell type', 'J Neurosci 18:10464', '10.1523/JNEUROSCI.18-24-10464.1998', '9852584'],
+  markram: ['Markram H, et al.', 1997, 'Regulation of synaptic efficacy by coincidence of postsynaptic APs and EPSPs', 'Science 275:213', '10.1126/science.275.5297.213', '8985014'],
+  song: ['Song S, Miller KD, Abbott LF', 2000, 'Competitive Hebbian learning through spike-timing-dependent synaptic plasticity', 'Nat Neurosci 3:919', '10.1038/78829', '10966623'],
+  stefan: ['Stefan K, et al.', 2000, 'Induction of plasticity in the human motor cortex by paired associative stimulation', 'Brain 123:572', '10.1093/brain/123.3.572', '10686179'],
+  vvs: ['van Vreeswijk C, Sompolinsky H', 1996, 'Chaos in neuronal networks with balanced excitatory and inhibitory activity', 'Science 274:1724', '10.1126/science.274.5293.1724', '8939866'],
+  brunel: ['Brunel N', 2000, 'Dynamics of sparsely connected networks of excitatory and inhibitory spiking neurons', 'J Comput Neurosci 8:183', '10.1023/a:1008925309027', '10809012'],
+  rubenstein: ['Rubenstein JLR, Merzenich MM', 2003, 'Model of autism: increased ratio of excitation/inhibition in key neural systems', 'Genes Brain Behav 2:255', '10.1034/j.1601-183x.2003.00037.x', '14606691'],
+  yizhar: ['Yizhar O, et al.', 2011, 'Neocortical excitation/inhibition balance in information processing and social dysfunction', 'Nature 477:171', '10.1038/nature10360', '21796121'],
+  hopfield: ['Hopfield JJ', 1982, 'Neural networks and physical systems with emergent collective computational abilities', 'Proc Natl Acad Sci USA 79:2554', '10.1073/pnas.79.8.2554', '6953413'],
+  amit: ['Amit DJ, Gutfreund H, Sompolinsky H', 1985, 'Storing infinite numbers of patterns in a spin-glass model of neural networks', 'Phys Rev Lett 55:1530', '10.1103/PhysRevLett.55.1530', '10031847', 'PubMed has no abstract; only the citation was checked.'],
+  wills: ['Wills TJ, et al.', 2005, 'Attractor dynamics in the hippocampal representation of the local environment', 'Science 308:873', '10.1126/science.1108905', '15879220'],
+  ruppin: ['Ruppin E, Reggia JA', 1995, 'A neural model of memory impairment in diffuse cerebral atrophy', 'Br J Psychiatry 166:19', '10.1192/bjp.166.1.19', '7894871'],
+  ratcliff: ['Ratcliff R, McKoon G', 2008, 'The diffusion decision model: theory and data for two-choice decision tasks', 'Neural Comput 20:873', '10.1162/neco.2008.12-06-420', '18085991'],
+  gold: ['Gold JI, Shadlen MN', 2007, 'The neural basis of decision making', 'Annu Rev Neurosci 30:535', '10.1146/annurev.neuro.29.051605.113038', '17600525'],
+  frank: ['Frank MJ, et al.', 2007, 'Hold your horses: impulsivity, deep brain stimulation, and medication in parkinsonism', 'Science 318:1309', '10.1126/science.1146157', '17962524'],
+  cavanagh: ['Cavanagh JF, et al.', 2011, 'Subthalamic nucleus stimulation reverses mediofrontal influence over decision threshold', 'Nat Neurosci 14:1462', '10.1038/nn.2925', '21946325'],
+  jirsa14: ['Jirsa VK, et al.', 2014, 'On the nature of seizure dynamics', 'Brain 137:2210', '10.1093/brain/awu133', '24919973'],
+  jirsa17: ['Jirsa VK, et al.', 2017, 'The Virtual Epileptic Patient: individualized whole-brain models of epilepsy spread', 'NeuroImage 145:377', '10.1016/j.neuroimage.2016.04.049', '27477535'],
+  proix: ['Proix T, et al.', 2017, 'Individual brain structure and modelling predict seizure propagation', 'Brain 140:641', '10.1093/brain/awx004', '28364550'],
+  jirsa23: ['Jirsa V, et al.', 2023, 'Personalised virtual brain models in epilepsy', 'Lancet Neurol 22:443', '10.1016/S1474-4422(23)00008-X', '36972720'],
+};
+
+export const COLS = ['Biophysics', 'Dynamics', 'Computation', 'Disease'];
+export const ROWS = [ // a string is a finished model, a pair is a planned one
+  ['Synapse', ['Receptor kinetics', 'How AMPA, NMDA and GABA currents take their shape'], ['Short-term plasticity', 'Synapses that tire or warm up within a second'], 'stdp', ['NMDA receptor hypofunction', 'Circuit effects of weaker NMDA signalling']],
+  ['Neuron', 'hodgkin-huxley', 'fitzhugh-nagumo', 'integrate-and-fire', ['Channelopathies', 'From a changed channel to a changed neuron']],
+  ['Circuit', 'ei-balance', ['Gamma oscillations', 'Rhythm from excitatory and inhibitory loops'], 'attractor-memory', ['Beta rhythm in Parkinson\u2019s', 'Basal ganglia loops that lock into a rhythm']],
+  ['Whole brain and behaviour', ['Neural mass models', 'Averaged tissue that produces an EEG'], ['Metastability', 'A brain that never settles into one state'], 'drift-diffusion', 'epileptor'],
+];
+export const ROUTES = [
+  ['From channel to seizure', 'A sodium channel, a circuit that loses its brake, then a whole region that seizes.', ['hodgkin-huxley', 'ei-balance', 'epileptor']],
+  ['From spike to memory', 'A minimal neuron, a rule for changing its synapses, then a network that recalls.', ['integrate-and-fire', 'stdp', 'attractor-memory']],
+  ['From noise to decision', 'One noisy neuron, a circuit of irregular neurons, then a choice made from noisy evidence.', ['integrate-and-fire', 'ei-balance', 'drift-diffusion']],
+];
+
+const S = (id, label, min, max, step, value, unit = '') => ({ id, label, min, max, step, value, unit });
+
+export const MODELS = {
+  'hodgkin-huxley': {
+    title: 'Hodgkin\u2013Huxley', tag: 'How a spike is made',
+    lead: 'A spike is a race between sodium channels that open quickly and then shut themselves, and potassium channels that open late.',
+    sliders: [S('I', 'Injected current', 0, 180, 0.5, 10, '\u00b5A/cm\u00b2'), S('gNa', 'Sodium conductance', 20, 200, 1, 120, 'mS/cm\u00b2'), S('gK', 'Potassium conductance', 5, 80, 1, 36, 'mS/cm\u00b2'), S('temp', 'Temperature', 3, 30, 0.1, 6.3, '\u00b0C')],
+    presets: [['Repetitive firing', {}], ['Below threshold', { I: 2 }], ['Depolarisation block', { I: 160 }], ['Sodium channel loss', { gNa: 80 }]],
+    run: p => { const r = simHH(p); return {
+      say: r.spikes.length === 0 ? 'The current causes no full spike.' : r.spikes.length === 1 ? (p.I > 100 ? 'One spike, then silence: sodium channels stay inactivated, which is depolarisation block.' : 'One spike at the start, then no more: at this current the cell cannot fire repeatedly.') : 'The cell fires repeatedly for as long as the current lasts.',
+      read: [['Spikes', r.spikes.length], ['Firing rate', r.spikes.length > 1 ? fx(r.rate, 0) + ' Hz' : 'none'], ['Peak voltage', fx(r.peak, 0) + ' mV']],
+      charts: [
+        { title: 'Membrane potential', x: 'Time (ms)', y: 'mV', h: 250, xr: [0, 100], yr: [-90, 60], band: [10, 90, 'current on'], series: [{ name: 'V', x: r.t, y: r.V, c: 1 }] },
+        { title: 'Channel gates', x: 'Time (ms)', y: 'Open fraction', h: 190, xr: [0, 100], yr: [0, 1], series: [{ name: 'm, sodium activation', x: r.t, y: r.m, c: 1 }, { name: 'h, sodium inactivation', x: r.t, y: r.h, c: 2 }, { name: 'n, potassium activation', x: r.t, y: r.n, c: 3 }] }] }; },
+    eq: [['C\\dot V = I - \\bar g_{Na}m^3h\\,(V-E_{Na}) - \\bar g_K n^4 (V-E_K) - g_L(V-E_L)', 'Current balance across the membrane'], ['\\dot x = \\phi\\,[\\alpha_x(V)(1-x) - \\beta_x(V)\\,x],\\quad x\\in\\{m,h,n\\}', 'Each gate opens and closes at voltage-dependent rates'], ['\\phi = 3^{(T-6.3)/10}', 'Kinetics speed up threefold for every 10 \u00b0C']],
+    explains: ['Threshold, all-or-none spikes and the refractory period, all from measured currents.', 'Why firing starts abruptly at a high rate rather than slowly from zero.', 'Why a very strong current silences a neuron instead of driving it harder.'],
+    fails: ['It describes a squid axon at 6.3 \u00b0C. Cortical neurons have many more channel types.', 'It is a single patch of membrane: no dendrites, no myelin, no conduction.', 'Do not read human temperatures from the temperature slider.'],
+    clinic: [['Established', 'De novo SCN1A mutations cause severe myoclonic epilepsy of infancy (Dravet syndrome). All seven patients in the first report carried one.', ['claes']], ['Plausible', 'In mice lacking one Scn1a copy, sodium current falls in inhibitory interneurons and not in pyramidal cells. That may be why losing a sodium channel makes the brain more excitable. This page shows only the single-cell half: less sodium conductance, less firing.', ['yu']], ['Plausible', 'Temperature changes conduction in demyelinated fibres, the usual explanation for heat-sensitive symptoms in multiple sclerosis. The slider shows spikes getting shorter and smaller with warmth, but this model has no myelin and cannot show conduction block.', ['rasminsky']]],
+    links: [['fitzhugh-nagumo', 'keeps the same behaviour in two variables'], ['integrate-and-fire', 'drops the spike shape altogether'], ['ei-balance', 'shows what happens when inhibitory cells weaken']],
+    refs: ['hh52'] },
+
+  'fitzhugh-nagumo': {
+    title: 'FitzHugh\u2013Nagumo', tag: 'The geometry of excitability',
+    lead: 'Strip a neuron down to a fast variable and a slow one, and threshold, spikes and rhythmic firing become shapes you can see.',
+    sliders: [S('I', 'Input current', 0, 1.8, 0.01, 0.5), S('eps', 'Speed of recovery', 0.01, 0.3, 0.005, 0.08), S('v0', 'Starting v', -2.2, 2.2, 0.05, -1.2), S('w0', 'Starting w', -0.9, 2, 0.05, -0.6)],
+    presets: [['Rhythmic firing', {}], ['Single spike', { I: 0, v0: -0.5, w0: -0.6 }], ['Failed spike', { I: 0, v0: -0.75, w0: -0.6 }], ['Block', { I: 1.6 }]],
+    hint: 'Click the phase plane to start from that point.',
+    run: p => { const r = simFHN(p), g = seq(-2.3, 2.3, 200); return {
+      say: r.amplitude > 1 ? 'The crossing point is unstable, so the system circles it forever: rhythmic firing.' : r.fixed.stable ? (r.fixed.v > 0 ? 'The crossing point is stable again, but at a high v: the system is stuck excited and cannot fire. This is block.' : Math.max(...r.v) > 1 ? 'The crossing point is stable, but this start lay beyond the divide: one full loop, a spike, then rest.' : 'The crossing point is stable, and this start fell short of the divide: it returns to rest without a spike.') : 'The crossing point is unstable, with a small rhythm around it.',
+      read: [['Resting point', r.fixed.stable ? 'stable' : 'unstable'], ['Swing in v', fx(r.amplitude, 2)], ['Cycles, second half', r.cycles]],
+      charts: [
+        { title: 'Phase plane', x: 'v (fast)', y: 'w (recovery)', h: 300, xr: [-2.3, 2.3], yr: [-1, 2.4], click: (x, y) => ({ v0: x, w0: y }), series: [{ name: 'trajectory', x: r.v, y: r.w, c: 1, path: true }, { name: 'v stops changing', x: g, y: g.map(v => fhnV(v, p.I)), c: 2, dash: true }, { name: 'w stops changing', x: g, y: g.map(v => fhnW(v, .7, .8)), c: 3, dash: true }], dots: [[r.fixed.v, r.fixed.w, r.fixed.stable]] },
+        { title: 'The same run over time', x: 'Time (dimensionless)', y: 'Value', h: 190, xr: [0, 200], yr: [-2.4, 2.4], series: [{ name: 'v', x: r.t, y: r.v, c: 1 }, { name: 'w', x: r.t, y: r.w, c: 2 }] }] }; },
+    eq: [['\\dot v = v - \\tfrac{v^3}{3} - w + I', 'Fast, voltage-like variable'], ['\\dot w = \\varepsilon\\,(v + a - b\\,w)', 'Slow recovery, with a = 0.7 and b = 0.8']],
+    explains: ['Threshold is a region of the plane where nearby starts part ways, not a fixed voltage.', 'Rhythmic firing appears when the crossing point loses stability, here at I \u2248 0.33, and ends at I \u2248 1.42.', 'The same picture applies to many excitable systems, including heart muscle and chemical waves.'],
+    fails: ['The variables have no units and do not correspond to particular channels.', 'It cannot start firing at an arbitrarily low rate, as many cortical neurons can.', 'Threshold is slightly blurred: intermediate spikes exist.'],
+    clinic: [['Speculative', 'Spreading versions of excitable models are used for cortical spreading depression. One such study relates wave size and duration to migraine with and without aura, and argues that the waves cause the headache. The authors themselves call that idea controversial.', ['dahlem']]],
+    links: [['hodgkin-huxley', 'is the detailed model this one simplifies'], ['epileptor', 'uses the same fast\u2013slow logic to start and stop seizures']],
+    refs: ['fitzhugh'] },
+
+  'integrate-and-fire': {
+    title: 'Integrate-and-fire', tag: 'The smallest useful neuron',
+    lead: 'A leaky bucket with an overflow mark. It ignores how spikes look and keeps only when they happen.',
+    sliders: [S('I', 'Input current', 0, 0.5, 0.005, 0.2, 'nA'), S('sigma', 'Membrane noise', 0, 8, 0.1, 0, 'mV'), S('tau', 'Time constant', 5, 50, 1, 20, 'ms'), S('R', 'Input resistance', 40, 200, 5, 100, 'M\u03a9')],
+    presets: [['Regular firing', {}], ['Just below threshold', { I: 0.14 }], ['Fired by noise', { I: 0.14, sigma: 4 }], ['Strong drive', { I: 0.45 }]],
+    run: p => { const r = simLIF({ ...p, T: 500 }), long = simLIF({ ...p, T: 10000 }), g = seq(0, .5, 251), ex = lifRate(p), rheo = 15 / p.R; return {
+      say: p.I * p.R > 15 ? (p.sigma ? 'The mean input reaches threshold, and noise jitters the spikes.' : 'The input reaches threshold, so the cell fires like a clock.') : long.rate > 0 ? 'The mean input stays below threshold. Every spike is caused by noise, so firing is irregular.' : 'The voltage settles below threshold and the cell stays silent.',
+      read: [['Rate over 10 s', fx(long.rate, 1) + ' Hz'], ['Exact rate, no noise', fx(ex, 1) + ' Hz'], ['Irregularity (CV)', fx(long.cv, 2)], ['Rheobase', fx(rheo, 3) + ' nA']],
+      charts: [
+        { title: 'Membrane potential', x: 'Time (ms)', y: 'mV', h: 220, xr: [0, 500], yr: [-85, -30], hline: [-50, 'threshold'], ticks: r.spikes, series: [{ name: 'V', x: r.t, y: r.V, c: 1 }] },
+        { title: 'Rate against input', x: 'Input current (nA)', y: 'Hz', h: 210, xr: [0, .5], yr: [0, Math.max(60, lifRate({ ...p, I: .5 }) * 1.1)], series: [{ name: 'exact, no noise', x: g, y: g.map(I => lifRate({ ...p, I })), c: 1 }], dots: [[p.I, long.rate, true, 'this run']] }] }; },
+    eq: [['\\tau\\,\\dot V = -(V - V_{rest}) + R\\,I + \\text{noise}', 'Below threshold the membrane is a leaky capacitor'], ['V \\ge V_{th}\\ \\Rightarrow\\ \\text{spike},\\ V \\to V_{reset}', 'Threshold \u221250 mV, reset and rest \u221265 mV, 2 ms refractory'], ['r = \\Big[t_{ref} + \\tau \\ln\\frac{RI}{RI - \\theta}\\Big]^{-1}', 'Exact rate without noise, with \u03b8 = 15 mV above rest']],
+    explains: ['Rheobase and the shape of the input\u2013output curve.', 'How noise lets a neuron respond to input that is too weak on average.', 'It is cheap enough to simulate large networks.'],
+    fails: ['Threshold is fixed. Real thresholds move with recent voltage and firing.', 'No adaptation, bursting or dendrites unless you add them.', 'Spike shape is absent, so it says nothing about what drugs do to channels.'],
+    clinic: [['Plausible', 'Threshold-tracking studies measure excitability in the terms this model uses, such as threshold and time constant. In 23 patients with motor neuron disease, short-interval intracortical inhibition was 3.6% against 8.5% in controls, which the authors read as early cortical hyperexcitability.', ['vucic']]],
+    links: [['hodgkin-huxley', 'puts back the channels'], ['ei-balance', 'connects a thousand of these cells'], ['stdp', 'lets this cell\u2019s synapses learn']],
+    refs: ['lapicque', 'gerstner'] },
+
+  'stdp': {
+    title: 'Spike-timing plasticity', tag: 'Synapses that compete', slow: true,
+    lead: 'If an input fires just before the neuron does, it is strengthened. If it fires just after, it is weakened. Inputs that fire together win.',
+    sliders: [S('corr', 'Shared timing in group one', 0.05, 0.6, 0.05, 0.2), S('ratio', 'Depression relative to potentiation', 0.8, 1.5, 0.01, 1.15), S('tauM', 'Depression window', 5, 50, 1, 20, 'ms')],
+    presets: [['Competition', {}], ['Strong shared timing', { corr: 0.5 }], ['Too much potentiation', { ratio: 0.9 }], ['Too much depression', { ratio: 1.5, corr: 0.05 }]],
+    run: p => { const r = simSTDP(p), g = seq(-80, 80, 321), h = hist(r.weights.map(w => Math.min(w, .9999)), 0, 1, 20), a = r.finalCorrelated, b = r.finalIndependent; return {
+      say: r.postRate < 0.5 ? 'The neuron barely fires, so almost nothing is learned.' : a - b > .3 ? 'The inputs that share timing have taken over, and the rest have weakened.' : a > .8 && b > .8 ? 'Nearly every synapse has grown to its maximum, so the neuron has learned nothing selective.' : 'Neither group has clearly won.',
+      read: [['Group one, shared timing', pct(a)], ['Group two, independent', pct(b)], ['Output rate', fx(r.postRate, 1) + ' Hz']],
+      charts: [
+        { title: 'The learning rule', x: 'Postsynaptic minus presynaptic spike time (ms)', y: '% of max weight', h: 200, xr: [-80, 80], yr: [-1.6, 1.2], hline: [0, ''], series: [{ name: 'input first: stronger', x: g.filter(x => x > 0), y: g.filter(x => x > 0).map(x => 100 * stdpWindow(x, p)), c: 1 }, { name: 'input second: weaker', x: g.filter(x => x < 0), y: g.filter(x => x < 0).map(x => 100 * stdpWindow(x, p)), c: 3 }] },
+        { title: 'Two hundred synapses over 200 seconds', x: 'Time (s)', y: 'Mean weight', h: 200, xr: [0, 200], yr: [0, 1], series: [{ name: 'group one, shared timing', x: r.time, y: r.correlated, c: 1 }, { name: 'group two, independent', x: r.time, y: r.independent, c: 2 }] },
+        { title: 'Final weights', x: 'Weight (fraction of maximum)', y: 'Synapses', h: 160, xr: [0, 1], yr: [0, Math.max(...h.y) * 1.1], series: [{ name: 'synapses', x: h.x, y: h.y, c: 1, bars: h.w }] }] }; },
+    eq: [['\\Delta w = +A_+\\,e^{-\\Delta t/\\tau_+},\\quad \\Delta t > 0', 'Potentiation. \u0394t is postsynaptic minus presynaptic spike time'], ['\\Delta w = -A_-\\,e^{\\Delta t/\\tau_-},\\quad \\Delta t < 0', 'Depression'], ['0 \\le w \\le w_{max}', 'Hard limits, which this rule needs to stay bounded']],
+    explains: ['How learning can detect cause and effect at the scale of milliseconds.', 'How synapses compete without anyone supervising them.', 'Why a neuron\u2019s total drive stays in check while single synapses change.'],
+    fails: ['Pairs of spikes are not enough: rate, dendritic location and neuromodulators also matter.', 'Weights pile up at the two extremes, unlike measured distributions.', 'This version has 200 excitatory inputs and one cell, far fewer than the published simulation.'],
+    clinic: [['Established', 'Pairing median nerve stimulation with TMS over motor cortex raises motor evoked potentials for at least 30 to 60 minutes, and only when the two arrive at cortex together.', ['stefan']], ['Plausible', 'That effect may reflect long-term potentiation at cortical synapses. The authors propose this from its timing, speed and specificity, but MEPs do not measure synapses directly.', ['stefan', 'bipoo']]],
+    links: [['integrate-and-fire', 'is the neuron being trained here'], ['attractor-memory', 'shows what stored weights can do']],
+    refs: ['markram', 'bipoo', 'song'] },
+
+  'ei-balance': {
+    title: 'Excitation\u2013inhibition balance', tag: 'Irregular firing from a circuit', slow: true,
+    lead: 'When inhibition keeps pace with excitation, a circuit of simple neurons fires slowly and irregularly. Weaken inhibition and it runs away.',
+    sliders: [S('g', 'Strength of inhibition', 2, 8, 0.1, 5, '\u00d7'), S('eta', 'External drive', 0.8, 4, 0.1, 1.5, '\u00d7 threshold')],
+    presets: [['Balanced', {}], ['Weak inhibition', { g: 3 }], ['Slow bursts', { g: 4.5, eta: 0.9 }], ['Strong inhibition', { g: 8 }]],
+    run: p => { const r = simEI(p), t = r.rateTrace.map((_, i) => i + .5), e = [[], []], q = [[], []]; r.times.forEach((x, i) => { const k = r.ids[i] < r.nExc ? 0 : 1; e[k].push(x); q[k].push(r.ids[i]); }); return {
+      say: p.g < 4 ? 'Excitation dominates: the network fires close to its limit, fast and regular.' : r.cv > .7 ? 'Inhibition dominates: firing is slower and irregular.' : 'The network sits between the two regimes.',
+      read: [['Mean rate', fx(r.rate, 0) + ' Hz'], ['Irregularity (CV)', fx(r.cv, 2)], ['Regime', p.g < 4 ? 'excitation dominates' : 'inhibition dominates']],
+      charts: [
+        { title: 'Spikes from 100 of 1,000 neurons', x: 'Time (ms)', y: 'Neuron', h: 290, xr: [200, 600], yr: [0, 100], noY: true, series: [{ name: 'excitatory', x: e[0], y: q[0], c: 1, points: true }, { name: 'inhibitory', x: e[1], y: q[1], c: 3, points: true }] },
+        { title: 'Population rate', x: 'Time (ms)', y: 'Hz', h: 170, xr: [200, 600], yr: [0, Math.max(20, ...r.rateTrace.slice(200)) * 1.05], series: [{ name: 'all neurons', x: t, y: r.rateTrace, c: 1 }] }] }; },
+    eq: [['\\tau\\,\\dot V_i = -V_i + \\tau\\!\\!\\sum_{j\\in E_i}\\! J\\,\\delta(t-t_j-D) - \\tau\\!\\!\\sum_{j\\in I_i}\\! gJ\\,\\delta(t-t_j-D) + \\text{ext}', 'Each cell gets 80 excitatory and 20 inhibitory inputs after a 1.5 ms delay'], ['g > 4\\ \\Rightarrow\\ \\text{inhibition dominates}', 'Four times as many excitatory inputs, so inhibition must be more than four times stronger']],
+    explains: ['Why cortical spike trains look random though single neurons can be precise.', 'Why losing inhibition changes the kind of activity, not only its amount.', 'How networks react to input faster than their single cells.'],
+    fails: ['The external input is itself random, so part of the irregularity is supplied from outside. The original theory shows it also arises with constant input.', 'This is a 1,000-cell reduction of a much larger network, so rates are higher than in cortex and cells share more input.', 'All cells of a type are identical, and connections have no distance or layers.', '\u201cE/I ratio\u201d has no single agreed clinical measure, so mapping this slider to a patient is not justified.'],
+    clinic: [['Plausible', 'Raising the excitability of excitatory cells in mouse prefrontal cortex impaired social behaviour and raised 30\u201380 Hz power. Raising the excitability of inhibitory cells partly rescued the social deficit.', ['yizhar']], ['Plausible', 'In the Scn1a mouse, sodium current is lost selectively in inhibitory interneurons. In this model that would act like moving the inhibition slider to the left.', ['yu']], ['Speculative', 'Some forms of autism may arise from too much excitation relative to inhibition. This was proposed as a hypothesis and remains one.', ['rubenstein']]],
+    links: [['integrate-and-fire', 'is the neuron used here'], ['hodgkin-huxley', 'shows what channel loss does inside one cell'], ['epileptor', 'describes the seizure a failing balance may allow']],
+    refs: ['vvs', 'brunel'] },
+
+  'attractor-memory': {
+    title: 'Attractor memory', tag: 'Recall from a fragment',
+    lead: 'Store a picture in the connections, show the network a damaged copy, and it falls back into the original.',
+    sliders: [S('P', 'Stored pictures', 1, 100, 1, 8), S('noise', 'Damage to the cue', 0, 0.5, 0.01, 0.25), S('loss', 'Synapses lost', 0, 0.98, 0.01, 0), S('target', 'Picture to recall', 1, 4, 1, 1)],
+    presets: [['Complete a picture', {}], ['Overloaded', { P: 90 }], ['Half the synapses gone', { loss: 0.5 }], ['Loss with little spare capacity', { P: 40, loss: 0.7 }]],
+    run: p => { const r = simHopfield({ ...p, target: p.target - 1 }); return {
+      say: r.overlap > .95 ? 'The network recovers the stored picture.' : r.overlap > .7 ? 'Recall is partial: the picture is recognisable, with errors.' : 'Recall fails: the network settles somewhere else.',
+      read: [['Match before', pct((1 + r.startOverlap) / 2)], ['Match after', pct((1 + r.overlap) / 2)], ['Load (limit about 0.138)', fx(r.load, 3)]],
+      charts: [
+        { title: 'Stored, shown and recalled', grids: [['stored', r.goal], ['shown', r.cue], ['recalled', r.state]], side: SIDE },
+        { title: 'Settling', x: 'Updates per neuron', y: 'Overlap', h: 190, xr: [0, 8], yr: [-.3, 1.05], hline: [0, ''], series: [{ name: 'target picture', x: r.time, y: r.trace.map(a => a[Math.min(p.target, p.P) - 1]), c: 1 }] }] }; },
+    eq: [['W_{ij} = \\frac1N \\sum_{\\mu=1}^{P} \\xi_i^\\mu \\xi_j^\\mu,\\quad W_{ii}=0', 'Each picture strengthens links between units that agree'], ['s_i \\leftarrow \\operatorname{sign}\\Big(\\sum_j W_{ij}s_j\\Big)', 'Units update one at a time'], ['P_{max} \\approx 0.138\\,N', 'Beyond about 55 random pictures for 400 units, recall collapses']],
+    explains: ['Memory addressed by content: a part retrieves the whole.', 'Graceful decline: many synapses can go before recall fails, if there is spare capacity.', 'Sudden collapse when too much is stored.'],
+    fails: ['Symmetric connections and two-state units are not biological.', 'New memories overwrite nothing until everything fails at once. Real forgetting is not like that.', 'The capacity limit is for random pictures. Similar memories interfere much sooner.'],
+    clinic: [['Plausible', 'Place cells in rat hippocampus switched abruptly and together as an environment was morphed from square to circle, as attractor networks do.', ['wills']], ['Speculative', 'Deleting synapses in a related network reproduces progressive memory loss with relative sparing of remote memories, as seen in Alzheimer\u2019s disease. This is a model result that yields predictions, not a test in patients.', ['ruppin']]],
+    links: [['stdp', 'is one way such weights could be learned'], ['ei-balance', 'adds the inhibition this network leaves out']],
+    refs: ['hopfield', 'amit'] },
+
+  'drift-diffusion': {
+    title: 'Drift-diffusion', tag: 'Deciding under uncertainty',
+    lead: 'Evidence arrives noisily and accumulates until it reaches a bound. Set the bounds close together and you are fast and wrong.',
+    sliders: [S('v', 'Evidence quality (drift)', -3, 4, 0.1, 1), S('a', 'Caution (bound separation)', 0.5, 3, 0.05, 1.5), S('z', 'Starting bias', 0.1, 0.9, 0.01, 0.5), S('ter', 'Non-decision time', 0.1, 0.8, 0.01, 0.3, 's')],
+    presets: [['Balanced', {}], ['Hasty', { a: 0.7 }], ['Cautious', { a: 2.6 }], ['Biased start', { z: 0.75, v: 0.3 }]],
+    run: p => { const r = simDDM(p), e = ddmExact(p), hi = Math.min(6, Math.max(1.5, e.meanDT * 3.2 + p.ter)), u = hist(r.upper, 0, hi, 50), l = hist(r.lower, 0, hi, 50); return {
+      say: Math.abs(p.v) < .05 ? 'There is no evidence either way, so the outcome is noise plus any starting bias.' : p.a < 1 ? 'With bounds this close, noise often decides before the evidence does.' : p.a > 2.2 ? 'Wide bounds average out the noise: slower and more accurate.' : 'Evidence usually wins, and noise causes some errors.',
+      read: [['Upper bound chosen', pct(r.pUpper)], ['Exact choice probability', pct(e.pUpper)], ['Mean response', fx(r.meanRT, 2) + ' s'], ['Exact mean response', fx(e.meanDT + p.ter, 2) + ' s']],
+      charts: [
+        { title: 'Response times at the upper bound', x: 'Response time (s)', y: 'Trials', h: 150, xr: [0, hi], yr: [0, Math.max(5, ...u.y) * 1.1], series: [{ name: 'upper bound', x: u.x, y: u.y, c: 1, bars: u.w }] },
+        { title: 'Twelve of 2,000 trials', x: 'Decision time (s)', y: 'Evidence', h: 220, xr: [0, hi], yr: [-.05 * p.a, 1.05 * p.a], hline: [p.a, 'upper bound'], hline2: [0, 'lower bound'], series: [{ name: 'ends at upper bound', c: 1, lines: r.paths.filter(q => q.upper).map(q => q.path) }, { name: 'ends at lower bound', c: 3, lines: r.paths.filter(q => !q.upper).map(q => q.path) }] },
+        { title: 'Response times at the lower bound', x: 'Response time (s)', y: 'Trials', h: 150, xr: [0, hi], yr: [0, Math.max(5, ...l.y) * 1.1], series: [{ name: 'lower bound', x: l.x, y: l.y, c: 3, bars: l.w }] }] }; },
+    eq: [['dx = v\\,dt + dW,\\quad x(0) = z\\,a', 'Evidence x drifts at rate v with unit noise'], ['\\text{decide when } x \\ge a \\text{ or } x \\le 0', 'The first bound reached gives the choice'], ['P_{upper} = \\frac{1-e^{-2vza}}{1-e^{-2va}}', 'Exact choice probability for non-zero drift']],
+    explains: ['The trade-off between speed and accuracy, from a single parameter.', 'Why response times are skewed to the right.', 'It separates ability from caution, which accuracy or mean speed alone cannot.'],
+    fails: ['It is for quick choices between two options, not for deliberation over minutes.', 'Different parameter sets can fit sparse data equally well, so check parameter recovery before testing patients.', 'This version cannot make errors slower or faster than correct answers from a central start. That needs trial-to-trial variability.'],
+    clinic: [['Established', 'Subthalamic stimulation markedly improves motor symptoms in Parkinson\u2019s disease, and can bring cognitive side effects such as impulsivity.', ['frank']], ['Plausible', 'On stimulation, patients did not slow down for difficult, conflicting choices. In drift-diffusion terms, stimulation reversed the link between frontal theta activity and a raised decision threshold. Try the \u201cHasty\u201d preset.', ['frank', 'cavanagh']]],
+    links: [['integrate-and-fire', 'is the same mathematics with one bound and a leak'], ['ei-balance', 'is one source of the noise']],
+    refs: ['ratcliff', 'gold'] },
+
+  'epileptor': {
+    title: 'Epileptor', tag: 'How seizures start and stop',
+    lead: 'Healthy and seizing are two states of the same tissue. A slow variable carries the system over the edge, and then back.',
+    sliders: [S('x0', 'Excitability (x\u2080)', -2.6, -1.2, 0.01, -1.6), S('I1', 'Input to the fast system', 2.4, 3.8, 0.05, 3.1), S('tau0', 'Slowness of the seizure cycle', 1000, 5000, 50, 2850), S('noise', 'Noise', 0, 0.1, 0.005, 0.025)],
+    presets: [['Recurrent seizures', {}], ['Near the edge', { x0: -2.02 }], ['Healthy tissue', { x0: -2.4 }], ['Long seizures', { tau0: 4500 }]],
+    run: p => { const r = simEpileptor(p), d = r.offsets.map((x, i) => x - r.onsets[i]); return {
+      say: r.seizures ? 'The tissue seizes on its own, again and again.' : 'No spontaneous seizures. A strong enough push could still start one.',
+      read: [['Seizures in this window', r.seizures], ['Time spent seizing', pct(r.ictalFraction)], ['First seizure lasts', d.length ? fx(d[0], 0) + ' units' : 'none']],
+      charts: [
+        { title: 'Simulated field potential', x: 'Time (model units)', y: 'x\u2082 \u2212 x\u2081', h: 250, xr: [0, 6000], yr: [-3, 3.5], bands: r.onsets.map((o, i) => [o, r.offsets[i] ?? 6000, i ? '' : 'seizure']), series: [{ name: 'field potential', x: r.t, y: r.lfp, c: 1, thin: true }] },
+        { title: 'The slow variable that decides', x: 'Time (model units)', y: 'z', h: 170, xr: [0, 6000], yr: [2, 4.6], bands: r.onsets.map((o, i) => [o, r.offsets[i] ?? 6000, '']), series: [{ name: 'z', x: r.t, y: r.z, c: 2 }] }] }; },
+    eq: [['\\dot x_1 = y_1 - f_1(x_1,x_2) - z + I_1', 'Fast discharges'], ['\\dot y_1 = 1 - 5x_1^2 - y_1', 'Recovery of the fast system'], ['\\dot z = \\tfrac{1}{\\tau_0}\\big(4(x_1-x_0) - z\\big)', 'Slow drift into and out of the seizure'], ['\\dot x_2 = -y_2 + x_2 - x_2^3 + I_2 + 0.002\\,g(x_1) - 0.3(z-3.5)', 'Spike-and-wave events on an intermediate scale'], ['\\dot y_2 = \\tfrac{1}{\\tau_2}\\big(-y_2 + f_2(x_2)\\big)', 'Recovery of the spike-and-wave system']],
+    explains: ['Abrupt onset with a baseline shift, and discharges that slow down before the end.', 'Why a seizure ends by itself.', 'Why healthy tissue can seize when pushed hard enough: the seizure state is always there.'],
+    fails: ['The variables describe behaviour, not mechanism. x\u2080 is not a channel, a drug or a lesion.', 'One region only. Spread needs a connected network.', 'It covers the most common class of seizure in the original taxonomy, not all of them. Time is in model units, not seconds.'],
+    clinic: [['Plausible', 'The predicted onset and offset signatures were found in focal seizures recorded in patients and in animals, across syndromes and brain regions.', ['jirsa14']], ['Plausible', 'Networks of Epileptors built from a patient\u2019s own MRI reproduced seizure spread in 15 patients and related to surgical outcome. The patient\u2019s own connectivity did not reliably improve the result.', ['proix', 'jirsa17']], ['Speculative', 'Such models might guide surgical planning. A 2023 review by the developers lists low spatial resolution among the limits and describes clinical use as a future prospect, with trials under way.', ['jirsa23']]],
+    links: [['fitzhugh-nagumo', 'introduces the fast\u2013slow idea'], ['ei-balance', 'offers one circuit cause of raised excitability']],
+    refs: ['jirsa14'] },
+};
+
+// Small previews on the map, drawn from the real models.
+export const THUMBS = {
+  'hodgkin-huxley': () => { const r = simHH({ T: 60, off: 55 }); return { xr: [0, 60], yr: [-85, 50], series: [{ x: r.t, y: r.V, c: 1 }] }; },
+  'fitzhugh-nagumo': () => { const r = simFHN({}), g = seq(-2.3, 2.3, 80); return { xr: [-2.4, 2.4], yr: [-1, 2.2], series: [{ x: g, y: g.map(v => fhnV(v, .5)), c: 2, dash: true }, { x: r.v, y: r.w, c: 1, path: true }] }; },
+  'integrate-and-fire': () => { const r = simLIF({ I: .19, sigma: 1.2, T: 200 }); return { xr: [0, 200], yr: [-68, -30], ticks: r.spikes, series: [{ x: r.t, y: r.V, c: 1 }] }; },
+  'stdp': () => { const a = seq(.5, 80, 80), b = seq(-80, -.5, 80); return { xr: [-80, 80], yr: [-1.3, 1.1], series: [{ x: b, y: b.map(x => 100 * stdpWindow(x)), c: 3, area: true }, { x: a, y: a.map(x => 100 * stdpWindow(x)), c: 1, area: true }] }; },
+  'ei-balance': () => { const r = simEI({ T: 400, seed: 2 }), k = [[], [], [], []]; r.times.forEach((x, i) => { const j = r.ids[i] < r.nExc ? 0 : 2; k[j].push(x); k[j + 1].push(r.ids[i]); }); return { xr: [200, 400], yr: [0, 100], series: [{ x: k[0], y: k[1], c: 1, points: true }, { x: k[2], y: k[3], c: 3, points: true }] }; },
+  'attractor-memory': () => { const r = simHopfield({}); return { grids: [['', r.cue], ['', r.state]], side: SIDE }; },
+  'drift-diffusion': () => { const r = simDDM({ n: 7, shown: 7, seed: 4 }); return { xr: [0, 1.6], yr: [-.05, 1.55], hline: [1.5, ''], hline2: [0, ''], series: [{ c: 3, lines: r.paths.filter(q => !q.upper).map(q => q.path) }, { c: 1, lines: r.paths.filter(q => q.upper).map(q => q.path) }] }; },
+  'epileptor': () => { const r = simEpileptor({ T: 3400 }); return { xr: [0, 3400], yr: [-2.6, 3.4], series: [{ x: r.t, y: r.lfp, c: 1, thin: true }] }; },
+};

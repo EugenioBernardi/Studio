@@ -6,11 +6,11 @@
 **Stack:** Node 22 (built-in test runner), KaTeX at build time only (to MathML), R 4.3 + ggplot2.
 
 ## Tasks
-- [ ] 1. `atlas/models/*.js`: one exported `sim*` function per model, plain parameters in, arrays and summary numbers out, seeded noise. Tests in `atlas/test/models.test.js`.
-- [ ] 2. `atlas/companions/*.Rmd`: independent R implementation, main figure, a `metrics` vector.
-- [ ] 3. `atlas/test/crosscheck.mjs`: runs the R code and compares `metrics` with the JavaScript.
-- [ ] 4. `atlas/src/`: content (`content.js`), charts (`plot.js`), pages (`app.js`), styles; `atlas/build.mjs`.
-- [ ] 5. Browser check at 400, 720 and 1280 px, light and dark; README; publish privately.
+- [x] 1. `atlas/models/*.js`: one exported `sim*` function per model, plain parameters in, arrays and summary numbers out, seeded noise. Tests in `atlas/test/models.test.js`.
+- [x] 2. `atlas/companions/*.Rmd`: independent R implementation, main figure, a `metrics` vector.
+- [x] 3. `atlas/test/crosscheck.mjs`: runs the R code and compares `metrics` with the JavaScript.
+- [x] 4. `atlas/src/`: content (`content.js`), charts (`plot.js`), pages (`app.js`), styles; `atlas/build.mjs`.
+- [x] 5. Browser check at 400, 720 and 1280 px, light and dark; README; publish privately.
 
 ## Review focus (each has a test or a browser check)
 1. Slider extremes must not give NaN or hang the page.

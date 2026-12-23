@@ -1,1 +1,1 @@
-{ "name": "compneuro-atlas", "private": true, "type": "module", "scripts": { "test": "node --test test/models.test.js", "crosscheck": "node test/crosscheck.mjs", "build": "node build.mjs" }, "devDependencies": { "katex": "0.16.11" } }
+{"name":"compneuro-atlas","private":true,"type":"module","scripts":{"test":"node --test test/models.test.js","crosscheck":"node test/crosscheck.mjs","build":"node build.mjs","browser":"node test/browser.mjs"},"devDependencies":{"katex":"0.16.11"}}
