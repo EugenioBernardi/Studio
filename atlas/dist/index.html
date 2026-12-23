@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Atlas of computational neuroscience</title>
+<meta name="claude:search" content="An interactive atlas of computational neuroscience: a violet map of models by scale and theme, eleven of them runnable in the page with sliders, from Hodgkin-Huxley and spike-timing plasticity to Parkinson's beta rhythm, communication through coherence, rhythms for syntax and the Epileptor seizure model. Each page has live charts, equations, limits, clinical links labelled by strength of evidence, PubMed references and R Markdown code to copy.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+/* Colours after the Kluver-Barrera stain: violet cell bodies, blue myelin; eosin pink as the accent. */
+:root{color-scheme:light dark;--font:"Schibsted Grotesk","Segoe UI",system-ui,sans-serif;--bg:light-dark(#ffffff,#1b1230);--ink:light-dark(#1f1533,#f3eefb);--soft:light-dark(#5e5475,#b9add0);--field:light-dark(#3d2482,#120a26);--onfield:#ffffff;--tile:light-dark(#ffffff,#1b1230);--tint:light-dark(#f1ecfa,#251a40);--rule:light-dark(#d6cbea,#43345f);--grid:light-dark(#ebe5f5,#33264f);--band:light-dark(#fbe3ec,#3f2140);--off:light-dark(#e9e2f5,#33264f);--blue:light-dark(#d3eef3,#123c4a);--s1:light-dark(#6a3fb5,#9a78e0);--s2:light-dark(#0e8fa8,#1f9fb5);--s3:light-dark(#d6336c,#e8588f);--link:light-dark(#5a2fa8,#bda3f5)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--font);overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(4vw,16px)}.in{max-width:1240px;margin:auto}
+.tint{background:var(--tint)}.clinic{background:var(--blue)}
+.field{background:var(--field);color:var(--onfield)}
+h1{font-size:clamp(32px,4.6vw,52px);line-height:1.05;font-weight:700;letter-spacing:-.02em;margin:0;outline:0;text-wrap:balance}
+h2{font-size:26px;line-height:1.15;font-weight:600;margin:0 0 16px}h3{font-size:19px;line-height:1.25;margin:0 0 6px}
+p{margin:0 0 12px;max-width:68ch}.lead{font-size:19px;line-height:1.45;margin:14px 0 0;max-width:62ch}
+a{color:var(--link);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--s3);outline-offset:2px}
+.scroll,pre{overflow-x:auto}
+.map{margin-top:28px}.map h2{font-size:19px;margin:20px 0 8px;font-weight:600}
+.cols,.row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.cols{font-size:16px;color:#d9ccf5;border-bottom:1px solid #6d55ab;padding-bottom:8px}
+.tile{display:flex;flex-direction:column;min-height:172px;padding:12px;border-radius:6px;background:var(--tile);color:var(--ink);text-decoration:none;line-height:1.3}
+.tile small{display:none;font-size:13px;color:var(--soft)}.tile canvas{width:100%;height:104px;margin-bottom:10px;display:block}
+.tile b{font-size:17px;font-weight:600}.tile span{font-size:15px;color:var(--soft)}
+a.tile:hover{background:light-dark(#fdeaf1,#33203f)}
+.plan{background:none;border:1px dashed #8a74c4;color:#fff}.plan span,.plan small{color:#d9ccf5}.plan i{margin-top:auto;padding-top:8px;font-style:normal;font-size:14px;color:#d9ccf5}
+.routes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:28px}.routes ol{margin:0;padding-left:22px}.routes li a{display:inline-block;vertical-align:top;padding:7px 0;font-weight:600}
+.head{padding-block:22px 34px}.back{display:inline-block;color:#fff;padding:10px 0;margin-bottom:8px}
+.lab{display:grid;grid-template-columns:300px minmax(0,1fr);gap:40px;align-items:start}
+#controls{position:sticky;top:16px}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+button{font:600 15px/1.2 var(--font);min-height:44px;padding:8px 14px;border-radius:6px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--s1)}button[aria-pressed=true],button.main{background:light-dark(#5a2fa8,#6a45b8);border-color:transparent;color:#fff}
+label{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;font-size:15px;margin-bottom:6px;align-items:baseline}
+output{font-weight:600;font-variant-numeric:tabular-nums}input[type=range]{grid-column:1/-1;width:100%;height:32px;margin:0;accent-color:var(--s1);cursor:pointer}
+dl{margin:14px 0 0;border-top:1px solid var(--rule)}dl div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--rule);padding:7px 0;font-size:15px}dt{color:var(--soft)}dd{margin:0;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+#say{font-size:21px;line-height:1.35;font-weight:600;margin-bottom:14px;min-height:2.7em}
+.hint{font-size:15px;color:var(--soft)}
+figure{margin:0 0 22px}figcaption{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;font-size:15px;margin-bottom:4px}
+.key{display:flex;flex-wrap:wrap;gap:2px 14px;color:var(--soft);flex:1 1 auto}
+.key i,.tip i{display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle}.k1{background:var(--s1)}.k2{background:var(--s2)}.k3{background:var(--s3)}
+.csv{font-size:14px;font-weight:500;min-height:36px;padding:4px 10px;margin-left:auto}
+.cv{position:relative}.cv canvas{display:block;width:100%;touch-action:pan-y}
+.tip{position:absolute;top:8px;pointer-events:none;background:var(--ink);color:var(--bg);font-size:14px;line-height:1.4;padding:7px 10px;border-radius:5px;max-width:240px}
+.cross{position:absolute;width:1px;background:var(--soft);pointer-events:none}
+.eqs{display:grid;gap:24px 48px;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr))}.eqs p{color:var(--soft);font-size:16px;margin:4px 0 0}.eqs .scroll{padding:4px 0}math{font-size:1.2em}.katex-display{display:block;margin:0}math[display=block]{text-align:left;margin:0;width:max-content}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:48px}ul{padding-left:20px;margin:0}li{margin-bottom:9px;max-width:66ch}
+.claim{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;padding:16px 0;border-top:1px solid light-dark(#9fd0da,#2b6474)}.claim p{margin:0}
+.lv{font-size:18px;font-weight:600}.lv::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;border:2px solid currentColor}
+.lv[data-lv=Established]::before{background:currentColor}.lv[data-lv=Plausible]::before{background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
+.cites{white-space:normal;font-size:15px}
+details{margin-top:12px}summary{cursor:pointer;padding:10px 0;font-weight:600}pre{background:var(--tint);padding:16px;border-radius:6px;font-size:13px;line-height:1.5;max-height:460px;margin:0}
+.refs{padding-left:24px;margin:0;font-size:16px}.refs li{max-width:84ch;overflow-wrap:anywhere}
+@media(max-width:900px){.lab{grid-template-columns:minmax(0,1fr);gap:24px}#controls{position:static}.routes,.two{grid-template-columns:minmax(0,1fr);gap:28px}}
+@media(max-width:620px){.cols{display:none}.row{grid-template-columns:repeat(2,minmax(0,1fr))}.tile small{display:block;margin-bottom:4px}.tile{min-height:140px}.claim{grid-template-columns:minmax(0,1fr);gap:4px}h2{font-size:23px}.lead{font-size:18px}}
+</style>
+</head>
+<body>
+<main></main>
+<noscript><p style="padding:20px">The atlas runs its models in your browser and needs JavaScript.</p></noscript>
+<script>
+{
+'use strict';
+// ---- models/rng.js ----
+// Seeded random numbers, so every run of the atlas is reproducible.
+function makeRng(seed) {
+  let a = seed >>> 0, spare = null;
+  const u = () => { // mulberry32
+    a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+  const n = () => {
+    if (spare !== null) { const s = spare; spare = null; return s; }
+    const r = Math.sqrt(-2 * Math.log(1 - u())), th = 2 * Math.PI * u();
+    spare = r * Math.sin(th);
+    return r * Math.cos(th);
+  };
+  return { u, n };
+}
+
+// ---- models/hodgkin-huxley.js ----
+// Hodgkin & Huxley (1952), modern sign convention, rest at -65 mV, RK4.
+// Units: mV, ms, uA/cm2, mS/cm2, uF/cm2.
+const ratio = (x, k) => Math.abs(x) < 1e-6 ? k : x / (1 - Math.exp(-x / k)); // limit at x = 0 is k
+
+function hhRates(V) {
+  return {
+    am: 0.1 * ratio(V + 40, 10), bm: 4 * Math.exp(-(V + 65) / 18),
+    ah: 0.07 * Math.exp(-(V + 65) / 20), bh: 1 / (1 + Math.exp(-(V + 35) / 10)),
+    an: 0.01 * ratio(V + 55, 10), bn: 0.125 * Math.exp(-(V + 65) / 80),
+  };
+}
+
+function simHH({ I = 10, gNa = 120, gK = 36, temp = 6.3, T = 100, dt = 0.01, on = 10, off = 90 } = {}) {
+  const gL = 0.3, ENa = 50, EK = -77, EL = -54.4, q = Math.pow(3, (temp - 6.3) / 10);
+  const f = (V, m, h, n, Ie) => {
+    const r = hhRates(V);
+    return [
+      Ie - gNa * m * m * m * h * (V - ENa) - gK * n ** 4 * (V - EK) - gL * (V - EL),
+      q * (r.am * (1 - m) - r.bm * m), q * (r.ah * (1 - h) - r.bh * h), q * (r.an * (1 - n) - r.bn * n),
+    ];
+  };
+  const r0 = hhRates(-65);
+  let s = [-65, r0.am / (r0.am + r0.bm), r0.ah / (r0.ah + r0.bh), r0.an / (r0.an + r0.bn)];
+  const steps = Math.round(T / dt), keep = 5;
+  const t = [], V = [], m = [], h = [], n = [], spikes = [];
+  for (let k = 0; k <= steps; k++) {
+    const time = k * dt;
+    if (k % keep === 0) { t.push(time); V.push(s[0]); m.push(s[1]); h.push(s[2]); n.push(s[3]); }
+    const Ie = time >= on && time < off ? I : 0;
+    const k1 = f(...s, Ie), k2 = f(...s.map((x, i) => x + dt / 2 * k1[i]), Ie),
+      k3 = f(...s.map((x, i) => x + dt / 2 * k2[i]), Ie), k4 = f(...s.map((x, i) => x + dt * k3[i]), Ie);
+    const nx = s.map((x, i) => x + dt / 6 * (k1[i] + 2 * k2[i] + 2 * k3[i] + k4[i]));
+    if (s[0] < 0 && nx[0] >= 0) spikes.push(time);
+    s = nx;
+  }
+  const isi = spikes.slice(1).map((x, i) => x - spikes[i]);
+  return { t, V, m, h, n, spikes, rate: isi.length ? 1000 / isi[isi.length - 1] : 0, peak: V.reduce((a, b) => Math.max(a, b)) };
+}
+
+// ---- models/fitzhugh-nagumo.js ----
+// FitzHugh (1961) / Nagumo (1962): v' = v - v^3/3 - w + I, w' = eps (v + a - b w).
+const fhnV = (v, I) => v - v ** 3 / 3 + I;      // v-nullcline
+const fhnW = (v, a, b) => (v + a) / b;          // w-nullcline
+
+function fhnFixedPoint({ I = 0.5, a = 0.7, b = 0.8, eps = 0.08 } = {}) {
+  // b <= 1 makes the balance function monotone, so bisection finds the only root.
+  let lo = -10, hi = 10;
+  const g = v => fhnV(v, I) - fhnW(v, a, b);
+  for (let i = 0; i < 80; i++) { const mid = (lo + hi) / 2; if (g(mid) > 0) lo = mid; else hi = mid; }
+  const v = (lo + hi) / 2, tr = 1 - v * v - eps * b;
+  return { v, w: fhnW(v, a, b), trace: tr, det: -eps * b * (1 - v * v) + eps, stable: tr < 0 };
+}
+
+function simFHN({ I = 0.5, a = 0.7, b = 0.8, eps = 0.08, v0 = -1.2, w0 = -0.62, T = 200, dt = 0.05 } = {}) {
+  const f = (v, w) => [v - v ** 3 / 3 - w + I, eps * (v + a - b * w)];
+  let v = v0, w = w0; const t = [], V = [], W = [];
+  for (let k = 0; k <= Math.round(T / dt); k++) {
+    if (k % 4 === 0) { t.push(k * dt); V.push(v); W.push(w); }
+    const [a1, b1] = f(v, w), [a2, b2] = f(v + dt / 2 * a1, w + dt / 2 * b1),
+      [a3, b3] = f(v + dt / 2 * a2, w + dt / 2 * b2), [a4, b4] = f(v + dt * a3, w + dt * b3);
+    v += dt / 6 * (a1 + 2 * a2 + 2 * a3 + a4); w += dt / 6 * (b1 + 2 * b2 + 2 * b3 + b4);
+  }
+  const late = V.slice(Math.floor(V.length / 2));
+  const amplitude = late.reduce((x, y) => Math.max(x, y)) - late.reduce((x, y) => Math.min(x, y));
+  let cross = 0; for (let i = 1; i < late.length; i++) if (late[i - 1] < 0 && late[i] >= 0) cross++;
+  return { t, v: V, w: W, amplitude, cycles: cross, fixed: fhnFixedPoint({ I, a, b, eps }) };
+}
+
+// ---- models/integrate-and-fire.js ----
+// Leaky integrate-and-fire. Units: mV, ms, nA, MOhm. Rest = reset = -65, threshold = -50.
+function lifRate({ I, tau = 20, R = 100, tref = 2 }) { // exact, noise-free
+  const drive = I * R, theta = 15;
+  return drive <= theta ? 0 : 1000 / (tref + tau * Math.log(drive / (drive - theta)));
+}
+
+function simLIF({ I = 0.2, tau = 20, R = 100, sigma = 0, tref = 2, T = 500, dt = 0.05, seed = 1 } = {}) {
+  const rng = makeRng(seed), rest = -65, th = -50;
+  const decay = Math.exp(-dt / tau), sd = sigma * Math.sqrt(1 - decay * decay); // sigma = sd of free membrane noise
+  let V = rest, wait = 0; const t = [], v = [], spikes = [], refSteps = Math.round(tref / dt);
+  for (let k = 0; k <= Math.round(T / dt); k++) {
+    if (k % 4 === 0) { t.push(k * dt); v.push(V); }
+    if (wait > 0) { wait--; continue; }
+    V = rest + I * R + (V - rest - I * R) * decay + (sigma ? sd * rng.n() : 0);
+    if (V >= th) { spikes.push(k * dt); V = rest; wait = refSteps; }
+  }
+  const isi = spikes.slice(1).map((x, i) => x - spikes[i]);
+  const mean = isi.reduce((a, b) => a + b, 0) / (isi.length || 1);
+  const cv = isi.length > 1 ? Math.sqrt(isi.reduce((a, b) => a + (b - mean) ** 2, 0) / isi.length) / mean : NaN;
+  return { t, V: v, spikes, rate: spikes.length / T * 1000, cv };
+}
+
+// ---- models/stdp.js ----
+// Pair-based STDP. dt = t_post - t_pre (ms); returns weight change as a fraction of the maximum weight.
+function stdpWindow(dt, { Ap = 0.01, ratio = 1.05, tauP = 20, tauM = 20 } = {}) {
+  return dt > 0 ? Ap * Math.exp(-dt / tauP) : dt < 0 ? -Ap * ratio * Math.exp(dt / tauM) : 0;
+}
+
+// Competition after Song, Miller & Abbott (2000), scaled down: 200 excitatory inputs onto one
+// integrate-and-fire cell. The first half share a common source; the second half are independent.
+function simSTDP({ corr = 0.2, ratio = 1.15, tauM = 20, Ap = 0.01, tauP = 20, rate = 10, T = 200, gmax = 0.04, seed = 3 } = {}) {
+  const N = 200, NI = 40, dt = 1, gI = 0.25, rng = makeRng(seed);
+  const w = new Float64Array(N).fill(0.5), x = new Float64Array(N);
+  const p = rate * dt / 1000, c = Math.sqrt(corr), dP = Math.exp(-dt / tauP), dM = Math.exp(-dt / tauM), dS = Math.exp(-dt / 5);
+  let V = -74, ge = 0, gi = 0, y = 0, post = 0; const time = [], a = [], b = [], Am = Ap * ratio;
+  const mean = (i0, i1) => { let s = 0; for (let i = i0; i < i1; i++) s += w[i]; return s / (i1 - i0); };
+  for (let k = 0; k < T * 1000 / dt; k++) {
+    if (k % 1000 === 0) { time.push(k * dt / 1000); a.push(mean(0, N / 2)); b.push(mean(N / 2, N)); }
+    ge *= dS; gi *= dS; y *= dM;
+    const mother = rng.u() < p;
+    for (let i = 0; i < N; i++) {
+      x[i] *= dP;
+      const spike = i < N / 2 ? (rng.u() < c ? mother : rng.u() < p) : rng.u() < p;
+      if (spike) { ge += gmax * w[i]; w[i] = Math.max(0, w[i] - Am * y); x[i] += 1; }
+    }
+    for (let i = 0; i < NI; i++) if (rng.u() < p) gi += gI;
+    const g = 1 + ge + gi, inf = (-74 + 0 * ge - 70 * gi) / g;
+    V = inf + (V - inf) * Math.exp(-dt * g / 20);
+    if (V >= -54) { V = -60; post++; y += 1; for (let i = 0; i < N; i++) w[i] = Math.min(1, w[i] + Ap * x[i]); }
+  }
+  time.push(T); a.push(mean(0, N / 2)); b.push(mean(N / 2, N));
+  return { time, correlated: a, independent: b, weights: Array.from(w), postRate: post / T,
+    finalCorrelated: a[a.length - 1], finalIndependent: b[b.length - 1] };
+}
+
+// ---- models/ei-balance.js ----
+// Sparse excitatory-inhibitory integrate-and-fire network after Brunel (2000), scaled down.
+// Each cell receives CE excitatory and CI inhibitory inputs; an inhibitory input is g times stronger.
+function simEI({ g = 5, eta = 1.5, NE = 800, NI = 200, CE = 80, CI = 20, J = 0.7, T = 600, dt = 0.1, seed = 5 } = {}) {
+  const N = NE + NI, tau = 20, theta = 20, reset = 10, D = Math.round(1.5 / dt), refSteps = Math.round(2 / dt), warm = 200;
+  const rng = makeRng(seed), out = Array.from({ length: N }, () => []);
+  for (let i = 0; i < N; i++) {
+    for (let k = 0; k < CE; k++) out[Math.floor(rng.u() * NE)].push(i);
+    for (let k = 0; k < CI; k++) out[NE + Math.floor(rng.u() * NI)].push(i);
+  }
+  const V = Float64Array.from({ length: N }, () => rng.u() * theta), ref = new Int32Array(N);
+  const buf = Array.from({ length: D }, () => new Float64Array(N));
+  const decay = Math.exp(-dt / tau), lim = Math.exp(-eta * theta / (J * tau) * dt); // external Poisson input per step
+  const times = [], ids = [], perCell = Array.from({ length: N }, () => []);
+  const bins = new Float64Array(T); let count = 0;
+  for (let k = 0; k < Math.round(T / dt); k++) {
+    const inp = buf[k % D], t = k * dt, fired = [];
+    for (let i = 0; i < N; i++) {
+      let n = 0, p = rng.u(); while (p > lim) { n++; p *= rng.u(); }
+      if (ref[i] > 0) { ref[i]--; inp[i] = 0; continue; }
+      V[i] = V[i] * decay + inp[i] + J * n; inp[i] = 0;
+      if (V[i] >= theta) { V[i] = reset; ref[i] = refSteps; fired.push(i); }
+    }
+    for (const i of fired) { // arrives after the 1.5 ms delay
+      const w = i < NE ? J : -g * J; for (const j of out[i]) inp[j] += w;
+      bins[Math.floor(t)]++;
+      if (t >= warm) { count++; perCell[i].push(t); }
+      if (i % 10 === 0) { times.push(t); ids.push(i / 10); }
+    }
+  }
+  const cvs = [];
+  for (const s of perCell) if (s.length > 3) {
+    const d = s.slice(1).map((x, i) => x - s[i]), m = d.reduce((a, b) => a + b) / d.length;
+    cvs.push(Math.sqrt(d.reduce((a, b) => a + (b - m) ** 2, 0) / d.length) / m);
+  }
+  const rateTrace = Array.from(bins, x => x / N * 1000);
+  return { times, ids, nShown: N / 10, nExc: NE / 10, rateTrace, rate: count / N / (T - warm) * 1000,
+    cv: cvs.length ? cvs.reduce((a, b) => a + b) / cvs.length : NaN };
+}
+
+// ---- models/attractor-memory.js ----
+// Hopfield (1982): Hebbian storage, asynchronous recall, optional loss of synapses.
+const SIDE = 20;
+function basePatterns() { // four balanced, nearly orthogonal pictures
+  const make = f => Int8Array.from({ length: SIDE * SIDE }, (_, i) => f(i % SIDE, Math.floor(i / SIDE)) ? 1 : -1);
+  return [
+    make((x, y) => (x - 9.5) ** 2 + (y - 9.5) ** 2 < 64),
+    make(x => x % 10 < 5),
+    make((x, y) => (x < 10) !== (y < 10)),
+    make((x, y) => (x + y) % 10 < 5),
+  ];
+}
+
+function simHopfield({ P = 8, noise = 0.25, loss = 0, target = 0, seed = 7, sweeps = 8 } = {}) {
+  const N = SIDE * SIDE, rng = makeRng(seed), pats = basePatterns().slice(0, P);
+  while (pats.length < P) pats.push(Int8Array.from({ length: N }, () => rng.u() < 0.5 ? 1 : -1));
+  const W = new Float32Array(N * N);
+  for (const p of pats) for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) W[i * N + j] += p[i] * p[j] / N;
+  for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) if (i === j || rng.u() < loss) W[i * N + j] = 0;
+  const goal = pats[Math.min(target, P - 1)], order = Array.from({ length: N }, (_, i) => i);
+  for (let i = N - 1; i > 0; i--) { const j = Math.floor(rng.u() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+  const s = Int8Array.from(goal); const flips = Math.round(noise * N);
+  for (let i = 0; i < flips; i++) s[order[i]] *= -1;
+  const cue = Array.from(s);
+  const overlaps = () => pats.map(p => { let m = 0; for (let i = 0; i < N; i++) m += p[i] * s[i]; return m / N; });
+  const time = [0], trace = [overlaps()];
+  for (let k = 0; k < sweeps * N; k++) {
+    const i = Math.floor(rng.u() * N); let h = 0;
+    for (let j = 0; j < N; j++) h += W[i * N + j] * s[j];
+    if (h !== 0) s[i] = h > 0 ? 1 : -1;
+    if ((k + 1) % 40 === 0) { time.push((k + 1) / N); trace.push(overlaps()); }
+  }
+  const last = trace[trace.length - 1], idx = Math.min(target, P - 1);
+  return { goal: Array.from(goal), cue, state: Array.from(s), time, trace, overlap: last[idx], startOverlap: trace[0][idx],
+    otherBest: P > 1 ? Math.max(...last.filter((_, i) => i !== idx).map(Math.abs)) : 0, load: P / N };
+}
+
+// ---- models/drift-diffusion.js ----
+// Drift-diffusion with bounds 0 and a, start z*a, unit noise. Times in seconds.
+function ddmExact({ v = 1, a = 1.5, z = 0.5 }) {
+  const x = z * a;
+  if (Math.abs(v) < 1e-6) return { pUpper: z, meanDT: x * (a - x) };
+  const p = (1 - Math.exp(-2 * v * x)) / (1 - Math.exp(-2 * v * a));
+  return { pUpper: p, meanDT: (a * p - x) / v };
+}
+
+function simDDM({ v = 1, a = 1.5, z = 0.5, ter = 0.3, n = 2000, dt = 0.002, tmax = 10, shown = 12, seed = 11 } = {}) {
+  const rng = makeRng(seed), sd = Math.sqrt(dt), x0 = z * a;
+  // Discrete steps overshoot a bound by 0.5826*sd on average; moving the bounds in by that much corrects it.
+  const c = 0.5826 * sd, up = a - c, low = c;
+  const upper = [], lower = [], paths = []; let undecided = 0;
+  for (let i = 0; i < n; i++) {
+    let x = x0, t = 0; const path = i < shown ? [[0, x]] : null;
+    while (x < up && x > low && t < tmax) { x += v * dt + sd * rng.n(); t += dt; if (path) path.push([t, Math.min(a, Math.max(0, x))]); }
+    if (x >= up) upper.push(t + ter); else if (x <= low) lower.push(t + ter); else undecided++;
+    if (path) paths.push({ path, upper: x >= up });
+  }
+  const all = upper.concat(lower), mean = q => q.length ? q.reduce((s, y) => s + y, 0) / q.length : NaN;
+  return { upper, lower, undecided, paths, pUpper: upper.length / all.length, meanRT: mean(all), meanUpper: mean(upper), meanLower: mean(lower) };
+}
+
+// ---- models/epileptor.js ----
+// Epileptor, Jirsa et al. (2014). Five state variables plus the low-pass filter u, which replaces the integral g(x1).
+function simEpileptor({ x0 = -1.6, I1 = 3.1, tau0 = 2857, noise = 0.025, T = 6000, dt = 0.05, seed = 13 } = {}) {
+  const rng = makeRng(seed), I2 = 0.45, tau2 = 10, gamma = 0.01, y0 = 1, sq = noise * Math.sqrt(dt);
+  const f = s => {
+    const [x1, y1, z, x2, y2, u] = s;
+    const f1 = x1 < 0 ? x1 ** 3 - 3 * x1 * x1 : (x2 - 0.6 * (z - 4) ** 2) * x1;
+    const f2 = x2 < -0.25 ? 0 : 6 * (x2 + 0.25);
+    return [y1 - f1 - z + I1, y0 - 5 * x1 * x1 - y1, (4 * (x1 - x0) - z) / tau0,
+      -y2 + x2 - x2 ** 3 + I2 + 0.002 * u - 0.3 * (z - 3.5), (-y2 + f2) / tau2, x1 - gamma * u];
+  };
+  let s = [-1.6, -11.8, 3.2, -1, 0, -160]; const t = [], lfp = [], z = [], keep = 20;
+  let slow = s[0], ictal = false, ictalSteps = 0; const onsets = [], offsets = [], steps = Math.round(T / dt);
+  for (let k = 0; k <= steps; k++) {
+    if (k % keep === 0) { t.push(k * dt); lfp.push(s[3] - s[0]); z.push(s[2]); }
+    slow += (s[0] - slow) * dt / 40; // smoothed x1 separates the two regimes
+    if (!ictal && slow > -0.7) { ictal = true; onsets.push(k * dt); } else if (ictal && slow < -1.1) { ictal = false; offsets.push(k * dt); }
+    if (ictal) ictalSteps++;
+    const k1 = f(s), k2 = f(s.map((q, i) => q + dt * k1[i]));
+    s = s.map((q, i) => q + dt / 2 * (k1[i] + k2[i]));
+    if (noise) { s[3] += sq * rng.n(); s[4] += sq * rng.n(); }
+  }
+  return { t, lfp, z, onsets, offsets, seizures: onsets.length, ictalFraction: ictalSteps / (steps + 1) };
+}
+
+// ---- models/parkinson-beta.js ----
+// Subthalamic-pallidal loop, Holgado et al. (2010), Tables 1 and 3. K moves every weight from healthy (0) to parkinsonian (1).
+// Added for the atlas: noise on the subthalamic input, and stimulation that weakens every synapse into and out of the subthalamic nucleus by the fraction "stim",
+// either all the time (trigger = 0) or only while the beta envelope is above "trigger".
+const HEALTHY = { SG: 19, GS: 1.12, GG: 6.6, CS: 2.42, XG: 15.1 }, SICK = { SG: 20, GS: 10.7, GG: 12.3, CS: 9.2, XG: 139.4 };
+const sig = (x, M, B) => M / (1 + Math.exp(-4 * x / M) * (M - B) / B);
+function simBeta({ K = 1, delay = 6, noise = 0, stim = 0, trigger = 0, T = 4000, dt = 0.1, seed = 5 } = {}) {
+  const rng = makeRng(seed), w = {}; for (const k in HEALTHY) w[k] = HEALTHY[k] + K * (SICK[k] - HEALTHY[k]);
+  const N = Math.round(T / dt), D = Math.round(delay / dt), DG = Math.round(4 / dt), warm = Math.round(1000 / dt), keep = Math.round(1 / dt);
+  const S = new Float64Array(N + 1), G = new Float64Array(N + 1); S[0] = 19; G[0] = 62.6;
+  let xi = 0, mean = 19, env = 0, on = 0; const t = [], stn = [], gpe = [], envelope = [], active = [];
+  const a = Math.exp(-dt / 5), b = noise * Math.sqrt(1 - a * a);
+  for (let k = 0; k <= N; k++) {
+    mean += (S[k] - mean) * dt / 200; env += (Math.abs(S[k] - mean) * Math.PI / 2 - env) * dt / 60; // slow mean, then rectified amplitude
+    const use = k >= warm && stim > 0 && (trigger === 0 || env > trigger) ? 1 : 0;
+    if (k >= warm) { on += use; if ((k - warm) % keep === 0) { t.push((k - warm) * dt); stn.push(S[k]); gpe.push(G[k]); envelope.push(env); active.push(use); } }
+    if (k === N) break;
+    xi = a * xi + (noise ? b * rng.n() : 0);
+    const Sd = S[Math.max(0, k - D)], Gd = G[Math.max(0, k - D)], Gg = G[Math.max(0, k - DG)];
+    const q = 1 - stim * use;
+    S[k + 1] = S[k] + dt / 6 * (sig(q * (-w.GS * Gd + w.CS * 27) + xi, 300, 17) - S[k]);
+    G[k + 1] = G[k] + dt / 14 * (sig(q * w.SG * Sd - w.GG * Gg - w.XG * 2, 400, 75) - G[k]);
+  }
+  const avg = x => x.reduce((p, q) => p + q, 0) / x.length, m = avg(stn), n = stn.length, freq = [], power = [];
+  for (let f = 5; f <= 45; f += 0.5) { let c = 0, s = 0; for (let i = 0; i < n; i++) { const h = (stn[i] - m) * (1 - Math.cos(2 * Math.PI * i / (n - 1))), q = 2 * Math.PI * f * i / 1000; c += h * Math.cos(q); s += h * Math.sin(q); } freq.push(f); power.push(2 * Math.hypot(c, s) / n); }
+  const beta = Math.sqrt(power.reduce((q, v, i) => q + (freq[i] >= 13 && freq[i] <= 30 ? v * v : 0), 0)); // amplitude within 13-30 Hz
+  const tail = stn.slice(-1000), top = power.indexOf(Math.max(...power));
+  const bursts = []; let run = 0; for (const e of envelope) { if (e > 8) run++; else { if (run) bursts.push(run); run = 0; } } if (run) bursts.push(run);
+  return { t, stn, gpe, envelope, active, freq, power, peak: freq[top], beta, swing: Math.max(...tail) - Math.min(...tail), meanSTN: m, meanGPe: avg(gpe), meanEnvelope: avg(envelope), bursts, onFraction: on / (N - warm + 1) };
+}
+
+// ---- models/coherence.js ----
+// Two senders, A and B, each carry a slow message on a gamma rhythm. One receiver, whose own excitability is rhythmic, reads both.
+// "gate" is the depth of that excitability rhythm: at 0 the receiver treats every moment alike.
+const DEPTH = 0.8, MSG = 0.3; // depth of the senders' rhythm; size of the messages
+function cohGain({ phase = 0, gate = 0.8, f = 50, delay = 5, jitter = 0.8 } = {}) { // exact share of a message that passes, 1 = no rhythm
+  return 1 + DEPTH * gate / 2 * Math.exp(-jitter * jitter) * Math.cos((phase - 360 * f * delay / 1000) * Math.PI / 180);
+}
+function simCoherence({ phaseA = 90, phaseB = 270, gate = 0.8, f = 50, delay = 5, wA = 0.5, wB = 0.5, jitter = 0.8, T = 40000, seed = 3 } = {}) {
+  const rng = makeRng(seed), n = Math.round(T), rad = Math.PI / 180, om = 2 * Math.PI * f / 1000, D = Math.round(delay); // 1 ms steps
+  const ou = (sd, tau) => { const a = Math.exp(-1 / tau), b = sd * Math.sqrt(1 - a * a); let x = sd * rng.n(); return () => (x = a * x + b * rng.n()); };
+  const mA = ou(1, 100), mB = ou(1, 100), jA = ou(jitter, 50), jB = ou(jitter, 50), jR = ou(jitter, 50);
+  const sA = new Float64Array(n), sB = new Float64Array(n), rA = new Float64Array(n), rB = new Float64Array(n), g = new Float64Array(n), out = new Float64Array(n), field = new Float64Array(n);
+  for (let t = 0; t < n; t++) {
+    sA[t] = mA(); sB[t] = mB();
+    rA[t] = (1 + MSG * sA[t]) * (1 + DEPTH * Math.cos(om * t + phaseA * rad + jA()));
+    rB[t] = (1 + MSG * sB[t]) * (1 + DEPTH * Math.cos(om * t + phaseB * rad + jB()));
+    const osc = gate * Math.cos(om * t + jR()); g[t] = 1 + osc;
+    const inA = t >= D ? rA[t - D] : 1, inB = t >= D ? rB[t - D] : 1, input = wA * inA + wB * inB;
+    out[t] = g[t] * input; field[t] = input + osc + rng.n(); // field: synaptic input, own rhythm and background
+  }
+  // How much of each message is in the output: regression on both (delayed) messages.
+  let aa = 0, bb = 0, ab = 0, ya = 0, yb = 0, my = 0; for (let t = D; t < n; t++) my += out[t] / (n - D);
+  for (let t = D; t < n; t++) { const a = sA[t - D], b = sB[t - D], y = out[t] - my; aa += a * a; bb += b * b; ab += a * b; ya += y * a; yb += y * b; }
+  const det = aa * bb - ab * ab, gainA = (ya * bb - yb * ab) / det / (wA * MSG), gainB = (yb * aa - ya * ab) / det / (wB * MSG);
+  // Coherence at the rhythm's frequency, over 200 ms Hann windows.
+  const L = 200, H = Array.from({ length: L }, (_, i) => 0.5 - 0.5 * Math.cos(2 * Math.PI * i / L)), C = Array.from({ length: L }, (_, i) => Math.cos(om * i)), S = Array.from({ length: L }, (_, i) => Math.sin(om * i));
+  const ft = (x, o) => { let m = 0, c = 0, s = 0; for (let i = 0; i < L; i++) m += x[o + i] / L; for (let i = 0; i < L; i++) { const v = (x[o + i] - m) * H[i]; c += v * C[i]; s -= v * S[i]; } return [c, s]; };
+  const coh = (x, y) => { let re = 0, im = 0, px = 0, py = 0; for (let o = 0; o + L <= n; o += L) { const [a, b] = ft(x, o), [c, d] = ft(y, o); re += a * c + b * d; im += b * c - a * d; px += a * a + b * b; py += c * c + d * d; } return Math.sqrt((re * re + im * im) / (px * py)); };
+  return { rA, rB, g, out, sA, sB, gainA, gainB, cohA: coh(rA, field), cohB: coh(rB, field), delay: D };
+}
+
+// ---- models/syntax.js ----
+// Frequency tagging of syntax. Four-word sentences (adjective noun, verb noun) arrive at a steady rate.
+// Every word evokes a response. "build" adds a response when a phrase or a sentence is completed.
+// "lexical" adds a response that depends only on the category of the word, with no combining.
+const CAT = [-0.5, 0.5, -1, 0.5]; // adjective, noun, verb, noun: arbitrary sizes, only their pattern matters
+const LOCK = [0, 0.5, 0, 1]; // after words 2 and 4 a phrase is complete, after word 4 the sentence as well
+function simSyntax({ build = 1, lexical = 0, mixed = 0, scrambled = 0, noise = 0.7, rate = 4, trials = 24, sentences = 12, seed = 9 } = {}) {
+  const rng = makeRng(seed), fs = 100, per = Math.round(fs / rate), n = 4 * sentences * per, mean = new Float64Array(n), tau = 5; // 50 ms response
+  const kernel = Array.from({ length: 40 }, (_, i) => i / tau * Math.exp(1 - i / tau)), a = 0.9, b = noise * Math.sqrt(1 - a * a);
+  const shuffle = x => { for (let i = 3; i > 0; i--) { const j = Math.floor(rng.u() * (i + 1)); [x[i], x[j]] = [x[j], x[i]]; } return x; };
+  for (let q = 0; q < trials; q++) {
+    for (let s = 0; s < sentences; s++) {
+      const broken = rng.u() < scrambled, varied = rng.u() < mixed, order = shuffle([0, 1, 2, 3]); // broken: jumbled words, no phrases. varied: another word order with the same phrase boundaries
+      for (let w = 0; w < 4; w++) {
+        const c = CAT[broken || varied ? order[w] : w], amp = 1 + (broken ? 0 : build * LOCK[w]) + lexical * c, at = (4 * s + w) * per;
+        for (let i = 0; i < 40 && at + i < n; i++) mean[at + i] += amp * kernel[i] / trials;
+      }
+    }
+    let e = noise * rng.n(); for (let i = 0; i < n; i++) { mean[i] += e / trials; e = a * e + b * rng.n(); }
+  }
+  // Spectrum of the average over trials, at exact multiples of the sentence rate divided by the number of sentences.
+  const m = mean.reduce((p, v) => p + v, 0) / n, freq = [], amp = [], re = [], im = [];
+  for (let k = 1; k <= Math.round(4.6 * sentences); k++) { let c = 0, s = 0; for (let i = 0; i < n; i++) { const h = 2 * Math.PI * k * i / n; c += (mean[i] - m) * Math.cos(h); s += (mean[i] - m) * Math.sin(h); } freq.push(k * fs / n); amp.push(2 * Math.hypot(c, s) / n); re.push(2 * c / n); im.push(2 * s / n); }
+  const at = h => h * sentences - 1, near = k => [-3, -2, -1, 1, 2, 3].reduce((p, d) => p + amp[k + d] / 6, 0); // peak against its six neighbours
+  const level = [1, 2, 4].map(h => ({ hz: h * rate / 4, amp: amp[at(h)], ratio: amp[at(h)] / near(at(h)), re: re[at(h)], im: im[at(h)] }));
+  return { t: Array.from({ length: n }, (_, i) => i / fs), mean: Array.from(mean), freq, amp, sentence: level[0], phrase: level[1], word: level[2], n, per };
+}
+
+// ---- src/content.js ----
+
+const seq = (a, b, n) => Array.from({ length: n }, (_, i) => a + (b - a) * i / (n - 1));
+const fx = (x, d = 1) => Number.isFinite(x) ? x.toFixed(d) : 'none';
+const pct = x => Number.isFinite(x) ? Math.round(x * 100) + '%' : 'none';
+const hist = (xs, lo, hi, n) => { const y = new Array(n).fill(0), w = (hi - lo) / n; for (const x of xs) { const i = Math.floor((x - lo) / w); if (i >= 0 && i < n) y[i]++; } return { x: y.map((_, i) => lo + (i + .5) * w), y, w }; };
+
+// PubMed-checked references. "note" flags what could not be checked.
+const REFS = {
+  hh52: ['Hodgkin AL, Huxley AF', 1952, 'A quantitative description of membrane current and its application to conduction and excitation in nerve', 'J Physiol 117:500', '10.1113/jphysiol.1952.sp004764', '12991237'],
+  claes: ['Claes L, et al.', 2001, 'De novo mutations in the sodium-channel gene SCN1A cause severe myoclonic epilepsy of infancy', 'Am J Hum Genet 68:1327', '10.1086/320609', '11359211'],
+  yu: ['Yu FH, et al.', 2006, 'Reduced sodium current in GABAergic interneurons in a mouse model of severe myoclonic epilepsy in infancy', 'Nat Neurosci 9:1142', '10.1038/nn1754', '16921370', 'A correction to this article was published in 2007.'],
+  rasminsky: ['Rasminsky M', 1973, 'The effects of temperature on conduction in demyelinated single nerve fibers', 'Arch Neurol 28:287', '10.1001/archneur.1973.00490230023001', '4696011', 'PubMed has no abstract; only the citation was checked.'],
+  fitzhugh: ['FitzHugh R', 1961, 'Impulses and physiological states in theoretical models of nerve membrane', 'Biophys J 1:445', '10.1016/s0006-3495(61)86902-6', '19431309'],
+  dahlem: ['Dahlem MA, Isele TM', 2013, 'Transient localized wave patterns and their application to migraine', 'J Math Neurosci 3:7', '10.1186/2190-8567-3-7', '23718283'],
+  lapicque: ['Brunel N, van Rossum MCW', 2007, 'Lapicque\u2019s 1907 paper: from frogs to integrate-and-fire', 'Biol Cybern 97:337', '10.1007/s00422-007-0190-0', '17968583'],
+  gerstner: ['Gerstner W, Naud R', 2009, 'How good are neuron models?', 'Science 326:379', '10.1126/science.1181936', '19833951', 'PubMed has no abstract; only the citation was checked.'],
+  vucic: ['Vucic S, Kiernan MC', 2006, 'Novel threshold tracking techniques suggest that cortical hyperexcitability is an early feature of motor neuron disease', 'Brain 129:2436', '10.1093/brain/awl172', '16835248'],
+  bipoo: ['Bi GQ, Poo MM', 1998, 'Synaptic modifications in cultured hippocampal neurons: dependence on spike timing, synaptic strength, and postsynaptic cell type', 'J Neurosci 18:10464', '10.1523/JNEUROSCI.18-24-10464.1998', '9852584'],
+  markram: ['Markram H, et al.', 1997, 'Regulation of synaptic efficacy by coincidence of postsynaptic APs and EPSPs', 'Science 275:213', '10.1126/science.275.5297.213', '8985014'],
+  song: ['Song S, Miller KD, Abbott LF', 2000, 'Competitive Hebbian learning through spike-timing-dependent synaptic plasticity', 'Nat Neurosci 3:919', '10.1038/78829', '10966623'],
+  stefan: ['Stefan K, et al.', 2000, 'Induction of plasticity in the human motor cortex by paired associative stimulation', 'Brain 123:572', '10.1093/brain/123.3.572', '10686179'],
+  vvs: ['van Vreeswijk C, Sompolinsky H', 1996, 'Chaos in neuronal networks with balanced excitatory and inhibitory activity', 'Science 274:1724', '10.1126/science.274.5293.1724', '8939866'],
+  brunel: ['Brunel N', 2000, 'Dynamics of sparsely connected networks of excitatory and inhibitory spiking neurons', 'J Comput Neurosci 8:183', '10.1023/a:1008925309027', '10809012'],
+  rubenstein: ['Rubenstein JLR, Merzenich MM', 2003, 'Model of autism: increased ratio of excitation/inhibition in key neural systems', 'Genes Brain Behav 2:255', '10.1034/j.1601-183x.2003.00037.x', '14606691'],
+  yizhar: ['Yizhar O, et al.', 2011, 'Neocortical excitation/inhibition balance in information processing and social dysfunction', 'Nature 477:171', '10.1038/nature10360', '21796121'],
+  hopfield: ['Hopfield JJ', 1982, 'Neural networks and physical systems with emergent collective computational abilities', 'Proc Natl Acad Sci USA 79:2554', '10.1073/pnas.79.8.2554', '6953413'],
+  amit: ['Amit DJ, Gutfreund H, Sompolinsky H', 1985, 'Storing infinite numbers of patterns in a spin-glass model of neural networks', 'Phys Rev Lett 55:1530', '10.1103/PhysRevLett.55.1530', '10031847', 'PubMed has no abstract; only the citation was checked.'],
+  wills: ['Wills TJ, et al.', 2005, 'Attractor dynamics in the hippocampal representation of the local environment', 'Science 308:873', '10.1126/science.1108905', '15879220'],
+  ruppin: ['Ruppin E, Reggia JA', 1995, 'A neural model of memory impairment in diffuse cerebral atrophy', 'Br J Psychiatry 166:19', '10.1192/bjp.166.1.19', '7894871'],
+  ratcliff: ['Ratcliff R, McKoon G', 2008, 'The diffusion decision model: theory and data for two-choice decision tasks', 'Neural Comput 20:873', '10.1162/neco.2008.12-06-420', '18085991'],
+  gold: ['Gold JI, Shadlen MN', 2007, 'The neural basis of decision making', 'Annu Rev Neurosci 30:535', '10.1146/annurev.neuro.29.051605.113038', '17600525'],
+  frank: ['Frank MJ, et al.', 2007, 'Hold your horses: impulsivity, deep brain stimulation, and medication in parkinsonism', 'Science 318:1309', '10.1126/science.1146157', '17962524'],
+  cavanagh: ['Cavanagh JF, et al.', 2011, 'Subthalamic nucleus stimulation reverses mediofrontal influence over decision threshold', 'Nat Neurosci 14:1462', '10.1038/nn.2925', '21946325'],
+  jirsa14: ['Jirsa VK, et al.', 2014, 'On the nature of seizure dynamics', 'Brain 137:2210', '10.1093/brain/awu133', '24919973'],
+  jirsa17: ['Jirsa VK, et al.', 2017, 'The Virtual Epileptic Patient: individualized whole-brain models of epilepsy spread', 'NeuroImage 145:377', '10.1016/j.neuroimage.2016.04.049', '27477535'],
+  proix: ['Proix T, et al.', 2017, 'Individual brain structure and modelling predict seizure propagation', 'Brain 140:641', '10.1093/brain/awx004', '28364550'],
+  jirsa23: ['Jirsa V, et al.', 2023, 'Personalised virtual brain models in epilepsy', 'Lancet Neurol 22:443', '10.1016/S1474-4422(23)00008-X', '36972720'],
+  holgado: ['Holgado AJN, Terry JR, Bogacz R', 2010, 'Conditions for the generation of beta oscillations in the subthalamic nucleus\u2013globus pallidus network', 'J Neurosci 30:12340', '10.1523/JNEUROSCI.0817-10.2010', '20844130', 'Methods read in full; the equations and parameters come from its Tables 1 and 3.'],
+  tinkhauser: ['Tinkhauser G, et al.', 2017, 'Beta burst dynamics in Parkinson\u2019s disease OFF and ON dopaminergic medication', 'Brain 140:2968', '10.1093/brain/awx252', '29053865'],
+  little: ['Little S, et al.', 2013, 'Adaptive deep brain stimulation in advanced Parkinson disease', 'Ann Neurol 74:449', '10.1002/ana.23951', '23852650'],
+  bronte: ['Bronte-Stewart HM, et al.', 2025, 'Long-term personalized adaptive deep brain stimulation in Parkinson disease: a nonrandomized clinical trial', 'JAMA Neurol 82:1171', '10.1001/jamaneurol.2025.2781', '40982287'],
+  fries: ['Fries P', 2015, 'Rhythms for cognition: communication through coherence', 'Neuron 88:220', '10.1016/j.neuron.2015.09.034', '26447583'],
+  womelsdorf: ['Womelsdorf T, et al.', 2007, 'Modulation of neuronal interactions through neuronal synchronization', 'Science 316:1609', '10.1126/science.1139597', '17569862'],
+  schneider: ['Schneider M, et al.', 2021, 'A mechanism for inter-areal coherence through communication based on connectivity and oscillatory power', 'Neuron 109:4050', '10.1016/j.neuron.2021.09.037', '34637706'],
+  akam: ['Akam T, Kullmann DM', 2014, 'Oscillatory multiplexing of population codes for selective communication in the mammalian brain', 'Nat Rev Neurosci 15:111', '10.1038/nrn3668', '24434912'],
+  uhlhaas: ['Uhlhaas PJ, Singer W', 2010, 'Abnormal neural oscillations and synchrony in schizophrenia', 'Nat Rev Neurosci 11:100', '10.1038/nrn2774', '20087360'],
+  ding: ['Ding N, et al.', 2016, 'Cortical tracking of hierarchical linguistic structures in connected speech', 'Nat Neurosci 19:158', '10.1038/nn.4186', '26642090'],
+  frankyang: ['Frank SL, Yang J', 2018, 'Lexical representation explains cortical entrainment during speech comprehension', 'PLoS One 13:e0197304', '10.1371/journal.pone.0197304', '29771964'],
+  martin: ['Martin AE, Doumas LAA', 2017, 'A mechanism for the cortical computation of hierarchical linguistic structure', 'PLoS Biol 15:e2000663', '10.1371/journal.pbio.2000663', '28253256'],
+  murphy: ['Murphy E', 2023, 'ROSE: a neurocomputational architecture for syntax', 'arXiv 2303.08877', '10.48550/arXiv.2303.08877', '36994166', 'This is a preprint.'],
+  gui: ['Gui P, et al.', 2020, 'Assessing the depth of language processing in patients with disorders of consciousness', 'Nat Neurosci 23:761', '10.1038/s41593-020-0639-1', '32451482'],
+  sokoliuk: ['Sokoliuk R, et al.', 2021, 'Covert speech comprehension predicts recovery from acute unresponsive states', 'Ann Neurol 89:646', '10.1002/ana.25995', '33368496'],
+};
+
+const COLS = ['Biophysics', 'Dynamics', 'Computation', 'Disease'];
+const ROWS = [ // a string is a finished model, a pair is a planned one
+  ['Synapse', ['Receptor kinetics', 'How AMPA, NMDA and GABA currents take their shape'], ['Short-term plasticity', 'Synapses that tire or warm up within a second'], 'stdp', ['NMDA receptor hypofunction', 'Circuit effects of weaker NMDA signalling']],
+  ['Neuron', 'hodgkin-huxley', 'fitzhugh-nagumo', 'integrate-and-fire', ['Channelopathies', 'From a changed channel to a changed neuron']],
+  ['Circuit', 'ei-balance', ['Gamma oscillations', 'Rhythm from excitatory and inhibitory loops'], 'attractor-memory', 'parkinson-beta'],
+  ['Between regions', ['Conduction delays', 'How distance and myelin time the traffic between regions'], 'coherence', 'syntax', ['Hippocampal diffusion', 'Recall as guided noise, and how dementias might break it']],
+  ['Whole brain and behaviour', ['Neural mass models', 'Averaged tissue that produces an EEG'], ['Metastability', 'A brain that never settles into one state'], 'drift-diffusion', 'epileptor'],
+];
+const ROUTES = [
+  ['From channel to seizure', 'A sodium channel, a circuit that loses its brake, then a whole region that seizes.', ['hodgkin-huxley', 'ei-balance', 'epileptor']],
+  ['From spike to memory', 'A minimal neuron, a rule for changing its synapses, then a network that recalls.', ['integrate-and-fire', 'stdp', 'attractor-memory']],
+  ['From noise to decision', 'One noisy neuron, a circuit of irregular neurons, then a choice made from noisy evidence.', ['integrate-and-fire', 'ei-balance', 'drift-diffusion']],
+  ['What rhythms do', 'A rhythm that harms, one that may route messages, and some that may track grammar. On each page, ask if the rhythm does the work or only accompanies it.', ['parkinson-beta', 'coherence', 'syntax']],
+];
+
+const S = (id, label, min, max, step, value, unit = '') => ({ id, label, min, max, step, value, unit });
+
+const MODELS = {
+  'hodgkin-huxley': {
+    title: 'Hodgkin\u2013Huxley', tag: 'How a spike is made',
+    lead: 'A spike is a race between sodium channels that open quickly and then shut themselves, and potassium channels that open late.',
+    sliders: [S('I', 'Injected current', 0, 180, 0.5, 10, '\u00b5A/cm\u00b2'), S('gNa', 'Sodium conductance', 20, 200, 1, 120, 'mS/cm\u00b2'), S('gK', 'Potassium conductance', 5, 80, 1, 36, 'mS/cm\u00b2'), S('temp', 'Temperature', 3, 30, 0.1, 6.3, '\u00b0C')],
+    presets: [['Repetitive firing', {}], ['Below threshold', { I: 2 }], ['Depolarisation block', { I: 160 }], ['Sodium channel loss', { gNa: 80 }]],
+    run: p => { const r = simHH(p); return {
+      say: r.spikes.length === 0 ? 'The current causes no full spike.' : r.spikes.length === 1 ? (p.I > 100 ? 'One spike, then silence: sodium channels stay inactivated, which is depolarisation block.' : 'One spike at the start, then no more: at this current the cell cannot fire repeatedly.') : 'The cell fires repeatedly for as long as the current lasts.',
+      read: [['Spikes', r.spikes.length], ['Firing rate', r.spikes.length > 1 ? fx(r.rate, 0) + ' Hz' : 'none'], ['Peak voltage', fx(r.peak, 0) + ' mV']],
+      charts: [
+        { title: 'Membrane potential', x: 'Time (ms)', y: 'mV', h: 250, xr: [0, 100], yr: [-90, 60], band: [10, 90, 'current on'], series: [{ name: 'V', x: r.t, y: r.V, c: 1 }] },
+        { title: 'Channel gates', x: 'Time (ms)', y: 'Open fraction', h: 190, xr: [0, 100], yr: [0, 1], series: [{ name: 'm, sodium activation', x: r.t, y: r.m, c: 1 }, { name: 'h, sodium inactivation', x: r.t, y: r.h, c: 2 }, { name: 'n, potassium activation', x: r.t, y: r.n, c: 3 }] }] }; },
+    eq: [['C\\dot V = I - \\bar g_{Na}m^3h\\,(V-E_{Na}) - \\bar g_K n^4 (V-E_K) - g_L(V-E_L)', 'Current balance across the membrane'], ['\\dot x = \\phi\\,[\\alpha_x(V)(1-x) - \\beta_x(V)\\,x],\\quad x\\in\\{m,h,n\\}', 'Each gate opens and closes at voltage-dependent rates'], ['\\phi = 3^{(T-6.3)/10}', 'Kinetics speed up threefold for every 10 \u00b0C']],
+    explains: ['Threshold, all-or-none spikes and the refractory period, all from measured currents.', 'Why firing starts abruptly at a high rate rather than slowly from zero.', 'Why a very strong current silences a neuron instead of driving it harder.'],
+    fails: ['It describes a squid axon at 6.3 \u00b0C. Cortical neurons have many more channel types.', 'It is a single patch of membrane: no dendrites, no myelin, no conduction.', 'Do not read human temperatures from the temperature slider.'],
+    clinic: [['Established', 'De novo SCN1A mutations cause severe myoclonic epilepsy of infancy (Dravet syndrome). All seven patients in the first report carried one.', ['claes']], ['Plausible', 'In mice lacking one Scn1a copy, sodium current falls in inhibitory interneurons and not in pyramidal cells. That may be why losing a sodium channel makes the brain more excitable. This page shows only the single-cell half: less sodium conductance, less firing.', ['yu']], ['Plausible', 'Temperature changes conduction in demyelinated fibres, the usual explanation for heat-sensitive symptoms in multiple sclerosis. The slider shows spikes getting shorter and smaller with warmth, but this model has no myelin and cannot show conduction block.', ['rasminsky']]],
+    links: [['fitzhugh-nagumo', 'keeps the same behaviour in two variables'], ['integrate-and-fire', 'drops the spike shape altogether'], ['ei-balance', 'shows what happens when inhibitory cells weaken']],
+    refs: ['hh52'] },
+
+  'fitzhugh-nagumo': {
+    title: 'FitzHugh\u2013Nagumo', tag: 'The geometry of excitability',
+    lead: 'Strip a neuron down to a fast variable and a slow one, and threshold, spikes and rhythmic firing become shapes you can see.',
+    sliders: [S('I', 'Input current', 0, 1.8, 0.01, 0.5), S('eps', 'Speed of recovery', 0.01, 0.3, 0.005, 0.08), S('v0', 'Starting v', -2.2, 2.2, 0.05, -1.2), S('w0', 'Starting w', -0.9, 2, 0.05, -0.6)],
+    presets: [['Rhythmic firing', {}], ['Single spike', { I: 0, v0: -0.5, w0: -0.6 }], ['Failed spike', { I: 0, v0: -0.75, w0: -0.6 }], ['Block', { I: 1.6 }]],
+    hint: 'Click the phase plane to start from that point.',
+    run: p => { const r = simFHN(p), g = seq(-2.3, 2.3, 200); return {
+      say: r.amplitude > 1 ? 'The crossing point is unstable, so the system circles it forever: rhythmic firing.' : r.fixed.stable ? (r.fixed.v > 0 ? 'The crossing point is stable again, but at a high v: the system is stuck excited and cannot fire. This is block.' : Math.max(...r.v) > 1 ? 'The crossing point is stable, but this start lay beyond the divide: one full loop, a spike, then rest.' : 'The crossing point is stable, and this start fell short of the divide: it returns to rest without a spike.') : 'The crossing point is unstable, with a small rhythm around it.',
+      read: [['Resting point', r.fixed.stable ? 'stable' : 'unstable'], ['Swing in v', fx(r.amplitude, 2)], ['Cycles, second half', r.cycles]],
+      charts: [
+        { title: 'Phase plane', x: 'v (fast)', y: 'w (recovery)', h: 300, xr: [-2.3, 2.3], yr: [-1, 2.4], click: (x, y) => ({ v0: x, w0: y }), series: [{ name: 'trajectory', x: r.v, y: r.w, c: 1, path: true }, { name: 'v stops changing', x: g, y: g.map(v => fhnV(v, p.I)), c: 2, dash: true }, { name: 'w stops changing', x: g, y: g.map(v => fhnW(v, .7, .8)), c: 3, dash: true }], dots: [[r.fixed.v, r.fixed.w, r.fixed.stable]] },
+        { title: 'The same run over time', x: 'Time (dimensionless)', y: 'Value', h: 190, xr: [0, 200], yr: [-2.4, 2.4], series: [{ name: 'v', x: r.t, y: r.v, c: 1 }, { name: 'w', x: r.t, y: r.w, c: 2 }] }] }; },
+    eq: [['\\dot v = v - \\tfrac{v^3}{3} - w + I', 'Fast, voltage-like variable'], ['\\dot w = \\varepsilon\\,(v + a - b\\,w)', 'Slow recovery, with a = 0.7 and b = 0.8']],
+    explains: ['Threshold is a region of the plane where nearby starts part ways, not a fixed voltage.', 'Rhythmic firing appears when the crossing point loses stability, here at I \u2248 0.33, and ends at I \u2248 1.42.', 'The same picture applies to many excitable systems, including heart muscle and chemical waves.'],
+    fails: ['The variables have no units and do not correspond to particular channels.', 'It cannot start firing at an arbitrarily low rate, as many cortical neurons can.', 'Threshold is slightly blurred: intermediate spikes exist.'],
+    clinic: [['Speculative', 'Spreading versions of excitable models are used for cortical spreading depression. One such study relates wave size and duration to migraine with and without aura, and argues that the waves cause the headache. The authors themselves call that idea controversial.', ['dahlem']]],
+    links: [['hodgkin-huxley', 'is the detailed model this one simplifies'], ['epileptor', 'uses the same fast\u2013slow logic to start and stop seizures']],
+    refs: ['fitzhugh'] },
+
+  'integrate-and-fire': {
+    title: 'Integrate-and-fire', tag: 'The smallest useful neuron',
+    lead: 'A leaky bucket with an overflow mark. It ignores how spikes look and keeps only when they happen.',
+    sliders: [S('I', 'Input current', 0, 0.5, 0.005, 0.2, 'nA'), S('sigma', 'Membrane noise', 0, 8, 0.1, 0, 'mV'), S('tau', 'Time constant', 5, 50, 1, 20, 'ms'), S('R', 'Input resistance', 40, 200, 5, 100, 'M\u03a9')],
+    presets: [['Regular firing', {}], ['Just below threshold', { I: 0.14 }], ['Fired by noise', { I: 0.14, sigma: 4 }], ['Strong drive', { I: 0.45 }]],
+    run: p => { const r = simLIF({ ...p, T: 500 }), long = simLIF({ ...p, T: 10000 }), g = seq(0, .5, 251), ex = lifRate(p), rheo = 15 / p.R; return {
+      say: p.I * p.R > 15 ? (p.sigma ? 'The mean input reaches threshold, and noise jitters the spikes.' : 'The input reaches threshold, so the cell fires like a clock.') : long.rate > 0 ? 'The mean input stays below threshold. Every spike is caused by noise, so firing is irregular.' : 'The voltage settles below threshold and the cell stays silent.',
+      read: [['Rate over 10 s', fx(long.rate, 1) + ' Hz'], ['Exact rate, no noise', fx(ex, 1) + ' Hz'], ['Irregularity (CV)', fx(long.cv, 2)], ['Rheobase', fx(rheo, 3) + ' nA']],
+      charts: [
+        { title: 'Membrane potential', x: 'Time (ms)', y: 'mV', h: 220, xr: [0, 500], yr: [-85, -30], hline: [-50, 'threshold'], ticks: r.spikes, series: [{ name: 'V', x: r.t, y: r.V, c: 1 }] },
+        { title: 'Rate against input', x: 'Input current (nA)', y: 'Hz', h: 210, xr: [0, .5], yr: [0, Math.max(60, lifRate({ ...p, I: .5 }) * 1.1)], series: [{ name: 'exact, no noise', x: g, y: g.map(I => lifRate({ ...p, I })), c: 1 }], dots: [[p.I, long.rate, true, 'this run']] }] }; },
+    eq: [['\\tau\\,\\dot V = -(V - V_{rest}) + R\\,I + \\text{noise}', 'Below threshold the membrane is a leaky capacitor'], ['V \\ge V_{th}\\ \\Rightarrow\\ \\text{spike},\\ V \\to V_{reset}', 'Threshold \u221250 mV, reset and rest \u221265 mV, 2 ms refractory'], ['r = \\Big[t_{ref} + \\tau \\ln\\frac{RI}{RI - \\theta}\\Big]^{-1}', 'Exact rate without noise, with \u03b8 = 15 mV above rest']],
+    explains: ['Rheobase and the shape of the input\u2013output curve.', 'How noise lets a neuron respond to input that is too weak on average.', 'It is cheap enough to simulate large networks.'],
+    fails: ['Threshold is fixed. Real thresholds move with recent voltage and firing.', 'No adaptation, bursting or dendrites unless you add them.', 'Spike shape is absent, so it says nothing about what drugs do to channels.'],
+    clinic: [['Plausible', 'Threshold-tracking studies measure excitability in the terms this model uses, such as threshold and time constant. In 23 patients with motor neuron disease, short-interval intracortical inhibition was 3.6% against 8.5% in controls, which the authors read as early cortical hyperexcitability.', ['vucic']]],
+    links: [['hodgkin-huxley', 'puts back the channels'], ['ei-balance', 'connects a thousand of these cells'], ['stdp', 'lets this cell\u2019s synapses learn']],
+    refs: ['lapicque', 'gerstner'] },
+
+  'stdp': {
+    title: 'Spike-timing plasticity', tag: 'Synapses that compete', slow: true,
+    lead: 'If an input fires just before the neuron does, it is strengthened. If it fires just after, it is weakened. Inputs that fire together win.',
+    sliders: [S('corr', 'Shared timing in group one', 0.05, 0.6, 0.05, 0.2), S('ratio', 'Depression relative to potentiation', 0.8, 1.5, 0.01, 1.15), S('tauM', 'Depression window', 5, 50, 1, 20, 'ms')],
+    presets: [['Competition', {}], ['Strong shared timing', { corr: 0.5 }], ['Too much potentiation', { ratio: 0.9 }], ['Too much depression', { ratio: 1.5, corr: 0.05 }]],
+    run: p => { const r = simSTDP(p), g = seq(-80, 80, 321), h = hist(r.weights.map(w => Math.min(w, .9999)), 0, 1, 20), a = r.finalCorrelated, b = r.finalIndependent; return {
+      say: r.postRate < 0.5 ? 'The neuron barely fires, so almost nothing is learned.' : a - b > .3 ? 'The inputs that share timing have taken over, and the rest have weakened.' : a > .8 && b > .8 ? 'Nearly every synapse has grown to its maximum, so the neuron has learned nothing selective.' : 'Neither group has clearly won.',
+      read: [['Group one, shared timing', pct(a)], ['Group two, independent', pct(b)], ['Output rate', fx(r.postRate, 1) + ' Hz']],
+      charts: [
+        { title: 'The learning rule', x: 'Postsynaptic minus presynaptic spike time (ms)', y: '% of max weight', h: 200, xr: [-80, 80], yr: [-1.6, 1.2], hline: [0, ''], series: [{ name: 'input first: stronger', x: g.filter(x => x > 0), y: g.filter(x => x > 0).map(x => 100 * stdpWindow(x, p)), c: 1 }, { name: 'input second: weaker', x: g.filter(x => x < 0), y: g.filter(x => x < 0).map(x => 100 * stdpWindow(x, p)), c: 3 }] },
+        { title: 'Two hundred synapses over 200 seconds', x: 'Time (s)', y: 'Mean weight', h: 200, xr: [0, 200], yr: [0, 1], series: [{ name: 'group one, shared timing', x: r.time, y: r.correlated, c: 1 }, { name: 'group two, independent', x: r.time, y: r.independent, c: 2 }] },
+        { title: 'Final weights', x: 'Weight (fraction of maximum)', y: 'Synapses', h: 160, xr: [0, 1], yr: [0, Math.max(...h.y) * 1.1], series: [{ name: 'synapses', x: h.x, y: h.y, c: 1, bars: h.w }] }] }; },
+    eq: [['\\Delta w = +A_+\\,e^{-\\Delta t/\\tau_+},\\quad \\Delta t > 0', 'Potentiation. \u0394t is postsynaptic minus presynaptic spike time'], ['\\Delta w = -A_-\\,e^{\\Delta t/\\tau_-},\\quad \\Delta t < 0', 'Depression'], ['0 \\le w \\le w_{max}', 'Hard limits, which this rule needs to stay bounded']],
+    explains: ['How learning can detect cause and effect at the scale of milliseconds.', 'How synapses compete without anyone supervising them.', 'Why a neuron\u2019s total drive stays in check while single synapses change.'],
+    fails: ['Pairs of spikes are not enough: rate, dendritic location and neuromodulators also matter.', 'Weights pile up at the two extremes, unlike measured distributions.', 'This version has 200 excitatory inputs and one cell, far fewer than the published simulation.'],
+    clinic: [['Established', 'Pairing median nerve stimulation with TMS over motor cortex raises motor evoked potentials for at least 30 to 60 minutes, and only when the two arrive at cortex together.', ['stefan']], ['Plausible', 'That effect may reflect long-term potentiation at cortical synapses. The authors propose this from its timing, speed and specificity, but MEPs do not measure synapses directly.', ['stefan', 'bipoo']]],
+    links: [['integrate-and-fire', 'is the neuron being trained here'], ['attractor-memory', 'shows what stored weights can do']],
+    refs: ['markram', 'bipoo', 'song'] },
+
+  'ei-balance': {
+    title: 'Excitation\u2013inhibition balance', tag: 'Irregular firing from a circuit', slow: true,
+    lead: 'When inhibition keeps pace with excitation, a circuit of simple neurons fires slowly and irregularly. Weaken inhibition and it runs away.',
+    sliders: [S('g', 'Strength of inhibition', 2, 8, 0.1, 5, '\u00d7'), S('eta', 'External drive', 0.8, 4, 0.1, 1.5, '\u00d7 threshold')],
+    presets: [['Balanced', {}], ['Weak inhibition', { g: 3 }], ['Slow bursts', { g: 4.5, eta: 0.9 }], ['Strong inhibition', { g: 8 }]],
+    run: p => { const r = simEI(p), t = r.rateTrace.map((_, i) => i + .5), e = [[], []], q = [[], []]; r.times.forEach((x, i) => { const k = r.ids[i] < r.nExc ? 0 : 1; e[k].push(x); q[k].push(r.ids[i]); }); return {
+      say: p.g < 4 ? 'Excitation dominates: the network fires close to its limit, fast and regular.' : r.cv > .7 ? 'Inhibition dominates: firing is slower and irregular.' : 'The network sits between the two regimes.',
+      read: [['Mean rate', fx(r.rate, 0) + ' Hz'], ['Irregularity (CV)', fx(r.cv, 2)], ['Regime', p.g < 4 ? 'excitation dominates' : 'inhibition dominates']],
+      charts: [
+        { title: 'Spikes from 100 of 1,000 neurons', x: 'Time (ms)', y: 'Neuron', h: 290, xr: [200, 600], yr: [0, 100], noY: true, series: [{ name: 'excitatory', x: e[0], y: q[0], c: 1, points: true }, { name: 'inhibitory', x: e[1], y: q[1], c: 3, points: true }] },
+        { title: 'Population rate', x: 'Time (ms)', y: 'Hz', h: 170, xr: [200, 600], yr: [0, Math.max(20, ...r.rateTrace.slice(200)) * 1.05], series: [{ name: 'all neurons', x: t, y: r.rateTrace, c: 1 }] }] }; },
+    eq: [['\\tau\\,\\dot V_i = -V_i + \\tau\\!\\!\\sum_{j\\in E_i}\\! J\\,\\delta(t-t_j-D) - \\tau\\!\\!\\sum_{j\\in I_i}\\! gJ\\,\\delta(t-t_j-D) + \\text{ext}', 'Each cell gets 80 excitatory and 20 inhibitory inputs after a 1.5 ms delay'], ['g > 4\\ \\Rightarrow\\ \\text{inhibition dominates}', 'Four times as many excitatory inputs, so inhibition must be more than four times stronger']],
+    explains: ['Why cortical spike trains look random though single neurons can be precise.', 'Why losing inhibition changes the kind of activity, not only its amount.', 'How networks react to input faster than their single cells.'],
+    fails: ['The external input is itself random, so part of the irregularity is supplied from outside. The original theory shows it also arises with constant input.', 'This is a 1,000-cell reduction of a much larger network, so rates are higher than in cortex and cells share more input.', 'All cells of a type are identical, and connections have no distance or layers.', '\u201cE/I ratio\u201d has no single agreed clinical measure, so mapping this slider to a patient is not justified.'],
+    clinic: [['Plausible', 'Raising the excitability of excitatory cells in mouse prefrontal cortex impaired social behaviour and raised 30\u201380 Hz power. Raising the excitability of inhibitory cells partly rescued the social deficit.', ['yizhar']], ['Plausible', 'In the Scn1a mouse, sodium current is lost selectively in inhibitory interneurons. In this model that would act like moving the inhibition slider to the left.', ['yu']], ['Speculative', 'Some forms of autism may arise from too much excitation relative to inhibition. This was proposed as a hypothesis and remains one.', ['rubenstein']]],
+    links: [['integrate-and-fire', 'is the neuron used here'], ['hodgkin-huxley', 'shows what channel loss does inside one cell'], ['epileptor', 'describes the seizure a failing balance may allow'], ['parkinson-beta', 'shows an excitatory\u2013inhibitory loop that locks into a rhythm']],
+    refs: ['vvs', 'brunel'] },
+
+  'attractor-memory': {
+    title: 'Attractor memory', tag: 'Recall from a fragment',
+    lead: 'Store a picture in the connections, show the network a damaged copy, and it falls back into the original.',
+    sliders: [S('P', 'Stored pictures', 1, 100, 1, 8), S('noise', 'Damage to the cue', 0, 0.5, 0.01, 0.25), S('loss', 'Synapses lost', 0, 0.98, 0.01, 0), S('target', 'Picture to recall', 1, 4, 1, 1)],
+    presets: [['Complete a picture', {}], ['Overloaded', { P: 90 }], ['Half the synapses gone', { loss: 0.5 }], ['Loss with little spare capacity', { P: 40, loss: 0.7 }]],
+    run: p => { const r = simHopfield({ ...p, target: p.target - 1 }); return {
+      say: r.overlap > .95 ? 'The network recovers the stored picture.' : r.overlap > .7 ? 'Recall is partial: the picture is recognisable, with errors.' : 'Recall fails: the network settles somewhere else.',
+      read: [['Match before', pct((1 + r.startOverlap) / 2)], ['Match after', pct((1 + r.overlap) / 2)], ['Load (limit about 0.138)', fx(r.load, 3)]],
+      charts: [
+        { title: 'Stored, shown and recalled', grids: [['stored', r.goal], ['shown', r.cue], ['recalled', r.state]], side: SIDE },
+        { title: 'Settling', x: 'Updates per neuron', y: 'Overlap', h: 190, xr: [0, 8], yr: [-.3, 1.05], hline: [0, ''], series: [{ name: 'target picture', x: r.time, y: r.trace.map(a => a[Math.min(p.target, p.P) - 1]), c: 1 }] }] }; },
+    eq: [['W_{ij} = \\frac1N \\sum_{\\mu=1}^{P} \\xi_i^\\mu \\xi_j^\\mu,\\quad W_{ii}=0', 'Each picture strengthens links between units that agree'], ['s_i \\leftarrow \\operatorname{sign}\\Big(\\sum_j W_{ij}s_j\\Big)', 'Units update one at a time'], ['P_{max} \\approx 0.138\\,N', 'Beyond about 55 random pictures for 400 units, recall collapses']],
+    explains: ['Memory addressed by content: a part retrieves the whole.', 'Graceful decline: many synapses can go before recall fails, if there is spare capacity.', 'Sudden collapse when too much is stored.'],
+    fails: ['Symmetric connections and two-state units are not biological.', 'New memories overwrite nothing until everything fails at once. Real forgetting is not like that.', 'The capacity limit is for random pictures. Similar memories interfere much sooner.'],
+    clinic: [['Plausible', 'Place cells in rat hippocampus switched abruptly and together as an environment was morphed from square to circle, as attractor networks do.', ['wills']], ['Speculative', 'Deleting synapses in a related network reproduces progressive memory loss with relative sparing of remote memories, as seen in Alzheimer\u2019s disease. This is a model result that yields predictions, not a test in patients.', ['ruppin']]],
+    links: [['stdp', 'is one way such weights could be learned'], ['ei-balance', 'adds the inhibition this network leaves out']],
+    refs: ['hopfield', 'amit'] },
+
+  'drift-diffusion': {
+    title: 'Drift-diffusion', tag: 'Deciding under uncertainty',
+    lead: 'Evidence arrives noisily and accumulates until it reaches a bound. Set the bounds close together and you are fast and wrong.',
+    sliders: [S('v', 'Evidence quality (drift)', -3, 4, 0.1, 1), S('a', 'Caution (bound separation)', 0.5, 3, 0.05, 1.5), S('z', 'Starting bias', 0.1, 0.9, 0.01, 0.5), S('ter', 'Non-decision time', 0.1, 0.8, 0.01, 0.3, 's')],
+    presets: [['Balanced', {}], ['Hasty', { a: 0.7 }], ['Cautious', { a: 2.6 }], ['Biased start', { z: 0.75, v: 0.3 }]],
+    run: p => { const r = simDDM(p), e = ddmExact(p), hi = Math.min(6, Math.max(1.5, e.meanDT * 3.2 + p.ter)), u = hist(r.upper, 0, hi, 50), l = hist(r.lower, 0, hi, 50); return {
+      say: Math.abs(p.v) < .05 ? 'There is no evidence either way, so the outcome is noise plus any starting bias.' : p.a < 1 ? 'With bounds this close, noise often decides before the evidence does.' : p.a > 2.2 ? 'Wide bounds average out the noise: slower and more accurate.' : 'Evidence usually wins, and noise causes some errors.',
+      read: [['Upper bound chosen', pct(r.pUpper)], ['Exact choice probability', pct(e.pUpper)], ['Mean response', fx(r.meanRT, 2) + ' s'], ['Exact mean response', fx(e.meanDT + p.ter, 2) + ' s']],
+      charts: [
+        { title: 'Response times at the upper bound', x: 'Response time (s)', y: 'Trials', h: 150, xr: [0, hi], yr: [0, Math.max(5, ...u.y) * 1.1], series: [{ name: 'upper bound', x: u.x, y: u.y, c: 1, bars: u.w }] },
+        { title: 'Twelve of 2,000 trials', x: 'Decision time (s)', y: 'Evidence', h: 220, xr: [0, hi], yr: [-.05 * p.a, 1.05 * p.a], hline: [p.a, 'upper bound'], hline2: [0, 'lower bound'], series: [{ name: 'ends at upper bound', c: 1, lines: r.paths.filter(q => q.upper).map(q => q.path) }, { name: 'ends at lower bound', c: 3, lines: r.paths.filter(q => !q.upper).map(q => q.path) }] },
+        { title: 'Response times at the lower bound', x: 'Response time (s)', y: 'Trials', h: 150, xr: [0, hi], yr: [0, Math.max(5, ...l.y) * 1.1], series: [{ name: 'lower bound', x: l.x, y: l.y, c: 3, bars: l.w }] }] }; },
+    eq: [['dx = v\\,dt + dW,\\quad x(0) = z\\,a', 'Evidence x drifts at rate v with unit noise'], ['\\text{decide when } x \\ge a \\text{ or } x \\le 0', 'The first bound reached gives the choice'], ['P_{upper} = \\frac{1-e^{-2vza}}{1-e^{-2va}}', 'Exact choice probability for non-zero drift']],
+    explains: ['The trade-off between speed and accuracy, from a single parameter.', 'Why response times are skewed to the right.', 'It separates ability from caution, which accuracy or mean speed alone cannot.'],
+    fails: ['It is for quick choices between two options, not for deliberation over minutes.', 'Different parameter sets can fit sparse data equally well, so check parameter recovery before testing patients.', 'This version cannot make errors slower or faster than correct answers from a central start. That needs trial-to-trial variability.'],
+    clinic: [['Established', 'Subthalamic stimulation markedly improves motor symptoms in Parkinson\u2019s disease, and can bring cognitive side effects such as impulsivity.', ['frank']], ['Plausible', 'On stimulation, patients did not slow down for difficult, conflicting choices. In drift-diffusion terms, stimulation reversed the link between frontal theta activity and a raised decision threshold. Try the \u201cHasty\u201d preset.', ['frank', 'cavanagh']]],
+    links: [['integrate-and-fire', 'is the same mathematics with one bound and a leak'], ['ei-balance', 'is one source of the noise'], ['parkinson-beta', 'models the nucleus being stimulated']],
+    refs: ['ratcliff', 'gold'] },
+
+  'epileptor': {
+    title: 'Epileptor', tag: 'How seizures start and stop',
+    lead: 'Healthy and seizing are two states of the same tissue. A slow variable carries the system over the edge, and then back.',
+    sliders: [S('x0', 'Excitability (x\u2080)', -2.6, -1.2, 0.01, -1.6), S('I1', 'Input to the fast system', 2.4, 3.8, 0.05, 3.1), S('tau0', 'Slowness of the seizure cycle', 1000, 5000, 50, 2850), S('noise', 'Noise', 0, 0.1, 0.005, 0.025)],
+    presets: [['Recurrent seizures', {}], ['Near the edge', { x0: -2.02 }], ['Healthy tissue', { x0: -2.4 }], ['Long seizures', { tau0: 4500 }]],
+    run: p => { const r = simEpileptor(p), d = r.offsets.map((x, i) => x - r.onsets[i]); return {
+      say: r.seizures ? 'The tissue seizes on its own, again and again.' : 'No spontaneous seizures. A strong enough push could still start one.',
+      read: [['Seizures in this window', r.seizures], ['Time spent seizing', pct(r.ictalFraction)], ['First seizure lasts', d.length ? fx(d[0], 0) + ' units' : 'none']],
+      charts: [
+        { title: 'Simulated field potential', x: 'Time (model units)', y: 'x\u2082 \u2212 x\u2081', h: 250, xr: [0, 6000], yr: [-3, 3.5], bands: r.onsets.map((o, i) => [o, r.offsets[i] ?? 6000, i ? '' : 'seizure']), series: [{ name: 'field potential', x: r.t, y: r.lfp, c: 1, thin: true }] },
+        { title: 'The slow variable that decides', x: 'Time (model units)', y: 'z', h: 170, xr: [0, 6000], yr: [2, 4.6], bands: r.onsets.map((o, i) => [o, r.offsets[i] ?? 6000, '']), series: [{ name: 'z', x: r.t, y: r.z, c: 2 }] }] }; },
+    eq: [['\\dot x_1 = y_1 - f_1(x_1,x_2) - z + I_1', 'Fast discharges'], ['\\dot y_1 = 1 - 5x_1^2 - y_1', 'Recovery of the fast system'], ['\\dot z = \\tfrac{1}{\\tau_0}\\big(4(x_1-x_0) - z\\big)', 'Slow drift into and out of the seizure'], ['\\dot x_2 = -y_2 + x_2 - x_2^3 + I_2 + 0.002\\,g(x_1) - 0.3(z-3.5)', 'Spike-and-wave events on an intermediate scale'], ['\\dot y_2 = \\tfrac{1}{\\tau_2}\\big(-y_2 + f_2(x_2)\\big)', 'Recovery of the spike-and-wave system']],
+    explains: ['Abrupt onset with a baseline shift, and discharges that slow down before the end.', 'Why a seizure ends by itself.', 'Why healthy tissue can seize when pushed hard enough: the seizure state is always there.'],
+    fails: ['The variables describe behaviour, not mechanism. x\u2080 is not a channel, a drug or a lesion.', 'One region only. Spread needs a connected network.', 'It covers the most common class of seizure in the original taxonomy, not all of them. Time is in model units, not seconds.'],
+    clinic: [['Plausible', 'The predicted onset and offset signatures were found in focal seizures recorded in patients and in animals, across syndromes and brain regions.', ['jirsa14']], ['Plausible', 'Networks of Epileptors built from a patient\u2019s own MRI reproduced seizure spread in 15 patients and related to surgical outcome. The patient\u2019s own connectivity did not reliably improve the result.', ['proix', 'jirsa17']], ['Speculative', 'Such models might guide surgical planning. A 2023 review by the developers lists low spatial resolution among the limits and describes clinical use as a future prospect, with trials under way.', ['jirsa23']]],
+    links: [['fitzhugh-nagumo', 'introduces the fast\u2013slow idea'], ['ei-balance', 'offers one circuit cause of raised excitability']],
+    refs: ['jirsa14'] },
+
+  'parkinson-beta': {
+    title: 'Beta rhythm in Parkinson\u2019s', tag: 'A loop that locks', slow: true,
+    lead: 'The subthalamic nucleus excites the pallidum, and the pallidum inhibits it back a few milliseconds later. Strengthen that loop, as dopamine loss may do, and it starts to ring at beta frequency.',
+    sliders: [S('K', 'Progression (0 healthy, 1 parkinsonian)', 0, 1, 0.01, 1), S('delay', 'Delay between the nuclei', 1, 12, 0.5, 6, 'ms'), S('noise', 'Input noise', 0, 40, 1, 20, 'spikes/s'), S('stim', 'Stimulation strength', 0, 0.9, 0.05, 0), S('trigger', 'Beta level that triggers it (0 = always on)', 0, 25, 0.5, 0, 'spikes/s')],
+    presets: [['Parkinsonian', {}], ['Healthy', { K: 0 }], ['Bursts near the edge', { K: 0.3 }], ['Continuous stimulation', { stim: 0.6 }], ['Adaptive stimulation', { K: 0.6, stim: 0.5, trigger: 12 }]],
+    run: p => { const r = simBeta(p), ref = p.stim ? simBeta({ ...p, stim: 0 }) : r, on = []; r.active.forEach((a, i) => { if (a && !r.active[i - 1]) on.push([r.t[i], r.t[r.t.length - 1], '']); if (!a && r.active[i - 1]) on[on.length - 1][1] = r.t[i]; }); if (on.length) on[0][2] = 'stimulation on'; const cut = 1 - r.beta / ref.beta, inBeta = r.peak >= 13 && r.peak <= 30, show = on.filter(b => b[0] < 1000).map(b => [b[0], Math.min(1000, b[1]), b[2]]); return {
+      say: p.stim && r.onFraction === 0 ? 'Beta never reached the trigger, so stimulation stayed off.' : p.stim ? (cut > .15 ? `Stimulation cuts beta by ${pct(cut)} while switched on ${pct(r.onFraction)} of the time.` : 'Stimulation is on, but it barely changes beta.') : r.beta < 5 ? 'The loop is stable. Noise ripples through it, but no rhythm takes hold.' : r.beta < 12 ? 'The loop is near its edge: noise keeps setting off short bursts that die away.' : inBeta ? 'The loop sustains its own rhythm in the beta band, although its average input is constant.' : 'The loop sustains a rhythm, but outside the beta band.',
+      read: [['Strongest frequency', r.beta < 5 ? 'no clear rhythm' : fx(r.peak, 1) + ' Hz'], ['Beta amplitude, 13\u201330 Hz', fx(r.beta, 1)], ['Mean subthalamic rate', fx(r.meanSTN, 0) + ' spikes/s'], ['Mean pallidal rate', fx(r.meanGPe, 0) + ' spikes/s'], ['Time stimulated', pct(r.onFraction)]],
+      charts: [
+        { title: 'Firing in the two nuclei', x: 'Time (ms)', y: 'spikes/s', h: 230, xr: [0, 1000], yr: [0, Math.max(100, ...r.gpe.slice(0, 1000), ...r.stn.slice(0, 1000)) * 1.05], bands: show, series: [{ name: 'subthalamic nucleus', x: r.t.slice(0, 1001), y: r.stn.slice(0, 1001), c: 1 }, { name: 'external pallidum', x: r.t.slice(0, 1001), y: r.gpe.slice(0, 1001), c: 2 }] },
+        { title: 'Size of the rhythm over three seconds', x: 'Time (ms)', y: 'spikes/s', h: 170, xr: [0, 3000], yr: [0, Math.max(20, ...r.envelope, p.trigger) * 1.1], bands: on.map(b => [b[0], b[1], '']), hline: p.stim && p.trigger ? [p.trigger, 'trigger'] : null, series: [{ name: 'envelope', x: r.t, y: r.envelope, c: 1 }] },
+        { title: 'Spectrum of the subthalamic signal', x: 'Frequency (Hz)', y: 'Amplitude', h: 180, xr: [5, 45], yr: [0, Math.max(4, ...ref.power, ...r.power) * 1.05], band: [13, 30, 'beta'], series: p.stim ? [{ name: 'without stimulation', x: ref.freq, y: ref.power, c: 3, dash: true }, { name: 'this run', x: r.freq, y: r.power, c: 1 }] : [{ name: 'this run', x: r.freq, y: r.power, c: 1 }] }] }; },
+    eq: [['\\tau_S\\,\\dot S = F_S\\big(q\\,[\\,w_{CS}\\,C - w_{GS}\\,G(t-\\Delta)\\,] + \\text{noise}\\big) - S', 'Subthalamic rate: driven by cortex, held back by the pallidum'], ['\\tau_G\\,\\dot G = F_G\\big(q\\,w_{SG}\\,S(t-\\Delta) - w_{GG}\\,G(t-\\Delta_{GG}) - w_{XG}\\,X\\big) - G', 'Pallidal rate: driven by the subthalamic nucleus, held back by itself and the striatum'], ['w = w^{healthy} + K\\,(w^{sick} - w^{healthy})', 'One slider moves every connection from its healthy to its parkinsonian value'], ['q = 1 - \\text{stimulation}', 'Stimulation weakens every synapse into and out of the subthalamic nucleus. This and the noise were added for the atlas']],
+    explains: ['A delayed excitatory\u2013inhibitory loop can make beta without any rhythmic input. Here it starts at K \u2248 0.3, as in the paper.', 'Longer delays give slower rhythms, and the rhythm slows as the connections strengthen.', 'Just below the edge, noise alone produces bursts of varying length.'],
+    fails: ['Where parkinsonian beta comes from is still debated. This model leaves out the loop through cortex, which may drive or shape it.', 'At K = 1 it runs at 20.5 Hz. That is within the 16\u201328 Hz the authors report, but faster than the 15 Hz in the monkey recordings used for fitting.', 'Stimulation is a stand-in: it scales synapses and has no pulses, frequency or electrode. Do not read settings from it.', 'It makes a rhythm, not a symptom. Nothing here moves slowly or stiffly.'],
+    clinic: [['Established', 'Exaggerated beta activity is common in the basal ganglia in Parkinson\u2019s disease. Dopaminergic medication suppresses it, and the degree of suppression correlates with motor improvement.', ['tinkhauser']], ['Plausible', 'Long bursts may matter more than average beta. In eight patients, the share of long bursts rose with motor impairment, and levodopa shortened them.', ['tinkhauser']], ['Plausible', 'Stimulating only when beta is high can work as well as stimulating all the time. In eight patients it improved motor scores more, with 56% less stimulation. In a later open-label trial of 68 patients, long-term adaptive stimulation was tolerable and met its performance goal, part of which was set post hoc.', ['little', 'bronte']]],
+    links: [['ei-balance', 'has the same ingredients without the lock'], ['drift-diffusion', 'shows what stimulating this nucleus may do to decisions'], ['coherence', 'asks if a rhythm can also be useful']],
+    refs: ['holgado'] },
+
+  'coherence': {
+    title: 'Communication through coherence', tag: 'Gate or by-product?', slow: true,
+    lead: 'Two senders talk to one receiver. If the receiver listens rhythmically, the sender that arrives at the right moment gets through. But rhythms can also line up when nothing is being gated.',
+    sliders: [S('phaseA', 'Phase of sender A', 0, 360, 5, 90, '\u00b0'), S('phaseB', 'Phase of sender B', 0, 360, 5, 270, '\u00b0'), S('gate', 'Depth of the receiver\u2019s rhythm (0 = no gate)', 0, 1, 0.05, 0.8), S('delay', 'Conduction delay', 0, 30, 1, 5, 'ms'), S('f', 'Frequency', 20, 90, 1, 50, 'Hz'), S('wA', 'Connection from A', 0.1, 1.5, 0.05, 0.5), S('wB', 'Connection from B', 0.1, 1.5, 0.05, 0.5), S('jitter', 'Phase jitter', 0, 1.5, 0.05, 0.8, 'rad')],
+    presets: [['Listen to A', {}], ['Listen to B', { phaseA: 270, phaseB: 90 }], ['Coherence without a gate', { gate: 0, wA: 1.5, wB: 0.2 }], ['Delay grows by 10 ms', { delay: 15 }]],
+    run: p => { const r = simCoherence(p), eA = cohGain({ ...p, phase: p.phaseA }), eB = cohGain({ ...p, phase: p.phaseB }), g = seq(0, 360, 145), D = r.delay, w = 100, t = seq(0, w, w + 1), from = 1000; return {
+      say: p.gate === 0 ? (Math.max(r.cohA, r.cohB) > .5 ? 'There is no gate, so neither message is favoured. The rhythms still line up, because the receiver\u2019s signal is partly its senders\u2019 input.' : 'There is no gate, and neither message is favoured.') : eA - eB > .1 ? 'A arrives when the receiver is excitable, so A\u2019s message is favoured over B\u2019s.' : eB - eA > .1 ? 'B arrives when the receiver is excitable, so B\u2019s message is favoured over A\u2019s.' : 'The two arrive at equally good moments, so the receiver has no preference.',
+      read: [['Message A passed', pct(r.gainA)], ['Message B passed', pct(r.gainB)], ['Exact values, A and B', pct(eA) + ', ' + pct(eB)], ['Coherence with A', fx(r.cohA, 2)], ['Coherence with B', fx(r.cohB, 2)]],
+      charts: [
+        { title: 'Volleys arriving at the receiver', x: 'Time (ms)', y: 'Relative to average', h: 230, xr: [0, w], yr: [0, 3.2], series: [{ name: 'from A', x: t, y: t.map(i => r.rA[from + i - D]), c: 1 }, { name: 'from B', x: t, y: t.map(i => r.rB[from + i - D]), c: 3 }, { name: 'receiver\u2019s excitability', x: t, y: t.map(i => r.g[from + i]), c: 2, dash: true }] },
+        { title: 'How much of a message passes, by phase', x: 'Phase of the sender (\u00b0)', y: '% of what passes with no rhythm', h: 230, xr: [0, 360], yr: [40, 160], hline: [100, 'no preference'], series: [{ name: 'exact', x: g, y: g.map(q => 100 * cohGain({ ...p, phase: q })), c: 2 }], dots: [[p.phaseA, 100 * r.gainA, true, 'A'], [p.phaseB, 100 * r.gainB, false, 'B']] }] }; },
+    hint: 'Messages are scored against a receiver with no rhythm, which counts as 100%. Coherence is measured between each sender and the receiver\u2019s field.',
+    eq: [['r_i(t) = \\big(1 + 0.3\\,s_i(t)\\big)\\,\\big(1 + 0.8\\cos(\\omega t + \\varphi_i + \\text{jitter})\\big)', 'Each sender carries a slow message s on a gamma rhythm'], ['y(t) = \\big(1 + g\\cos(\\omega t + \\text{jitter})\\big)\\sum_i w_i\\,r_i(t-d)', 'The receiver multiplies its input by its own rhythmic excitability, with gate depth g'], ['\\text{passed}_i = 1 + 0.4\\,g\\,e^{-\\sigma^2}\\cos(\\varphi_i - \\omega d)', 'Exact share of a message that gets through, with phase jitter \u03c3 in sender and receiver']],
+    explains: ['How one fixed set of connections could route different messages from moment to moment.', 'Why conduction delay matters: at 50 Hz, 10 ms more is half a cycle and swaps the favoured sender.', 'Why coherence alone does not prove routing. Without a gate it follows connection strength, and no message is favoured.', 'The idea behind multiplexing: several signals share one pathway, and a rhythm separates them.'],
+    fails: ['This is a schematic made for the atlas, not a published circuit. Rhythms are imposed, not generated.', 'All three rhythms share one frequency and drift only a little. Real gamma comes in brief, variable bursts, which makes a stable phase harder to keep.', 'Selection is partial: the losing message is turned down, not shut out.', 'Fields here are simple sums, so the coherence values cannot be compared with recordings.'],
+    clinic: [['Plausible', 'In cats and monkeys, the influence between groups of neurons depended on the phase between their rhythms, and good phases came a few milliseconds before the stronger interaction. That fits a gate but does not prove one.', ['womelsdorf', 'fries']], ['Plausible', 'The opposite reading also has data: coherence can be a consequence of communication, set by connections and by the power of the sender\u2019s rhythm. A coherence change in a patient may therefore reflect power or wiring, not a routing fault.', ['schneider']], ['Speculative', 'Beta and gamma synchrony is abnormal in schizophrenia, and may contribute to cognitive deficits through inhibitory interneurons and long-range connections.', ['uhlhaas']]],
+    links: [['ei-balance', 'has the inhibition that real gamma rhythms need'], ['parkinson-beta', 'shows a rhythm that gets in the way'], ['syntax', 'asks if several rhythms can share one signal']],
+    refs: ['fries', 'schneider', 'akam'] },
+
+  'syntax': {
+    title: 'Rhythms for syntax', tag: 'Structure or words?', slow: true,
+    lead: 'Play words at a steady beat and the brain also pulses at the slower beats of phrases and sentences, which are not in the sound. Is that grammar being built, or only words with a repeating pattern?',
+    sliders: [S('build', 'Response to a completed phrase or sentence', 0, 1, 0.05, 1), S('lexical', 'Response to the category of each word', 0, 1, 0.05, 0), S('mixed', 'Sentences with a varied word order', 0, 1, 0.05, 0), S('scrambled', 'Sentences scrambled into word lists', 0, 1, 0.05, 0), S('noise', 'Background activity', 0.1, 3, 0.1, 0.7)],
+    presets: [['Builds structure', {}], ['Knows only words', { build: 0, lexical: 1 }], ['Structure, varied order', { mixed: 1 }], ['Words, varied order', { build: 0, lexical: 1, mixed: 1 }], ['Scrambled', { scrambled: 1 }]],
+    run: p => { const r = simSyntax(p), hit = l => l.ratio > 2.5, slow = hit(r.phrase) || hit(r.sentence), t = seq(0, 4, 401), wave = l => t.map(x => l.re * Math.cos(2 * Math.PI * l.hz * x) + l.im * Math.sin(2 * Math.PI * l.hz * x)), top = Math.max(.3, ...r.amp); return {
+      say: !slow ? 'Only the word beat stands out. No slower rhythm rises above the background.' : p.build > 0 && p.lexical > 0 ? 'Slow rhythms appear, and both kinds of response feed them. The spectrum cannot say how much each adds.' : p.build > 0 ? (p.mixed > .8 ? 'The slow rhythms survive when word order varies, because phrases still end on time.' : 'Slow rhythms appear at the phrase and sentence beats. This listener builds structure.') : 'Slow rhythms appear here too, yet this listener combines nothing. The repeating word pattern is enough.',
+      read: [['Sentence beat, 1 Hz', fx(r.sentence.ratio, 1) + '\u00d7 background'], ['Phrase beat, 2 Hz', fx(r.phrase.ratio, 1) + '\u00d7 background'], ['Word beat, 4 Hz', fx(r.word.ratio, 0) + '\u00d7 background']],
+      charts: [
+        { title: 'Spectrum of the average response', x: 'Frequency (Hz)', y: 'Amplitude', h: 220, xr: [0, 4.6], yr: [0, top * 1.08], series: [{ name: 'amplitude', x: r.freq, y: r.amp, c: 1 }] },
+        { title: 'One signal, separated into three rhythms', x: 'Time (s)', y: 'Amplitude', h: 210, xr: [0, 4], yr: [-top * 1.1, top * 1.1], series: [{ name: 'words, 4 Hz', x: t, y: wave(r.word), c: 1 }, { name: 'phrases, 2 Hz', x: t, y: wave(r.phrase), c: 2 }, { name: 'sentences, 1 Hz', x: t, y: wave(r.sentence), c: 3 }] },
+        { title: 'The average response itself', x: 'Time (s)', y: 'Amplitude', h: 160, xr: [0, 4], yr: [Math.min(-.5, ...r.mean), Math.max(2, ...r.mean) * 1.05], series: [{ name: 'average of 24 trials', x: r.t.slice(0, 401), y: r.mean.slice(0, 401), c: 1 }] }] }; },
+    hint: 'A beat is called present when its peak is more than 2.5 times its neighbours in the spectrum. That cut-off is a choice made for this page.',
+    eq: [['y(t) = \\sum_n a_n\\,h(t - n/4) + \\text{noise}', 'Each word, four per second, evokes a brief response of size a'], ['a_n = 1 + \\text{build}\\cdot c_n + \\text{lexical}\\cdot k_n', 'c marks the end of a phrase or sentence, k depends only on the word\u2019s category']],
+    explains: ['How one signal can carry several levels of language at once, each at its own frequency.', 'Why a peak at the phrase or sentence rate is not proof of syntax. Regular sentences make word categories repeat at the same rates.', 'What would separate the two: sentences whose word order varies while phrases still end on time.'],
+    fails: ['Both listeners are cartoons with arbitrary response sizes. The word-only one follows the argument of Frank and Yang, not their model.', 'Slow peaks here come from evoked responses, so nothing oscillates. Real data do not easily tell the two apart either.', 'It leaves out coupling between slow phase and fast gamma, which fuller theories of syntax such as ROSE depend on.', 'Natural speech has no steady beat, and in real sentences word order cannot vary freely without changing the structure.'],
+    clinic: [['Plausible', 'The same word stream, played at the bedside with EEG, may help with prognosis after acute brain injury. Of 28 unresponsive patients with traumatic injury, 17 were followed to three months and 16 to six. Stronger tracking of phrases and sentences went with better outcome and added to clinical predictors.', ['sokoliuk']], ['Plausible', 'In patients with disorders of consciousness, EEG measures from this kind of task were associated with diagnosis and predicted later outcome in individuals.', ['gui']], ['Speculative', 'Slow tracking might be used to measure syntax itself, for example in aphasia. This page shows why that needs care: a word-level response can produce the same peaks.', ['ding', 'frankyang']]],
+    links: [['coherence', 'covers rhythms as a way to share a pathway'], ['attractor-memory', 'is one way the words themselves could be stored']],
+    refs: ['ding', 'frankyang', 'martin', 'murphy'] },
+};
+
+// Small previews on the map, drawn from the real models.
+const THUMBS = {
+  'hodgkin-huxley': () => { const r = simHH({ T: 60, off: 55 }); return { xr: [0, 60], yr: [-85, 50], series: [{ x: r.t, y: r.V, c: 1 }] }; },
+  'fitzhugh-nagumo': () => { const r = simFHN({}), g = seq(-2.3, 2.3, 80); return { xr: [-2.4, 2.4], yr: [-1, 2.2], series: [{ x: g, y: g.map(v => fhnV(v, .5)), c: 2, dash: true }, { x: r.v, y: r.w, c: 1, path: true }] }; },
+  'integrate-and-fire': () => { const r = simLIF({ I: .19, sigma: 1.2, T: 200 }); return { xr: [0, 200], yr: [-68, -30], ticks: r.spikes, series: [{ x: r.t, y: r.V, c: 1 }] }; },
+  'stdp': () => { const a = seq(.5, 80, 80), b = seq(-80, -.5, 80); return { xr: [-80, 80], yr: [-1.3, 1.1], series: [{ x: b, y: b.map(x => 100 * stdpWindow(x)), c: 3, area: true }, { x: a, y: a.map(x => 100 * stdpWindow(x)), c: 1, area: true }] }; },
+  'ei-balance': () => { const r = simEI({ T: 400, seed: 2 }), k = [[], [], [], []]; r.times.forEach((x, i) => { const j = r.ids[i] < r.nExc ? 0 : 2; k[j].push(x); k[j + 1].push(r.ids[i]); }); return { xr: [200, 400], yr: [0, 100], series: [{ x: k[0], y: k[1], c: 1, points: true }, { x: k[2], y: k[3], c: 3, points: true }] }; },
+  'attractor-memory': () => { const r = simHopfield({}); return { grids: [['', r.cue], ['', r.state]], side: SIDE }; },
+  'drift-diffusion': () => { const r = simDDM({ n: 7, shown: 7, seed: 4 }); return { xr: [0, 1.6], yr: [-.05, 1.55], hline: [1.5, ''], hline2: [0, ''], series: [{ c: 3, lines: r.paths.filter(q => !q.upper).map(q => q.path) }, { c: 1, lines: r.paths.filter(q => q.upper).map(q => q.path) }] }; },
+  'epileptor': () => { const r = simEpileptor({ T: 3400 }); return { xr: [0, 3400], yr: [-2.6, 3.4], series: [{ x: r.t, y: r.lfp, c: 1, thin: true }] }; },
+  'parkinson-beta': () => { const r = simBeta({ noise: 10, T: 1500 }); return { xr: [0, 400], yr: [0, 130], series: [{ x: r.t.slice(0, 401), y: r.gpe.slice(0, 401), c: 2 }, { x: r.t.slice(0, 401), y: r.stn.slice(0, 401), c: 1 }] }; },
+  'coherence': () => { const g = seq(0, 100, 201), v = (q, d) => g.map(t => 1 + d * Math.cos(2 * Math.PI * t / 33 + q)); return { xr: [0, 100], yr: [-.1, 2.1], series: [{ x: g, y: v(0, .85), c: 1 }, { x: g, y: v(Math.PI, .85), c: 3 }, { x: g, y: v(0, .6), c: 2, dash: true }] }; },
+  'syntax': () => { const r = simSyntax({ noise: .4 }); return { xr: [0, 4.6], yr: [0, .62], series: [{ x: r.freq, y: r.amp, c: 1 }] }; },
+};
+
+// ---- src/plot.js ----
+// A small canvas chart: lines, points, bars, trial paths, bands, reference lines, pixel grids, hover readout.
+// Canvas needs a resolved colour, and the theme variables use light-dark(), so read them through a real element.
+const probe = document.createElement('span'); probe.hidden = true; document.body.append(probe);
+const css = v => { if (v === '--font') return getComputedStyle(document.body).fontFamily; probe.style.color = `var(${v})`; return getComputedStyle(probe).color; };
+const COLORS = [null, '--s1', '--s2', '--s3'];
+const niceTicks = (lo, hi, n) => { const raw = (hi - lo) / n, m = 10 ** Math.floor(Math.log10(raw)), s = [1, 2, 5, 10].find(k => k * m >= raw) * m, out = []; for (let v = Math.ceil(lo / s - 1e-9) * s; v <= hi + s * 1e-9; v += s) out.push(Math.abs(v) < s * 1e-9 ? 0 : v); return out; };
+const label = v => { const a = Math.abs(v); return a >= 1000 ? v.toLocaleString('en') : String(+v.toFixed(a >= 10 ? 0 : 2)); };
+
+function prep(cv, h) {
+  const w = cv.clientWidth, r = Math.min(3, window.devicePixelRatio || 1);
+  cv.width = Math.round(w * r); cv.height = Math.round(h * r); cv.style.height = h + 'px';
+  const g = cv.getContext('2d'); g.setTransform(r, 0, 0, r, 0, 0); g.clearRect(0, 0, w, h);
+  return [g, w];
+}
+function drawGrids(g, w, h, spec) {
+  const n = spec.grids.length, gap = Math.min(24, w * .04), top = spec.bare ? 0 : 24, s = Math.min((w - gap * (n - 1)) / n, h - top), x0 = (w - n * s - gap * (n - 1)) / 2, cell = s / spec.side;
+  spec.grids.forEach(([name, px], k) => {
+    const x = x0 + k * (s + gap);
+    if (!spec.bare) { g.fillStyle = css('--soft'); g.font = '14px ' + css('--font'); g.textAlign = 'left'; g.textBaseline = 'top'; g.fillText(name, x, 0); }
+    g.fillStyle = css('--off'); g.fillRect(x, top, s, s); g.fillStyle = css('--s1');
+    px.forEach((v, i) => { if (v > 0) { const a = Math.round(x + (i % spec.side) * cell), b = Math.round(top + Math.floor(i / spec.side) * cell); g.fillRect(a, b, Math.round(x + (i % spec.side + 1) * cell) - a, Math.round(top + (Math.floor(i / spec.side) + 1) * cell) - b); } });
+  });
+}
+function drawPlot(cv, spec, h) {
+  const [g, w] = prep(cv, h); if (!w) return null;
+  if (spec.grids) { drawGrids(g, w, h, spec); return null; }
+  const bare = spec.bare, L = bare ? 2 : 46, R = bare ? 2 : 10, T = bare ? 4 : 10, B = bare ? 4 : 42;
+  const [x0, x1] = spec.xr, [y0, y1] = spec.yr, X = v => L + (v - x0) / (x1 - x0) * (w - L - R), Y = v => T + (y1 - v) / (y1 - y0) * (h - T - B);
+  g.font = '13px ' + css('--font');
+  const bands = [...(spec.bands || []), ...(spec.band ? [spec.band] : [])]; g.fillStyle = css('--band');
+  for (const [a, b] of bands) g.fillRect(X(a), T, X(b) - X(a), h - T - B);
+  for (const [a, , name] of bands) { // labels last, so that no later band covers them
+    if (name) { g.fillStyle = css('--soft'); g.textAlign = 'left'; g.textBaseline = 'top'; g.fillText(name, X(a) + 6, T + 16); }
+  }
+  if (!bare) {
+    g.lineWidth = 1; g.textBaseline = 'middle';
+    if (!spec.noY) for (const v of niceTicks(y0, y1, h < 180 ? 3 : 4)) { g.strokeStyle = css('--grid'); g.beginPath(); g.moveTo(L, Y(v)); g.lineTo(w - R, Y(v)); g.stroke(); g.fillStyle = css('--soft'); g.textAlign = 'right'; g.fillText(label(v), L - 7, Y(v)); }
+    g.textBaseline = 'top'; g.fillStyle = css('--soft');
+    for (const v of niceTicks(x0, x1, w < 420 ? 4 : 7)) { g.textAlign = X(v) > w - 24 ? 'right' : 'center'; g.fillText(label(v), Math.min(X(v), w - 1), h - B + 6); }
+    g.textAlign = 'center'; g.fillText(spec.x, L + (w - L - R) / 2, h - 17);
+  }
+  g.save(); g.beginPath(); g.rect(L, T - 3, w - L - R, h - T - B + 6); g.clip();
+  for (const hl of [spec.hline, spec.hline2]) if (hl) {
+    g.strokeStyle = css('--soft'); g.lineWidth = 1; g.setLineDash([3, 4]); g.beginPath(); g.moveTo(L, Y(hl[0])); g.lineTo(w - R, Y(hl[0])); g.stroke(); g.setLineDash([]);
+    if (hl[1]) { g.fillStyle = css('--soft'); g.textAlign = 'right'; g.textBaseline = 'bottom'; g.fillText(hl[1], w - R - 4, Y(hl[0]) - (Y(hl[0]) < T + 16 ? -18 : 3)); }
+  }
+  for (const s of spec.series) {
+    const col = css(COLORS[s.c]); g.strokeStyle = g.fillStyle = col; g.lineWidth = s.thin ? 1 : 2; g.lineJoin = 'round'; g.setLineDash(s.dash ? [6, 5] : []);
+    if (s.bars) { const bw = X(x0 + s.bars) - X(x0); s.y.forEach((v, i) => { if (v) { const top = Y(v), hh = Y(0) - top; g.beginPath(); g.roundRect(X(s.x[i] - s.bars / 2) + 1, top, Math.max(1, bw - 2), hh, [Math.min(4, bw / 3, hh), Math.min(4, bw / 3, hh), 0, 0]); g.fill(); } }); }
+    else if (s.points) { const q = bare ? 2 : w < 500 ? 2 : 2.6; s.x.forEach((v, i) => g.fillRect(X(v), Y(s.y[i] + 1), q, q)); }
+    else if (s.lines) { g.globalAlpha = .75; g.lineWidth = 1.4; for (const p of s.lines) { g.beginPath(); p.forEach(([a, b], i) => i ? g.lineTo(X(a), Y(b)) : g.moveTo(X(a), Y(b))); g.stroke(); } g.globalAlpha = 1; }
+    else {
+      g.beginPath(); s.x.forEach((v, i) => i ? g.lineTo(X(v), Y(s.y[i])) : g.moveTo(X(v), Y(s.y[i]))); g.stroke();
+      if (s.area) { g.lineTo(X(s.x[s.x.length - 1]), Y(0)); g.lineTo(X(s.x[0]), Y(0)); g.closePath(); g.globalAlpha = .22; g.fill(); g.globalAlpha = 1; }
+    }
+  }
+  g.setLineDash([]);
+  if (spec.ticks) { g.strokeStyle = css('--s1'); g.lineWidth = 2; for (const v of spec.ticks) { g.beginPath(); g.moveTo(X(v), Y(y0 + (y1 - y0) * .62)); g.lineTo(X(v), Y(y0 + (y1 - y0) * .94)); g.stroke(); } }
+  for (const [a, b, solid, name] of spec.dots || []) {
+    g.beginPath(); g.arc(X(a), Y(b), 6, 0, 7); g.fillStyle = solid ? css('--ink') : css('--bg'); g.fill(); g.strokeStyle = solid ? css('--bg') : css('--ink'); g.lineWidth = 2; g.stroke();
+    if (name) { const right = X(a) > w * .7; g.fillStyle = css('--ink'); g.textAlign = right ? 'right' : 'left'; g.textBaseline = 'bottom'; g.fillText(name, X(a) + (right ? -11 : 11), Y(b) - 5); }
+  }
+  g.restore();
+  return { X, Y, invX: p => x0 + (p - L) / (w - L - R) * (x1 - x0), invY: p => y1 - (p - T) / (h - T - B) * (y1 - y0), L, R, T, B, w, h };
+}
+function toCSV(spec) {
+  if (spec.grids) return 'panel,row,column,state\n' + spec.grids.flatMap(([n, p]) => p.map((v, i) => `${n},${Math.floor(i / spec.side)},${i % spec.side},${v}`)).join('\n');
+  const q = s => `"${s.replace(/"/g, '""')}"`, rows = ['series,x,y'], r = v => +v.toPrecision(6);
+  for (const s of spec.series) if (s.lines) s.lines.forEach((p, k) => p.forEach(([a, b]) => rows.push(`${q(s.name + ' ' + (k + 1))},${r(a)},${r(b)}`))); else s.x.forEach((v, i) => rows.push(`${q(s.name)},${r(v)},${r(s.y[i])}`));
+  return rows.join('\n');
+}
+// Value of every line at the pointer, as [name, colour, value]
+function valuesAt(spec, x) {
+  return spec.series.filter(s => s.x && !s.points && !s.path && s.x.length).map(s => { let lo = 0, hi = s.x.length - 1; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (s.x[m] < x) lo = m; else hi = m; } const i = Math.abs(s.x[lo] - x) < Math.abs(s.x[hi] - x) ? lo : hi, gap = s.bars || (s.x[s.x.length - 1] - s.x[0]) / s.x.length * 3; return Math.abs(s.x[i] - x) > gap ? null : [s.name, s.c, label(s.y[i])]; }).filter(Boolean);
+}
+const fmt = label;
+
+// ---- equations (rendered from TeX) and R Markdown companions ----
+const EQ = {
+ "hodgkin-huxley": [
+  "\u003cspan class=\"katex\">\u003cmath xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\">\u003csemantics>\u003cmrow>\u003cmi>C\u003c/mi>\u003cmover accent=\"true\">\u003cmi>V\u003c/mi>\u003cmo>˙\u003c/mo>\u003c/mover>\u003cmo>=\u003c/mo>\u003cmi>I\u003c/mi>\u003cmo>−\u003c/mo>\u003cmsub>\u003cmover accent=\"true\">\u003cmi>g\u003c/mi>\u003cmo>ˉ\u003c/mo>\u003c/mover>\u003cmrow>\u003cmi>N\u003c/mi>\u003cmi>a\u003c/mi>\u003c/mrow>\u003c/msub>\u003cmsup>\u003cmi>m\u003c/mi>\u003cmn>3\u003c/mn>\u003c/msup>\u003cmi>h\u003c/mi>\u003cmtext> \u003c/mtext>\u003cmo stretchy=\"false\">(\u003c/mo>\u003cmi>V\u003c/mi>\u003cmo>−\u003c/mo>\u003cmsub>\u003cmi>E\u003c/mi>\u003cmrow>\u003cmi>N\u003c/mi>\u003cmi>a\u003c/mi>\u003c/mrow>\u003c/msub>\u003cmo stretchy=\"false\">)\u003c/mo>\u003cmo>−\u003c/mo>\u003cmsub>\u003cmover accent=\"true\">\u003cmi>g\u003c/mi>\u003cmo>ˉ\u003c/mo>\u003c/mover>\u003cmi>K\u003c/mi>\u003c/msub>\u003cmsup>\u003cmi>n\u003c/mi>\u003cmn>4\u003c/mn>\u003c/msup>\u003cmo stretchy=\"false\">(\u003c/mo>\u003cmi>V\u003c/mi>\u003cmo>−\u003c/mo>\u003cmsub>\u003cmi>E\u003c/mi>\u003cmi>K\u003c/mi>\u003c/msub>\u003cmo stretchy=\"false\">)\u003c/mo>\u003cmo>−\u003c/mo>\u003cmsub>\u003cmi>g\u003c/mi>\u003cmi>L\u003c/mi>\u003c/msub>\u003cmo stretchy=\"false\">(\u003c/mo>\u003cmi>V\u003c/mi>\u003cmo>−\u003c/mo>\u003cmsub>\u003cmi>E\u003c/mi>\u003cmi>L\u003c/mi>\u003c/msub>\u003cmo stretchy=\"false\">)\u003c/mo>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">C\\dot V = I - \\bar g_{Na}m^3h\\,(V-E_{Na}) - \\bar g_K n^4 (V-E_K) - g_L(V-E_L)\u003c/annotation>\u003c/semantics>\u003c/math>\u003c/span>",
+  "\u003cspan class=\"katex\">\u003cmath xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\">\u003csemantics>\u003cmrow>\u003cmover accent=\"true\">\u003cmi>x\u003c/mi>\u003cmo>˙\u003c/mo>\u003c/mover>\u003cmo>=\u003c/mo>\u003cmi>ϕ\u003c/mi>\u003cmtext> \u003c/mtext>\u003cmo stretchy=\"false\">[\u003c/mo>\u003cmsub>\u003cmi>α\u003c/mi>\u003cmi>x\u003c/mi>\u003c/msub>\u003cmo stretchy=\"false\">(\u003c/mo>\u003cmi>V\u003c/mi>\u003cmo stretchy=\"false\">)\u003c/mo>\u003cmo stretchy=\"false\">(\u003c/mo>\u003cmn>1\u003c/mn>\u003cmo>−\u003c/mo>\u003cmi>x\u003c/mi>\u003cmo stretchy=\"false\">)\u003c/mo>\u003cmo>−\u003c/mo>\u003cmsub>\u003cmi>β\u003c/mi>\u003cmi>x\u003c/mi>\u003c/msub>\u003cmo stretchy=\"false\">(\u003c/mo>\u003cmi>V\u003c/mi>\u003cmo stretchy=\"false\">)\u003c/mo>\u003cmtext> \u003c/mtext>\u003cmi>x\u003c/mi>\u003cmo stretchy=\"false\">]\u003c/mo>\u003cmo separator=\"true\">,\u003c/mo>\u003cmspace width=\"1em\"/>\u003cmi>x\u003c/mi>\u003cmo>∈\u003c/mo>\u003cmo stretchy=\"false\">{\u003c/mo>\u003cmi>m\u003c/mi>\u003cmo separator=\"true\">,\u003c/mo>\u003cmi>h\u003c/mi>\u003cmo separator=\"true\">,\u003c/mo>\u003cmi>n\u003c/mi>\u003cmo stretchy=\"false\">}\u003c/mo>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">\\dot x = \\phi\\,[\\alpha_x(V)(1-x) - \\beta_x(V)\\,x],\\quad x\\in\\{m,h,n\\}\u003c/annotation>\u003c/semantics>\u003c/math>\u003c/span>",
+  "\u003cspan class=\"katex\">\u003cmath xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\">\u003csemantics>\u003cmrow>\u003cmi>ϕ\u003c/mi>\u003cmo>=\u003c/mo>\u003cmsup>\u003cmn>3\u003c/mn>\u003cmrow>\u003cmo stretchy=\"false\">(\u003c/mo>\u003cmi>T\u003c/mi>\u003cmo>−\u003c/mo>\u003cmn>6.3\u003c/mn>\u003cmo stretchy=\"false\">)\u003c/mo>\u003cmi mathvariant=\"normal\">/\u003c/mi>\u003cmn>10\u003c/mn>\u003c/mrow>\u003c/msup>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">\\phi = 3^{(T-6.3)/10}\u003c/annotation>\u003c/semantics>\u003c/math>\u003c/span>"
+ ],
+ "fitzhugh-nagumo": [
+  "\u003cspan class=\"katex\">\u003cmath xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\">\u003csemantics>\u003cmrow>\u003cmover accent=\"true\">\u003cmi>v\u003c/mi>\u003cmo>˙\u003c/mo>\u003c/mover>\u003cmo>=\u003c/mo>\u003cmi>v\u003c/mi>\u003cmo>−\u003c/mo>\u003cmstyle displaystyle=\"false\" scriptlevel=\"0\">\u003cmfrac>\u003cmsup>\u003cmi>v\u003c/mi>\u003cmn>3\u003c/mn>\u003c/msup>\u003cmn>3\u003c/mn>\u003c/mfrac>\u003c/mstyle>\u003cmo>−\u003c/mo>\u003cmi>w\u003c/mi>\u003cmo>+\u003c/mo>\u003cmi>I\u003c/mi>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">\\dot v = v - \\tfrac{v^3}{3} - w + I\u003c/annotation>\u003c/semantics>\u003c/math>\u003c/span>",
+  "\u003cspan class=\"katex\">\u003cmath xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\">\u003csemantics>\u003cmrow>\u003cmover accent=\"true\">\u003cmi>w\u003c/mi>\u003cmo>˙\u003c/mo>\u003c/mover>\u003cmo>=\u003c/mo>\u003cmi>ε\u003c/mi>\u003cmtext> \u003c/mtext>\u003cmo stretchy=\"false\">(\u003c/mo>\u003cmi>v\u003c/mi>\u003cmo>+\u003c/mo>\u003cmi>a\u003c/mi>\u003cmo>−\u003c/mo>\u003cmi>b\u003c/mi>\u003cmtext> \u003c/mtext>\u003cmi>w\u003c/mi>\u003cmo stretchy=\"false\">)\u003c/mo>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">\\dot w = \\varepsilon\\,(v + a - b\\,w)\u003c/annotation>\u003c/semantics>\u003c/math>\u003c/span>"
+ ],
+ "integrate-and-fire": [
+  "\u003cspan class=\"katex\">\u003cmath xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\">\u003csemantics>\u003cmrow>\u003cmi>τ\u003c/mi>\u003cmtext> \u003c/mtext>\u003cmover accent=\"true\">\u003cmi>V\u003c/mi>\u003cmo>˙\u003c/mo>\u003c/mover>\u003cmo>=\u003c/mo>\u003cmo>−\u003c/mo>\u003cmo stretchy=\"false\">(\u003c/mo>\u003cmi>V\u003c/mi>\u003cmo>−\u003c/mo>\u003cmsub>\u003cmi>V\u003c/mi>\u003cmrow>\u003cmi>r\u003c/mi>\u003cmi>e\u003c/mi>\u003cmi>s\u003c/mi>\u003cmi>t\u003c/mi>\u003c/mrow>\u003c/msub>\u003cmo stretchy=\"false\">)\u003c/mo>\u003cmo>+\u003c/mo>\u003cmi>R\u003c/mi>\u003cmtext> \u003c/mtext>\u003cmi>I\u003c/mi>\u003cmo>+\u003c/mo>\u003cmtext>noise\u003c/mtext>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">\\tau\\,\\dot V = -(V - V_{rest}) + R\\,I + \\text{noise}\u003c/annotation>\u003c/semantics>\u003c/math>\u003c/span>",
+  "\u003cspan class=\"katex\">\u003cmath xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\">\u003csemantics>\u003cmrow>\u003cmi>V\u003c/mi>\u003cmo>≥\u003c/mo>\u003cmsub>\u003cmi>V\u003c/mi>\u003cmrow>\u003cmi>t\u003c/mi>\u003cmi>h\u003c/mi>\u003c/mrow>\u003c/msub>\u003cmtext> \u003c/mtext>\u003cmo>⇒\u003c/mo>\u003cmtext> spike\u003c/mtext>\u003cmo separator=\"true\">,\u003c/mo>\u003cmtext> \u003c/mtext>\u003cmi>V\u003c/mi>\u003cmo>→\u003c/mo>\u003cmsub>\u003cmi>V\u003c/mi>\u003cmrow>\u003cmi>r\u003c/mi>\u003cmi>e\u003c/mi>\u003cmi>s\u003c/mi>\u003cmi>e\u003c/mi>\u003cmi>t\u003c/mi>\u003c/mrow>\u003c/msub>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">V \\ge V_{th}\\ \\Rightarrow\\ \\text{spike},\\ V \\to V_{reset}\u003c/annotation>\u003c/semantics>\u003c/math>\u003c/span>",
+  "\u003cspan class=\"katex\">\u003cmath xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\">\u003csemantics>\u003cmrow>\u003cmi>r\u003c/mi>\u003cmo>=\u003c/mo>\u003cmo fence=\"false\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">[\u003c/mo>\u003cmsub>\u003cmi>t\u003c/mi>\u003cmrow>\u003cmi>r\u003c/mi>\u003cmi>e\u003c/mi>\u003cmi>f\u003c/mi>\u003c/mrow>\u003c/msub>\u003cmo>+\u003c/mo>\u003cmi>τ\u003c/mi>\u003cmi>ln\u003c/mi>\u003cmo>⁡\u003c/mo>\u003cmfrac>\u003cmrow>\u003cmi>R\u003c/mi>\u003cmi>I\u003c/mi>\u003c/mrow>\u003cmrow>\u003cmi>R\u003c/mi>\u003cmi>I\u003c/mi>\u003cmo>−\u003c/mo>\u003cmi>θ\u003c/mi>\u003c/mrow>\u003c/mfrac>\u003cmsup>\u003cmo fence=\"false\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">]\u003c/mo>\u003cmrow>\u003cmo>−\u003c/mo>\u003cmn>1\u003c/mn>\u003c/mrow>\u003c/msup>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">r = \\Big[t_{ref} + \\tau \\ln\\frac{RI}{RI - \\theta}\\Big]^{-1}\u003c/annotation>\u003c/semantics>\u003c/math>\u003c/span>"
+ ],
+ "stdp": [
+  "\u003cspan class=\"katex\">\u003cmath xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\">\u003csemantics>\u003cmrow>\u003cmi mathvariant=\"normal\">Δ\u003c/mi>\u003cmi>w\u003c/mi>\u003cmo>=\u003c/mo>\u003cmo>+\u003c/mo>\u003cmsub>\u003cmi>A\u003c/mi>\u003cmo>+\u003c/mo>\u003c/msub>\u003cmtext> \u003c/mtext>\u003cmsup>\u003cmi>e\u003c/mi>\u003cmrow>\u003cmo>−\u003c/mo>\u003cmi mathvariant=\"normal\">Δ\u003c/mi>\u003cmi>t\u003c/mi>\u003cmi mathvariant=\"normal\">/\u003c/mi>\u003cmsub>\u003cmi>τ\u003c/mi>\u003cmo>+\u003c/mo>\u003c/msub>\u003c/mrow>\u003c/msup>\u003cmo separator=\"true\">,\u003c/mo>\u003cmspace width=\"1em\"/>\u003cmi mathvariant=\"normal\">Δ\u003c/mi>\u003cmi>t\u003c/mi>\u003cmo>&gt;\u003c/mo>\u003cmn>0\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">\\Delta w = +A_+\\,e^{-\\Delta t/\\tau_+},\\quad \\Delta t &gt; 0\u003c/annotation>\u003c/semantics>\u003c/math>\u003c/span>",
+  "\u003cspan class=\"katex\">\u003cmath xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\">\u003csemantics>\u003cmrow>\u003cmi mathvariant=\"normal\">Δ\u003c/mi>\u003cmi>w\u003c/mi>\u003cmo>=\u003c/mo>\u003cmo>−\u003c/mo>\u003cmsub>\u003cmi>A\u003c/mi>\u003cmo>−\u003c/mo>\u003c/msub>\u003cmtext> \u003c/mtext>\u003cmsup>\u003cmi>e\u003c/mi>\u003cmrow>\u003cmi mathvariant=\"normal\">Δ\u003c/mi>\u003cmi>t\u003c/mi>\u003cmi mathvariant=\"normal\">/\u003c/mi>\u003cmsub>\u003cmi>τ\u003c/mi>\u003cmo>−\u003c/mo>\u003c/msub>\u003c/mrow>\u003c/msup>\u003cmo separator=\"true\">,\u003c/mo>\u003cmspace width=\"1em\"/>\u003cmi mathvariant=\"normal\">Δ\u003c/mi>\u003cmi>t\u003c/mi>\u003cmo>&lt;\u003c/mo>\u003cmn>0\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">\\Delta w = -A_-\\,e^{\\Delta t/\\tau_-},\\quad \\Delta t &lt; 0\u003c/annotation>\u003c/semantics>\u003c/math>\u003c/span>",
+  "\u003cspan class=\"katex\">\u003cmath xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\">\u003csemantics>\u003cmrow>\u003cmn>0\u003c/mn>\u003cmo>≤\u003c/mo>\u003cmi>w\u003c/mi>\u003cmo>≤\u003c/mo>\u003cmsub>\u003cmi>w\u003c/mi>\u003cmrow>\u003cmi>m\u003c/mi>\u003cmi>a\u003c/mi>\u003cmi>x\u003c/mi>\u003c/mrow>\u003c/msub>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">0 \\le w \\le w_{max}\u003c/annotation>\u003c/semantics>\u003c/math>\u003c/span>"
+ ],
+ "ei-balance": [
+  "\u003cspan class=\"katex\">\u003cmath xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\">\u003csemantics>\u003cmrow>\u003cmi>τ\u003c/mi>\u003cmtext> \u003c/mtext>\u003cmsub>\u003cmover accent=\"true\">\u003cmi>V\u003c/mi>\u003cmo>˙\u003c/mo>\u003c/mover>\u003cmi>i\u003c/mi>\u003c/msub>\u003cmo>=\u003c/mo>\u003cmo>−\u003c/mo>\u003cmsub>\u003cmi>V\u003c/mi>\u003cmi>i\u003c/mi>\u003c/msub>\u003cmo>+\u003c/mo>\u003cmi>τ\u003c/mi>\u003cmtext> ⁣\u003c/mtext>\u003cmtext> ⁣\u003c/mtext>\u003cmunder>\u003cmo>∑\u003c/mo>\u003cmrow>\u003cmi>j\u003c/mi>\u003cmo>∈\u003c/mo>\u003cmsub>\u003cmi>E\u003c/mi>\u003cmi>i\u003c/mi>\u003c/msub>\u003c/mrow>\u003c/munder>\u003cmtext> ⁣\u003c/mtext>\u003cmi>J\u003c/mi>\u003cmtext> \u003c/mtext>\u003cmi>δ\u003c/mi>\u003cmo stretchy=\"false\">(\u003c/mo>\u003cmi>t\u003c/mi>\u003cmo>−\u003c/mo>\u003cmsub>\u003cmi>t\u003c/mi>\u003cmi>j\u003c/mi>\u003c/msub>\u003cmo>−\u003c/mo>\u003cmi>D\u003c/mi>\u003cmo stretchy=\"false\">)\u003c/mo>\u003cmo>−\u003c/mo>\u003cmi>τ\u003c/mi>\u003cmtext> ⁣\u003c/mtext>\u003cmtext> ⁣\u003c/mtext>\u003cmunder>\u003cmo>∑\u003c/mo>\u003cmrow>\u003cmi>j\u003c/mi>\u003cmo>∈\u003c/mo>\u003cmsub>\u003cmi>I\u003c/mi>\u003cmi>i\u003c/mi>\u003c/msub>\u003c/mrow>\u003c/munder>\u003cmtext> ⁣\u003c/mtext>\u003cmi>g\u003c/mi>\u003cmi>J\u003c/mi>\u003cmtext> \u003c/mtext>\u003cmi>δ\u003c/mi>\u003cmo stretchy=\"false\">(\u003c/mo>\u003cmi>t\u003c/mi>\u003cmo>−\u003c/mo>\u003cmsub>\u003cmi>t\u003c/mi>\u003cmi>j\u003c/mi>\u003c/msub>\u003cmo>−\u003c/mo>\u003cmi>D\u003c/mi>\u003cmo stretchy=\"false\">)\u003c/mo>\u003cmo>+\u003c/mo>\u003cmtext>ext\u003c/mtext>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">\\tau\\,\\dot V_i = -V_i + \\tau\\!\\!\\sum_{j\\in E_i}\\! J\\,\\delta(t-t_j-D) - \\tau\\!\\!\\sum_{j\\in I_i}\\! gJ\\,\\delta(t-t_j-D) + \\text{ext}\u003c/annotation>\u003c/semantics>\u003c/math>\u003c/span>",
+  "\u003cspan class=\"katex\">\u003cmath xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\">\u003csemantics>\u003cmrow>\u003cmi>g\u003c/mi>\u003cmo>&gt;\u003c/mo>\u003cmn>4\u003c/mn>\u003cmtext> \u003c/mtext>\u003cmo>⇒\u003c/mo>\u003cmtext> inhibition dominates\u003c/mtext>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">g &gt; 4\\ \\Rightarrow\\ \\text{inhibition dominates}\u003c/annotation>\u003c/semantics>\u003c/math>\u003c/span>"
+ ],
+ "attractor-memory": [
+  "\u003cspan class=\"katex\">\u003cmath xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\">\u003csemantics>\u003cmrow>\u003cmsub>\u003cmi>W\u003c/mi>\u003cmrow>\u003cmi>i\u003c/mi>\u003cmi>j\u003c/mi>\u003c/mrow>\u003c/msub>\u003cmo>=\u003c/mo>\u003cmfrac>\u003cmn>1\u003c/mn>\u003cmi>N\u003c/mi>\u003c/mfrac>\u003cmunderover>\u003cmo>∑\u003c/mo>\u003cmrow>\u003cmi>μ\u003c/mi>\u003cmo>=\u003c/mo>\u003cmn>1\u003c/mn>\u003c/mrow>\u003cmi>P\u003c/mi>\u003c/munderover>\u003cmsubsup>\u003cmi>ξ\u003c/mi>\u003cmi>i\u003c/mi>\u003cmi>μ\u003c/mi>\u003c/msubsup>\u003cmsubsup>\u003cmi>ξ\u003c/mi>\u003cmi>j\u003c/mi>\u003cmi>μ\u003c/mi>\u003c/msubsup>\u003cmo separator=\"true\">,\u003c/mo>\u003cmspace width=\"1em\"/>\u003cmsub>\u003cmi>W\u003c/mi>\u003cmrow>\u003cmi>i\u003c/mi>\u003cmi>i\u003c/mi>\u003c/mrow>\u003c/msub>\u003cmo>=\u003c/mo>\u003cmn>0\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">W_{ij} = \\frac1N \\sum_{\\mu=1}^{P} \\xi_i^\\mu \\xi_j^\\mu,\\quad W_{ii}=0\u003c/annotation>\u003c/semantics>\u003c/math>\u003c/span>",
+  "\u003cspan class=\"katex\">\u003cmath xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\">\u003csemantics>\u003cmrow>\u003cmsub>\u003cmi>s\u003c/mi>\u003cmi>i\u003c/mi>\u003c/msub>\u003cmo>←\u003c/mo>\u003cmi mathvariant=\"normal\">sign\u003c/mi>\u003cmo>⁡\u003c/mo>\u003cmo fence=\"false\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">(\u003c/mo>\u003cmunder>\u003cmo>∑\u003c/mo>\u003cmi>j\u003c/mi>\u003c/munder>\u003cmsub>\u003cmi>W\u003c/mi>\u003cmrow>\u003cmi>i\u003c/mi>\u003cmi>j\u003c/mi>\u003c/mrow>\u003c/msub>\u003cmsub>\u003cmi>s\u003c/mi>\u003cmi>j\u003c/mi>\u003c/msub>\u003cmo fence=\"false\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">)\u003c/mo>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">s_i \\leftarrow \\operatorname{sign}\\Big(\\sum_j W_{ij}s_j\\Big)\u003c/annotation>\u003c/semantics>\u003c/math>\u003c/span>",
+  "\u003cspan class=\"katex\">\u003cmath xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\">\u003csemantics>\u003cmrow>\u003cmsub>\u003cmi>P\u003c/mi>\u003cmrow>\u003cmi>m\u003c/mi>\u003cmi>a\u003c/mi>\u003cmi>x\u003c/mi>\u003c/mrow>\u003c/msub>\u003cmo>≈\u003c/mo>\u003cmn>0.138\u003c/mn>\u003cmtext> \u003c/mtext>\u003cmi>N\u003c/mi>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">P_{max} \\approx 0.138\\,N\u003c/annotation>\u003c/semantics>\u003c/math>\u003c/span>"
+ ],
+ "drift-diffusion": [
+  "\u003cspan class=\"katex\">\u003cmath xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\">\u003csemantics>\u003cmrow>\u003cmi>d\u003c/mi>\u003cmi>x\u003c/mi>\u003cmo>=\u003c/mo>\u003cmi>v\u003c/mi>\u003cmtext> \u003c/mtext>\u003cmi>d\u003c/mi>\u003cmi>t\u003c/mi>\u003cmo>+\u003c/mo>\u003cmi>d\u003c/mi>\u003cmi>W\u003c/mi>\u003cmo separator=\"true\">,\u003c/mo>\u003cmspace width=\"1em\"/>\u003cmi>x\u003c/mi>\u003cmo stretchy=\"false\">(\u003c/mo>\u003cmn>0\u003c/mn>\u003cmo stretchy=\"false\">)\u003c/mo>\u003cmo>=\u003c/mo>\u003cmi>z\u003c/mi>\u003cmtext> \u003c/mtext>\u003cmi>a\u003c/mi>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">dx = v\\,dt + dW,\\quad x(0) = z\\,a\u003c/annotation>\u003c/semantics>\u003c/math>\u003c/span>",
+  "\u003cspan class=\"katex\">\u003cmath xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\">\u003csemantics>\u003cmrow>\u003cmtext>decide when \u003c/mtext>\u003cmi>x\u003c/mi>\u003cmo>≥\u003c/mo>\u003cmi>a\u003c/mi>\u003cmtext> or \u003c/mtext>\u003cmi>x\u003c/mi>\u003cmo>≤\u003c/mo>\u003cmn>0\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">\\text{decide when } x \\ge a \\text{ or } x \\le 0\u003c/annotation>\u003c/semantics>\u003c/math>\u003c/span>",
+  "\u003cspan class=\"katex\">\u003cmath xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\">\u003csemantics>\u003cmrow>\u003cmsub>\u003cmi>P\u003c/mi>\u003cmrow>\u003cmi>u\u003c/mi>\u003cmi>p\u003c/mi>\u003cmi>p\u003c/mi>\u003cmi>e\u003c/mi>\u003cmi>r\u003c/mi>\u003c/mrow>\u003c/msub>\u003cmo>=\u003c/mo>\u003cmfrac>\u003cmrow>\u003cmn>1\u003c/mn>\u003cmo>−\u003c/mo>\u003cmsup>\u003cmi>e\u003c/mi>\u003cmrow>\u003cmo>−\u003c/mo>\u003cmn>2\u003c/mn>\u003cmi>v\u003c/mi>\u003cmi>z\u003c/mi>\u003cmi>a\u003c/mi>\u003c/mrow>\u003c/msup>\u003c/mrow>\u003cmrow>\u003cmn>1\u003c/mn>\u003cmo>−\u003c/mo>\u003cmsup>\u003cmi>e\u003c/mi>\u003cmrow>\u003cmo>−\u003c/mo>\u003cmn>2\u003c/mn>\u003cmi>v\u003c/mi>\u003cmi>a\u003c/mi>\u003c/mrow>\u003c/msup>\u003c/mrow>\u003c/mfrac>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">P_{upper} = \\frac{1-e^{-2vza}}{1-e^{-2va}}\u003c/annotation>\u003c/semantics>\u003c/math>\u003c/span>"
+ ],
+ "epileptor": [
+  "\u003cspan class=\"katex\">\u003cmath xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\">\u003csemantics>\u003cmrow>\u003cmsub>\u003cmover accent=\"true\">\u003cmi>x\u003c/mi>\u003cmo>˙\u003c/mo>\u003c/mover>\u003cmn>1\u003c/mn>\u003c/msub>\u003cmo>=\u003c/mo>\u003cmsub>\u003cmi>y\u003c/mi>\u003cmn>1\u003c/mn>\u003c/msub>\u003cmo>−\u003c/mo>\u003cmsub>\u003cmi>f\u003c/mi>\u003cmn>1\u003c/mn>\u003c/msub>\u003cmo stretchy=\"false\">(\u003c/mo>\u003cmsub>\u003cmi>x\u003c/mi>\u003cmn>1\u003c/mn>\u003c/msub>\u003cmo separator=\"true\">,\u003c/mo>\u003cmsub>\u003cmi>x\u003c/mi>\u003cmn>2\u003c/mn>\u003c/msub>\u003cmo stretchy=\"false\">)\u003c/mo>\u003cmo>−\u003c/mo>\u003cmi>z\u003c/mi>\u003cmo>+\u003c/mo>\u003cmsub>\u003cmi>I\u003c/mi>\u003cmn>1\u003c/mn>\u003c/msub>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">\\dot x_1 = y_1 - f_1(x_1,x_2) - z + I_1\u003c/annotation>\u003c/semantics>\u003c/math>\u003c/span>",
+  "\u003cspan class=\"katex\">\u003cmath xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\">\u003csemantics>\u003cmrow>\u003cmsub>\u003cmover accent=\"true\">\u003cmi>y\u003c/mi>\u003cmo>˙\u003c/mo>\u003c/mover>\u003cmn>1\u003c/mn>\u003c/msub>\u003cmo>=\u003c/mo>\u003cmn>1\u003c/mn>\u003cmo>−\u003c/mo>\u003cmn>5\u003c/mn>\u003cmsubsup>\u003cmi>x\u003c/mi>\u003cmn>1\u003c/mn>\u003cmn>2\u003c/mn>\u003c/msubsup>\u003cmo>−\u003c/mo>\u003cmsub>\u003cmi>y\u003c/mi>\u003cmn>1\u003c/mn>\u003c/msub>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">\\dot y_1 = 1 - 5x_1^2 - y_1\u003c/annotation>\u003c/semantics>\u003c/math>\u003c/span>",
+  "\u003cspan class=\"katex\">\u003cmath xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\">\u003csemantics>\u003cmrow>\u003cmover accent=\"true\">\u003cmi>z\u003c/mi>\u003cmo>˙\u003c/mo>\u003c/mover>\u003cmo>=\u003c/mo>\u003cmstyle displaystyle=\"false\" scriptlevel=\"0\">\u003cmfrac>\u003cmn>1\u003c/mn>\u003cmsub>\u003cmi>τ\u003c/mi>\u003cmn>0\u003c/mn>\u003c/msub>\u003c/mfrac>\u003c/mstyle>\u003cmo fence=\"false\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(\u003c/mo>\u003cmn>4\u003c/mn>\u003cmo stretchy=\"false\">(\u003c/mo>\u003cmsub>\u003cmi>x\u003c/mi>\u003cmn>1\u003c/mn>\u003c/msub>\u003cmo>−\u003c/mo>\u003cmsub>\u003cmi>x\u003c/mi>\u003cmn>0\u003c/mn>\u003c/msub>\u003cmo stretchy=\"false\">)\u003c/mo>\u003cmo>−\u003c/mo>\u003cmi>z\u003c/mi>\u003cmo fence=\"false\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)\u003c/mo>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">\\dot z = \\tfrac{1}{\\tau_0}\\big(4(x_1-x_0) - z\\big)\u003c/annotation>\u003c/semantics>\u003c/math>\u003c/span>",
+  "\u003cspan class=\"katex\">\u003cmath xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\">\u003csemantics>\u003cmrow>\u003cmsub>\u003cmover accent=\"true\">\u003cmi>x\u003c/mi>\u003cmo>˙\u003c/mo>\u003c/mover>\u003cmn>2\u003c/mn>\u003c/msub>\u003cmo>=\u003c/mo>\u003cmo>−\u003c/mo>\u003cmsub>\u003cmi>y\u003c/mi>\u003cmn>2\u003c/mn>\u003c/msub>\u003cmo>+\u003c/mo>\u003cmsub>\u003cmi>x\u003c/mi>\u003cmn>2\u003c/mn>\u003c/msub>\u003cmo>−\u003c/mo>\u003cmsubsup>\u003cmi>x\u003c/mi>\u003cmn>2\u003c/mn>\u003cmn>3\u003c/mn>\u003c/msubsup>\u003cmo>+\u003c/mo>\u003cmsub>\u003cmi>I\u003c/mi>\u003cmn>2\u003c/mn>\u003c/msub>\u003cmo>+\u003c/mo>\u003cmn>0.002\u003c/mn>\u003cmtext> \u003c/mtext>\u003cmi>g\u003c/mi>\u003cmo stretchy=\"false\">(\u003c/mo>\u003cmsub>\u003cmi>x\u003c/mi>\u003cmn>1\u003c/mn>\u003c/msub>\u003cmo stretchy=\"false\">)\u003c/mo>\u003cmo>−\u003c/mo>\u003cmn>0.3\u003c/mn>\u003cmo stretchy=\"false\">(\u003c/mo>\u003cmi>z\u003c/mi>\u003cmo>−\u003c/mo>\u003cmn>3.5\u003c/mn>\u003cmo stretchy=\"false\">)\u003c/mo>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">\\dot x_2 = -y_2 + x_2 - x_2^3 + I_2 + 0.002\\,g(x_1) - 0.3(z-3.5)\u003c/annotation>\u003c/semantics>\u003c/math>\u003c/span>",
+  "\u003cspan class=\"katex\">\u003cmath xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\">\u003csemantics>\u003cmrow>\u003cmsub>\u003cmover accent=\"true\">\u003cmi>y\u003c/mi>\u003cmo>˙\u003c/mo>\u003c/mover>\u003cmn>2\u003c/mn>\u003c/msub>\u003cmo>=\u003c/mo>\u003cmstyle displaystyle=\"false\" scriptlevel=\"0\">\u003cmfrac>\u003cmn>1\u003c/mn>\u003cmsub>\u003cmi>τ\u003c/mi>\u003cmn>2\u003c/mn>\u003c/msub>\u003c/mfrac>\u003c/mstyle>\u003cmo fence=\"false\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(\u003c/mo>\u003cmo>−\u003c/mo>\u003cmsub>\u003cmi>y\u003c/mi>\u003cmn>2\u003c/mn>\u003c/msub>\u003cmo>+\u003c/mo>\u003cmsub>\u003cmi>f\u003c/mi>\u003cmn>2\u003c/mn>\u003c/msub>\u003cmo stretchy=\"false\">(\u003c/mo>\u003cmsub>\u003cmi>x\u003c/mi>\u003cmn>2\u003c/mn>\u003c/msub>\u003cmo stretchy=\"false\">)\u003c/mo>\u003cmo fence=\"false\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)\u003c/mo>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">\\dot y_2 = \\tfrac{1}{\\tau_2}\\big(-y_2 + f_2(x_2)\\big)\u003c/annotation>\u003c/semantics>\u003c/math>\u003c/span>"
+ ],
+ "parkinson-beta": [
+  "\u003cspan class=\"katex\">\u003cmath xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\">\u003csemantics>\u003cmrow>\u003cmsub>\u003cmi>τ\u003c/mi>\u003cmi>S\u003c/mi>\u003c/msub>\u003cmtext> \u003c/mtext>\u003cmover accent=\"true\">\u003cmi>S\u003c/mi>\u003cmo>˙\u003c/mo>\u003c/mover>\u003cmo>=\u003c/mo>\u003cmsub>\u003cmi>F\u003c/mi>\u003cmi>S\u003c/mi>\u003c/msub>\u003cmo fence=\"false\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(\u003c/mo>\u003cmi>q\u003c/mi>\u003cmtext> \u003c/mtext>\u003cmo stretchy=\"false\">[\u003c/mo>\u003cmtext> \u003c/mtext>\u003cmsub>\u003cmi>w\u003c/mi>\u003cmrow>\u003cmi>C\u003c/mi>\u003cmi>S\u003c/mi>\u003c/mrow>\u003c/msub>\u003cmtext> \u003c/mtext>\u003cmi>C\u003c/mi>\u003cmo>−\u003c/mo>\u003cmsub>\u003cmi>w\u003c/mi>\u003cmrow>\u003cmi>G\u003c/mi>\u003cmi>S\u003c/mi>\u003c/mrow>\u003c/msub>\u003cmtext> \u003c/mtext>\u003cmi>G\u003c/mi>\u003cmo stretchy=\"false\">(\u003c/mo>\u003cmi>t\u003c/mi>\u003cmo>−\u003c/mo>\u003cmi mathvariant=\"normal\">Δ\u003c/mi>\u003cmo stretchy=\"false\">)\u003c/mo>\u003cmtext> \u003c/mtext>\u003cmo stretchy=\"false\">]\u003c/mo>\u003cmo>+\u003c/mo>\u003cmtext>noise\u003c/mtext>\u003cmo fence=\"false\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)\u003c/mo>\u003cmo>−\u003c/mo>\u003cmi>S\u003c/mi>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">\\tau_S\\,\\dot S = F_S\\big(q\\,[\\,w_{CS}\\,C - w_{GS}\\,G(t-\\Delta)\\,] + \\text{noise}\\big) - S\u003c/annotation>\u003c/semantics>\u003c/math>\u003c/span>",
+  "\u003cspan class=\"katex\">\u003cmath xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\">\u003csemantics>\u003cmrow>\u003cmsub>\u003cmi>τ\u003c/mi>\u003cmi>G\u003c/mi>\u003c/msub>\u003cmtext> \u003c/mtext>\u003cmover accent=\"true\">\u003cmi>G\u003c/mi>\u003cmo>˙\u003c/mo>\u003c/mover>\u003cmo>=\u003c/mo>\u003cmsub>\u003cmi>F\u003c/mi>\u003cmi>G\u003c/mi>\u003c/msub>\u003cmo fence=\"false\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(\u003c/mo>\u003cmi>q\u003c/mi>\u003cmtext> \u003c/mtext>\u003cmsub>\u003cmi>w\u003c/mi>\u003cmrow>\u003cmi>S\u003c/mi>\u003cmi>G\u003c/mi>\u003c/mrow>\u003c/msub>\u003cmtext> \u003c/mtext>\u003cmi>S\u003c/mi>\u003cmo stretchy=\"false\">(\u003c/mo>\u003cmi>t\u003c/mi>\u003cmo>−\u003c/mo>\u003cmi mathvariant=\"normal\">Δ\u003c/mi>\u003cmo stretchy=\"false\">)\u003c/mo>\u003cmo>−\u003c/mo>\u003cmsub>\u003cmi>w\u003c/mi>\u003cmrow>\u003cmi>G\u003c/mi>\u003cmi>G\u003c/mi>\u003c/mrow>\u003c/msub>\u003cmtext> \u003c/mtext>\u003cmi>G\u003c/mi>\u003cmo stretchy=\"false\">(\u003c/mo>\u003cmi>t\u003c/mi>\u003cmo>−\u003c/mo>\u003cmsub>\u003cmi mathvariant=\"normal\">Δ\u003c/mi>\u003cmrow>\u003cmi>G\u003c/mi>\u003cmi>G\u003c/mi>\u003c/mrow>\u003c/msub>\u003cmo stretchy=\"false\">)\u003c/mo>\u003cmo>−\u003c/mo>\u003cmsub>\u003cmi>w\u003c/mi>\u003cmrow>\u003cmi>X\u003c/mi>\u003cmi>G\u003c/mi>\u003c/mrow>\u003c/msub>\u003cmtext> \u003c/mtext>\u003cmi>X\u003c/mi>\u003cmo fence=\"false\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)\u003c/mo>\u003cmo>−\u003c/mo>\u003cmi>G\u003c/mi>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">\\tau_G\\,\\dot G = F_G\\big(q\\,w_{SG}\\,S(t-\\Delta) - w_{GG}\\,G(t-\\Delta_{GG}) - w_{XG}\\,X\\big) - G\u003c/annotation>\u003c/semantics>\u003c/math>\u003c/span>",
+  "\u003cspan class=\"katex\">\u003cmath xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\">\u003csemantics>\u003cmrow>\u003cmi>w\u003c/mi>\u003cmo>=\u003c/mo>\u003cmsup>\u003cmi>w\u003c/mi>\u003cmrow>\u003cmi>h\u003c/mi>\u003cmi>e\u003c/mi>\u003cmi>a\u003c/mi>\u003cmi>l\u003c/mi>\u003cmi>t\u003c/mi>\u003cmi>h\u003c/mi>\u003cmi>y\u003c/mi>\u003c/mrow>\u003c/msup>\u003cmo>+\u003c/mo>\u003cmi>K\u003c/mi>\u003cmtext> \u003c/mtext>\u003cmo stretchy=\"false\">(\u003c/mo>\u003cmsup>\u003cmi>w\u003c/mi>\u003cmrow>\u003cmi>s\u003c/mi>\u003cmi>i\u003c/mi>\u003cmi>c\u003c/mi>\u003cmi>k\u003c/mi>\u003c/mrow>\u003c/msup>\u003cmo>−\u003c/mo>\u003cmsup>\u003cmi>w\u003c/mi>\u003cmrow>\u003cmi>h\u003c/mi>\u003cmi>e\u003c/mi>\u003cmi>a\u003c/mi>\u003cmi>l\u003c/mi>\u003cmi>t\u003c/mi>\u003cmi>h\u003c/mi>\u003cmi>y\u003c/mi>\u003c/mrow>\u003c/msup>\u003cmo stretchy=\"false\">)\u003c/mo>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">w = w^{healthy} + K\\,(w^{sick} - w^{healthy})\u003c/annotation>\u003c/semantics>\u003c/math>\u003c/span>",
+  "\u003cspan class=\"katex\">\u003cmath xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\">\u003csemantics>\u003cmrow>\u003cmi>q\u003c/mi>\u003cmo>=\u003c/mo>\u003cmn>1\u003c/mn>\u003cmo>−\u003c/mo>\u003cmtext>stimulation\u003c/mtext>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">q = 1 - \\text{stimulation}\u003c/annotation>\u003c/semantics>\u003c/math>\u003c/span>"
+ ],
+ "coherence": [
+  "\u003cspan class=\"katex\">\u003cmath xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\">\u003csemantics>\u003cmrow>\u003cmsub>\u003cmi>r\u003c/mi>\u003cmi>i\u003c/mi>\u003c/msub>\u003cmo stretchy=\"false\">(\u003c/mo>\u003cmi>t\u003c/mi>\u003cmo stretchy=\"false\">)\u003c/mo>\u003cmo>=\u003c/mo>\u003cmo fence=\"false\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(\u003c/mo>\u003cmn>1\u003c/mn>\u003cmo>+\u003c/mo>\u003cmn>0.3\u003c/mn>\u003cmtext> \u003c/mtext>\u003cmsub>\u003cmi>s\u003c/mi>\u003cmi>i\u003c/mi>\u003c/msub>\u003cmo stretchy=\"false\">(\u003c/mo>\u003cmi>t\u003c/mi>\u003cmo stretchy=\"false\">)\u003c/mo>\u003cmo fence=\"false\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)\u003c/mo>\u003cmtext> \u003c/mtext>\u003cmo fence=\"false\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(\u003c/mo>\u003cmn>1\u003c/mn>\u003cmo>+\u003c/mo>\u003cmn>0.8\u003c/mn>\u003cmi>cos\u003c/mi>\u003cmo>⁡\u003c/mo>\u003cmo stretchy=\"false\">(\u003c/mo>\u003cmi>ω\u003c/mi>\u003cmi>t\u003c/mi>\u003cmo>+\u003c/mo>\u003cmsub>\u003cmi>φ\u003c/mi>\u003cmi>i\u003c/mi>\u003c/msub>\u003cmo>+\u003c/mo>\u003cmtext>jitter\u003c/mtext>\u003cmo stretchy=\"false\">)\u003c/mo>\u003cmo fence=\"false\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)\u003c/mo>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">r_i(t) = \\big(1 + 0.3\\,s_i(t)\\big)\\,\\big(1 + 0.8\\cos(\\omega t + \\varphi_i + \\text{jitter})\\big)\u003c/annotation>\u003c/semantics>\u003c/math>\u003c/span>",
+  "\u003cspan class=\"katex\">\u003cmath xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\">\u003csemantics>\u003cmrow>\u003cmi>y\u003c/mi>\u003cmo stretchy=\"false\">(\u003c/mo>\u003cmi>t\u003c/mi>\u003cmo stretchy=\"false\">)\u003c/mo>\u003cmo>=\u003c/mo>\u003cmo fence=\"false\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(\u003c/mo>\u003cmn>1\u003c/mn>\u003cmo>+\u003c/mo>\u003cmi>g\u003c/mi>\u003cmi>cos\u003c/mi>\u003cmo>⁡\u003c/mo>\u003cmo stretchy=\"false\">(\u003c/mo>\u003cmi>ω\u003c/mi>\u003cmi>t\u003c/mi>\u003cmo>+\u003c/mo>\u003cmtext>jitter\u003c/mtext>\u003cmo stretchy=\"false\">)\u003c/mo>\u003cmo fence=\"false\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)\u003c/mo>\u003cmunder>\u003cmo>∑\u003c/mo>\u003cmi>i\u003c/mi>\u003c/munder>\u003cmsub>\u003cmi>w\u003c/mi>\u003cmi>i\u003c/mi>\u003c/msub>\u003cmtext> \u003c/mtext>\u003cmsub>\u003cmi>r\u003c/mi>\u003cmi>i\u003c/mi>\u003c/msub>\u003cmo stretchy=\"false\">(\u003c/mo>\u003cmi>t\u003c/mi>\u003cmo>−\u003c/mo>\u003cmi>d\u003c/mi>\u003cmo stretchy=\"false\">)\u003c/mo>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">y(t) = \\big(1 + g\\cos(\\omega t + \\text{jitter})\\big)\\sum_i w_i\\,r_i(t-d)\u003c/annotation>\u003c/semantics>\u003c/math>\u003c/span>",
+  "\u003cspan class=\"katex\">\u003cmath xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\">\u003csemantics>\u003cmrow>\u003cmsub>\u003cmtext>passed\u003c/mtext>\u003cmi>i\u003c/mi>\u003c/msub>\u003cmo>=\u003c/mo>\u003cmn>1\u003c/mn>\u003cmo>+\u003c/mo>\u003cmn>0.4\u003c/mn>\u003cmtext> \u003c/mtext>\u003cmi>g\u003c/mi>\u003cmtext> \u003c/mtext>\u003cmsup>\u003cmi>e\u003c/mi>\u003cmrow>\u003cmo>−\u003c/mo>\u003cmsup>\u003cmi>σ\u003c/mi>\u003cmn>2\u003c/mn>\u003c/msup>\u003c/mrow>\u003c/msup>\u003cmi>cos\u003c/mi>\u003cmo>⁡\u003c/mo>\u003cmo stretchy=\"false\">(\u003c/mo>\u003cmsub>\u003cmi>φ\u003c/mi>\u003cmi>i\u003c/mi>\u003c/msub>\u003cmo>−\u003c/mo>\u003cmi>ω\u003c/mi>\u003cmi>d\u003c/mi>\u003cmo stretchy=\"false\">)\u003c/mo>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">\\text{passed}_i = 1 + 0.4\\,g\\,e^{-\\sigma^2}\\cos(\\varphi_i - \\omega d)\u003c/annotation>\u003c/semantics>\u003c/math>\u003c/span>"
+ ],
+ "syntax": [
+  "\u003cspan class=\"katex\">\u003cmath xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\">\u003csemantics>\u003cmrow>\u003cmi>y\u003c/mi>\u003cmo stretchy=\"false\">(\u003c/mo>\u003cmi>t\u003c/mi>\u003cmo stretchy=\"false\">)\u003c/mo>\u003cmo>=\u003c/mo>\u003cmunder>\u003cmo>∑\u003c/mo>\u003cmi>n\u003c/mi>\u003c/munder>\u003cmsub>\u003cmi>a\u003c/mi>\u003cmi>n\u003c/mi>\u003c/msub>\u003cmtext> \u003c/mtext>\u003cmi>h\u003c/mi>\u003cmo stretchy=\"false\">(\u003c/mo>\u003cmi>t\u003c/mi>\u003cmo>−\u003c/mo>\u003cmi>n\u003c/mi>\u003cmi mathvariant=\"normal\">/\u003c/mi>\u003cmn>4\u003c/mn>\u003cmo stretchy=\"false\">)\u003c/mo>\u003cmo>+\u003c/mo>\u003cmtext>noise\u003c/mtext>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">y(t) = \\sum_n a_n\\,h(t - n/4) + \\text{noise}\u003c/annotation>\u003c/semantics>\u003c/math>\u003c/span>",
+  "\u003cspan class=\"katex\">\u003cmath xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\">\u003csemantics>\u003cmrow>\u003cmsub>\u003cmi>a\u003c/mi>\u003cmi>n\u003c/mi>\u003c/msub>\u003cmo>=\u003c/mo>\u003cmn>1\u003c/mn>\u003cmo>+\u003c/mo>\u003cmtext>build\u003c/mtext>\u003cmo>⋅\u003c/mo>\u003cmsub>\u003cmi>c\u003c/mi>\u003cmi>n\u003c/mi>\u003c/msub>\u003cmo>+\u003c/mo>\u003cmtext>lexical\u003c/mtext>\u003cmo>⋅\u003c/mo>\u003cmsub>\u003cmi>k\u003c/mi>\u003cmi>n\u003c/mi>\u003c/msub>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">a_n = 1 + \\text{build}\\cdot c_n + \\text{lexical}\\cdot k_n\u003c/annotation>\u003c/semantics>\u003c/math>\u003c/span>"
+ ]
+};
+const RMD = {
+ "hodgkin-huxley": "---\ntitle: \"Hodgkin-Huxley: how a spike is made\"\noutput: html_document\n---\n\n```{r setup, include=FALSE}\nknitr::opts_chunk$set(message = FALSE, warning = FALSE, fig.width = 8, fig.height = 6, dpi = 120)\nlibrary(ggplot2)\ntheme_set(theme_minimal(base_size = 13))\n```\n\nThe 1952 membrane model of the squid giant axon, in the modern sign convention with rest at -65 mV. A current step runs from 10 to 90 ms. Units: mV, ms, uA/cm2, mS/cm2, uF/cm2.\n\n## Model\n\n```{r model}\nratio \u003c- function(x, k) if (abs(x) \u003c 1e-6) k else x / (1 - exp(-x / k))\n\nrates \u003c- function(V) c(\n  am = 0.1 * ratio(V + 40, 10),        bm = 4 * exp(-(V + 65) / 18),\n  ah = 0.07 * exp(-(V + 65) / 20),     bh = 1 / (1 + exp(-(V + 35) / 10)),\n  an = 0.01 * ratio(V + 55, 10),       bn = 0.125 * exp(-(V + 65) / 80))\n\nsimulate_hh \u003c- function(I = 10, gNa = 120, gK = 36, temp = 6.3, T = 100, dt = 0.01) {\n  q \u003c- 3^((temp - 6.3) / 10)           # kinetics speed up threefold per 10 degrees\n  deriv \u003c- function(s, Ie) {\n    r \u003c- rates(s[1])\n    c(Ie - gNa * s[2]^3 * s[3] * (s[1] - 50) - gK * s[4]^4 * (s[1] + 77) - 0.3 * (s[1] + 54.4),\n      q * (r[[\"am\"]] * (1 - s[2]) - r[[\"bm\"]] * s[2]),\n      q * (r[[\"ah\"]] * (1 - s[3]) - r[[\"bh\"]] * s[3]),\n      q * (r[[\"an\"]] * (1 - s[4]) - r[[\"bn\"]] * s[4]))\n  }\n  r \u003c- rates(-65)\n  s \u003c- c(-65, r[[\"am\"]] / (r[[\"am\"]] + r[[\"bm\"]]), r[[\"ah\"]] / (r[[\"ah\"]] + r[[\"bh\"]]),\n         r[[\"an\"]] / (r[[\"an\"]] + r[[\"bn\"]]))\n  n \u003c- round(T / dt)\n  out \u003c- matrix(NA_real_, n + 1, 4, dimnames = list(NULL, c(\"V\", \"m\", \"h\", \"n\")))\n  for (k in 0:n) {\n    out[k + 1, ] \u003c- s\n    Ie \u003c- if (k * dt >= 10 && k * dt \u003c 90) I else 0\n    k1 \u003c- deriv(s, Ie); k2 \u003c- deriv(s + dt / 2 * k1, Ie)\n    k3 \u003c- deriv(s + dt / 2 * k2, Ie); k4 \u003c- deriv(s + dt * k3, Ie)\n    s \u003c- s + dt / 6 * (k1 + 2 * k2 + 2 * k3 + k4)\n  }\n  data.frame(t = (0:n) * dt, out)\n}\n\nspike_times \u003c- function(d) d$t[which(head(d$V, -1) \u003c 0 & tail(d$V, -1) >= 0)]\n```\n\n## Key numbers\n\nThe atlas checks these against its own JavaScript version of the model.\n\n```{r metrics}\nsim \u003c- simulate_hh(I = 10)\nsp \u003c- spike_times(sim)\nmetrics \u003c- c(spikes = length(sp), rate = 1000 / tail(diff(sp), 1), peak = max(sim$V))\nprint(round(metrics, 3))\n```\n\n## Figure\n\n```{r figure}\nlong \u003c- rbind(\n  data.frame(t = sim$t, y = sim$V, gate = \"V\", panel = \"Membrane potential (mV)\"),\n  data.frame(t = sim$t, y = sim$m, gate = \"m, Na activation\", panel = \"Gates (0 to 1)\"),\n  data.frame(t = sim$t, y = sim$h, gate = \"h, Na inactivation\", panel = \"Gates (0 to 1)\"),\n  data.frame(t = sim$t, y = sim$n, gate = \"n, K activation\", panel = \"Gates (0 to 1)\"))\nlong$panel \u003c- factor(long$panel, c(\"Membrane potential (mV)\", \"Gates (0 to 1)\"))\nggplot(long, aes(t, y, colour = gate)) + geom_line() +\n  facet_wrap(~panel, ncol = 1, scales = \"free_y\") +\n  scale_colour_manual(values = c(V = \"#6a3fb5\", \"m, Na activation\" = \"#6a3fb5\",\n    \"h, Na inactivation\" = \"#0e8fa8\", \"n, K activation\" = \"#d6336c\"),\n    breaks = c(\"m, Na activation\", \"h, Na inactivation\", \"n, K activation\")) +\n  labs(x = \"Time (ms)\", y = NULL, colour = NULL)\n```\n\n## Things to try\n\n- Lower `gNa` from 120 to 80 and repeat the run: one spike, then failure to repeat.\n- Sweep `I` from 0 to 180 and plot the firing rate. Firing starts at a high rate rather than near zero, and stops again at very strong currents (depolarisation block).\n- Raise `temp`. The constants were fitted to a cold-water animal, so do not read human temperatures from this axis.\n",
+ "fitzhugh-nagumo": "---\ntitle: \"FitzHugh-Nagumo: the geometry of excitability\"\noutput: html_document\n---\n\n```{r setup, include=FALSE}\nknitr::opts_chunk$set(message = FALSE, warning = FALSE, fig.width = 8, fig.height = 5, dpi = 120)\nlibrary(ggplot2)\ntheme_set(theme_minimal(base_size = 13))\n```\n\nTwo variables keep the essence of Hodgkin-Huxley: a fast voltage-like `v` and a slow recovery `w`. All quantities are dimensionless.\n\n## Model\n\n```{r model}\nsimulate_fhn \u003c- function(I = 0.5, a = 0.7, b = 0.8, eps = 0.08, v0 = -1.2, w0 = -0.62, T = 200, dt = 0.05) {\n  f \u003c- function(s) c(s[1] - s[1]^3 / 3 - s[2] + I, eps * (s[1] + a - b * s[2]))\n  n \u003c- round(T / dt); s \u003c- c(v0, w0)\n  out \u003c- matrix(NA_real_, n + 1, 2, dimnames = list(NULL, c(\"v\", \"w\")))\n  for (k in 0:n) {\n    out[k + 1, ] \u003c- s\n    k1 \u003c- f(s); k2 \u003c- f(s + dt / 2 * k1); k3 \u003c- f(s + dt / 2 * k2); k4 \u003c- f(s + dt * k3)\n    s \u003c- s + dt / 6 * (k1 + 2 * k2 + 2 * k3 + k4)\n  }\n  data.frame(t = (0:n) * dt, out)\n}\n\n# Where the nullclines cross, and whether that point is stable (trace of the Jacobian)\nfixed_point \u003c- function(I = 0.5, a = 0.7, b = 0.8, eps = 0.08) {\n  v \u003c- uniroot(function(v) v - v^3 / 3 + I - (v + a) / b, c(-10, 10), tol = 1e-12)$root\n  c(v = v, w = (v + a) / b, trace = 1 - v^2 - eps * b)\n}\n```\n\n## Key numbers\n\nThe atlas checks these against its own JavaScript version of the model.\n\n```{r metrics}\nsim \u003c- simulate_fhn(I = 0.5)\nlate \u003c- sim$v[sim$t >= 100]\nmetrics \u003c- c(amplitude = diff(range(late)), fixed_v = fixed_point(I = 0.5)[[\"v\"]],\n             trace = fixed_point(I = 0.5)[[\"trace\"]])\nprint(round(metrics, 3))\n```\n\n## Figure\n\n```{r figure}\ngrid \u003c- data.frame(v = seq(-2.3, 2.3, 0.01))\nggplot() +\n  geom_line(data = transform(grid, w = v - v^3 / 3 + 0.5), aes(v, w, colour = \"v-nullcline\")) +\n  geom_line(data = transform(grid, w = (v + 0.7) / 0.8), aes(v, w, colour = \"w-nullcline\")) +\n  geom_path(data = sim, aes(v, w, colour = \"trajectory\"), linewidth = 0.8) +\n  scale_colour_manual(values = c(trajectory = \"#6a3fb5\", \"v-nullcline\" = \"#0e8fa8\", \"w-nullcline\" = \"#d6336c\")) +\n  coord_cartesian(ylim = c(-1, 2.2)) + labs(x = \"v (fast)\", y = \"w (recovery)\", colour = NULL)\n```\n\n## Things to try\n\n- Set `I = 0` and start at `v0 = -0.5`, then at `v0 = -0.7`: a small difference decides between a full excursion and a quick return.\n- Find the currents where `trace` changes sign. With the default parameters they are close to 0.331 and 1.419 (Hopf bifurcations).\n",
+ "integrate-and-fire": "---\ntitle: \"Leaky integrate-and-fire: the smallest useful neuron\"\noutput: html_document\n---\n\n```{r setup, include=FALSE}\nknitr::opts_chunk$set(message = FALSE, warning = FALSE, fig.width = 8, fig.height = 5, dpi = 120)\nlibrary(ggplot2)\ntheme_set(theme_minimal(base_size = 13))\n```\n\nA leaky capacitor with a threshold and a reset. Units: mV, ms, nA, megaohm. Rest and reset are -65 mV, threshold is -50 mV.\n\n## Model\n\n```{r model}\n# Exact firing rate without noise (Hz)\nlif_rate \u003c- function(I, tau = 20, R = 100, tref = 2) {\n  drive \u003c- I * R\n  ifelse(drive \u003c= 15, 0, 1000 / (tref + tau * log(drive / pmax(drive - 15, 1e-12))))\n}\n\nsimulate_lif \u003c- function(I = 0.2, tau = 20, R = 100, sigma = 0, tref = 2, T = 5000, dt = 0.05) {\n  n \u003c- round(T / dt); decay \u003c- exp(-dt / tau)\n  noise \u003c- sigma * sqrt(1 - decay^2) * rnorm(n + 1)\n  V \u003c- numeric(n + 1); v \u003c- -65; wait \u003c- 0; spikes \u003c- numeric(0)\n  for (k in 0:n) {\n    V[k + 1] \u003c- v\n    if (wait > 0) { wait \u003c- wait - 1; next }\n    v \u003c- -65 + I * R + (v + 65 - I * R) * decay + noise[k + 1]\n    if (v >= -50) { spikes \u003c- c(spikes, k * dt); v \u003c- -65; wait \u003c- round(tref / dt) }\n  }\n  list(trace = data.frame(t = (0:n) * dt, V = V), rate = length(spikes) / T * 1000,\n       cv = sd(diff(spikes)) / mean(diff(spikes)))\n}\n```\n\n## Key numbers\n\nThe atlas checks these against its own JavaScript version of the model.\n\n```{r metrics}\nset.seed(1)\nsim \u003c- simulate_lif(I = 0.2)\nnoisy \u003c- simulate_lif(I = 0.14, sigma = 4, T = 20000)   # below threshold on average\nmetrics \u003c- c(rate = sim$rate, exact = lif_rate(0.2), noisy_rate = noisy$rate, noisy_cv = noisy$cv)\nprint(round(metrics, 3))\n```\n\n## Figure\n\n```{r figure}\ncurve \u003c- data.frame(I = seq(0, 0.5, 0.002))\ncurve$rate \u003c- lif_rate(curve$I)\nggplot(curve, aes(I, rate)) + geom_line(colour = \"#6a3fb5\", linewidth = 0.9) +\n  geom_vline(xintercept = 0.15, linetype = 3) +\n  annotate(\"text\", x = 0.155, y = 85, label = \"rheobase\", hjust = 0) +\n  labs(x = \"Input current (nA)\", y = \"Firing rate (Hz)\")\n```\n\n## Things to try\n\n- Overlay simulated rates with `sigma = 4`: noise rounds off the sharp corner at the rheobase.\n- Change `tau` and `R` separately. `R` moves the rheobase, `tau` does not.\n",
+ "stdp": "---\ntitle: \"Spike-timing-dependent plasticity: synapses that compete\"\noutput: html_document\n---\n\n```{r setup, include=FALSE}\nknitr::opts_chunk$set(message = FALSE, warning = FALSE, fig.width = 8, fig.height = 5, dpi = 120)\nlibrary(ggplot2)\ntheme_set(theme_minimal(base_size = 13))\n```\n\nTwo hundred excitatory synapses drive one integrate-and-fire neuron. Half share a common source of spikes and half are independent. Each weight changes only according to the order and spacing of pre- and postsynaptic spikes. The network is a reduced version of Song, Miller and Abbott (2000).\n\n## Model\n\n```{r model}\nstdp_window \u003c- function(dt, Ap = 0.01, ratio = 1.15, tauP = 20, tauM = 20)\n  ifelse(dt > 0, Ap * exp(-dt / tauP), ifelse(dt \u003c 0, -Ap * ratio * exp(dt / tauM), 0))\n\nsimulate_stdp \u003c- function(corr = 0.2, ratio = 1.15, tauM = 20, Ap = 0.01, tauP = 20,\n                          rate = 10, T = 200, gmax = 0.04) {\n  N \u003c- 200; first \u003c- 1:100; p \u003c- rate / 1000; Am \u003c- Ap * ratio    # time step is 1 ms\n  w \u003c- rep(0.5, N); x \u003c- numeric(N); V \u003c- -74; ge \u003c- gi \u003c- y \u003c- 0\n  steps \u003c- T * 1000\n  hist \u003c- matrix(NA_real_, T, 2); mother \u003c- runif(steps) \u003c p; nI \u003c- rbinom(steps, 40, p)\n  for (k in seq_len(steps)) {\n    if (k %% 1000 == 1) hist[(k - 1) / 1000 + 1, ] \u003c- c(mean(w[first]), mean(w[-first]))\n    ge \u003c- ge * exp(-1 / 5); gi \u003c- gi * exp(-1 / 5); y \u003c- y * exp(-1 / tauM); x \u003c- x * exp(-1 / tauP)\n    s \u003c- runif(N) \u003c p\n    copy \u003c- first[runif(100) \u003c sqrt(corr)]\n    s[copy] \u003c- mother[k]\n    if (any(s)) {                                  # presynaptic spikes: depression\n      ge \u003c- ge + gmax * sum(w[s]); w[s] \u003c- pmax(0, w[s] - Am * y); x[s] \u003c- x[s] + 1\n    }\n    gi \u003c- gi + 0.25 * nI[k]\n    g \u003c- 1 + ge + gi; inf \u003c- (-74 - 70 * gi) / g\n    V \u003c- inf + (V - inf) * exp(-g / 20)\n    if (V >= -54) { V \u003c- -60; y \u003c- y + 1; w \u003c- pmin(1, w + Ap * x) }   # postsynaptic spike: potentiation\n  }\n  list(history = data.frame(t = 0:(T - 1), correlated = hist[, 1], independent = hist[, 2]), w = w)\n}\n```\n\n## Key numbers\n\nThe atlas checks these against its own JavaScript version of the model.\n\n```{r metrics}\nset.seed(3)\nsim \u003c- simulate_stdp()\nmetrics \u003c- c(correlated = mean(sim$w[1:100]), independent = mean(sim$w[101:200]),\n             window_plus10 = stdp_window(10), window_minus10 = stdp_window(-10))\nprint(round(metrics, 3))\n```\n\n## Figure\n\n```{r figure}\nh \u003c- sim$history\nlong \u003c- rbind(data.frame(t = h$t, w = h$correlated, group = \"correlated inputs\"),\n              data.frame(t = h$t, w = h$independent, group = \"independent inputs\"))\nggplot(long, aes(t, w, colour = group)) + geom_line(linewidth = 0.9) + ylim(0, 1) +\n  scale_colour_manual(values = c(\"correlated inputs\" = \"#6a3fb5\", \"independent inputs\" = \"#0e8fa8\")) +\n  labs(x = \"Time (s)\", y = \"Mean weight (fraction of maximum)\", colour = NULL)\n```\n\n## Things to try\n\n- Plot `hist(sim$w)`: weights pile up at the two ends of the range, a known weakness of additive STDP.\n- Set `ratio = 0.95`, so potentiation outweighs depression. Competition weakens and most synapses saturate.\n",
+ "ei-balance": "---\ntitle: \"Excitation-inhibition balance: irregular firing from a circuit\"\noutput: html_document\n---\n\n```{r setup, include=FALSE}\nknitr::opts_chunk$set(message = FALSE, warning = FALSE, fig.width = 8, fig.height = 5, dpi = 120)\nlibrary(ggplot2)\ntheme_set(theme_minimal(base_size = 13))\n```\n\nOne thousand sparsely connected integrate-and-fire neurons, 800 excitatory and 200 inhibitory, after Brunel (2000). An inhibitory synapse is `g` times stronger than an excitatory one. `eta` is the external drive relative to the drive needed to reach threshold.\n\n## Model\n\n```{r model}\nsimulate_ei \u003c- function(g = 5, eta = 1.5, NE = 800, NI = 200, CE = 80, CI = 20, J = 0.7,\n                        T = 600, dt = 0.1, warm = 200) {\n  N \u003c- NE + NI; tau \u003c- 20; theta \u003c- 20; D \u003c- 15; ref_steps \u003c- 20\n  pre \u003c- c(sample(NE, N * CE, TRUE), NE + sample(NI, N * CI, TRUE))\n  targets \u003c- split(rep(1:N, length.out = N * (CE + CI)), factor(pre, levels = 1:N))\n  V \u003c- runif(N) * theta; ref \u003c- integer(N); buf \u003c- matrix(0, N, D); decay \u003c- exp(-dt / tau)\n  lambda \u003c- eta * theta / (J * tau) * dt; spikes \u003c- list()\n  for (k in 0:(round(T / dt) - 1)) {\n    slot \u003c- k %% D + 1\n    free \u003c- ref == 0\n    V[free] \u003c- (V * decay + buf[, slot] + J * rpois(N, lambda))[free]\n    ref[!free] \u003c- ref[!free] - 1L; buf[, slot] \u003c- 0\n    fired \u003c- which(free & V >= theta)\n    if (length(fired)) {\n      V[fired] \u003c- 10; ref[fired] \u003c- ref_steps\n      e \u003c- fired[fired \u003c= NE]; i \u003c- fired[fired > NE]\n      hits \u003c- function(cells) tabulate(as.integer(unlist(targets[cells])), N)   # works for no spikes too\n      buf[, slot] \u003c- J * hits(e) - g * J * hits(i)\n      spikes[[length(spikes) + 1]] \u003c- data.frame(t = k * dt, id = fired)\n    }\n  }\n  s \u003c- do.call(rbind, spikes); late \u003c- s[s$t >= warm, ]\n  cv \u003c- tapply(late$t, late$id, function(x) if (length(x) > 3) {\n    d \u003c- diff(x); sqrt(mean((d - mean(d))^2)) / mean(d) } else NA)\n  list(spikes = s, rate = nrow(late) / N / (T - warm) * 1000, cv = mean(cv, na.rm = TRUE))\n}\n```\n\n## Key numbers\n\nThe atlas checks these against its own JavaScript version of the model.\n\n```{r metrics}\nset.seed(5)\nsim \u003c- simulate_ei(g = 5)                    # inhibition dominates\nexc \u003c- simulate_ei(g = 3)                    # excitation dominates\nmetrics \u003c- c(rate = sim$rate, cv = sim$cv, rate_g3 = exc$rate, cv_g3 = exc$cv)\nprint(round(metrics, 3))\n```\n\n## Figure\n\n```{r figure}\nboth \u003c- rbind(cbind(sim$spikes, net = \"g = 5, inhibition dominates\"),\n              cbind(exc$spikes, net = \"g = 3, excitation dominates\"))\nboth \u003c- subset(both, id %% 10 == 1 & t >= 400)\nboth$type \u003c- ifelse(both$id \u003c= 800, \"excitatory\", \"inhibitory\")\nggplot(both, aes(t, id, colour = type)) + geom_point(size = 0.5) + facet_wrap(~net) +\n  scale_colour_manual(values = c(excitatory = \"#6a3fb5\", inhibitory = \"#d6336c\")) +\n  labs(x = \"Time (ms)\", y = \"Neuron\", colour = NULL)\n```\n\n## Things to try\n\n- Sweep `g` from 2 to 8 and plot `rate` and `cv`. The change around `g = 4` is where inhibition starts to dominate, because there are four times as many excitatory inputs.\n- Lower `eta` to 0.9 with `g = 4.5`: activity becomes slower and comes in population bursts.\n",
+ "attractor-memory": "---\ntitle: \"Attractor memory: recall from a fragment\"\noutput: html_document\n---\n\n```{r setup, include=FALSE}\nknitr::opts_chunk$set(message = FALSE, warning = FALSE, fig.width = 8, fig.height = 3.4, dpi = 120)\nlibrary(ggplot2)\ntheme_set(theme_minimal(base_size = 13))\n```\n\nA Hopfield network of 400 units stores pictures in its synapses. Started from a damaged picture, it settles into the nearest stored one. The overlap is 1 for perfect recall and about 0 for chance.\n\n## Model\n\n```{r model}\nside \u003c- 20; N \u003c- side^2\nxy \u003c- expand.grid(x = 0:(side - 1), y = 0:(side - 1))\npictures \u003c- with(xy, cbind(\n  disc    = (x - 9.5)^2 + (y - 9.5)^2 \u003c 64, stripes  = x %% 10 \u003c 5,\n  quarter = (x \u003c 10) != (y \u003c 10),           diagonal = (x + y) %% 10 \u003c 5)) * 2 - 1\n\nsimulate_hopfield \u003c- function(P = 8, noise = 0.25, loss = 0, target = 1, sweeps = 8) {\n  pats \u003c- pictures[, seq_len(min(P, 4)), drop = FALSE]\n  if (P > 4) pats \u003c- cbind(pats, matrix(sample(c(-1, 1), N * (P - 4), TRUE), N))\n  W \u003c- tcrossprod(pats) / N; diag(W) \u003c- 0\n  W[runif(N * N) \u003c loss] \u003c- 0\n  s \u003c- pats[, target]; flip \u003c- sample(N, round(noise * N)); s[flip] \u003c- -s[flip]\n  cue \u003c- s; trace \u003c- numeric(sweeps + 1); trace[1] \u003c- mean(s * pats[, target])\n  for (k in seq_len(sweeps)) {\n    for (i in sample(N, N, TRUE)) { h \u003c- sum(W[i, ] * s); if (h != 0) s[i] \u003c- sign(h) }\n    trace[k + 1] \u003c- mean(s * pats[, target])\n  }\n  list(goal = pats[, target], cue = cue, state = s, trace = trace, overlap = trace[sweeps + 1])\n}\n```\n\n## Key numbers\n\nThe atlas checks these against its own JavaScript version of the model.\n\n```{r metrics}\nset.seed(7)\nsim \u003c- simulate_hopfield()\nmetrics \u003c- c(overlap = sim$overlap, start = sim$trace[1],\n             overloaded = mean(replicate(10, simulate_hopfield(P = 100)$overlap)))\nprint(round(metrics, 3))\n```\n\n## Figure\n\n```{r figure}\nd \u003c- rbind(cbind(xy, s = sim$goal, stage = \"stored\"), cbind(xy, s = sim$cue, stage = \"cue\"),\n           cbind(xy, s = sim$state, stage = \"recalled\"))\nd$stage \u003c- factor(d$stage, c(\"stored\", \"cue\", \"recalled\"))\nggplot(d, aes(x, -y, fill = factor(s))) + geom_raster() + facet_wrap(~stage) + coord_equal() +\n  scale_fill_manual(values = c(\"-1\" = \"#e9e2f5\", \"1\" = \"#6a3fb5\"), guide = \"none\") + theme_void(base_size = 13)\n```\n\n## Things to try\n\n- Plot final overlap against `P`. Recall fails near 0.138 N, about 55 patterns here.\n- Plot final overlap against `loss` for `P = 8` and `P = 40`. The network with spare capacity tolerates far more synapse loss.\n",
+ "drift-diffusion": "---\ntitle: \"Drift-diffusion: deciding under uncertainty\"\noutput: html_document\n---\n\n```{r setup, include=FALSE}\nknitr::opts_chunk$set(message = FALSE, warning = FALSE, fig.width = 8, fig.height = 5, dpi = 120)\nlibrary(ggplot2)\ntheme_set(theme_minimal(base_size = 13))\n```\n\nNoisy evidence accumulates until it reaches one of two bounds. Drift is evidence quality, bound separation is caution. Times are in seconds and the noise has unit variance per second.\n\n## Model\n\n```{r model}\n# Exact choice probability and mean decision time\nddm_exact \u003c- function(v = 1, a = 1.5, z = 0.5) {\n  x \u003c- z * a\n  if (abs(v) \u003c 1e-6) return(c(p = z, dt = x * (a - x)))\n  p \u003c- (1 - exp(-2 * v * x)) / (1 - exp(-2 * v * a))\n  c(p = p, dt = (a * p - x) / v)\n}\n\nsimulate_ddm \u003c- function(v = 1, a = 1.5, z = 0.5, ter = 0.3, n = 10000, dt = 0.002, tmax = 10) {\n  shift \u003c- 0.5826 * sqrt(dt)            # corrects for overshoot of the bound in discrete time\n  x \u003c- rep(z * a, n); rt \u003c- rep(NA_real_, n); up \u003c- rep(NA, n); live \u003c- seq_len(n); t \u003c- 0\n  while (length(live) && t \u003c tmax) {\n    t \u003c- t + dt\n    x[live] \u003c- x[live] + v * dt + sqrt(dt) * rnorm(length(live))\n    hit \u003c- live[x[live] >= a - shift | x[live] \u003c= shift]\n    rt[hit] \u003c- t + ter; up[hit] \u003c- x[hit] >= a - shift\n    live \u003c- setdiff(live, hit)\n  }\n  data.frame(rt, up)\n}\n```\n\n## Key numbers\n\nThe atlas checks these against its own JavaScript version of the model.\n\n```{r metrics}\nset.seed(11)\nsim \u003c- simulate_ddm()\nmetrics \u003c- c(p_upper = mean(sim$up, na.rm = TRUE), mean_rt = mean(sim$rt, na.rm = TRUE),\n             exact_p = ddm_exact()[[\"p\"]], exact_dt = ddm_exact()[[\"dt\"]])\nprint(round(metrics, 3))\n```\n\n## Figure\n\n```{r figure}\nsim$choice \u003c- ifelse(sim$up, \"upper bound (correct)\", \"lower bound (error)\")\nggplot(sim, aes(rt, fill = choice)) +\n  geom_histogram(binwidth = 0.05, boundary = 0, colour = \"white\", linewidth = 0.2) +\n  facet_wrap(~choice, ncol = 1, scales = \"free_y\") + coord_cartesian(xlim = c(0, 3)) +\n  scale_fill_manual(values = c(\"upper bound (correct)\" = \"#6a3fb5\", \"lower bound (error)\" = \"#d6336c\"), guide = \"none\") +\n  labs(x = \"Response time (s)\", y = \"Trials\")\n```\n\n## Things to try\n\n- Trace a speed-accuracy curve by varying `a` from 0.5 to 3 with fixed `v`.\n- To fit patient data, use a dedicated package such as `rtdists` or `brms` (Wiener family), and check parameter recovery first.\n",
+ "epileptor": "---\ntitle: \"Epileptor: how seizures start and stop\"\noutput: html_document\n---\n\n```{r setup, include=FALSE}\nknitr::opts_chunk$set(message = FALSE, warning = FALSE, fig.width = 8, fig.height = 5, dpi = 120)\nlibrary(ggplot2)\ntheme_set(theme_minimal(base_size = 13))\n```\n\nFive state variables on three time scales, from Jirsa and colleagues (2014). The slow variable `z` carries the system into and out of the seizure state. `x0` sets how epileptogenic the tissue is. Time is in model units.\n\n## Model\n\n```{r model}\nsimulate_epileptor \u003c- function(x0 = -1.6, I1 = 3.1, tau0 = 2857, noise = 0.025, T = 6000, dt = 0.05) {\n  f \u003c- function(s) {\n    x1 \u003c- s[1]; z \u003c- s[3]; x2 \u003c- s[4]; y2 \u003c- s[5]\n    f1 \u003c- if (x1 \u003c 0) x1^3 - 3 * x1^2 else (x2 - 0.6 * (z - 4)^2) * x1\n    f2 \u003c- if (x2 \u003c -0.25) 0 else 6 * (x2 + 0.25)\n    c(s[2] - f1 - z + I1,  1 - 5 * x1^2 - s[2],  (4 * (x1 - x0) - z) / tau0,\n      -y2 + x2 - x2^3 + 0.45 + 0.002 * s[6] - 0.3 * (z - 3.5),  (-y2 + f2) / 10,  x1 - 0.01 * s[6])\n  }\n  n \u003c- round(T / dt); keep \u003c- 20; m \u003c- n %/% keep + 1\n  lfp \u003c- z \u003c- numeric(m); s \u003c- c(-1.6, -11.8, 3.2, -1, 0, -160)\n  slow \u003c- s[1]; ictal \u003c- FALSE; onsets \u003c- offsets \u003c- numeric(0); inside \u003c- 0\n  xi \u003c- matrix(noise * sqrt(dt) * rnorm(2 * (n + 1)), 2)\n  for (k in 0:n) {\n    if (k %% keep == 0) { lfp[k / keep + 1] \u003c- s[4] - s[1]; z[k / keep + 1] \u003c- s[3] }\n    slow \u003c- slow + (s[1] - slow) * dt / 40          # smoothed x1 separates the two regimes\n    if (!ictal && slow > -0.7) { ictal \u003c- TRUE; onsets \u003c- c(onsets, k * dt)\n    } else if (ictal && slow \u003c -1.1) { ictal \u003c- FALSE; offsets \u003c- c(offsets, k * dt) }\n    inside \u003c- inside + ictal\n    k1 \u003c- f(s); k2 \u003c- f(s + dt * k1)\n    s \u003c- s + dt / 2 * (k1 + k2)\n    s[4] \u003c- s[4] + xi[1, k + 1]; s[5] \u003c- s[5] + xi[2, k + 1]\n  }\n  list(trace = data.frame(t = (0:(m - 1)) * keep * dt, lfp, z), onsets = onsets, offsets = offsets,\n       fraction = inside / (n + 1))\n}\n```\n\n## Key numbers\n\nThe atlas checks these against its own JavaScript version of the model.\n\n```{r metrics}\nset.seed(13)\nsim \u003c- simulate_epileptor()\nclean \u003c- simulate_epileptor(noise = 0)       # no randomness, so exactly comparable across languages\nquiet \u003c- simulate_epileptor(x0 = -2.3)\nmetrics \u003c- c(onset_1 = clean$onsets[1], offset_1 = clean$offsets[1], onset_3 = clean$onsets[3],\n             seizures_clean = length(clean$onsets), noisy_fraction = sim$fraction,\n             seizures_quiet = length(quiet$onsets))\nprint(round(metrics, 3))\n```\n\n## Figure\n\n```{r figure}\nlong \u003c- rbind(data.frame(t = sim$trace$t, y = sim$trace$lfp, panel = \"Field potential (x2 - x1)\"),\n              data.frame(t = sim$trace$t, y = sim$trace$z, panel = \"Slow variable z\"))\nggplot(long, aes(t, y)) + geom_line(colour = \"#6a3fb5\", linewidth = 0.3) +\n  facet_wrap(~panel, ncol = 1, scales = \"free_y\") + labs(x = \"Time (model units)\", y = NULL)\n```\n\n## Things to try\n\n- Find the `x0` at which spontaneous seizures disappear. It is close to -2.06.\n- Couple two Epileptors through `z` and make only one epileptogenic. That is the starting point of the Virtual Epileptic Patient work.\n",
+ "parkinson-beta": "---\ntitle: \"Parkinson's beta rhythm: a loop that locks\"\noutput: html_document\n---\n\n```{r setup, include=FALSE}\nknitr::opts_chunk$set(message = FALSE, warning = FALSE, fig.width = 8, fig.height = 5, dpi = 120)\nlibrary(ggplot2)\ntheme_set(theme_minimal(base_size = 13))\n```\n\nThe subthalamic nucleus (STN) excites the external pallidum (GPe), which inhibits it back after a delay. Equations and parameters are from Holgado, Terry and Bogacz (2010), Tables 1 and 3. `K` moves every connection from its healthy value (0) to its parkinsonian value (1). The noise and the stimulation are additions made for the atlas.\n\n## Model\n\n```{r model}\nsig \u003c- function(x, M, B) M / (1 + exp(-4 * x / M) * (M - B) / B)\nhealthy \u003c- c(SG = 19, GS = 1.12, GG = 6.6, CS = 2.42, XG = 15.1)\nsick    \u003c- c(SG = 20, GS = 10.7, GG = 12.3, CS = 9.2, XG = 139.4)\n\nsimulate_beta \u003c- function(K = 1, delay = 6, noise = 0, stim = 0, trigger = 0, T = 4000, dt = 0.1) {\n  w \u003c- as.list(healthy + K * (sick - healthy))\n  n \u003c- round(T / dt); d \u003c- round(delay / dt); dg \u003c- round(4 / dt); warm \u003c- round(1000 / dt)\n  S \u003c- G \u003c- env_all \u003c- use_all \u003c- numeric(n + 1); S[1] \u003c- 19; G[1] \u003c- 62.6\n  a \u003c- exp(-dt / 5); z \u003c- rnorm(n); xi \u003c- 0; slow \u003c- 19; env \u003c- 0\n  for (k in 1:(n + 1)) {\n    slow \u003c- slow + (S[k] - slow) * dt / 200\n    env \u003c- env + (abs(S[k] - slow) * pi / 2 - env) * dt / 60       # beta envelope\n    use \u003c- k > warm && stim > 0 && (trigger == 0 || env > trigger)  # is stimulation on?\n    env_all[k] \u003c- env; use_all[k] \u003c- use\n    if (k > n) break\n    xi \u003c- a * xi + noise * sqrt(1 - a^2) * z[k]; q \u003c- 1 - stim * use\n    Sd \u003c- S[max(1, k - d)]; Gd \u003c- G[max(1, k - d)]; Gg \u003c- G[max(1, k - dg)]\n    S[k + 1] \u003c- S[k] + dt / 6 * (sig(q * (-w$GS * Gd + w$CS * 27) + xi, 300, 17) - S[k])\n    G[k + 1] \u003c- G[k] + dt / 14 * (sig(q * w$SG * Sd - w$GG * Gg - w$XG * 2, 400, 75) - G[k])\n  }\n  keep \u003c- seq(warm + 1, n + 1, by = round(1 / dt))                  # 1 ms samples after 1 s of settling\n  data.frame(t = seq_along(keep) - 1, stn = S[keep], gpe = G[keep], envelope = env_all[keep], stim = use_all[keep])\n}\n\nspectrum_stn \u003c- function(x) {\n  n \u003c- length(x); h \u003c- (x - mean(x)) * (1 - cos(2 * pi * (0:(n - 1)) / (n - 1))); f \u003c- seq(5, 45, 0.5)\n  data.frame(f, amp = sapply(f, function(v) 2 * Mod(sum(h * exp(-2i * pi * v * (0:(n - 1)) / 1000))) / n))\n}\n```\n\n## Key numbers\n\nThe atlas checks these against its own JavaScript version of the model.\n\n```{r metrics}\nset.seed(5)\npd \u003c- simulate_beta(); ok \u003c- simulate_beta(K = 0); early \u003c- simulate_beta(K = 0.2); past \u003c- simulate_beta(K = 0.4)\noff \u003c- simulate_beta(noise = 20); dbs \u003c- simulate_beta(noise = 20, stim = 0.6)\nadaptive \u003c- simulate_beta(K = 0.6, noise = 20, stim = 0.5, trigger = 12)\nswing \u003c- function(s) diff(range(tail(s$stn, 1000)))\nspec \u003c- spectrum_stn(pd$stn)\nmetrics \u003c- c(peak_hz = spec$f[which.max(spec$amp)], swing = swing(pd), mean_stn = mean(pd$stn), mean_gpe = mean(pd$gpe),\n             healthy_stn = mean(ok$stn), swing_k02 = swing(early), swing_k04 = swing(past),\n             envelope_off = mean(off$envelope), envelope_dbs = mean(dbs$envelope), adaptive_on = mean(adaptive$stim))\nprint(round(metrics, 3))\n```\n\n## Figure\n\n```{r figure}\nlong \u003c- rbind(cbind(ok, state = \"Healthy (K = 0)\"), cbind(off, state = \"Parkinsonian (K = 1)\"),\n              cbind(dbs, state = \"Parkinsonian, stimulated\"))\nggplot(subset(long, t \u003c= 1000), aes(t, stn)) + geom_line(colour = \"#6a3fb5\", linewidth = 0.5) +\n  facet_wrap(~state, ncol = 1) + labs(x = \"Time (ms)\", y = \"STN firing rate (spikes/s)\")\n```\n\n## Things to try\n\n- Find the `K` at which the rhythm starts with `noise = 0`. The paper reports about 0.3.\n- Lengthen `delay` and watch the frequency fall.\n- Plot time spent stimulating against remaining beta for several values of `trigger`.\n",
+ "coherence": "---\ntitle: \"Communication through coherence: gate or by-product?\"\noutput: html_document\n---\n\n```{r setup, include=FALSE}\nknitr::opts_chunk$set(message = FALSE, warning = FALSE, fig.width = 8, fig.height = 5, dpi = 120)\nlibrary(ggplot2)\ntheme_set(theme_minimal(base_size = 13))\n```\n\nTwo senders each carry a slow message on a gamma rhythm. One receiver reads both. If the receiver's own excitability is rhythmic (`gate > 0`), the message that arrives at the right phase passes more strongly. If it is not (`gate = 0`), coherence still appears, but it selects nothing. This is a schematic model made for the atlas, not a published circuit.\n\n## Model\n\n```{r model}\ndepth \u003c- 0.8; msg \u003c- 0.3\nexact_gain \u003c- function(phase, gate = 0.8, f = 50, delay = 5, jitter = 0.8)\n  1 + depth * gate / 2 * exp(-jitter^2) * cos((phase - 360 * f * delay / 1000) * pi / 180)\n\nou \u003c- function(n, sd, tau) {                       # smooth random signal, 1 ms steps\n  a \u003c- exp(-1 / tau)\n  as.numeric(stats::filter(sd * sqrt(1 - a^2) * rnorm(n), a, method = \"recursive\", init = sd * rnorm(1)))\n}\nsimulate_coherence \u003c- function(phaseA = 90, phaseB = 270, gate = 0.8, f = 50, delay = 5, wA = 0.5, wB = 0.5,\n                               jitter = 0.8, n = 40000) {\n  tt \u003c- 0:(n - 1); om \u003c- 2 * pi * f / 1000; lag \u003c- function(x) c(rep(1, delay), head(x, n - delay))\n  sA \u003c- ou(n, 1, 100); sB \u003c- ou(n, 1, 100)\n  rA \u003c- (1 + msg * sA) * (1 + depth * cos(om * tt + phaseA * pi / 180 + ou(n, jitter, 50)))\n  rB \u003c- (1 + msg * sB) * (1 + depth * cos(om * tt + phaseB * pi / 180 + ou(n, jitter, 50)))\n  osc \u003c- gate * cos(om * tt + ou(n, jitter, 50))\n  input \u003c- wA * lag(rA) + wB * lag(rB)\n  out \u003c- (1 + osc) * input; field \u003c- input + osc + rnorm(n)\n  i \u003c- (delay + 1):n\n  b \u003c- coef(lm(out[i] ~ sA[i - delay] + sB[i - delay]))[2:3] / (c(wA, wB) * msg)\n  L \u003c- 200; hann \u003c- 0.5 - 0.5 * cos(2 * pi * (0:(L - 1)) / L); e \u003c- hann * exp(-1i * om * (0:(L - 1)))\n  ft \u003c- function(x) { m \u003c- matrix(x, L); colSums(sweep(m, 2, colMeans(m)) * e) }\n  coh \u003c- function(x, y) { X \u003c- ft(x); Y \u003c- ft(y); Mod(sum(X * Conj(Y))) / sqrt(sum(Mod(X)^2) * sum(Mod(Y)^2)) }\n  list(gain = unname(b), coherence = c(coh(rA, field), coh(rB, field)))\n}\n```\n\n## Key numbers\n\nThe atlas checks these against its own JavaScript version of the model.\n\n```{r metrics}\nset.seed(3)\ngated \u003c- simulate_coherence()\nwired \u003c- simulate_coherence(gate = 0, wA = 1.5, wB = 0.2)\nmetrics \u003c- c(exact_a = exact_gain(90), exact_b = exact_gain(270), gain_a = gated$gain[1], gain_b = gated$gain[2],\n             coh_a = gated$coherence[1], coh_b = gated$coherence[2],\n             wired_gain_a = wired$gain[1], wired_gain_b = wired$gain[2],\n             wired_coh_a = wired$coherence[1], wired_coh_b = wired$coherence[2])\nprint(round(metrics, 3))\n```\n\n## Figure\n\n```{r figure}\nphases \u003c- seq(0, 360, 30)\nsims \u003c- do.call(rbind, lapply(c(0, 0.8), function(g) data.frame(phase = phases, gate = paste(\"gate =\", g),\n  sim = sapply(phases, function(p) simulate_coherence(phaseA = p, gate = g)$gain[1]), exact = exact_gain(phases, gate = g))))\nggplot(sims, aes(phase)) + geom_line(aes(y = exact), colour = \"#0e8fa8\", linewidth = 1) +\n  geom_point(aes(y = sim), colour = \"#6a3fb5\", size = 2.5) + facet_wrap(~gate) +\n  labs(x = \"Phase of sender A (degrees)\", y = \"Share of A's message that passes (1 = no rhythm)\")\n```\n\n## Things to try\n\n- With `gate = 0`, raise `wA`. Coherence with A rises while its message gains nothing.\n- Add 10 ms to `delay`. At 50 Hz that is half a cycle, so the favoured sender swaps.\n",
+ "syntax": "---\ntitle: \"Rhythms for syntax: structure or words?\"\noutput: html_document\n---\n\n```{r setup, include=FALSE}\nknitr::opts_chunk$set(message = FALSE, warning = FALSE, fig.width = 8, fig.height = 5, dpi = 120)\nlibrary(ggplot2)\ntheme_set(theme_minimal(base_size = 13))\n```\n\nFour-word sentences (adjective noun, verb noun) arrive at a steady rate, as in the experiment of Ding and colleagues (2016). Two listeners produce slow rhythms: one responds when a phrase or a sentence is complete (`build`), the other responds only to the category of each word (`lexical`). The second follows the argument of Frank and Yang (2018), not their actual model. Response sizes are arbitrary.\n\n## Model\n\n```{r model}\ncategory \u003c- c(-0.5, 0.5, -1, 0.5)   # adjective, noun, verb, noun\nclosure  \u003c- c(0, 0.5, 0, 1)         # a phrase ends after words 2 and 4, a sentence after word 4\n\nsimulate_syntax \u003c- function(build = 1, lexical = 0, mixed = 0, scrambled = 0, noise = 0.7, rate = 4,\n                            trials = 24, sentences = 12) {\n  fs \u003c- 100; per \u003c- round(fs / rate); n \u003c- 4 * sentences * per; avg \u003c- numeric(n)\n  kernel \u003c- (0:39) / 5 * exp(1 - (0:39) / 5); a \u003c- 0.9\n  for (q in seq_len(trials)) {\n    for (s in seq_len(sentences)) {\n      broken \u003c- runif(1) \u003c scrambled; varied \u003c- runif(1) \u003c mixed\n      cats \u003c- if (broken || varied) sample(category) else category\n      size \u003c- 1 + (if (broken) 0 else build) * closure + lexical * cats\n      for (w in 1:4) {\n        i \u003c- (4 * (s - 1) + w - 1) * per + 1:40; ok \u003c- i \u003c= n\n        avg[i[ok]] \u003c- avg[i[ok]] + size[w] * kernel[ok] / trials\n      }\n    }\n    e \u003c- stats::filter(noise * sqrt(1 - a^2) * rnorm(n), a, method = \"recursive\", init = noise * rnorm(1))\n    avg \u003c- avg + as.numeric(e) / trials\n  }\n  k \u003c- 1:round(4.6 * sentences)\n  amp \u003c- 2 * Mod(fft(avg - mean(avg)))[k + 1] / n\n  data.frame(f = k * fs / n, amp)\n}\npeak \u003c- function(s, h, sentences = 12) s$amp[h * sentences]                       # h = 1 sentence, 2 phrase, 4 word\nratio \u003c- function(s, h, sentences = 12) { k \u003c- h * sentences; s$amp[k] / mean(s$amp[k + c(-3:-1, 1:3)]) }\n```\n\n## Key numbers\n\nThe atlas checks these against its own JavaScript version of the model.\n\n```{r metrics}\nset.seed(9)\ns0 \u003c- simulate_syntax(noise = 0); l0 \u003c- simulate_syntax(build = 0, lexical = 1, noise = 0)\ns1 \u003c- simulate_syntax(mixed = 1); l1 \u003c- simulate_syntax(build = 0, lexical = 1, mixed = 1)\nmetrics \u003c- c(build_sentence = peak(s0, 1), build_phrase = peak(s0, 2), build_word = peak(s0, 4),\n             lexical_sentence = peak(l0, 1), lexical_phrase = peak(l0, 2), lexical_word = peak(l0, 4),\n             build_mixed_phrase = peak(s1, 2), lexical_mixed_phrase = peak(l1, 2))\nprint(round(metrics, 3))\n```\n\n## Figure\n\n```{r figure}\nlong \u003c- do.call(rbind, lapply(list(\n  list(\"Builds structure\", \"Same word order\", 1, 0, 0), list(\"Knows only words\", \"Same word order\", 0, 1, 0),\n  list(\"Builds structure\", \"Varied word order\", 1, 0, 1), list(\"Knows only words\", \"Varied word order\", 0, 1, 1)),\n  function(x) cbind(simulate_syntax(build = x[[3]], lexical = x[[4]], mixed = x[[5]]), listener = x[[1]], material = x[[2]])))\nggplot(long, aes(f, amp)) + geom_line(colour = \"#6a3fb5\") + facet_grid(material ~ listener) +\n  labs(x = \"Frequency (Hz)\", y = \"Amplitude (arbitrary units)\")\n```\n\n## Things to try\n\n- Set `scrambled = 1`. Both listeners lose their slow peaks, so scrambling cannot tell them apart.\n- Mix the two listeners and ask how much `build` you could detect with fewer `trials`.\n"
+};
+// ---- src/app.js ----
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const main = $('main'); let params = {}, live = null;
+const defaults = id => Object.fromEntries(MODELS[id].sliders.map(s => [s.id, s.value]));
+const cite = k => { const [a, y] = REFS[k]; return `<a href="#ref-${k}" class="cite" data-ref="${k}">${esc(a.split(' ')[0].replace(',', ''))} ${y}</a>`; };
+const SITE = 'Atlas of computational neuroscience';
+
+function home() {
+  document.title = SITE; live = null;
+  const tile = (cell, i) => typeof cell === 'string'
+    ? `<a class="tile" href="#${cell}"><small>${COLS[i]}</small><canvas data-thumb="${cell}" aria-hidden="true"></canvas><b>${MODELS[cell].title}</b><span>${MODELS[cell].tag}</span></a>`
+    : `<div class="tile plan"><small>${COLS[i]}</small><b>${cell[0]}</b><span>${cell[1]}</span><i>Planned</i></div>`;
+  main.innerHTML = `<section class="band field"><div class="in"><h1>${SITE}</h1><p class="lead">${Object.keys(MODELS).length} models you can run, from a single synapse to a seizing brain region. Each one ends at the clinic, with the strength of the evidence marked.</p>
+    <div class="map"><div class="cols" aria-hidden="true">${COLS.map(c => `<span>${c}</span>`).join('')}</div>${ROWS.map(([name, ...cells]) => `<section><h2>${name}</h2><div class="row">${cells.map(tile).join('')}</div></section>`).join('')}</div></div></section>
+    <section class="band"><div class="in"><h2>Ways through</h2><div class="routes">${ROUTES.map(([t, d, ids]) => `<div><h3>${t}</h3><p>${d}</p><ol>${ids.map(id => `<li><a href="#${id}">${MODELS[id].title}</a></li>`).join('')}</ol></div>`).join('')}</div></div></section>
+    <section class="band tint"><div class="in"><h2>How far to trust each part</h2><div class="routes">
+      <div><h3>The models</h3><p>Each one is written twice, for this page and in R, and the two are checked against each other. Several are scaled down to run in a browser, and their pages say so.</p></div>
+      <div><h3>The clinical links</h3><p><b>Established</b> is widely accepted. <b>Plausible</b> has direct data behind it, but the interpretation is open. <b>Speculative</b> is a hypothesis or a model result. The labels are the atlas\u2019s own judgement, so check them against yours.</p></div>
+      <div><h3>The references</h3><p>All ${Object.keys(REFS).length} were found in PubMed. Claims were written from the abstracts, and not from the full papers unless a reference says so. This is for study and research, and not for clinical decisions.</p></div></div></div></section>`;
+  const queue = $$('canvas[data-thumb]'); // one preview per frame, so the map appears at once
+  const step = () => { const c = queue.shift(); if (!c || !c.isConnected) return; c._spec = { ...THUMBS[c.dataset.thumb](), bare: true }; drawPlot(c, c._spec, c.parentElement.clientWidth < 200 ? 80 : 104); setTimeout(step, 0); };
+  setTimeout(step, 0);
+}
+
+function page(id) {
+  const m = MODELS[id]; document.title = m.title + ' \u00b7 ' + SITE;
+  const p = params[id] ||= defaults(id), refs = [...new Set([...m.refs, ...m.clinic.flatMap(c => c[2])])];
+  main.innerHTML = `<section class="band field head"><div class="in"><a class="back" href="#map">\u2190 Back to the map</a><h1>${m.title}</h1><p class="lead">${m.lead}</p></div></section>
+  <section class="band"><div class="in lab"><form id="controls"><div class="presets">${m.presets.map((q, i) => `<button type="button" data-preset="${i}">${q[0]}</button>`).join('')}</div>
+    ${m.sliders.map(s => `<label for="s-${s.id}"><span>${s.label}</span><output id="o-${s.id}" for="s-${s.id}"></output><input type="range" id="s-${s.id}" min="${s.min}" max="${s.max}" step="${s.step}"></label>`).join('')}
+    <dl id="read"></dl></form><div><p id="say" role="status"></p>${m.hint ? `<p class="hint">${m.hint}</p>` : ''}<div id="charts"></div></div></div></section>
+  <section class="band tint"><div class="in"><h2>The model</h2><div class="eqs">${m.eq.map(([, note], i) => `<div><div class="scroll">${EQ[id][i]}</div><p>${note}</p></div>`).join('')}</div></div></section>
+  <section class="band"><div class="in two"><div><h2>What it explains</h2><ul>${m.explains.map(x => `<li>${x}</li>`).join('')}</ul></div><div><h2>Where it fails</h2><ul>${m.fails.map(x => `<li>${x}</li>`).join('')}</ul></div></div></section>
+  <section class="band clinic"><div class="in"><h2>At the clinic</h2>${m.clinic.map(([lv, t, r]) => `<div class="claim"><b class="lv" data-lv="${lv}">${lv}</b><p>${t} <span class="cites">${r.map(cite).join(', ')}</span></p></div>`).join('')}</div></section>
+  <section class="band"><div class="in two"><div><h2>Connected models</h2><ul class="links">${m.links.map(([l, w]) => `<li><a href="#${l}">${MODELS[l].title}</a> ${w}.</li>`).join('')}</ul></div>
+    <div><h2>In R</h2><p>A self-contained R Markdown file with the same model and its main figure. It needs only ggplot2.</p><button type="button" class="main" id="copy-rmd">Copy ${id}.Rmd</button><details><summary>Read the code</summary><pre><code></code></pre></details></div></div></section>
+  <section class="band tint"><div class="in"><h2>References</h2><ol class="refs">${refs.map(k => { const [a, y, t, j, d, pm, n] = REFS[k]; return `<li id="ref-${k}">${esc(a)} (${y}). ${esc(t)}${t.endsWith('?') ? '' : '.'} <i>${esc(j)}</i>. <a href="https://doi.org/${esc(d)}">doi:${esc(d)}</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/${pm}/">PubMed ${pm}</a>.${n ? ` <em>${esc(n)}</em>` : ''}</li>`; }).join('')}</ol><p class="hint">Source: PubMed.</p></div></section>`;
+  $('pre code').textContent = RMD[id];
+  copyBtn($('#copy-rmd'), () => RMD[id]);
+  let timer;
+  const show = () => { for (const s of m.sliders) { const e = $('#s-' + s.id); e.value = p[s.id]; const d = (String(s.step).split('.')[1] || '').length; $('#o-' + s.id).textContent = Number(p[s.id]).toFixed(d).replace('-', '\u2212') + (s.unit === '\u00b0' ? s.unit : s.unit ? ' ' + s.unit : ''); }
+    $$('[data-preset]').forEach((b, i) => b.setAttribute('aria-pressed', Object.entries({ ...defaults(id), ...m.presets[i][1] }).every(([k, v]) => p[k] === v))); };
+  const go = () => { if (live !== id) return; const r = m.run({ ...p }); $('#say').textContent = r.say; $('#read').innerHTML = r.read.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join(''); charts(r.charts, set); };
+  const set = q => { Object.assign(p, q); for (const s of m.sliders) p[s.id] = Math.min(s.max, Math.max(s.min, +(+p[s.id]).toFixed(4))); show(); save(); clearTimeout(timer); timer = setTimeout(go, m.slow ? 180 : 12); };
+  $('#controls').addEventListener('submit', e => e.preventDefault());
+  $('#controls').addEventListener('input', e => set({ [e.target.id.slice(2)]: +e.target.value }));
+  $('#controls').addEventListener('click', e => { const b = e.target.closest('[data-preset]'); if (b) set({ ...defaults(id), ...m.presets[b.dataset.preset][1] }); });
+  live = id; show(); go();
+}
+
+function charts(specs, set) {
+  const box = $('#charts');
+  if (box.children.length !== specs.length) {
+    box.innerHTML = specs.map(() => `<figure><figcaption><b></b><span class="key"></span><button type="button" class="csv">Copy data</button></figcaption><div class="cv"><canvas role="img"></canvas><div class="tip" hidden></div><div class="cross" hidden></div></div></figure>`).join('');
+    $$('figure', box).forEach(f => {
+      const c = $('canvas', f), tip = $('.tip', f), cross = $('.cross', f);
+      copyBtn($('.csv', f), () => toCSV(c._spec));
+      const off = () => { tip.hidden = cross.hidden = true; };
+      c.addEventListener('pointerleave', off);
+      c.addEventListener('pointermove', e => { const g = c._geo, x = e.offsetX; if (!g || x < g.L || x > g.w - g.R) return off();
+        const v = g.invX(x), vals = valuesAt(c._spec, v); if (!vals.length) return off();
+        tip.innerHTML = `<div>${esc(c._spec.x)}: ${fmt(v)}</div>` + vals.map(([n, k, y]) => `<div><i class="k${k}"></i>${esc(n)}: <b>${y}</b></div>`).join('');
+        tip.hidden = cross.hidden = false; cross.style.left = x + 'px'; cross.style.top = g.T + 'px'; cross.style.height = g.h - g.T - g.B + 'px';
+        tip.style.left = Math.max(0, Math.min(g.w - tip.offsetWidth, x + 14 + tip.offsetWidth > g.w ? x - tip.offsetWidth - 14 : x + 14)) + 'px'; });
+      c.addEventListener('click', e => { if (c._spec.click && c._geo) c._set(c._spec.click(c._geo.invX(e.offsetX), c._geo.invY(e.offsetY))); });
+    });
+  }
+  $$('figure', box).forEach((f, i) => { const s = specs[i], c = $('canvas', f); c._spec = s; c._set = set; c.style.cursor = s.click ? 'crosshair' : '';
+    $('b', f).textContent = s.title; $('.key', f).innerHTML = [s.y && !s.noY ? `<span>${esc(s.y)}</span>` : '', ...(s.series && s.series.length > 1 ? s.series.map(q => `<span><i class="k${q.c}"></i>${esc(q.name)}</span>`) : [])].join('');
+    c.setAttribute('aria-label', s.title + (s.series ? '. ' + s.x + ' against ' + s.y + ': ' + s.series.map(q => q.name).join(', ') : '. Three pictures: stored, shown and recalled'));
+    c._geo = drawPlot(c, s, s.grids ? Math.min(250, c.clientWidth / 3 + 16) : s.h); });
+}
+function copyBtn(b, text) { const was = b.textContent; b.addEventListener('click', async () => { let ok = true; try { await navigator.clipboard.writeText(text()); } catch { ok = false; } b.textContent = ok ? 'Copied' : 'Copying is blocked here'; setTimeout(() => { b.textContent = was; }, 1600); }); }
+const redraw = () => $$('canvas').forEach(c => { if (c._spec) c._geo = drawPlot(c, c._spec, c._spec.bare ? (c.parentElement.clientWidth < 200 ? 80 : 104) : c._spec.grids ? Math.min(250, c.clientWidth / 3 + 16) : c._spec.h); });
+let width = 0; const watcher = new ResizeObserver(() => { if (main.clientWidth !== width) { width = main.clientWidth; redraw(); } });
+const save = () => window.claude?.hot?.snapshot?.(() => ({ params }));
+
+function route(first) {
+  const h = location.hash.slice(1);
+  if (h.startsWith('ref-')) { if (first === true) home(); else document.getElementById(h)?.scrollIntoView(); return; }
+  if (Object.hasOwn(MODELS, h)) page(h); else home();
+  if (first !== true) { scrollTo(0, 0); const t = $('h1'); t.tabIndex = -1; t.focus({ preventScroll: true }); }
+}
+main.addEventListener('click', e => { const a = e.target.closest('[data-ref]'); if (a) { e.preventDefault(); document.getElementById('ref-' + a.dataset.ref)?.scrollIntoView({ block: 'center' }); } });
+const start = d => {
+  for (const [id, q] of Object.entries(d?.params || {})) if (Object.hasOwn(MODELS, id)) { params[id] = defaults(id); for (const k in params[id]) if (Number.isFinite(q?.[k])) params[id][k] = q[k]; }
+  route(true); width = main.clientWidth; watcher.observe(main); document.fonts?.ready.then(redraw);
+};
+addEventListener('hashchange', route);
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', redraw);
+new MutationObserver(redraw).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+if (window.claude?.hot?.ready) window.claude.hot.ready(start); else start(window.claude?.hot?.data);
+}
+
+</script>
+</body>
+</html>
