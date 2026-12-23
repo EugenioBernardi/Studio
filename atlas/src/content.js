@@ -13,6 +13,8 @@ import { simGamma } from '../models/gamma.js';
 import { simKuramoto, kuramotoExact } from '../models/kuramoto.js';
 import { simCerebellum, adaptationExact } from '../models/cerebellum.js';
 import { simEdges, logGain, bestGrating, VIEW } from '../models/edge-detection.js';
+import { simDopamine, longRunValue } from '../models/dopamine.js';
+import { simPredictive, chanceSeen, expectationShare, PLACES } from '../models/predictive-coding.js';
 
 const seq = (a, b, n) => Array.from({ length: n }, (_, i) => a + (b - a) * i / (n - 1));
 const fx = (x, d = 1) => Number.isFinite(x) ? x.toFixed(d) : 'none';
@@ -91,6 +93,16 @@ export const REFS = {
   enroth: ['Enroth-Cugell C, Robson JG', 1966, 'The contrast sensitivity of retinal ganglion cells of the cat', 'J Physiol 187:517', '10.1113/jphysiol.1966.sp008107', '16783910'],
   regan: ['Regan D, Silver R, Murray TJ', 1977, 'Visual acuity and contrast sensitivity in multiple sclerosis: hidden visual loss', 'Brain 100:563', '10.1093/brain/100.3.563', '589432'],
   bodis: ['Bodis-Wollner I, et al.', 1987, 'Visual dysfunction in Parkinson\u2019s disease: loss in spatiotemporal contrast sensitivity', 'Brain 110:1675', '10.1093/brain/110.6.1675', '3427405'],
+  schultz: ['Schultz W, Dayan P, Montague PR', 1997, 'A neural substrate of prediction and reward', 'Science 275:1593', '10.1126/science.275.5306.1593', '9054347'],
+  steinberg: ['Steinberg EE, et al.', 2013, 'A causal link between prediction errors, dopamine neurons and learning', 'Nat Neurosci 16:966', '10.1038/nn.3413', '23708143'],
+  frankcarrot: ['Frank MJ, Seeberger LC, O\u2019Reilly RC', 2004, 'By carrot or by stick: cognitive reinforcement learning in parkinsonism', 'Science 306:1940', '10.1126/science.1102941', '15528409'],
+  pessiglione: ['Pessiglione M, et al.', 2006, 'Dopamine-dependent prediction errors underpin reward-seeking behaviour in humans', 'Nature 442:1042', '10.1038/nature05051', '16929307'],
+  weintraub: ['Weintraub D, et al.', 2010, 'Impulse control disorders in Parkinson disease: a cross-sectional study of 3090 patients', 'Arch Neurol 67:589', '10.1001/archneurol.2010.65', '20457959'],
+  redish: ['Redish AD', 2004, 'Addiction as a computational process gone awry', 'Science 306:1944', '10.1126/science.1102384', '15591205'],
+  raoballard: ['Rao RP, Ballard DH', 1999, 'Predictive coding in the visual cortex: a functional interpretation of some extra-classical receptive-field effects', 'Nat Neurosci 2:79', '10.1038/4580', '10195184'],
+  powers: ['Powers AR, Mathys C, Corlett PR', 2017, 'Pavlovian conditioning-induced hallucinations result from overweighting of perceptual priors', 'Science 357:596', '10.1126/science.aan3458', '28798131'],
+  corlett: ['Corlett PR, et al.', 2019, 'Hallucinations and strong priors', 'Trends Cogn Sci 23:114', '10.1016/j.tics.2018.12.001', '30583945'],
+  edwards: ['Edwards MJ, et al.', 2012, 'A Bayesian account of \u2018hysteria\u2019', 'Brain 135:3495', '10.1093/brain/aws129', '22641838'],
 };
 
 export const COLS = ['Biophysics', 'Dynamics', 'Computation', 'Disease'];
@@ -99,7 +111,7 @@ export const ROWS = [ // a string is a finished model, a pair is a planned one
   ['Neuron', 'hodgkin-huxley', 'fitzhugh-nagumo', 'integrate-and-fire', ['Channelopathies', 'From a changed channel to a changed neuron']],
   ['Circuit', 'ei-balance', 'gamma', 'attractor-memory', 'parkinson-beta'],
   ['Between regions', ['Conduction delays', 'How distance and myelin time the traffic between regions'], 'coherence', 'syntax', ['Hippocampal diffusion', 'Recall as guided noise, and how dementias might break it']],
-  ['Systems', 'edge-detection', 'cerebellum', ['Predictive coding', 'Perception as a guess, corrected by its errors'], ['Dopamine and reward', 'Learning from the gap between hoped and had']],
+  ['Systems', 'edge-detection', 'cerebellum', 'predictive-coding', 'dopamine'],
   ['Whole brain and behaviour', ['Neural mass models', 'Averaged tissue that produces an EEG'], 'kuramoto', 'drift-diffusion', 'epileptor'],
 ];
 export const ROUTES = [
@@ -107,6 +119,7 @@ export const ROUTES = [
   ['From spike to memory', 'A minimal neuron, a rule for changing its synapses, then a network that recalls.', ['integrate-and-fire', 'stdp', 'attractor-memory']],
   ['From noise to decision', 'One noisy neuron, a circuit of irregular neurons, then a choice made from noisy evidence.', ['integrate-and-fire', 'ei-balance', 'drift-diffusion']],
   ['How rhythms form', 'Two cell types that take turns, many rhythms that fall into step, then a signal that may depend on it.', ['gamma', 'kuramoto', 'coherence']],
+  ['Learning from error', 'Three systems improve by comparing what came with what was expected. Each uses the gap for something else: a movement, a value, a percept.', ['cerebellum', 'dopamine', 'predictive-coding']],
   ['What rhythms do', 'A rhythm that harms, one that may route messages, and some that may track grammar. On each page, ask if the rhythm does the work or only accompanies it.', ['parkinson-beta', 'coherence', 'syntax']],
 ];
 
@@ -392,6 +405,44 @@ export const MODELS = {
     clinic: [['Established', 'Letter charts can miss visual loss in multiple sclerosis. In 48 patients, gratings revealed a neural defect in 20. In 11 of these, only medium detail was affected.', ['regan']], ['Plausible', 'Dopamine may shape receptive fields in human vision. In Parkinson\u2019s disease, contrast sensitivity was reduced near its peak. In patients with on\u2013off fluctuations it switched together with the motor symptoms.', ['bodis']], ['Speculative', 'Losing one filter size could explain a selective loss of medium detail. The model makes this easy to picture, but the data do not single it out.', ['regan', 'marrhildreth']]],
     links: [['cerebellum', 'is Marr\u2019s theory of another structure, built from the cells up'], ['attractor-memory', 'can complete an outline that this model leaves broken']],
     refs: ['marrhildreth', 'enroth'] },
+
+  'dopamine': {
+    title: 'Dopamine and reward', tag: 'Learning from the gap between hoped and had',
+    lead: 'A cue comes shortly before a reward. At first the reward is the surprise. With practice the signal moves to the cue, and a missing reward leaves a dip.',
+    sliders: [S('trials', 'Trials so far', 1, 400, 1, 150), S('rate', 'Learning rate', 0.02, 0.6, 0.02, 0.3), S('prob', 'Chance of reward after the cue', 0.1, 1, 0.05, 1), S('delay', 'Cue to reward', 0.5, 3, 0.1, 1, 's'), S('gains', 'Learning from better than expected', 0.05, 1, 0.05, 1), S('losses', 'Learning from worse than expected', 0.05, 1, 0.05, 1), S('surge', 'Drug surge with every reward', 0, 0.3, 0.02, 0)],
+    presets: [['Learned', {}], ['First trials', { trials: 4 }], ['Halfway', { trials: 30 }], ['Uncertain reward', { prob: .5, rate: .1, trials: 300 }], ['Weak learning from gains', { prob: .5, rate: .1, trials: 300, gains: .2 }], ['Weak learning from losses', { prob: .5, rate: .1, trials: 300, losses: .2 }], ['Drug surge', { surge: .1 }]],
+    run: p => { const r = simDopamine(p), n = r.steps, end = 1 + n * .1, k = 10 + n, before = r.V[n - 1], fair = p.prob, top = Math.max(1.15, r.cue * 1.1, ...r.given.map(v => v * 1.1)), low = Math.min(-.3, r.omitted[k] * 1.1), t = r.atCue.map((_, i) => i + 1), X = [0, end + 1]; return {
+      say: p.surge && before > 1.5 ? 'The drug signal can never be predicted away, so the cue grows more valuable with every dose.' : p.gains < p.losses && p.trials > 100 && before < .8 * fair ? 'The reward is undervalued, because good outcomes teach too little.' : r.cue < .1 * p.prob ? 'The reward still comes as a surprise, and the cue means little so far.' : before > 1.25 * fair && p.prob < 1 ? 'The reward is overvalued, because disappointments teach too little.' : r.cue < .7 * .98 ** n * longRunValue(p) ? 'The signal is on its way from the reward to the cue.' : p.prob < 1 ? 'An uncertain reward still causes a surprise when it comes and a dip when it does not.' : 'The cue now carries the signal. The expected reward brings none, and a missing reward leaves a dip.',
+      read: [['Signal at the cue', fx(r.cue, 2)], ['Signal at a reward', fx(r.given[k], 2)], ['Dip when the reward is missing', fx(r.omitted[k], 2)], ['Value learned just before the reward', fx(before, 2)], ['Long-run value for slow learning', p.surge ? 'keeps growing' : fx(longRunValue(p), 2)]],
+      charts: [
+        { title: 'When the reward comes', x: 'Time (s)', y: 'Dopamine signal', h: 180, xr: X, yr: [low, top], hline: [0, ''], series: [{ name: 'signal', x: r.time, y: r.given, c: 1, bars: .1 }], dots: [[1, r.cue, true, 'cue'], [end, r.given[k], true, 'reward']] },
+        { title: 'When it is left out', x: 'Time (s)', y: 'Dopamine signal', h: 180, xr: X, yr: [low, top], hline: [0, ''], series: [{ name: 'signal', x: r.time, y: r.omitted, c: 3, bars: .1 }], dots: [[1, r.cue, true, 'cue'], [end, r.omitted[k], true, 'no reward']] },
+        { title: 'The signal moves from reward to cue', x: 'Trial', y: 'Dopamine signal', h: 200, xr: [1, Math.max(2, p.trials)], yr: [Math.min(-.1, ...r.atReward) * 1.05, Math.max(1.1, ...r.atCue, ...r.atReward) * 1.05], series: [{ name: 'at the cue', x: t, y: r.atCue, c: 1 }, { name: 'at the outcome', x: t, y: r.atReward, c: 2, thin: p.prob < 1 }] }] }; },
+    eq: [['\\delta_t = r_t + \\gamma V_{t+1} - V_t', 'Prediction error: what came, plus what is now expected, minus what was expected'], ['V_t \\leftarrow V_t + \\alpha\\,\\delta_t', 'Values move towards what happened. The rate \u03b1 can differ for better and worse outcomes'], ['V_\\infty = \\frac{p\\,\\alpha_+}{p\\,\\alpha_+ + (1-p)\\,\\alpha_-}', 'Long-run value of a reward with chance p, exact for slow learning'], ['\\delta_t = \\max(\\delta_t + D,\\; D)', 'Redish\u2019s drug term D: a signal that prediction cannot cancel']],
+    explains: ['Why dopamine neurons respond to the cue, not the reward, once the cue is learned.', 'Why they pause when an expected reward fails to come.', 'Why unequal learning from good and bad outcomes makes people systematically over- or undervalue uncertain rewards.', 'Why a signal that cannot be predicted away would keep raising the pull of its cues.'],
+    fails: ['The model\u2019s signal creeps backwards from reward to cue, step by step. Whether real dopamine neurons do this is debated.', 'The dip is as large as the surge. A real neuron cannot fire much below its resting rate.', 'Dopamine also tracks movement, novelty and effort, which this model ignores.', 'Time is a chain of neat steps started by the cue. How the brain keeps time here is not explained.', 'With the drug term, value grows without limit, which no real preference does.'],
+    clinic: [['Established', 'Dopamine agonists are linked to impulse control disorders in Parkinson\u2019s disease. Among 3,090 patients, 17.1% of those on an agonist had one, against 6.9% of the others. The study was cross-sectional.', ['weintraub']], ['Plausible', 'Dopamine medication shifts what patients with Parkinson\u2019s learn from. Off medication they learned better from bad outcomes, on medication from good ones. Compare the two \u201cWeak learning\u201d presets.', ['frankcarrot']], ['Plausible', 'Dopamine drugs change how strongly the human striatum signals prediction errors. Healthy volunteers on levodopa chose the better option more often than those on haloperidol.', ['pessiglione']], ['Speculative', 'Addiction as a teaching signal that never fades. Redish\u2019s model explains some features of drug seeking and was offered as a theory, not a test in patients.', ['redish']]],
+    links: [['cerebellum', 'learns from errors too, but the error there says which way to correct'], ['drift-diffusion', 'turns learned values into choices and response times'], ['parkinson-beta', 'shows what losing dopamine does to rhythm instead of learning']],
+    refs: ['schultz', 'steinberg'] },
+
+  'predictive-coding': {
+    title: 'Predictive coding', tag: 'Perception as a guess, corrected by its errors',
+    lead: 'The brain guesses, compares the guess with the senses, and corrects it. How much each side is trusted decides what you perceive, and whether you perceive something that is not there.',
+    sliders: [S('prior', 'Trust in expectations', 0, 8, 0.1, 1), S('senses', 'Trust in the senses', 0.5, 10, 0.1, 4), S('stimulus', 'Strength of the real signal', 0, 1.5, 0.05, 1), S('shift', 'Distance from the expected place', 0, 20, 1, 0), S('noise', 'Sensory noise', 0.02, 0.8, 0.02, 0.2)],
+    presets: [['Balanced', {}], ['Nothing there', { stimulus: 0 }], ['Seeing what is not there', { stimulus: 0, prior: 4, senses: 2 }], ['A faint signal, helped', { stimulus: .4, prior: 3 }], ['Signal in the wrong place', { shift: 12 }], ['Expectation hides the signal', { shift: 12, prior: 7, senses: 2 }], ['No expectation, noisy senses', { prior: 0, noise: .7 }]],
+    run: p => { const r = simPredictive(p), w = r.share, i = seq(0, PLACES - 1, PLACES), far = p.shift >= 8 && p.stimulus > 0, seen = chanceSeen(r.here, p), blank = chanceSeen(0, p), trust = seq(0, 8, 161), top = Math.max(1.1, ...r.input, ...r.percept) * 1.05, low = Math.min(-.2, ...r.input) * 1.05, errTop = Math.max(.1, ...r.sensory, ...r.top) * 1.08; return {
+      say: p.stimulus === 0 && blank > .5 ? 'Nothing is there, yet the expectation is strong enough to be perceived.' : p.stimulus === 0 ? 'Nothing is there, and the senses overrule the expectation.' : far && w > .5 ? 'The expectation wins, and the real signal elsewhere is mostly suppressed.' : far ? 'The signal is perceived where it really is, with a trace of what was expected.' : blank > .3 ? 'The signal is perceived, but so would nothing be. Expectation is doing much of the work.' : w < .05 && p.noise > .5 ? 'With no expectation to lean on, the percept is as noisy as the senses.' : p.stimulus < .5 && seen > .5 ? 'A signal too faint to notice alone is perceived, because it was expected.' : seen < .5 ? 'The signal is too weak to be noticed.' : 'The percept follows the senses, with the noise smoothed towards what was expected.',
+      read: [['Share of the percept from expectation', pct(w)], ['Perceived at the expected place', pct(seen)], ['Simulated, 2,000 trials', pct(r.seen)], ['Same, with nothing there', pct(blank)]],
+      charts: [
+        { title: 'What is sensed, expected and perceived', x: 'Place', y: 'Strength', h: 250, xr: [0, PLACES - 1], yr: [low, top], hline: [.5, 'noticed'], series: [{ name: 'senses', x: i, y: r.input, c: 2, thin: true }, { name: 'expected', x: i, y: r.expected, c: 3, dash: true }, { name: 'perceived', x: i, y: r.percept, c: 1 }] },
+        { title: 'Two errors settle into balance', x: 'Time (arbitrary units)', y: 'Mean error signal', h: 170, xr: [0, 2], yr: [0, errTop], series: [{ name: 'senses against percept', x: r.time, y: r.sensory, c: 2 }, { name: 'percept against expectation', x: r.time, y: r.top, c: 3 }] },
+        { title: 'Chance of perceiving something at the expected place', x: 'Trust in expectations', y: 'Probability', h: 190, xr: [0, 8], yr: [0, 1.05], series: [{ name: 'this signal', x: trust, y: trust.map(v => chanceSeen(r.here, { ...p, prior: v })), c: 1 }, { name: 'nothing there', x: trust, y: trust.map(v => chanceSeen(0, { ...p, prior: v })), c: 3 }], dots: [[p.prior, seen, true, ''], [p.prior, blank, false, '']] }] }; },
+    eq: [['\\dot\\mu = \\pi_s\\,(x-\\mu) - \\pi_p\\,(\\mu-m)', 'The percept \u03bc is pulled by two errors: from the senses x and from the expectation m. Each is weighted by its trust \u03c0'], ['\\mu_\\infty = \\frac{\\pi_s\\,x + \\pi_p\\,m}{\\pi_s+\\pi_p}', 'Where it settles: the best estimate if both are Gaussian and the trust is deserved'], ['P(\\text{perceived}) = 1-\\Phi\\!\\left(\\frac{0.5 - w - (1-w)\\,s}{(1-w)\\,\\sigma}\\right),\\quad w=\\frac{\\pi_p}{\\pi_s+\\pi_p}', 'Exact chance of crossing the notice level for a signal s in noise \u03c3']],
+    explains: ['How expectation helps us catch faint signals, and why the same help produces false alarms.', 'Why strange percepts need not come from faulty senses. Misplaced trust is enough.', 'Why expected events cause less activity: there is less error to report.', 'In Rao and Ballard\u2019s full model, why some cells in visual cortex respond less when a pattern continues beyond their field.'],
+    fails: ['Only the ratio of the two trusts shapes the settled percept. From one report you cannot tell too much expectation from too little trust in the senses.', 'Evidence for separate error and prediction neurons is incomplete.', 'With enough freedom, this framework can describe almost any behaviour, which makes it hard to refute.', 'Expectations are fixed here. In the brain they are learned and come from many levels.', 'The notice level of 0.5 and all trust values were chosen for the atlas.'],
+    clinic: [['Plausible', 'Some hallucinations may come from expectations given too much weight. In a conditioning task, people who hear voices were more prone to hear tones that were not played. Modelling pointed to overweighted expectations.', ['powers']], ['Speculative', 'Psychosis as a whole is not simply \u201cstrong expectations\u201d. Other work finds weak ones. The two might be reconciled if they apply to different levels.', ['corlett']], ['Speculative', 'Functional neurological symptoms may arise when a belief about the body is held with undue certainty, and attention adds to it. This is a theoretical account that fits several bedside observations.', ['edwards']]],
+    links: [['dopamine', 'uses prediction errors to learn about reward'], ['edge-detection', 'is the opposite view: seeing without expecting'], ['attractor-memory', 'also completes what is missing, from memory']],
+    refs: ['raoballard'] },
 };
 
 // Small previews on the map, drawn from the real models.
@@ -411,4 +462,6 @@ export const THUMBS = {
   'syntax': () => { const r = simSyntax({ noise: .4 }); return { xr: [0, 4.6], yr: [0, .62], series: [{ x: r.freq, y: r.amp, c: 1 }] }; },
   'cerebellum': () => { const y = simCerebellum({}).errors, x = y.map((_, i) => i); return { xr: [0, 120], yr: [-26, 26], series: [{ x, y: adaptationExact({}), c: 2 }, { x, y, c: 1, points: true }] }; },
   'edge-detection': () => { const r = simEdges({ noise: .1 }); return { grids: [['', Array.from(r.image, v => Math.max(0, Math.min(1, v)))], ['', Array.from(r.edges)]], side: VIEW }; },
+  'dopamine': () => { const r = simDopamine({}); return { xr: [0, 3], yr: [-1.1, 1.1], series: [{ x: r.time, y: r.omitted, c: 3, bars: .1 }, { x: r.time, y: r.given, c: 1, bars: .1 }] }; },
+  'predictive-coding': () => { const r = simPredictive({ shift: 14, prior: 3, noise: .1 }), x = seq(0, PLACES - 1, PLACES); return { xr: [0, PLACES - 1], yr: [-.3, 1.3], series: [{ x, y: r.input, c: 2, thin: true }, { x, y: r.expected, c: 3, dash: true }, { x, y: r.percept, c: 1 }] }; },
 };

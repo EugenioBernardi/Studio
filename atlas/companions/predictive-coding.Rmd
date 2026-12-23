@@ -1,0 +1,60 @@
+---
+title: "Predictive coding: perception as a corrected guess"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(message = FALSE, warning = FALSE, fig.width = 8, fig.height = 5, dpi = 120)
+library(ggplot2)
+theme_set(theme_minimal(base_size = 13))
+```
+
+What we perceive is modelled as a compromise between what the senses report and what we expect, each weighted by how far it is trusted. This is one level of the hierarchy proposed by Rao and Ballard (1999), with their learning of images left out.
+
+## Model
+
+```{r model}
+bump <- function(i, at) exp(-(i - at)^2 / (2 * 4^2))
+simulate_predictive <- function(prior = 1, senses = 4, noise = 0.2, stimulus = 1, shift = 0, trials = 2000, dt = 0.005) {
+  i <- 0:60; expected <- bump(i, 30); input <- stimulus * bump(i, 30 + shift) + noise * rnorm(61)
+  mu <- expected; sensory <- top <- numeric(401)
+  for (s in 1:401) { es <- senses * (input - mu); ep <- prior * (mu - expected)      # the two weighted errors
+    sensory[s] <- mean(abs(es)); top[s] <- mean(abs(ep)); mu <- mu + dt * (es - ep) }
+  w <- prior / (prior + senses); here <- stimulus * bump(30, 30 + shift)
+  list(place = i, expected = expected, input = input, percept = mu, exact = w * expected + (1 - w) * input,
+       time = (0:400) * dt, sensory = sensory, top = top,
+       seen = mean(w + (1 - w) * (here + noise * rnorm(trials)) > 0.5), blank = mean(w + (1 - w) * noise * rnorm(trials) > 0.5))
+}
+chance_seen <- function(stimulus, prior = 1, senses = 4, noise = 0.2) { w <- prior / (prior + senses)
+  pnorm((0.5 - w - (1 - w) * stimulus) / ((1 - w) * noise), lower.tail = FALSE) }
+```
+
+## Key numbers
+
+The atlas checks these against its own JavaScript version of the model.
+
+```{r metrics}
+set.seed(8)
+clean <- simulate_predictive(noise = 0, stimulus = 0.5, prior = 2)
+faint <- simulate_predictive(stimulus = 0.4, prior = 2, trials = 40000)
+metrics <- c(percept = clean$percept[31], error_end = clean$sensory[401], error_50 = clean$sensory[51],
+             balance = clean$sensory[401] - clean$top[401],
+             exact_blank = chance_seen(0, prior = 3), exact_faint = chance_seen(0.4, prior = 2),
+             seen_faint = faint$seen, blank_faint = faint$blank)
+print(round(metrics, 3))
+```
+
+## Figure
+
+```{r figure}
+prior <- seq(0, 8, 0.05)
+d <- rbind(data.frame(prior, p = chance_seen(0, prior), what = "nothing there"), data.frame(prior, p = chance_seen(0.4, prior), what = "faint signal"))
+ggplot(d, aes(prior, p, colour = what)) + geom_line(linewidth = 1) + scale_colour_manual(values = c("#0e8fa8", "#c2286b"), name = NULL) +
+  labs(x = "Trust in expectations", y = "Chance of perceiving something") + theme(legend.position = "top")
+```
+
+## Things to try
+
+- Fit `prior / senses` to hits and false alarms from a detection task with `optim()` and `chance_seen()`.
+- Halve `senses` and `prior` together. The settled percept stays the same, but it takes twice as long to form.
+- Set `shift = 12` and find how much trust in expectations hides a signal in the wrong place.

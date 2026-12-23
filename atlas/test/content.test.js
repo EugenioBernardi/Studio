@@ -21,5 +21,6 @@ for (const id of ids) test(`${id}: every preset and slider limit gives finite ch
   for (const s of m.sliders) for (const v of [s.min, s.max]) for (const q of [d, { ...d, ...m.presets.at(-1)[1] }]) cases.push({ ...q, [s.id]: v });
   for (const [name, q] of m.presets) for (const k in q) { const s = m.sliders.find(x => x.id === k); assert.ok(s && q[k] >= s.min && q[k] <= s.max, `${name}: ${k}`); }
   for (const p of cases) { const r = m.run({ ...p }), at = JSON.stringify(p); assert.doesNotMatch(JSON.stringify([r.say, r.read]), /NaN|undefined|Infinity/, at);
-    for (const c of r.charts) { if (c.grids) continue; assert.ok([...c.xr, ...c.yr].every(Number.isFinite), at + c.title); for (const s of c.series) assert.ok((s.lines ? s.lines.flat(2) : [...s.x, ...s.y]).every(Number.isFinite), `${at} ${c.title} ${s.name}`); } }
+    for (const c of r.charts) { if (c.grids) continue; assert.ok([...c.xr, ...c.yr].every(Number.isFinite), at + c.title); for (const s of c.series) assert.ok((s.lines ? s.lines.flat(2) : [...s.x, ...s.y]).every(Number.isFinite), `${at} ${c.title} ${s.name}`);
+      for (const s of c.series) if (s.bars) assert.equal(typeof s.bars, 'number', c.title + ': bars is a width'); } }
 });

@@ -46,7 +46,7 @@ export function drawPlot(cv, spec, h) {
   }
   for (const s of spec.series) {
     const col = css(COLORS[s.c]); g.strokeStyle = g.fillStyle = col; g.lineWidth = s.thin ? 1 : 2; g.lineJoin = 'round'; g.setLineDash(s.dash ? [6, 5] : []);
-    if (s.bars) { const bw = X(x0 + s.bars) - X(x0); s.y.forEach((v, i) => { if (v) { const top = Y(v), hh = Y(0) - top; g.beginPath(); g.roundRect(X(s.x[i] - s.bars / 2) + 1, top, Math.max(1, bw - 2), hh, [Math.min(4, bw / 3, hh), Math.min(4, bw / 3, hh), 0, 0]); g.fill(); } }); }
+    if (s.bars) { const bw = X(x0 + s.bars) - X(x0); s.y.forEach((v, i) => { if (v) { const hh = Math.abs(Y(0) - Y(v)), r = Math.min(4, bw / 3, hh); g.beginPath(); g.roundRect(X(s.x[i] - s.bars / 2) + 1, Math.min(Y(v), Y(0)), Math.max(1, bw - 2), hh, v > 0 ? [r, r, 0, 0] : [0, 0, r, r]); g.fill(); } }); }
     else if (s.points) { const q = bare ? 2 : w < 500 ? 2 : 2.6; s.x.forEach((v, i) => g.fillRect(X(v), Y(s.y[i] + 1), q, q)); }
     else if (s.lines) { g.globalAlpha = .75; g.lineWidth = 1.4; for (const p of s.lines) { g.beginPath(); p.forEach(([a, b], i) => i ? g.lineTo(X(a), Y(b)) : g.moveTo(X(a), Y(b))); g.stroke(); } g.globalAlpha = 1; }
     else {

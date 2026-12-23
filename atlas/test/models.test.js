@@ -15,6 +15,8 @@ import { simGamma, qifRate } from '../models/gamma.js';
 import { simKuramoto, kuramotoExact } from '../models/kuramoto.js';
 import { simCerebellum, adaptationExact } from '../models/cerebellum.js';
 import { simEdges, logGain, bestGrating, VIEW } from '../models/edge-detection.js';
+import { simDopamine, longRunValue } from '../models/dopamine.js';
+import { simPredictive, chanceSeen, expectationShare, PLACES } from '../models/predictive-coding.js';
 const near = (a, b, tol) => assert.ok(Math.abs(a - b) <= tol, `${a} is not within ${tol} of ${b}`);
 
 test('Hodgkin-Huxley: silent, repetitive, and blocked regimes', () => {
@@ -113,4 +115,17 @@ test('Edge detection: a step gives the exact profile and crosses zero at the edg
 test('Edge detection: coarse filters resist noise, and agreement across sizes removes texture', () => {
   assert.ok(simEdges({ noise: 0.25, sigma: 4 }).falseShare < 0.5 * simEdges({ noise: 0.25, sigma: 1 }).falseShare);
   const t = { texture: 0.5, sigma: 1 }; assert.ok(simEdges({ ...t, agree: 1 }).falseShare < 0.3 * simEdges(t).falseShare);
+});
+test('Dopamine: signal moves to the cue, dips at omission, and settles at the exact value', () => {
+  const naive = simDopamine({ rate: 0 }); near(naive.cue, 0, 1e-12); near(naive.given[20], 1, 1e-12);
+  const r = simDopamine({ trials: 400 }); near(r.cue, 0.98 ** 10, 1e-6); near(r.given[20], 0, 1e-6); near(r.omitted[20], -1, 1e-6);
+  for (const q of [{ prob: .5 }, { prob: .5, gains: .25 }, { prob: .75, losses: .5 }]) { const l = simDopamine({ ...q, rate: .01, trials: 60000, delay: .3 }).last.slice(5000); near(l.reduce((a, b) => a + b, 0) / l.length, longRunValue(q), 0.01); }
+});
+test('Dopamine: a drug surge raises value by rate times surge on every trial, for ever', () => {
+  const l = simDopamine({ surge: .1, trials: 400 }).last; near(l[399] - l[299], 100 * .3 * .1, 1e-9);
+});
+test('Predictive coding: settles at the precision-weighted mean with balanced errors', () => {
+  for (const q of [{}, { prior: 3, stimulus: 0 }, { shift: 12, senses: 2 }]) { const r = simPredictive(q); r.percept.forEach((v, i) => near(v, r.exact[i], 0.01)); near(r.sensory.at(-1), r.top.at(-1), 0.02); }
+  for (const q of [{ stimulus: .4, prior: 2 }, { prior: 3 }, { noise: .6 }]) { const r = simPredictive({ ...q, trials: 40000 }); near(r.seen, chanceSeen(q.stimulus ?? 1, q), 0.01); near(r.blank, chanceSeen(0, q), 0.01); }
+  near(expectationShare({ prior: 1, senses: 3 }), 0.25, 1e-12);
 });

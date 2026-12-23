@@ -1,0 +1,64 @@
+---
+title: "Dopamine and reward prediction error"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(message = FALSE, warning = FALSE, fig.width = 8, fig.height = 5, dpi = 120)
+library(ggplot2)
+theme_set(theme_minimal(base_size = 13))
+```
+
+A cue comes one second before a reward. Temporal-difference learning compares each moment with what was predicted a moment earlier, and the mismatch is the teaching signal that dopamine neurons appear to carry (Schultz, Dayan and Montague 1997).
+
+## Model
+
+```{r model}
+simulate_dopamine <- function(trials = 150, rate = 0.3, prob = 1, gains = 1, losses = 1, surge = 0, delay = 1, discount = 0.98) {
+  n <- round(delay / 0.1); V <- numeric(n); at_cue <- at_reward <- last <- numeric(trials)
+  error <- function(k, r) {                      # k = 1..n; the last state is followed by the outcome r
+    d <- (if (k < n) discount * V[k + 1] else r) - V[k]
+    if (k == n && surge > 0 && r > 0) max(d + surge, surge) else d
+  }
+  for (i in 1:trials) {
+    r <- as.numeric(runif(1) < prob); at_cue[i] <- discount * V[1]
+    for (k in 1:n) { d <- error(k, r); if (k == n) at_reward[i] <- d
+      V[k] <- V[k] + rate * (if (d > 0) gains else losses) * d }
+    last[i] <- V[n]
+  }
+  signal <- function(r) c(numeric(10), discount * V[1], sapply(1:n, error, r = r), numeric(10))
+  list(V = V, time = (0:(n + 20)) / 10, given = signal(1), omitted = signal(0), at_cue = at_cue, at_reward = at_reward, last = last)
+}
+long_run_value <- function(prob, gains = 1, losses = 1) prob * gains / (prob * gains + (1 - prob) * losses)
+```
+
+## Key numbers
+
+The atlas checks these against its own JavaScript version of the model.
+
+```{r metrics}
+set.seed(6)
+half <- simulate_dopamine(trials = 30); full <- simulate_dopamine()
+drug <- simulate_dopamine(surge = 0.1)
+settled <- function(...) mean(simulate_dopamine(trials = 20000, rate = 0.02, delay = 0.3, ...)$last[-(1:2000)])
+metrics <- c(cue_30 = half$at_cue[30], cue_150 = full$at_cue[150], dip = full$omitted[21], drug_value = drug$V[10],
+             fair = settled(prob = 0.5), weak_gains = settled(prob = 0.5, gains = 0.25), weak_losses = settled(prob = 0.5, losses = 0.25))
+print(round(metrics, 3))
+```
+
+## Figure
+
+```{r figure}
+first <- simulate_dopamine(trials = 0 + 1, rate = 0); r <- simulate_dopamine()
+d <- rbind(data.frame(t = r$time, y = first$given, panel = "1. Reward, before learning"),
+           data.frame(t = r$time, y = r$given, panel = "2. Cue and reward, after learning"),
+           data.frame(t = r$time, y = r$omitted, panel = "3. Cue, but no reward"))
+ggplot(d, aes(t, y)) + geom_col(fill = "#6a3fb5", width = 0.08) + facet_wrap(~panel, ncol = 1) +
+  geom_vline(xintercept = c(1, 2), linetype = 3) + labs(x = "Time (s): cue at 1, reward at 2", y = "Dopamine signal")
+```
+
+## Things to try
+
+- Fit `gains` and `losses` to choices from a probabilistic learning task, on and off medication.
+- Plot `at_cue` and `at_reward` over trials to see when each signal appears.
+- Set `surge = 0.1` and raise `trials`. The learned value never settles.

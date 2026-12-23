@@ -17,6 +17,8 @@ import { simGamma, qifRate } from '../models/gamma.js';
 import { simKuramoto, kuramotoExact } from '../models/kuramoto.js';
 import { simCerebellum, adaptationExact } from '../models/cerebellum.js';
 import { simEdges, logGain, bestGrating, VIEW } from '../models/edge-detection.js';
+import { simDopamine, longRunValue } from '../models/dopamine.js';
+import { simPredictive, chanceSeen, expectationShare, PLACES } from '../models/predictive-coding.js';
 
 const run = promisify(execFile), here = p => fileURLToPath(new URL(p, import.meta.url));
 // Each entry: [JavaScript value, absolute tolerance]. Tight where the model is deterministic, wider where noise differs.
@@ -49,6 +51,10 @@ const js = {
     return { exact_late: [adaptationExact()[79], 1e-9], learned: [r.learned, 1e-9], late: [r.late, 1e-9], after: [r.after, 1e-9], lesion_late: [l.late, 1e-9], spread_sparse: [many(0.05), 0.05], spread_dense: [many(0.5), 0.03] }; },
   'edge-detection': () => { const c = simEdges({ noise: 0 }), many = q => { let s = 0; for (let k = 1; k <= 8; k++) s += simEdges({ ...q, seed: k * 17 }).falseShare / 8; return s; }, t = { noise: 0.05, texture: 0.5, sigma: 1 };
     return { clean_count: [c.count, 2], clean_found: [c.found, 0.01], response: [c.response[30 * VIEW + 11], 1e-9], texture_false: [many(t), 0.02], agree_false: [many({ ...t, agree: 1 }), 0.02], noise_fine: [many({ noise: 0.25, sigma: 1 }), 0.02], noise_coarse: [many({ noise: 0.25, sigma: 4 }), 0.08] }; },
+  'dopamine': () => { const f = simDopamine(), d = simDopamine({ surge: 0.1 }), settled = q => { const l = simDopamine({ trials: 20000, rate: 0.02, delay: 0.3, ...q }).last.slice(2000); return l.reduce((a, b) => a + b, 0) / l.length; };
+    return { cue_30: [simDopamine({ trials: 30 }).atCue[29], 1e-9], cue_150: [f.atCue[149], 1e-9], dip: [f.omitted[20], 1e-9], drug_value: [d.V[9], 1e-9], fair: [settled({ prob: .5 }), 0.02], weak_gains: [settled({ prob: .5, gains: .25 }), 0.02], weak_losses: [settled({ prob: .5, losses: .25 }), 0.02] }; },
+  'predictive-coding': () => { const c = simPredictive({ noise: 0, stimulus: .5, prior: 2 }), f = simPredictive({ stimulus: .4, prior: 2, trials: 40000 });
+    return { percept: [c.percept[30], 1e-9], error_end: [c.sensory[400], 1e-9], error_50: [c.sensory[50], 1e-9], balance: [c.sensory[400] - c.top[400], 1e-9], exact_blank: [chanceSeen(0, { prior: 3 }), 1e-6], exact_faint: [chanceSeen(.4, { prior: 2 }), 1e-6], seen_faint: [f.seen, 0.012], blank_faint: [f.blank, 0.012] }; },
 };
 let bad = 0;
 const only = process.argv.slice(2); // optional: names of the models to compare
