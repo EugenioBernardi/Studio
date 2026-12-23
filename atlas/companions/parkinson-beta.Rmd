@@ -1,0 +1,77 @@
+---
+title: "Parkinson's beta rhythm: a loop that locks"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(message = FALSE, warning = FALSE, fig.width = 8, fig.height = 5, dpi = 120)
+library(ggplot2)
+theme_set(theme_minimal(base_size = 13))
+```
+
+The subthalamic nucleus (STN) excites the external pallidum (GPe), which inhibits it back after a delay. Equations and parameters are from Holgado, Terry and Bogacz (2010), Tables 1 and 3. `K` moves every connection from its healthy value (0) to its parkinsonian value (1). The noise and the stimulation are additions made for the atlas.
+
+## Model
+
+```{r model}
+sig <- function(x, M, B) M / (1 + exp(-4 * x / M) * (M - B) / B)
+healthy <- c(SG = 19, GS = 1.12, GG = 6.6, CS = 2.42, XG = 15.1)
+sick    <- c(SG = 20, GS = 10.7, GG = 12.3, CS = 9.2, XG = 139.4)
+
+simulate_beta <- function(K = 1, delay = 6, noise = 0, stim = 0, trigger = 0, T = 4000, dt = 0.1) {
+  w <- as.list(healthy + K * (sick - healthy))
+  n <- round(T / dt); d <- round(delay / dt); dg <- round(4 / dt); warm <- round(1000 / dt)
+  S <- G <- env_all <- use_all <- numeric(n + 1); S[1] <- 19; G[1] <- 62.6
+  a <- exp(-dt / 5); z <- rnorm(n); xi <- 0; slow <- 19; env <- 0
+  for (k in 1:(n + 1)) {
+    slow <- slow + (S[k] - slow) * dt / 200
+    env <- env + (abs(S[k] - slow) * pi / 2 - env) * dt / 60       # beta envelope
+    use <- k > warm && stim > 0 && (trigger == 0 || env > trigger)  # is stimulation on?
+    env_all[k] <- env; use_all[k] <- use
+    if (k > n) break
+    xi <- a * xi + noise * sqrt(1 - a^2) * z[k]; q <- 1 - stim * use
+    Sd <- S[max(1, k - d)]; Gd <- G[max(1, k - d)]; Gg <- G[max(1, k - dg)]
+    S[k + 1] <- S[k] + dt / 6 * (sig(q * (-w$GS * Gd + w$CS * 27) + xi, 300, 17) - S[k])
+    G[k + 1] <- G[k] + dt / 14 * (sig(q * w$SG * Sd - w$GG * Gg - w$XG * 2, 400, 75) - G[k])
+  }
+  keep <- seq(warm + 1, n + 1, by = round(1 / dt))                  # 1 ms samples after 1 s of settling
+  data.frame(t = seq_along(keep) - 1, stn = S[keep], gpe = G[keep], envelope = env_all[keep], stim = use_all[keep])
+}
+
+spectrum_stn <- function(x) {
+  n <- length(x); h <- (x - mean(x)) * (1 - cos(2 * pi * (0:(n - 1)) / (n - 1))); f <- seq(5, 45, 0.5)
+  data.frame(f, amp = sapply(f, function(v) 2 * Mod(sum(h * exp(-2i * pi * v * (0:(n - 1)) / 1000))) / n))
+}
+```
+
+## Key numbers
+
+The atlas checks these against its own JavaScript version of the model.
+
+```{r metrics}
+set.seed(5)
+pd <- simulate_beta(); ok <- simulate_beta(K = 0); early <- simulate_beta(K = 0.2); past <- simulate_beta(K = 0.4)
+off <- simulate_beta(noise = 20); dbs <- simulate_beta(noise = 20, stim = 0.6)
+adaptive <- simulate_beta(K = 0.6, noise = 20, stim = 0.5, trigger = 12)
+swing <- function(s) diff(range(tail(s$stn, 1000)))
+spec <- spectrum_stn(pd$stn)
+metrics <- c(peak_hz = spec$f[which.max(spec$amp)], swing = swing(pd), mean_stn = mean(pd$stn), mean_gpe = mean(pd$gpe),
+             healthy_stn = mean(ok$stn), swing_k02 = swing(early), swing_k04 = swing(past),
+             envelope_off = mean(off$envelope), envelope_dbs = mean(dbs$envelope), adaptive_on = mean(adaptive$stim))
+print(round(metrics, 3))
+```
+
+## Figure
+
+```{r figure}
+long <- rbind(cbind(ok, state = "Healthy (K = 0)"), cbind(off, state = "Parkinsonian (K = 1)"),
+              cbind(dbs, state = "Parkinsonian, stimulated"))
+ggplot(subset(long, t <= 1000), aes(t, stn)) + geom_line(colour = "#6a3fb5", linewidth = 0.5) +
+  facet_wrap(~state, ncol = 1) + labs(x = "Time (ms)", y = "STN firing rate (spikes/s)")
+```
+
+## Things to try
+
+- Find the `K` at which the rhythm starts with `noise = 0`. The paper reports about 0.3.
+- Lengthen `delay` and watch the frequency fall.
+- Plot time spent stimulating against remaining beta for several values of `trigger`.

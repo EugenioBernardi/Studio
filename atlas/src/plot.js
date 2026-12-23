@@ -27,8 +27,9 @@ export function drawPlot(cv, spec, h) {
   const bare = spec.bare, L = bare ? 2 : 46, R = bare ? 2 : 10, T = bare ? 4 : 10, B = bare ? 4 : 42;
   const [x0, x1] = spec.xr, [y0, y1] = spec.yr, X = v => L + (v - x0) / (x1 - x0) * (w - L - R), Y = v => T + (y1 - v) / (y1 - y0) * (h - T - B);
   g.font = '13px ' + css('--font');
-  for (const [a, b, name] of [...(spec.bands || []), ...(spec.band ? [spec.band] : [])]) {
-    g.fillStyle = css('--band'); g.fillRect(X(a), T, X(b) - X(a), h - T - B);
+  const bands = [...(spec.bands || []), ...(spec.band ? [spec.band] : [])]; g.fillStyle = css('--band');
+  for (const [a, b] of bands) g.fillRect(X(a), T, X(b) - X(a), h - T - B);
+  for (const [a, , name] of bands) { // labels last, so that no later band covers them
     if (name) { g.fillStyle = css('--soft'); g.textAlign = 'left'; g.textBaseline = 'top'; g.fillText(name, X(a) + 6, T + 16); }
   }
   if (!bare) {

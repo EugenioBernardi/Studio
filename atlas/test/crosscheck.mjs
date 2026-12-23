@@ -10,6 +10,9 @@ import { simEI } from '../models/ei-balance.js';
 import { simHopfield } from '../models/attractor-memory.js';
 import { simDDM, ddmExact } from '../models/drift-diffusion.js';
 import { simEpileptor } from '../models/epileptor.js';
+import { simBeta } from '../models/parkinson-beta.js';
+import { simCoherence, cohGain } from '../models/coherence.js';
+import { simSyntax } from '../models/syntax.js';
 
 const run = promisify(execFile), here = p => fileURLToPath(new URL(p, import.meta.url));
 // Each entry: [JavaScript value, absolute tolerance]. Tight where the model is deterministic, wider where noise differs.
@@ -26,6 +29,14 @@ const js = {
   'drift-diffusion': () => { const r = simDDM({ n: 10000 }), e = ddmExact({}); return { p_upper: [r.pUpper, 0.02], mean_rt: [r.meanRT, 0.02], exact_p: [e.pUpper, 1e-9], exact_dt: [e.meanDT, 1e-9] }; },
   'epileptor': () => { const r = simEpileptor({ noise: 0 }); return { onset_1: [r.onsets[0], 1], offset_1: [r.offsets[0], 1], onset_3: [r.onsets[2], 1],
     seizures_clean: [r.seizures, 0], noisy_fraction: [simEpileptor().ictalFraction, 0.04], seizures_quiet: [simEpileptor({ x0: -2.3 }).seizures, 0] }; },
+  'parkinson-beta': () => { const r = simBeta(), q = simBeta({ K: 0 }); return { peak_hz: [r.peak, 0], swing: [r.swing, 0.1], mean_stn: [r.meanSTN, 0.05], mean_gpe: [r.meanGPe, 0.05], healthy_stn: [q.meanSTN, 0.01],
+    swing_k02: [simBeta({ K: 0.2 }).swing, 0.01], swing_k04: [simBeta({ K: 0.4 }).swing, 0.1], envelope_off: [simBeta({ noise: 20 }).meanEnvelope, 2],
+    envelope_dbs: [simBeta({ noise: 20, stim: 0.6 }).meanEnvelope, 2], adaptive_on: [simBeta({ K: 0.6, noise: 20, stim: 0.5, trigger: 12 }).onFraction, 0.12] }; },
+  'coherence': () => { const r = simCoherence(), q = simCoherence({ gate: 0, wA: 1.5, wB: 0.2 }); return { exact_a: [cohGain({ phase: 90 }), 1e-9], exact_b: [cohGain({ phase: 270 }), 1e-9],
+    gain_a: [r.gainA, 0.1], gain_b: [r.gainB, 0.1], coh_a: [r.cohA, 0.1], coh_b: [r.cohB, 0.15], wired_gain_a: [q.gainA, 0.06], wired_gain_b: [q.gainB, 0.2], wired_coh_a: [q.cohA, 0.03], wired_coh_b: [q.cohB, 0.15] }; },
+  'syntax': () => { const r = simSyntax({ noise: 0 }), l = simSyntax({ noise: 0, build: 0, lexical: 1 }); return { build_sentence: [r.sentence.amp, 1e-6], build_phrase: [r.phrase.amp, 1e-6], build_word: [r.word.amp, 1e-6],
+    lexical_sentence: [l.sentence.amp, 1e-6], lexical_phrase: [l.phrase.amp, 1e-6], lexical_word: [l.word.amp, 1e-6],
+    build_mixed_phrase: [simSyntax({ mixed: 1 }).phrase.amp, 0.05], lexical_mixed_phrase: [simSyntax({ build: 0, lexical: 1, mixed: 1 }).phrase.amp, 0.07] }; },
 };
 let bad = 0;
 await Promise.all(Object.keys(js).map(async id => {

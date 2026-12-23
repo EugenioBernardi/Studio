@@ -1,0 +1,73 @@
+---
+title: "Rhythms for syntax: structure or words?"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(message = FALSE, warning = FALSE, fig.width = 8, fig.height = 5, dpi = 120)
+library(ggplot2)
+theme_set(theme_minimal(base_size = 13))
+```
+
+Four-word sentences (adjective noun, verb noun) arrive at a steady rate, as in the experiment of Ding and colleagues (2016). Two listeners produce slow rhythms: one responds when a phrase or a sentence is complete (`build`), the other responds only to the category of each word (`lexical`). The second follows the argument of Frank and Yang (2018), not their actual model. Response sizes are arbitrary.
+
+## Model
+
+```{r model}
+category <- c(-0.5, 0.5, -1, 0.5)   # adjective, noun, verb, noun
+closure  <- c(0, 0.5, 0, 1)         # a phrase ends after words 2 and 4, a sentence after word 4
+
+simulate_syntax <- function(build = 1, lexical = 0, mixed = 0, scrambled = 0, noise = 0.7, rate = 4,
+                            trials = 24, sentences = 12) {
+  fs <- 100; per <- round(fs / rate); n <- 4 * sentences * per; avg <- numeric(n)
+  kernel <- (0:39) / 5 * exp(1 - (0:39) / 5); a <- 0.9
+  for (q in seq_len(trials)) {
+    for (s in seq_len(sentences)) {
+      broken <- runif(1) < scrambled; varied <- runif(1) < mixed
+      cats <- if (broken || varied) sample(category) else category
+      size <- 1 + (if (broken) 0 else build) * closure + lexical * cats
+      for (w in 1:4) {
+        i <- (4 * (s - 1) + w - 1) * per + 1:40; ok <- i <= n
+        avg[i[ok]] <- avg[i[ok]] + size[w] * kernel[ok] / trials
+      }
+    }
+    e <- stats::filter(noise * sqrt(1 - a^2) * rnorm(n), a, method = "recursive", init = noise * rnorm(1))
+    avg <- avg + as.numeric(e) / trials
+  }
+  k <- 1:round(4.6 * sentences)
+  amp <- 2 * Mod(fft(avg - mean(avg)))[k + 1] / n
+  data.frame(f = k * fs / n, amp)
+}
+peak <- function(s, h, sentences = 12) s$amp[h * sentences]                       # h = 1 sentence, 2 phrase, 4 word
+ratio <- function(s, h, sentences = 12) { k <- h * sentences; s$amp[k] / mean(s$amp[k + c(-3:-1, 1:3)]) }
+```
+
+## Key numbers
+
+The atlas checks these against its own JavaScript version of the model.
+
+```{r metrics}
+set.seed(9)
+s0 <- simulate_syntax(noise = 0); l0 <- simulate_syntax(build = 0, lexical = 1, noise = 0)
+s1 <- simulate_syntax(mixed = 1); l1 <- simulate_syntax(build = 0, lexical = 1, mixed = 1)
+metrics <- c(build_sentence = peak(s0, 1), build_phrase = peak(s0, 2), build_word = peak(s0, 4),
+             lexical_sentence = peak(l0, 1), lexical_phrase = peak(l0, 2), lexical_word = peak(l0, 4),
+             build_mixed_phrase = peak(s1, 2), lexical_mixed_phrase = peak(l1, 2))
+print(round(metrics, 3))
+```
+
+## Figure
+
+```{r figure}
+long <- do.call(rbind, lapply(list(
+  list("Builds structure", "Same word order", 1, 0, 0), list("Knows only words", "Same word order", 0, 1, 0),
+  list("Builds structure", "Varied word order", 1, 0, 1), list("Knows only words", "Varied word order", 0, 1, 1)),
+  function(x) cbind(simulate_syntax(build = x[[3]], lexical = x[[4]], mixed = x[[5]]), listener = x[[1]], material = x[[2]])))
+ggplot(long, aes(f, amp)) + geom_line(colour = "#6a3fb5") + facet_grid(material ~ listener) +
+  labs(x = "Frequency (Hz)", y = "Amplitude (arbitrary units)")
+```
+
+## Things to try
+
+- Set `scrambled = 1`. Both listeners lose their slow peaks, so scrambling cannot tell them apart.
+- Mix the two listeners and ask how much `build` you could detect with fewer `trials`.

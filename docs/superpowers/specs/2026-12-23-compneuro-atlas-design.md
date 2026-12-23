@@ -33,6 +33,17 @@ and gives code that can be reused.
 Hodgkin-Huxley, FitzHugh-Nagumo, leaky integrate-and-fire, STDP, E/I balance,
 attractor memory (Hopfield), drift-diffusion, Epileptor.
 
+## Second version: three rhythm models
+Shared question: does the rhythm do the work, or only accompany it?
+- **Parkinson's beta:** Holgado et al. (2010), equations and parameters from the
+  paper. Noise and stimulation are the atlas's additions and are labelled so.
+- **Communication through coherence:** a schematic with a gate that can be
+  switched off, so coherence without selection is visible.
+- **Rhythms for syntax:** a structure-building listener against a word-only one.
+  Cross-frequency coupling is not simulated.
+- New row, "Between regions". Hippocampal diffusion (Jones and Breakspear, 2026)
+  is planned and waits for the full paper.
+
 ## Non-goals and anti-goals
 - Not an anatomical atlas, not an exhaustive encyclopedia, not clinical advice.
 - Failure would be: attractive demos with wrong dynamics, unverified citations,

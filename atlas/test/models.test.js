@@ -8,6 +8,9 @@ import { simEI } from '../models/ei-balance.js';
 import { simHopfield } from '../models/attractor-memory.js';
 import { simDDM, ddmExact } from '../models/drift-diffusion.js';
 import { simEpileptor } from '../models/epileptor.js';
+import { simBeta } from '../models/parkinson-beta.js';
+import { simCoherence, cohGain } from '../models/coherence.js';
+import { simSyntax } from '../models/syntax.js';
 const near = (a, b, tol) => assert.ok(Math.abs(a - b) <= tol, `${a} is not within ${tol} of ${b}`);
 
 test('Hodgkin-Huxley: silent, repetitive, and blocked regimes', () => {
@@ -53,4 +56,27 @@ test('Drift-diffusion: simulation matches the exact solution, including zero dri
 });
 test('Epileptor: spontaneous seizures only above the critical excitability', () => {
   assert.ok(simEpileptor({ x0: -1.6 }).seizures >= 2); assert.equal(simEpileptor({ x0: -2.2 }).seizures, 0);
+});
+test('Parkinson beta: starts near K = 0.3, slows with progression, matches published firing rates', () => {
+  assert.ok(simBeta({ K: 0.25 }).swing < 1 && simBeta({ K: 0.35 }).swing > 5);
+  const a = simBeta({ K: 0.4 }), b = simBeta({ K: 1 }); assert.ok(a.peak > b.peak && b.peak >= 13 && a.peak <= 30);
+  near(simBeta({ K: 0 }).meanSTN, 19, 10); near(b.meanSTN, 25.8, 5); near(b.meanGPe, 44.8, 4.6); // recordings listed in the paper
+  near(simBeta({ K: 1, dt: 0.05 }).peak, b.peak, 0.5);
+});
+test('Parkinson beta: stimulation lowers beta, adaptive stimulation is on for less time', () => {
+  const off = simBeta({ noise: 20 }), on = simBeta({ noise: 20, stim: 0.6 }); assert.ok(on.beta < off.beta / 3); assert.equal(on.onFraction, 1);
+  const q = { K: 0.6, noise: 20 }, ad = simBeta({ ...q, stim: 0.5, trigger: 12 }); assert.ok(ad.onFraction < 0.5 && ad.beta < 0.8 * simBeta(q).beta);
+});
+test('Coherence: gain matches the exact value; without a gate coherence selects nothing', () => {
+  for (const q of [{}, { delay: 15 }, { f: 30, jitter: 0.3 }, { phaseA: 200, gate: 0.4 }]) { // one run varies by about 0.03, so average 24
+    const d = { phaseA: 90, phaseB: 270, ...q }; let a = 0, b = 0; for (let seed = 1; seed <= 24; seed++) { const r = simCoherence({ ...q, seed: seed * 7919 }); a += r.gainA / 24; b += r.gainB / 24; }
+    near(a, cohGain({ ...d, phase: d.phaseA }), 0.025); near(b, cohGain({ ...d, phase: d.phaseB }), 0.025);
+  }
+  const w = simCoherence({ gate: 0, wA: 1.5, wB: 0.2 }); assert.ok(w.cohA > 0.9 && w.cohA > w.cohB + 0.2); near(w.gainA, 1, 0.05); near(w.gainB, 1, 0.12);
+});
+test('Syntax: both listeners make slow peaks; only structure survives varied word order; scrambling removes both', () => {
+  const L = { build: 0, lexical: 1 }, slow = r => r.phrase.ratio > 2.5;
+  assert.ok(slow(simSyntax()) && slow(simSyntax(L))); assert.ok(slow(simSyntax({ mixed: 1 })) && !slow(simSyntax({ ...L, mixed: 1 })));
+  assert.ok(!slow(simSyntax({ scrambled: 1 })) && !slow(simSyntax({ ...L, scrambled: 1 })) && !slow(simSyntax({ build: 0 })));
+  assert.ok(simSyntax({ build: 0 }).word.ratio > 10);
 });

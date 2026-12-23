@@ -10,13 +10,13 @@ function home() {
   const tile = (cell, i) => typeof cell === 'string'
     ? `<a class="tile" href="#${cell}"><small>${COLS[i]}</small><canvas data-thumb="${cell}" aria-hidden="true"></canvas><b>${MODELS[cell].title}</b><span>${MODELS[cell].tag}</span></a>`
     : `<div class="tile plan"><small>${COLS[i]}</small><b>${cell[0]}</b><span>${cell[1]}</span><i>Planned</i></div>`;
-  main.innerHTML = `<section class="band field"><div class="in"><h1>${SITE}</h1><p class="lead">Eight models you can run, from a single synapse to a seizing brain region. Each one ends at the clinic, with the strength of the evidence marked.</p>
+  main.innerHTML = `<section class="band field"><div class="in"><h1>${SITE}</h1><p class="lead">${Object.keys(MODELS).length} models you can run, from a single synapse to a seizing brain region. Each one ends at the clinic, with the strength of the evidence marked.</p>
     <div class="map"><div class="cols" aria-hidden="true">${COLS.map(c => `<span>${c}</span>`).join('')}</div>${ROWS.map(([name, ...cells]) => `<section><h2>${name}</h2><div class="row">${cells.map(tile).join('')}</div></section>`).join('')}</div></div></section>
-    <section class="band"><div class="in"><h2>Three ways through</h2><div class="routes">${ROUTES.map(([t, d, ids]) => `<div><h3>${t}</h3><p>${d}</p><ol>${ids.map(id => `<li><a href="#${id}">${MODELS[id].title}</a></li>`).join('')}</ol></div>`).join('')}</div></div></section>
+    <section class="band"><div class="in"><h2>Ways through</h2><div class="routes">${ROUTES.map(([t, d, ids]) => `<div><h3>${t}</h3><p>${d}</p><ol>${ids.map(id => `<li><a href="#${id}">${MODELS[id].title}</a></li>`).join('')}</ol></div>`).join('')}</div></div></section>
     <section class="band tint"><div class="in"><h2>How far to trust each part</h2><div class="routes">
       <div><h3>The models</h3><p>Each one is written twice, for this page and in R, and the two are checked against each other. Several are scaled down to run in a browser, and their pages say so.</p></div>
       <div><h3>The clinical links</h3><p><b>Established</b> is widely accepted. <b>Plausible</b> has direct data behind it, but the interpretation is open. <b>Speculative</b> is a hypothesis or a model result. The labels are the atlas\u2019s own judgement, so check them against yours.</p></div>
-      <div><h3>The references</h3><p>All ${Object.keys(REFS).length} were found in PubMed. Claims were written from the abstracts and not from the full papers. This is for study and research, and not for clinical decisions.</p></div></div></div></section>`;
+      <div><h3>The references</h3><p>All ${Object.keys(REFS).length} were found in PubMed. Claims were written from the abstracts, and not from the full papers unless a reference says so. This is for study and research, and not for clinical decisions.</p></div></div></div></section>`;
   const queue = $$('canvas[data-thumb]'); // one preview per frame, so the map appears at once
   const step = () => { const c = queue.shift(); if (!c || !c.isConnected) return; c._spec = { ...THUMBS[c.dataset.thumb](), bare: true }; drawPlot(c, c._spec, c.parentElement.clientWidth < 200 ? 80 : 104); setTimeout(step, 0); };
   setTimeout(step, 0);
@@ -38,7 +38,7 @@ function page(id) {
   $('pre code').textContent = RMD[id];
   copyBtn($('#copy-rmd'), () => RMD[id]);
   let timer;
-  const show = () => { for (const s of m.sliders) { const e = $('#s-' + s.id); e.value = p[s.id]; const d = (String(s.step).split('.')[1] || '').length; $('#o-' + s.id).textContent = Number(p[s.id]).toFixed(d).replace('-', '\u2212') + (s.unit ? ' ' + s.unit : ''); }
+  const show = () => { for (const s of m.sliders) { const e = $('#s-' + s.id); e.value = p[s.id]; const d = (String(s.step).split('.')[1] || '').length; $('#o-' + s.id).textContent = Number(p[s.id]).toFixed(d).replace('-', '\u2212') + (s.unit === '\u00b0' ? s.unit : s.unit ? ' ' + s.unit : ''); }
     $$('[data-preset]').forEach((b, i) => b.setAttribute('aria-pressed', Object.entries({ ...defaults(id), ...m.presets[i][1] }).every(([k, v]) => p[k] === v))); };
   const go = () => { if (live !== id) return; const r = m.run({ ...p }); $('#say').textContent = r.say; $('#read').innerHTML = r.read.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join(''); charts(r.charts, set); };
   const set = q => { Object.assign(p, q); for (const s of m.sliders) p[s.id] = Math.min(s.max, Math.max(s.min, +(+p[s.id]).toFixed(4))); show(); save(); clearTimeout(timer); timer = setTimeout(go, m.slow ? 180 : 12); };

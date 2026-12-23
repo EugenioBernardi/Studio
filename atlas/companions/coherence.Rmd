@@ -1,0 +1,72 @@
+---
+title: "Communication through coherence: gate or by-product?"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(message = FALSE, warning = FALSE, fig.width = 8, fig.height = 5, dpi = 120)
+library(ggplot2)
+theme_set(theme_minimal(base_size = 13))
+```
+
+Two senders each carry a slow message on a gamma rhythm. One receiver reads both. If the receiver's own excitability is rhythmic (`gate > 0`), the message that arrives at the right phase passes more strongly. If it is not (`gate = 0`), coherence still appears, but it selects nothing. This is a schematic model made for the atlas, not a published circuit.
+
+## Model
+
+```{r model}
+depth <- 0.8; msg <- 0.3
+exact_gain <- function(phase, gate = 0.8, f = 50, delay = 5, jitter = 0.8)
+  1 + depth * gate / 2 * exp(-jitter^2) * cos((phase - 360 * f * delay / 1000) * pi / 180)
+
+ou <- function(n, sd, tau) {                       # smooth random signal, 1 ms steps
+  a <- exp(-1 / tau)
+  as.numeric(stats::filter(sd * sqrt(1 - a^2) * rnorm(n), a, method = "recursive", init = sd * rnorm(1)))
+}
+simulate_coherence <- function(phaseA = 90, phaseB = 270, gate = 0.8, f = 50, delay = 5, wA = 0.5, wB = 0.5,
+                               jitter = 0.8, n = 40000) {
+  tt <- 0:(n - 1); om <- 2 * pi * f / 1000; lag <- function(x) c(rep(1, delay), head(x, n - delay))
+  sA <- ou(n, 1, 100); sB <- ou(n, 1, 100)
+  rA <- (1 + msg * sA) * (1 + depth * cos(om * tt + phaseA * pi / 180 + ou(n, jitter, 50)))
+  rB <- (1 + msg * sB) * (1 + depth * cos(om * tt + phaseB * pi / 180 + ou(n, jitter, 50)))
+  osc <- gate * cos(om * tt + ou(n, jitter, 50))
+  input <- wA * lag(rA) + wB * lag(rB)
+  out <- (1 + osc) * input; field <- input + osc + rnorm(n)
+  i <- (delay + 1):n
+  b <- coef(lm(out[i] ~ sA[i - delay] + sB[i - delay]))[2:3] / (c(wA, wB) * msg)
+  L <- 200; hann <- 0.5 - 0.5 * cos(2 * pi * (0:(L - 1)) / L); e <- hann * exp(-1i * om * (0:(L - 1)))
+  ft <- function(x) { m <- matrix(x, L); colSums(sweep(m, 2, colMeans(m)) * e) }
+  coh <- function(x, y) { X <- ft(x); Y <- ft(y); Mod(sum(X * Conj(Y))) / sqrt(sum(Mod(X)^2) * sum(Mod(Y)^2)) }
+  list(gain = unname(b), coherence = c(coh(rA, field), coh(rB, field)))
+}
+```
+
+## Key numbers
+
+The atlas checks these against its own JavaScript version of the model.
+
+```{r metrics}
+set.seed(3)
+gated <- simulate_coherence()
+wired <- simulate_coherence(gate = 0, wA = 1.5, wB = 0.2)
+metrics <- c(exact_a = exact_gain(90), exact_b = exact_gain(270), gain_a = gated$gain[1], gain_b = gated$gain[2],
+             coh_a = gated$coherence[1], coh_b = gated$coherence[2],
+             wired_gain_a = wired$gain[1], wired_gain_b = wired$gain[2],
+             wired_coh_a = wired$coherence[1], wired_coh_b = wired$coherence[2])
+print(round(metrics, 3))
+```
+
+## Figure
+
+```{r figure}
+phases <- seq(0, 360, 30)
+sims <- do.call(rbind, lapply(c(0, 0.8), function(g) data.frame(phase = phases, gate = paste("gate =", g),
+  sim = sapply(phases, function(p) simulate_coherence(phaseA = p, gate = g)$gain[1]), exact = exact_gain(phases, gate = g))))
+ggplot(sims, aes(phase)) + geom_line(aes(y = exact), colour = "#0e8fa8", linewidth = 1) +
+  geom_point(aes(y = sim), colour = "#6a3fb5", size = 2.5) + facet_wrap(~gate) +
+  labs(x = "Phase of sender A (degrees)", y = "Share of A's message that passes (1 = no rhythm)")
+```
+
+## Things to try
+
+- With `gate = 0`, raise `wA`. Coherence with A rises while its message gains nothing.
+- Add 10 ms to `delay`. At 50 Hz that is half a cycle, so the favoured sender swaps.
