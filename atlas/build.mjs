@@ -5,7 +5,7 @@ import katex from 'katex';
 import { MODELS } from './src/content.js';
 
 const at = p => new URL(p, import.meta.url), ids = Object.keys(MODELS);
-const files = ['models/rng.js', ...ids.map(id => `models/${id}.js`), 'src/content.js', 'src/plot.js'];
+const files = ['models/rng.js', ...ids.map(id => `models/${id}.js`), 'src/content.js', 'src/levels.js', 'src/plot.js'];
 const strip = s => s.replace(/^import .*;\n/gm, '').replace(/^export /gm, '');
 const data = v => JSON.stringify(v, null, 1).replace(/</g, '\\u003c');
 const EQ = Object.fromEntries(ids.map(id => [id, MODELS[id].eq.map(([tex]) => katex.renderToString(tex, { output: 'mathml', displayMode: true, throwOnError: true }))]));

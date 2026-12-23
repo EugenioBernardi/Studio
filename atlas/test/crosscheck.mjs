@@ -45,7 +45,8 @@ const js = {
     order: [simKuramoto().order, 0.02], weak: [simKuramoto({ K: 1 }).order, 0.03], meta_mixed: [f(0).metastability, 0.02], meta_middle: [f(0.5).metastability, 0.04], meta_cut: [f(0.8).metastability, 0.02] }; },
 };
 let bad = 0;
-await Promise.all(Object.keys(js).map(async id => {
+const only = process.argv.slice(2); // optional: names of the models to compare
+await Promise.all(Object.keys(js).filter(id => !only.length || only.includes(id)).map(async id => {
   const { stdout } = await run('Rscript', [here('./run-companion.R'), here(`../companions/${id}.Rmd`)]);
   const r = JSON.parse(stdout), mine = js[id]();
   for (const k of new Set([...Object.keys(r), ...Object.keys(mine)])) {

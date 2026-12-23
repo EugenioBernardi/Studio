@@ -40,6 +40,7 @@ button:hover{border-color:var(--s1)}button[aria-pressed=true],button.main{backgr
 label{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;font-size:15px;margin-bottom:6px;align-items:baseline}
 output{font-weight:600;font-variant-numeric:tabular-nums}input[type=range]{grid-column:1/-1;width:100%;height:32px;margin:0;accent-color:var(--s1);cursor:pointer}
 dl{margin:14px 0 0;border-top:1px solid var(--rule)}dl div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--rule);padding:7px 0;font-size:15px}dt{color:var(--soft)}dd{margin:0;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;border:0;margin:0}.levels div{display:block;border:0;padding:0;font-size:17px}.levels dt{color:var(--ink);font-weight:600;font-size:19px;margin-bottom:6px}.levels dd{text-align:left;font-weight:400}
 #say{font-size:21px;line-height:1.35;font-weight:600;margin-bottom:14px;min-height:2.7em}
 .hint{font-size:15px;color:var(--soft)}
 figure{margin:0 0 22px}figcaption{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;font-size:15px;margin-bottom:4px}
@@ -57,7 +58,7 @@ figure{margin:0 0 22px}figcaption{display:flex;flex-wrap:wrap;gap:4px 16px;align
 .cites{white-space:normal;font-size:15px}
 details{margin-top:12px}summary{cursor:pointer;padding:10px 0;font-weight:600}pre{background:var(--tint);padding:16px;border-radius:6px;font-size:13px;line-height:1.5;max-height:460px;margin:0}
 .refs{padding-left:24px;margin:0;font-size:16px}.refs li{max-width:84ch;overflow-wrap:anywhere}
-@media(max-width:900px){.lab{grid-template-columns:minmax(0,1fr);gap:24px}#controls{position:static}.routes,.two{grid-template-columns:minmax(0,1fr);gap:28px}}
+@media(max-width:900px){.lab{grid-template-columns:minmax(0,1fr);gap:24px}#controls{position:static}.routes,.two,.levels{grid-template-columns:minmax(0,1fr);gap:28px}}
 @media(max-width:620px){.cols{display:none}.row{grid-template-columns:repeat(2,minmax(0,1fr))}.tile small{display:block;margin-bottom:4px}.tile{min-height:140px}.claim{grid-template-columns:minmax(0,1fr);gap:4px}h2{font-size:23px}.lead{font-size:18px}}
 </style>
 </head>
@@ -826,6 +827,24 @@ const THUMBS = {
   'syntax': () => { const r = simSyntax({ noise: .4 }); return { xr: [0, 4.6], yr: [0, .62], series: [{ x: r.freq, y: r.amp, c: 1 }] }; },
 };
 
+// ---- src/levels.js ----
+// Marr's three levels for every model: [what problem is solved, by what procedure, in what tissue].
+const LEVELS = {
+  'hodgkin-huxley': ['None claimed. The model says how a spike is made, not what it is for.', 'A feedback loop: depolarisation opens sodium channels, which depolarise further, until inactivation and potassium current end it.', 'Fully specified. Every term is a measured current in the squid giant axon.'],
+  'fitzhugh-nagumo': ['Turning a graded input into an all-or-none event.', 'A fast variable that excites itself and a slow one that pulls it back.', 'Left out on purpose. The slow variable stands for several channels at once.'],
+  'integrate-and-fire': ['Reporting when the summed input has crossed a limit.', 'Add up the input, let it leak, fire at the threshold, reset.', 'A resistor and a capacitor for the membrane. The spike itself is assumed.'],
+  'stdp': ['Finding which inputs predict the cell\u2019s own firing.', 'Strengthen a synapse if its input came just before the spike, weaken it if just after.', 'NMDA receptors and spikes that travel back into the dendrite are the usual candidates. They are not modelled.'],
+  'ei-balance': ['None claimed here. Balance is often proposed as a way to stay sensitive to small changes in input.', 'Large excitation and inhibition cancel, so fluctuations trigger the spikes.', 'Two cell types with sparse random connections. Layers, distance and cell subtypes are left out.'],
+  'attractor-memory': ['Recovering a whole memory from part of it.', 'Each unit repeatedly takes the side its inputs vote for, until nothing changes.', 'Recurrent connections shaped by Hebbian learning, as proposed for hippocampal area CA3. Real synapses are neither symmetric nor free to change sign.'],
+  'drift-diffusion': ['Choosing between two options from noisy evidence, trading speed against accuracy.', 'Add up evidence until it reaches a bound. With a known signal strength, no other rule is faster on average at the same accuracy.', 'Barely specified. Ramping activity in parietal and frontal cortex resembles it, but which cells do the adding is debated.'],
+  'epileptor': ['None. A seizure solves no problem.', 'Not a procedure but a path: a slow variable carries the tissue across two tipping points and back.', 'Unnamed on purpose. The slow variable may stand for ions, energy or oxygen.'],
+  'parkinson-beta': ['None claimed. Here the rhythm is a fault in the circuit.', 'Delayed negative feedback that overshoots, so the loop rings.', 'Two named nuclei, with connection strengths and delays taken from a published fit.'],
+  'gamma': ['None claimed. What gamma is for is still debated.', 'Excitation recruits inhibition, inhibition silences both groups, and its decay times the next cycle.', 'Two cell types with fast inhibition. In cortex the inhibitory cells are thought to be mostly parvalbumin-positive.'],
+  'kuramoto': ['None claimed. It describes when rhythms agree, not why they should.', 'Each oscillator shifts its phase towards the average of the others.', 'Left out. An oscillator could be a cell, a column or a whole region.'],
+  'coherence': ['Letting one of several inputs through without rewiring.', 'Make the receiver excitable in time with the chosen sender.', 'A rhythm in the receiver\u2019s excitability, probably set by local inhibition. The gate here is imposed, not built from cells.'],
+  'syntax': ['Grouping a stream of words into phrases and sentences.', 'Two candidates: build the structure, or only react to the kind of word. The point of the page is that their spectra can look alike.', 'Unknown. The recordings show slow rhythms in cortex, not the circuit that makes them.'],
+};
+
 // ---- src/plot.js ----
 // A small canvas chart: lines, points, bars, trial paths, bands, reference lines, pixel grids, hover readout.
 // Canvas needs a resolved colour, and the theme variables use light-dark(), so read them through a real element.
@@ -1007,6 +1026,7 @@ function home() {
     <section class="band"><div class="in"><h2>Ways through</h2><div class="routes">${ROUTES.map(([t, d, ids]) => `<div><h3>${t}</h3><p>${d}</p><ol>${ids.map(id => `<li><a href="#${id}">${MODELS[id].title}</a></li>`).join('')}</ol></div>`).join('')}</div></div></section>
     <section class="band tint"><div class="in"><h2>How far to trust each part</h2><div class="routes">
       <div><h3>The models</h3><p>Each one is written twice, for this page and in R, and the two are checked against each other. Several are scaled down to run in a browser, and their pages say so.</p></div>
+      <div><h3>Marr\u2019s three levels</h3><p>David Marr asked three questions of any theory of the brain: what problem is solved, by what procedure, and in what tissue. Every page answers all three. Some answers are \u201cnone claimed\u201d.</p></div>
       <div><h3>The clinical links</h3><p><b>Established</b> is widely accepted. <b>Plausible</b> has direct data behind it, but the interpretation is open. <b>Speculative</b> is a hypothesis or a model result. The labels are the atlas\u2019s own judgement, so check them against yours.</p></div>
       <div><h3>The references</h3><p>All ${Object.keys(REFS).length} were found in PubMed. Claims were written from the abstracts, and not from the full papers unless a reference says so. This is for study and research, and not for clinical decisions.</p></div></div></div></section>`;
   const queue = $$('canvas[data-thumb]'); // one preview per frame, so the map appears at once
@@ -1022,7 +1042,8 @@ function page(id) {
     ${m.sliders.map(s => `<label for="s-${s.id}"><span>${s.label}</span><output id="o-${s.id}" for="s-${s.id}"></output><input type="range" id="s-${s.id}" min="${s.min}" max="${s.max}" step="${s.step}"></label>`).join('')}
     <dl id="read"></dl></form><div><p id="say" role="status"></p>${m.hint ? `<p class="hint">${m.hint}</p>` : ''}<div id="charts"></div></div></div></section>
   <section class="band tint"><div class="in"><h2>The model</h2><div class="eqs">${m.eq.map(([, note], i) => `<div><div class="scroll">${EQ[id][i]}</div><p>${note}</p></div>`).join('')}</div></div></section>
-  <section class="band"><div class="in two"><div><h2>What it explains</h2><ul>${m.explains.map(x => `<li>${x}</li>`).join('')}</ul></div><div><h2>Where it fails</h2><ul>${m.fails.map(x => `<li>${x}</li>`).join('')}</ul></div></div></section>
+  <section class="band"><div class="in"><h2>Marr\u2019s three levels</h2><dl class="levels">${['What problem is solved?', 'By what procedure?', 'In what tissue?'].map((q, i) => `<div><dt>${q}</dt><dd>${LEVELS[id][i]}</dd></div>`).join('')}</dl></div></section>
+  <section class="band tint"><div class="in two"><div><h2>What it explains</h2><ul>${m.explains.map(x => `<li>${x}</li>`).join('')}</ul></div><div><h2>Where it fails</h2><ul>${m.fails.map(x => `<li>${x}</li>`).join('')}</ul></div></div></section>
   <section class="band clinic"><div class="in"><h2>At the clinic</h2>${m.clinic.map(([lv, t, r]) => `<div class="claim"><b class="lv" data-lv="${lv}">${lv}</b><p>${t} <span class="cites">${r.map(cite).join(', ')}</span></p></div>`).join('')}</div></section>
   <section class="band"><div class="in two"><div><h2>Connected models</h2><ul class="links">${m.links.map(([l, w]) => `<li><a href="#${l}">${MODELS[l].title}</a> ${w}.</li>`).join('')}</ul></div>
     <div><h2>In R</h2><p>A self-contained R Markdown file with the same model and its main figure. It needs only ggplot2.</p><button type="button" class="main" id="copy-rmd">Copy ${id}.Rmd</button><details><summary>Read the code</summary><pre><code></code></pre></details></div></div></section>
