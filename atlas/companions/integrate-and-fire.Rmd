@@ -1,0 +1,64 @@
+---
+title: "Leaky integrate-and-fire: the smallest useful neuron"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(message = FALSE, warning = FALSE, fig.width = 8, fig.height = 5, dpi = 120)
+library(ggplot2)
+theme_set(theme_minimal(base_size = 13))
+```
+
+A leaky capacitor with a threshold and a reset. Units: mV, ms, nA, megaohm. Rest and reset are -65 mV, threshold is -50 mV.
+
+## Model
+
+```{r model}
+# Exact firing rate without noise (Hz)
+lif_rate <- function(I, tau = 20, R = 100, tref = 2) {
+  drive <- I * R
+  ifelse(drive <= 15, 0, 1000 / (tref + tau * log(drive / pmax(drive - 15, 1e-12))))
+}
+
+simulate_lif <- function(I = 0.2, tau = 20, R = 100, sigma = 0, tref = 2, T = 5000, dt = 0.05) {
+  n <- round(T / dt); decay <- exp(-dt / tau)
+  noise <- sigma * sqrt(1 - decay^2) * rnorm(n + 1)
+  V <- numeric(n + 1); v <- -65; wait <- 0; spikes <- numeric(0)
+  for (k in 0:n) {
+    V[k + 1] <- v
+    if (wait > 0) { wait <- wait - 1; next }
+    v <- -65 + I * R + (v + 65 - I * R) * decay + noise[k + 1]
+    if (v >= -50) { spikes <- c(spikes, k * dt); v <- -65; wait <- round(tref / dt) }
+  }
+  list(trace = data.frame(t = (0:n) * dt, V = V), rate = length(spikes) / T * 1000,
+       cv = sd(diff(spikes)) / mean(diff(spikes)))
+}
+```
+
+## Key numbers
+
+The atlas checks these against its own JavaScript version of the model.
+
+```{r metrics}
+set.seed(1)
+sim <- simulate_lif(I = 0.2)
+noisy <- simulate_lif(I = 0.14, sigma = 4, T = 20000)   # below threshold on average
+metrics <- c(rate = sim$rate, exact = lif_rate(0.2), noisy_rate = noisy$rate, noisy_cv = noisy$cv)
+print(round(metrics, 3))
+```
+
+## Figure
+
+```{r figure}
+curve <- data.frame(I = seq(0, 0.5, 0.002))
+curve$rate <- lif_rate(curve$I)
+ggplot(curve, aes(I, rate)) + geom_line(colour = "#6a3fb5", linewidth = 0.9) +
+  geom_vline(xintercept = 0.15, linetype = 3) +
+  annotate("text", x = 0.155, y = 85, label = "rheobase", hjust = 0) +
+  labs(x = "Input current (nA)", y = "Firing rate (Hz)")
+```
+
+## Things to try
+
+- Overlay simulated rates with `sigma = 4`: noise rounds off the sharp corner at the rheobase.
+- Change `tau` and `R` separately. `R` moves the rheobase, `tau` does not.

@@ -1,0 +1,83 @@
+---
+title: "Hodgkin-Huxley: how a spike is made"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(message = FALSE, warning = FALSE, fig.width = 8, fig.height = 6, dpi = 120)
+library(ggplot2)
+theme_set(theme_minimal(base_size = 13))
+```
+
+The 1952 membrane model of the squid giant axon, in the modern sign convention with rest at -65 mV. A current step runs from 10 to 90 ms. Units: mV, ms, uA/cm2, mS/cm2, uF/cm2.
+
+## Model
+
+```{r model}
+ratio <- function(x, k) if (abs(x) < 1e-6) k else x / (1 - exp(-x / k))
+
+rates <- function(V) c(
+  am = 0.1 * ratio(V + 40, 10),        bm = 4 * exp(-(V + 65) / 18),
+  ah = 0.07 * exp(-(V + 65) / 20),     bh = 1 / (1 + exp(-(V + 35) / 10)),
+  an = 0.01 * ratio(V + 55, 10),       bn = 0.125 * exp(-(V + 65) / 80))
+
+simulate_hh <- function(I = 10, gNa = 120, gK = 36, temp = 6.3, T = 100, dt = 0.01) {
+  q <- 3^((temp - 6.3) / 10)           # kinetics speed up threefold per 10 degrees
+  deriv <- function(s, Ie) {
+    r <- rates(s[1])
+    c(Ie - gNa * s[2]^3 * s[3] * (s[1] - 50) - gK * s[4]^4 * (s[1] + 77) - 0.3 * (s[1] + 54.4),
+      q * (r[["am"]] * (1 - s[2]) - r[["bm"]] * s[2]),
+      q * (r[["ah"]] * (1 - s[3]) - r[["bh"]] * s[3]),
+      q * (r[["an"]] * (1 - s[4]) - r[["bn"]] * s[4]))
+  }
+  r <- rates(-65)
+  s <- c(-65, r[["am"]] / (r[["am"]] + r[["bm"]]), r[["ah"]] / (r[["ah"]] + r[["bh"]]),
+         r[["an"]] / (r[["an"]] + r[["bn"]]))
+  n <- round(T / dt)
+  out <- matrix(NA_real_, n + 1, 4, dimnames = list(NULL, c("V", "m", "h", "n")))
+  for (k in 0:n) {
+    out[k + 1, ] <- s
+    Ie <- if (k * dt >= 10 && k * dt < 90) I else 0
+    k1 <- deriv(s, Ie); k2 <- deriv(s + dt / 2 * k1, Ie)
+    k3 <- deriv(s + dt / 2 * k2, Ie); k4 <- deriv(s + dt * k3, Ie)
+    s <- s + dt / 6 * (k1 + 2 * k2 + 2 * k3 + k4)
+  }
+  data.frame(t = (0:n) * dt, out)
+}
+
+spike_times <- function(d) d$t[which(head(d$V, -1) < 0 & tail(d$V, -1) >= 0)]
+```
+
+## Key numbers
+
+The atlas checks these against its own JavaScript version of the model.
+
+```{r metrics}
+sim <- simulate_hh(I = 10)
+sp <- spike_times(sim)
+metrics <- c(spikes = length(sp), rate = 1000 / tail(diff(sp), 1), peak = max(sim$V))
+print(round(metrics, 3))
+```
+
+## Figure
+
+```{r figure}
+long <- rbind(
+  data.frame(t = sim$t, y = sim$V, gate = "V", panel = "Membrane potential (mV)"),
+  data.frame(t = sim$t, y = sim$m, gate = "m, Na activation", panel = "Gates (0 to 1)"),
+  data.frame(t = sim$t, y = sim$h, gate = "h, Na inactivation", panel = "Gates (0 to 1)"),
+  data.frame(t = sim$t, y = sim$n, gate = "n, K activation", panel = "Gates (0 to 1)"))
+long$panel <- factor(long$panel, c("Membrane potential (mV)", "Gates (0 to 1)"))
+ggplot(long, aes(t, y, colour = gate)) + geom_line() +
+  facet_wrap(~panel, ncol = 1, scales = "free_y") +
+  scale_colour_manual(values = c(V = "#6a3fb5", "m, Na activation" = "#6a3fb5",
+    "h, Na inactivation" = "#0e8fa8", "n, K activation" = "#d6336c"),
+    breaks = c("m, Na activation", "h, Na inactivation", "n, K activation")) +
+  labs(x = "Time (ms)", y = NULL, colour = NULL)
+```
+
+## Things to try
+
+- Lower `gNa` from 120 to 80 and repeat the run: one spike, then failure to repeat.
+- Sweep `I` from 0 to 180 and plot the firing rate. Firing starts at a high rate rather than near zero, and stops again at very strong currents (depolarisation block).
+- Raise `temp`. The constants were fitted to a cold-water animal, so do not read human temperatures from this axis.

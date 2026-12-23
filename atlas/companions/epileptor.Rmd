@@ -1,0 +1,71 @@
+---
+title: "Epileptor: how seizures start and stop"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(message = FALSE, warning = FALSE, fig.width = 8, fig.height = 5, dpi = 120)
+library(ggplot2)
+theme_set(theme_minimal(base_size = 13))
+```
+
+Five state variables on three time scales, from Jirsa and colleagues (2014). The slow variable `z` carries the system into and out of the seizure state. `x0` sets how epileptogenic the tissue is. Time is in model units.
+
+## Model
+
+```{r model}
+simulate_epileptor <- function(x0 = -1.6, I1 = 3.1, tau0 = 2857, noise = 0.025, T = 6000, dt = 0.05) {
+  f <- function(s) {
+    x1 <- s[1]; z <- s[3]; x2 <- s[4]; y2 <- s[5]
+    f1 <- if (x1 < 0) x1^3 - 3 * x1^2 else (x2 - 0.6 * (z - 4)^2) * x1
+    f2 <- if (x2 < -0.25) 0 else 6 * (x2 + 0.25)
+    c(s[2] - f1 - z + I1,  1 - 5 * x1^2 - s[2],  (4 * (x1 - x0) - z) / tau0,
+      -y2 + x2 - x2^3 + 0.45 + 0.002 * s[6] - 0.3 * (z - 3.5),  (-y2 + f2) / 10,  x1 - 0.01 * s[6])
+  }
+  n <- round(T / dt); keep <- 20; m <- n %/% keep + 1
+  lfp <- z <- numeric(m); s <- c(-1.6, -11.8, 3.2, -1, 0, -160)
+  slow <- s[1]; ictal <- FALSE; onsets <- offsets <- numeric(0); inside <- 0
+  xi <- matrix(noise * sqrt(dt) * rnorm(2 * (n + 1)), 2)
+  for (k in 0:n) {
+    if (k %% keep == 0) { lfp[k / keep + 1] <- s[4] - s[1]; z[k / keep + 1] <- s[3] }
+    slow <- slow + (s[1] - slow) * dt / 40          # smoothed x1 separates the two regimes
+    if (!ictal && slow > -0.7) { ictal <- TRUE; onsets <- c(onsets, k * dt)
+    } else if (ictal && slow < -1.1) { ictal <- FALSE; offsets <- c(offsets, k * dt) }
+    inside <- inside + ictal
+    k1 <- f(s); k2 <- f(s + dt * k1)
+    s <- s + dt / 2 * (k1 + k2)
+    s[4] <- s[4] + xi[1, k + 1]; s[5] <- s[5] + xi[2, k + 1]
+  }
+  list(trace = data.frame(t = (0:(m - 1)) * keep * dt, lfp, z), onsets = onsets, offsets = offsets,
+       fraction = inside / (n + 1))
+}
+```
+
+## Key numbers
+
+The atlas checks these against its own JavaScript version of the model.
+
+```{r metrics}
+set.seed(13)
+sim <- simulate_epileptor()
+clean <- simulate_epileptor(noise = 0)       # no randomness, so exactly comparable across languages
+quiet <- simulate_epileptor(x0 = -2.3)
+metrics <- c(onset_1 = clean$onsets[1], offset_1 = clean$offsets[1], onset_3 = clean$onsets[3],
+             seizures_clean = length(clean$onsets), noisy_fraction = sim$fraction,
+             seizures_quiet = length(quiet$onsets))
+print(round(metrics, 3))
+```
+
+## Figure
+
+```{r figure}
+long <- rbind(data.frame(t = sim$trace$t, y = sim$trace$lfp, panel = "Field potential (x2 - x1)"),
+              data.frame(t = sim$trace$t, y = sim$trace$z, panel = "Slow variable z"))
+ggplot(long, aes(t, y)) + geom_line(colour = "#6a3fb5", linewidth = 0.3) +
+  facet_wrap(~panel, ncol = 1, scales = "free_y") + labs(x = "Time (model units)", y = NULL)
+```
+
+## Things to try
+
+- Find the `x0` at which spontaneous seizures disappear. It is close to -2.06.
+- Couple two Epileptors through `z` and make only one epileptogenic. That is the starting point of the Virtual Epileptic Patient work.

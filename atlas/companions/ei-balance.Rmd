@@ -1,0 +1,72 @@
+---
+title: "Excitation-inhibition balance: irregular firing from a circuit"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(message = FALSE, warning = FALSE, fig.width = 8, fig.height = 5, dpi = 120)
+library(ggplot2)
+theme_set(theme_minimal(base_size = 13))
+```
+
+One thousand sparsely connected integrate-and-fire neurons, 800 excitatory and 200 inhibitory, after Brunel (2000). An inhibitory synapse is `g` times stronger than an excitatory one. `eta` is the external drive relative to the drive needed to reach threshold.
+
+## Model
+
+```{r model}
+simulate_ei <- function(g = 5, eta = 1.5, NE = 800, NI = 200, CE = 80, CI = 20, J = 0.7,
+                        T = 600, dt = 0.1, warm = 200) {
+  N <- NE + NI; tau <- 20; theta <- 20; D <- 15; ref_steps <- 20
+  pre <- c(sample(NE, N * CE, TRUE), NE + sample(NI, N * CI, TRUE))
+  targets <- split(rep(1:N, length.out = N * (CE + CI)), factor(pre, levels = 1:N))
+  V <- runif(N) * theta; ref <- integer(N); buf <- matrix(0, N, D); decay <- exp(-dt / tau)
+  lambda <- eta * theta / (J * tau) * dt; spikes <- list()
+  for (k in 0:(round(T / dt) - 1)) {
+    slot <- k %% D + 1
+    free <- ref == 0
+    V[free] <- (V * decay + buf[, slot] + J * rpois(N, lambda))[free]
+    ref[!free] <- ref[!free] - 1L; buf[, slot] <- 0
+    fired <- which(free & V >= theta)
+    if (length(fired)) {
+      V[fired] <- 10; ref[fired] <- ref_steps
+      e <- fired[fired <= NE]; i <- fired[fired > NE]
+      hits <- function(cells) tabulate(as.integer(unlist(targets[cells])), N)   # works for no spikes too
+      buf[, slot] <- J * hits(e) - g * J * hits(i)
+      spikes[[length(spikes) + 1]] <- data.frame(t = k * dt, id = fired)
+    }
+  }
+  s <- do.call(rbind, spikes); late <- s[s$t >= warm, ]
+  cv <- tapply(late$t, late$id, function(x) if (length(x) > 3) {
+    d <- diff(x); sqrt(mean((d - mean(d))^2)) / mean(d) } else NA)
+  list(spikes = s, rate = nrow(late) / N / (T - warm) * 1000, cv = mean(cv, na.rm = TRUE))
+}
+```
+
+## Key numbers
+
+The atlas checks these against its own JavaScript version of the model.
+
+```{r metrics}
+set.seed(5)
+sim <- simulate_ei(g = 5)                    # inhibition dominates
+exc <- simulate_ei(g = 3)                    # excitation dominates
+metrics <- c(rate = sim$rate, cv = sim$cv, rate_g3 = exc$rate, cv_g3 = exc$cv)
+print(round(metrics, 3))
+```
+
+## Figure
+
+```{r figure}
+both <- rbind(cbind(sim$spikes, net = "g = 5, inhibition dominates"),
+              cbind(exc$spikes, net = "g = 3, excitation dominates"))
+both <- subset(both, id %% 10 == 1 & t >= 400)
+both$type <- ifelse(both$id <= 800, "excitatory", "inhibitory")
+ggplot(both, aes(t, id, colour = type)) + geom_point(size = 0.5) + facet_wrap(~net) +
+  scale_colour_manual(values = c(excitatory = "#6a3fb5", inhibitory = "#d6336c")) +
+  labs(x = "Time (ms)", y = "Neuron", colour = NULL)
+```
+
+## Things to try
+
+- Sweep `g` from 2 to 8 and plot `rate` and `cv`. The change around `g = 4` is where inhibition starts to dominate, because there are four times as many excitatory inputs.
+- Lower `eta` to 0.9 with `g = 4.5`: activity becomes slower and comes in population bursts.

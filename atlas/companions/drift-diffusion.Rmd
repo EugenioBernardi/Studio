@@ -1,0 +1,65 @@
+---
+title: "Drift-diffusion: deciding under uncertainty"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(message = FALSE, warning = FALSE, fig.width = 8, fig.height = 5, dpi = 120)
+library(ggplot2)
+theme_set(theme_minimal(base_size = 13))
+```
+
+Noisy evidence accumulates until it reaches one of two bounds. Drift is evidence quality, bound separation is caution. Times are in seconds and the noise has unit variance per second.
+
+## Model
+
+```{r model}
+# Exact choice probability and mean decision time
+ddm_exact <- function(v = 1, a = 1.5, z = 0.5) {
+  x <- z * a
+  if (abs(v) < 1e-6) return(c(p = z, dt = x * (a - x)))
+  p <- (1 - exp(-2 * v * x)) / (1 - exp(-2 * v * a))
+  c(p = p, dt = (a * p - x) / v)
+}
+
+simulate_ddm <- function(v = 1, a = 1.5, z = 0.5, ter = 0.3, n = 10000, dt = 0.002, tmax = 10) {
+  shift <- 0.5826 * sqrt(dt)            # corrects for overshoot of the bound in discrete time
+  x <- rep(z * a, n); rt <- rep(NA_real_, n); up <- rep(NA, n); live <- seq_len(n); t <- 0
+  while (length(live) && t < tmax) {
+    t <- t + dt
+    x[live] <- x[live] + v * dt + sqrt(dt) * rnorm(length(live))
+    hit <- live[x[live] >= a - shift | x[live] <= shift]
+    rt[hit] <- t + ter; up[hit] <- x[hit] >= a - shift
+    live <- setdiff(live, hit)
+  }
+  data.frame(rt, up)
+}
+```
+
+## Key numbers
+
+The atlas checks these against its own JavaScript version of the model.
+
+```{r metrics}
+set.seed(11)
+sim <- simulate_ddm()
+metrics <- c(p_upper = mean(sim$up, na.rm = TRUE), mean_rt = mean(sim$rt, na.rm = TRUE),
+             exact_p = ddm_exact()[["p"]], exact_dt = ddm_exact()[["dt"]])
+print(round(metrics, 3))
+```
+
+## Figure
+
+```{r figure}
+sim$choice <- ifelse(sim$up, "upper bound (correct)", "lower bound (error)")
+ggplot(sim, aes(rt, fill = choice)) +
+  geom_histogram(binwidth = 0.05, boundary = 0, colour = "white", linewidth = 0.2) +
+  facet_wrap(~choice, ncol = 1, scales = "free_y") + coord_cartesian(xlim = c(0, 3)) +
+  scale_fill_manual(values = c("upper bound (correct)" = "#6a3fb5", "lower bound (error)" = "#d6336c"), guide = "none") +
+  labs(x = "Response time (s)", y = "Trials")
+```
+
+## Things to try
+
+- Trace a speed-accuracy curve by varying `a` from 0.5 to 3 with fixed `v`.
+- To fit patient data, use a dedicated package such as `rtdists` or `brms` (Wiener family), and check parameter recovery first.

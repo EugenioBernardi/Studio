@@ -1,0 +1,63 @@
+---
+title: "Attractor memory: recall from a fragment"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(message = FALSE, warning = FALSE, fig.width = 8, fig.height = 3.4, dpi = 120)
+library(ggplot2)
+theme_set(theme_minimal(base_size = 13))
+```
+
+A Hopfield network of 400 units stores pictures in its synapses. Started from a damaged picture, it settles into the nearest stored one. The overlap is 1 for perfect recall and about 0 for chance.
+
+## Model
+
+```{r model}
+side <- 20; N <- side^2
+xy <- expand.grid(x = 0:(side - 1), y = 0:(side - 1))
+pictures <- with(xy, cbind(
+  disc    = (x - 9.5)^2 + (y - 9.5)^2 < 64, stripes  = x %% 10 < 5,
+  quarter = (x < 10) != (y < 10),           diagonal = (x + y) %% 10 < 5)) * 2 - 1
+
+simulate_hopfield <- function(P = 8, noise = 0.25, loss = 0, target = 1, sweeps = 8) {
+  pats <- pictures[, seq_len(min(P, 4)), drop = FALSE]
+  if (P > 4) pats <- cbind(pats, matrix(sample(c(-1, 1), N * (P - 4), TRUE), N))
+  W <- tcrossprod(pats) / N; diag(W) <- 0
+  W[runif(N * N) < loss] <- 0
+  s <- pats[, target]; flip <- sample(N, round(noise * N)); s[flip] <- -s[flip]
+  cue <- s; trace <- numeric(sweeps + 1); trace[1] <- mean(s * pats[, target])
+  for (k in seq_len(sweeps)) {
+    for (i in sample(N, N, TRUE)) { h <- sum(W[i, ] * s); if (h != 0) s[i] <- sign(h) }
+    trace[k + 1] <- mean(s * pats[, target])
+  }
+  list(goal = pats[, target], cue = cue, state = s, trace = trace, overlap = trace[sweeps + 1])
+}
+```
+
+## Key numbers
+
+The atlas checks these against its own JavaScript version of the model.
+
+```{r metrics}
+set.seed(7)
+sim <- simulate_hopfield()
+metrics <- c(overlap = sim$overlap, start = sim$trace[1],
+             overloaded = mean(replicate(10, simulate_hopfield(P = 100)$overlap)))
+print(round(metrics, 3))
+```
+
+## Figure
+
+```{r figure}
+d <- rbind(cbind(xy, s = sim$goal, stage = "stored"), cbind(xy, s = sim$cue, stage = "cue"),
+           cbind(xy, s = sim$state, stage = "recalled"))
+d$stage <- factor(d$stage, c("stored", "cue", "recalled"))
+ggplot(d, aes(x, -y, fill = factor(s))) + geom_raster() + facet_wrap(~stage) + coord_equal() +
+  scale_fill_manual(values = c("-1" = "#e9e2f5", "1" = "#6a3fb5"), guide = "none") + theme_void(base_size = 13)
+```
+
+## Things to try
+
+- Plot final overlap against `P`. Recall fails near 0.138 N, about 55 patterns here.
+- Plot final overlap against `loss` for `P = 8` and `P = 40`. The network with spare capacity tolerates far more synapse loss.

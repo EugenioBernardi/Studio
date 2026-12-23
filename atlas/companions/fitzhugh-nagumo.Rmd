@@ -1,0 +1,63 @@
+---
+title: "FitzHugh-Nagumo: the geometry of excitability"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(message = FALSE, warning = FALSE, fig.width = 8, fig.height = 5, dpi = 120)
+library(ggplot2)
+theme_set(theme_minimal(base_size = 13))
+```
+
+Two variables keep the essence of Hodgkin-Huxley: a fast voltage-like `v` and a slow recovery `w`. All quantities are dimensionless.
+
+## Model
+
+```{r model}
+simulate_fhn <- function(I = 0.5, a = 0.7, b = 0.8, eps = 0.08, v0 = -1.2, w0 = -0.62, T = 200, dt = 0.05) {
+  f <- function(s) c(s[1] - s[1]^3 / 3 - s[2] + I, eps * (s[1] + a - b * s[2]))
+  n <- round(T / dt); s <- c(v0, w0)
+  out <- matrix(NA_real_, n + 1, 2, dimnames = list(NULL, c("v", "w")))
+  for (k in 0:n) {
+    out[k + 1, ] <- s
+    k1 <- f(s); k2 <- f(s + dt / 2 * k1); k3 <- f(s + dt / 2 * k2); k4 <- f(s + dt * k3)
+    s <- s + dt / 6 * (k1 + 2 * k2 + 2 * k3 + k4)
+  }
+  data.frame(t = (0:n) * dt, out)
+}
+
+# Where the nullclines cross, and whether that point is stable (trace of the Jacobian)
+fixed_point <- function(I = 0.5, a = 0.7, b = 0.8, eps = 0.08) {
+  v <- uniroot(function(v) v - v^3 / 3 + I - (v + a) / b, c(-10, 10), tol = 1e-12)$root
+  c(v = v, w = (v + a) / b, trace = 1 - v^2 - eps * b)
+}
+```
+
+## Key numbers
+
+The atlas checks these against its own JavaScript version of the model.
+
+```{r metrics}
+sim <- simulate_fhn(I = 0.5)
+late <- sim$v[sim$t >= 100]
+metrics <- c(amplitude = diff(range(late)), fixed_v = fixed_point(I = 0.5)[["v"]],
+             trace = fixed_point(I = 0.5)[["trace"]])
+print(round(metrics, 3))
+```
+
+## Figure
+
+```{r figure}
+grid <- data.frame(v = seq(-2.3, 2.3, 0.01))
+ggplot() +
+  geom_line(data = transform(grid, w = v - v^3 / 3 + 0.5), aes(v, w, colour = "v-nullcline")) +
+  geom_line(data = transform(grid, w = (v + 0.7) / 0.8), aes(v, w, colour = "w-nullcline")) +
+  geom_path(data = sim, aes(v, w, colour = "trajectory"), linewidth = 0.8) +
+  scale_colour_manual(values = c(trajectory = "#6a3fb5", "v-nullcline" = "#0e8fa8", "w-nullcline" = "#d6336c")) +
+  coord_cartesian(ylim = c(-1, 2.2)) + labs(x = "v (fast)", y = "w (recovery)", colour = NULL)
+```
+
+## Things to try
+
+- Set `I = 0` and start at `v0 = -0.5`, then at `v0 = -0.7`: a small difference decides between a full excursion and a quick return.
+- Find the currents where `trace` changes sign. With the default parameters they are close to 0.331 and 1.419 (Hopf bifurcations).

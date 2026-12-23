@@ -1,0 +1,70 @@
+---
+title: "Spike-timing-dependent plasticity: synapses that compete"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(message = FALSE, warning = FALSE, fig.width = 8, fig.height = 5, dpi = 120)
+library(ggplot2)
+theme_set(theme_minimal(base_size = 13))
+```
+
+Two hundred excitatory synapses drive one integrate-and-fire neuron. Half share a common source of spikes and half are independent. Each weight changes only according to the order and spacing of pre- and postsynaptic spikes. The network is a reduced version of Song, Miller and Abbott (2000).
+
+## Model
+
+```{r model}
+stdp_window <- function(dt, Ap = 0.01, ratio = 1.15, tauP = 20, tauM = 20)
+  ifelse(dt > 0, Ap * exp(-dt / tauP), ifelse(dt < 0, -Ap * ratio * exp(dt / tauM), 0))
+
+simulate_stdp <- function(corr = 0.2, ratio = 1.15, tauM = 20, Ap = 0.01, tauP = 20,
+                          rate = 10, T = 200, gmax = 0.04) {
+  N <- 200; first <- 1:100; p <- rate / 1000; Am <- Ap * ratio    # time step is 1 ms
+  w <- rep(0.5, N); x <- numeric(N); V <- -74; ge <- gi <- y <- 0
+  steps <- T * 1000
+  hist <- matrix(NA_real_, T, 2); mother <- runif(steps) < p; nI <- rbinom(steps, 40, p)
+  for (k in seq_len(steps)) {
+    if (k %% 1000 == 1) hist[(k - 1) / 1000 + 1, ] <- c(mean(w[first]), mean(w[-first]))
+    ge <- ge * exp(-1 / 5); gi <- gi * exp(-1 / 5); y <- y * exp(-1 / tauM); x <- x * exp(-1 / tauP)
+    s <- runif(N) < p
+    copy <- first[runif(100) < sqrt(corr)]
+    s[copy] <- mother[k]
+    if (any(s)) {                                  # presynaptic spikes: depression
+      ge <- ge + gmax * sum(w[s]); w[s] <- pmax(0, w[s] - Am * y); x[s] <- x[s] + 1
+    }
+    gi <- gi + 0.25 * nI[k]
+    g <- 1 + ge + gi; inf <- (-74 - 70 * gi) / g
+    V <- inf + (V - inf) * exp(-g / 20)
+    if (V >= -54) { V <- -60; y <- y + 1; w <- pmin(1, w + Ap * x) }   # postsynaptic spike: potentiation
+  }
+  list(history = data.frame(t = 0:(T - 1), correlated = hist[, 1], independent = hist[, 2]), w = w)
+}
+```
+
+## Key numbers
+
+The atlas checks these against its own JavaScript version of the model.
+
+```{r metrics}
+set.seed(3)
+sim <- simulate_stdp()
+metrics <- c(correlated = mean(sim$w[1:100]), independent = mean(sim$w[101:200]),
+             window_plus10 = stdp_window(10), window_minus10 = stdp_window(-10))
+print(round(metrics, 3))
+```
+
+## Figure
+
+```{r figure}
+h <- sim$history
+long <- rbind(data.frame(t = h$t, w = h$correlated, group = "correlated inputs"),
+              data.frame(t = h$t, w = h$independent, group = "independent inputs"))
+ggplot(long, aes(t, w, colour = group)) + geom_line(linewidth = 0.9) + ylim(0, 1) +
+  scale_colour_manual(values = c("correlated inputs" = "#6a3fb5", "independent inputs" = "#0e8fa8")) +
+  labs(x = "Time (s)", y = "Mean weight (fraction of maximum)", colour = NULL)
+```
+
+## Things to try
+
+- Plot `hist(sim$w)`: weights pile up at the two ends of the range, a known weakness of additive STDP.
+- Set `ratio = 0.95`, so potentiation outweighs depression. Competition weakens and most synapses saturate.
