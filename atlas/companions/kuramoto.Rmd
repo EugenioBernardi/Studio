@@ -1,0 +1,65 @@
+---
+title: "Kuramoto oscillators: synchrony and metastability"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(message = FALSE, warning = FALSE, fig.width = 8, fig.height = 5, dpi = 120)
+library(ggplot2)
+theme_set(theme_minimal(base_size = 13))
+```
+
+Eight communities of 32 oscillators, each with its own natural speed. The first part of the metrics checks the classic model, one uniform network, against its exact solution. The second part adds communities and a phase lag near 90 degrees, the setting in which Shanahan (2010) described metastable states. The parameters are the atlas's own.
+
+## Model
+
+```{r model}
+kuramoto_exact <- function(K, spread, lag = 0) { k <- K * cos(lag); ifelse(k > 2 * spread, sqrt(pmax(0, 1 - 2 * spread / k)), 0) }
+
+# modular: 0 = everyone alike, 1 = communities cut off from each other. Total coupling stays the same.
+simulate_kuramoto <- function(K = 4, spread = 1, lag = 0, modular = 0, noise = 0, total = 60, dt = 0.01) {
+  M <- 8; size <- 32; n <- M * size; own <- 1 / M + modular * (1 - 1 / M); other <- (1 - own) / (M - 1)
+  omega <- sample(spread * tan(pi * ((seq_len(n) - 0.5) / n - 0.5)))      # Lorentzian speeds, evenly spaced quantiles
+  theta <- runif(n, 0, 2 * pi); steps <- round(total / dt); warm <- steps / 3; keep <- list()
+  for (k in 0:steps) {
+    z <- colMeans(matrix(exp(1i * theta), size))                          # order of each community
+    if (k %% 10 == 0 && k >= warm) keep[[length(keep) + 1]] <- c((k - warm) * dt, Mod(mean(z)), Mod(z))
+    h <- rep(own * z + other * (sum(z) - z), each = size)
+    theta <- theta + dt * (omega + K * Im(h * exp(-1i * (theta + lag)))) + if (noise > 0) noise * sqrt(dt) * rnorm(n) else 0
+  }
+  keep <- do.call(rbind, keep); local <- keep[, -(1:2)]
+  list(time = keep[, 1], global = keep[, 2], local = local, order = mean(keep[, 2]),
+       metastability = mean(apply(local, 2, function(x) sqrt(mean((x - mean(x))^2)))))
+}
+```
+
+## Key numbers
+
+The atlas checks these against its own JavaScript version of the model.
+
+```{r metrics}
+set.seed(6)
+lag <- 84 * pi / 180
+communities <- function(modular) simulate_kuramoto(spread = 0.02, lag = lag, noise = 0.05, modular = modular, total = 240)
+mixed <- communities(0); middle <- communities(0.5); cut_back <- communities(0.8)
+metrics <- c(exact = kuramoto_exact(4, 1), exact_lag = kuramoto_exact(4, 0.02, lag),
+             order = simulate_kuramoto()$order, weak = simulate_kuramoto(K = 1)$order,
+             meta_mixed = mixed$metastability, meta_middle = middle$metastability, meta_cut = cut_back$metastability)
+print(round(metrics, 3))
+```
+
+## Figure
+
+```{r figure}
+panel <- c("Fully mixed", "Partly separate", "Almost cut off")
+d <- do.call(rbind, Map(function(r, name) data.frame(time = rep(r$time, 8), order = c(r$local),
+  community = factor(rep(1:8, each = length(r$time))), run = factor(name, panel)), list(mixed, middle, cut_back), panel))
+ggplot(subset(d, time <= 60), aes(time, order, group = community)) + geom_line(colour = "#0e8fa8", alpha = 0.7) +
+  facet_wrap(~run, ncol = 1) + labs(x = "Time (s)", y = "Order within each community")
+```
+
+## Things to try
+
+- Plot `order` against `K` from 0 to 8 and add `kuramoto_exact()`. The threshold is `K = 2 * spread`.
+- Set `spread = 0` with the metastable setting and run for 240 s: the network tends to settle into synchrony.
+- Swap the community structure for a connectivity matrix of your own.

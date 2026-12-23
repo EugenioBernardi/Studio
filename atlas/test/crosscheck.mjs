@@ -13,6 +13,8 @@ import { simEpileptor } from '../models/epileptor.js';
 import { simBeta } from '../models/parkinson-beta.js';
 import { simCoherence, cohGain } from '../models/coherence.js';
 import { simSyntax } from '../models/syntax.js';
+import { simGamma, qifRate } from '../models/gamma.js';
+import { simKuramoto, kuramotoExact } from '../models/kuramoto.js';
 
 const run = promisify(execFile), here = p => fileURLToPath(new URL(p, import.meta.url));
 // Each entry: [JavaScript value, absolute tolerance]. Tight where the model is deterministic, wider where noise differs.
@@ -37,6 +39,10 @@ const js = {
   'syntax': () => { const r = simSyntax({ noise: 0 }), l = simSyntax({ noise: 0, build: 0, lexical: 1 }); return { build_sentence: [r.sentence.amp, 1e-6], build_phrase: [r.phrase.amp, 1e-6], build_word: [r.word.amp, 1e-6],
     lexical_sentence: [l.sentence.amp, 1e-6], lexical_phrase: [l.phrase.amp, 1e-6], lexical_word: [l.word.amp, 1e-6],
     build_mixed_phrase: [simSyntax({ mixed: 1 }).phrase.amp, 0.05], lexical_mixed_phrase: [simSyntax({ build: 0, lexical: 1, mixed: 1 }).phrase.amp, 0.07] }; },
+  'gamma': () => { const r = simGamma(), one = simGamma({ gEI: 0, gIE: 0, noise: 0, spread: 0 }), slow = simGamma({ tauI: 20 }), off = simGamma({ gEI: 0 }), hard = simGamma({ driveI: 0.1 }), alone = simGamma({ gEI: 0, driveI: 0.2, gII: 0.8, noise: 0.02 });
+    return { exact_rate: [qifRate(0.15), 1e-9], one_rate: [one.rateE, 1.1], peak: [r.peak, 1], strength: [r.strength, 0.08], rate_e: [r.rateE, 2], rate_i: [r.rateI, 2], slow_peak: [slow.peak, 1], off_strength: [off.strength, 0.12], hard_rate_e: [hard.rateE, 1.5], alone_peak: [alone.peak, 2] }; },
+  'kuramoto': () => { const m = { spread: 0.02, lag: 84 * Math.PI / 180, noise: 0.05, T: 240 }, f = modular => simKuramoto({ ...m, modular }); return { exact: [kuramotoExact({ K: 4, spread: 1 }), 1e-9], exact_lag: [kuramotoExact({ K: 4, spread: 0.02, lag: m.lag }), 1e-9],
+    order: [simKuramoto().order, 0.02], weak: [simKuramoto({ K: 1 }).order, 0.03], meta_mixed: [f(0).metastability, 0.02], meta_middle: [f(0.5).metastability, 0.04], meta_cut: [f(0.8).metastability, 0.02] }; },
 };
 let bad = 0;
 await Promise.all(Object.keys(js).map(async id => {

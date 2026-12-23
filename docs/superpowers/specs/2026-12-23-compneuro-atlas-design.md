@@ -44,6 +44,13 @@ Shared question: does the rhythm do the work, or only accompany it?
 - New row, "Between regions". Hippocampal diffusion (Jones and Breakspear, 2026)
   is planned and waits for the full paper.
 
+## Third version: how rhythms form
+- **Gamma:** excitatory-inhibitory network after Borgers and Kopell (2003, 2005).
+  Parameters are the atlas's own. Single-cell rate is checked against the exact one.
+- **Kuramoto:** fills the "Metastability" square. Uniform network is checked
+  against the exact order; eight communities with a lag give metastability.
+  Frequencies must differ slightly, or metastability fades in long runs.
+
 ## Non-goals and anti-goals
 - Not an anatomical atlas, not an exhaustive encyclopedia, not clinical advice.
 - Failure would be: attractive demos with wrong dynamics, unverified citations,

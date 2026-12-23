@@ -1,0 +1,77 @@
+---
+title: "Gamma oscillations: rhythm from two cell types"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(message = FALSE, warning = FALSE, fig.width = 8, fig.height = 5, dpi = 120)
+library(ggplot2)
+theme_set(theme_minimal(base_size = 13))
+```
+
+Excitatory cells recruit inhibitory cells, inhibition silences both groups, and the cycle restarts when it wears off. This follows the mechanism studied by Börgers and Kopell (2003, 2005). The parameters are the atlas's own and have no physical units, except time (ms).
+
+## Model
+
+```{r model}
+qif_rate <- function(drive) ifelse(drive > 0, 1000 * sqrt(pmax(drive, 0)) / pi, 0)   # exact, one isolated cell
+
+simulate_gamma <- function(driveE = 0.15, driveI = 0, gEI = 0.5, gIE = 0.8, gII = 0.3, tauI = 6,
+                           spread = 0.1, noise = 0.05, total = 1200, dt = 0.05) {
+  nE <- 160; nI <- 40; n <- nE + nI; tauE <- 2; warm <- 200; isE <- seq_len(n) <= nE
+  drive <- c(driveE * (1 + spread * (2 * (seq_len(nE) - 0.5) / nE - 1)),
+             driveI + 0.1 * spread * (2 * (seq_len(nI) - 0.5) / nI - 1))
+  theta <- runif(n, -pi, pi); sE <- sI <- 0; steps <- round(total / dt); keep <- round(1 / dt)
+  excite <- inhibit <- numeric(total - warm); spikes <- vector("list", steps); sq <- noise * sqrt(dt)
+  for (k in 0:(steps - 1)) {
+    now <- k * dt - warm
+    if (now >= 0 && k %% keep == 0) { excite[now + 1] <- sE; inhibit[now + 1] <- sI }
+    co <- cos(theta); J <- drive + ifelse(isE, -gIE * sI, gEI * sE - gII * sI)
+    theta <- theta + dt * (1 - co + (1 + co) * J) + if (noise > 0) sq * (1 + co) * rnorm(n) else 0
+    fired <- which(theta > pi); theta[fired] <- theta[fired] - 2 * pi
+    if (length(fired) && now >= 0) spikes[[k + 1]] <- cbind(time = now, id = fired)
+    sE <- sE * exp(-dt / tauE) + sum(fired <= nE) / nE
+    sI <- sI * exp(-dt / tauI) + sum(fired > nE) / nI
+  }
+  spikes <- as.data.frame(do.call(rbind, spikes)); m <- length(inhibit); i <- 0:(m - 1); freq <- 10:120
+  h <- (inhibit - mean(inhibit)) * (1 - cos(2 * pi * i / (m - 1)))
+  power <- sapply(freq, function(f) 2 * Mod(sum(h * exp(-2i * pi * f * i / 1000))) / m)
+  list(spikes = spikes, excite = excite, inhibit = inhibit, freq = freq, power = power, peak = freq[which.max(power)],
+       strength = max(power) / mean(inhibit), rateE = sum(spikes$id <= nE) / nE / m * 1000, rateI = sum(spikes$id > nE) / nI / m * 1000)
+}
+```
+
+## Key numbers
+
+The atlas checks these against its own JavaScript version of the model.
+
+```{r metrics}
+set.seed(4)
+base <- simulate_gamma()
+one <- simulate_gamma(gEI = 0, gIE = 0, noise = 0, spread = 0)
+slow <- simulate_gamma(tauI = 20)
+off <- simulate_gamma(gEI = 0)
+hard <- simulate_gamma(driveI = 0.1)
+alone <- simulate_gamma(gEI = 0, driveI = 0.2, gII = 0.8, noise = 0.02)
+metrics <- c(exact_rate = qif_rate(0.15), one_rate = one$rateE, peak = base$peak, strength = base$strength,
+             rate_e = base$rateE, rate_i = base$rateI, slow_peak = slow$peak, off_strength = off$strength,
+             hard_rate_e = hard$rateE, alone_peak = alone$peak)
+print(round(metrics, 3))
+```
+
+## Figure
+
+```{r figure}
+label <- c("Fast inhibition (6 ms)", "Slow inhibition (20 ms)")
+d <- rbind(cbind(base$spikes, run = label[1]), cbind(slow$spikes, run = label[2]))
+ggplot(subset(d, time < 300), aes(time, id, colour = ifelse(id <= 160, "excitatory", "inhibitory"))) +
+  geom_point(size = 0.5) + facet_wrap(~run, ncol = 1) +
+  scale_colour_manual(values = c(excitatory = "#6a3fb5", inhibitory = "#c2417c"), name = NULL) +
+  labs(x = "Time (ms)", y = "Neuron")
+```
+
+## Things to try
+
+- Plot `peak` against `tauI` from 3 to 30 ms.
+- Raise `driveI` in small steps and find where the excitatory cells fall silent.
+- Set `gEI = 0`, `driveI = 0.2` and `gII = 0.8`: the interneurons keep a rhythm without the excitatory cells.

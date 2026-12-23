@@ -11,6 +11,8 @@ import { simEpileptor } from '../models/epileptor.js';
 import { simBeta } from '../models/parkinson-beta.js';
 import { simCoherence, cohGain } from '../models/coherence.js';
 import { simSyntax } from '../models/syntax.js';
+import { simGamma, qifRate } from '../models/gamma.js';
+import { simKuramoto, kuramotoExact } from '../models/kuramoto.js';
 const near = (a, b, tol) => assert.ok(Math.abs(a - b) <= tol, `${a} is not within ${tol} of ${b}`);
 
 test('Hodgkin-Huxley: silent, repetitive, and blocked regimes', () => {
@@ -79,4 +81,19 @@ test('Syntax: both listeners make slow peaks; only structure survives varied wor
   assert.ok(slow(simSyntax()) && slow(simSyntax(L))); assert.ok(slow(simSyntax({ mixed: 1 })) && !slow(simSyntax({ ...L, mixed: 1 })));
   assert.ok(!slow(simSyntax({ scrambled: 1 })) && !slow(simSyntax({ ...L, scrambled: 1 })) && !slow(simSyntax({ build: 0 })));
   assert.ok(simSyntax({ build: 0 }).word.ratio > 10);
+});
+test('Gamma: isolated cells match the exact rate; the rhythm needs both links and slows with inhibition', () => {
+  for (const driveE of [0.05, 0.15, 0.3]) near(simGamma({ driveE, gEI: 0, gIE: 0, noise: 0, spread: 0 }).rateE, qifRate(driveE), 1.1);
+  const r = simGamma(); assert.ok(r.peak >= 30 && r.peak <= 80 && r.strength > 0.8); near(simGamma({ dt: 0.025 }).peak, r.peak, 1);
+  assert.ok(simGamma({ gEI: 0 }).strength < 0.35 && simGamma({ gIE: 0 }).strength < 0.4 * r.strength + 0.1);
+  assert.ok(simGamma({ tauI: 20 }).peak < 0.6 * r.peak); assert.ok(simGamma({ driveI: 0.1 }).rateE < 3);
+});
+test('Kuramoto: order matches the exact solution, with and without lag', () => {
+  for (const q of [{ K: 2.4 }, { K: 3 }, { K: 4 }, { K: 8 }, { K: 4, lag: 0.8 }]) near(simKuramoto({ ...q, T: 120 }).order, kuramotoExact({ spread: 1, ...q }), 0.015);
+  assert.ok(simKuramoto({ K: 1.5 }).order < 0.12);
+});
+test('Kuramoto: metastability lasts, and peaks between mixed and separate communities', () => {
+  const f = (modular, T, seed) => simKuramoto({ spread: 0.02, lag: 84 * Math.PI / 180, noise: 0.05, modular, T, seed }).metastability;
+  for (const seed of [1, 2, 3]) { const mid = f(0.5, 240, seed); assert.ok(mid > 0.12 && mid > 2 * f(0, 240, seed) && mid > 2 * f(0.8, 240, seed)); }
+  assert.ok(f(0.5, 600, 6) > 0.12);
 });
