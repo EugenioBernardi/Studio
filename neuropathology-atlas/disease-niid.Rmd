@@ -1,0 +1,137 @@
+---
+title: "Neuronal intranuclear inclusion disease and FXTAS"
+bibliography: references.bib
+link-citations: true
+---
+
+```{r, include=FALSE}
+source("_setup.R")
+```
+
+**In one line:** round pink inclusions inside the nuclei of neurons **and glia**, usually from a GGC repeat expansion in *NOTCH2NLC*, and visible in a skin biopsy.
+
+## Protein
+
+- The adult form is linked to a **GGC repeat expansion in *NOTCH2NLC*** [@sone2019].
+- The repeat is translated into a **polyglycine protein** that collects in the inclusions [@boivin2021].
+- **Not every case has the expansion.** It was absent in all 11 European cases confirmed at autopsy in one study. The authors propose that at least two diseases share the name [@chen2020niid].
+- **FXTAS** (fragile X-associated tremor/ataxia syndrome) is the close relative: a CGG premutation in *FMR1*, similar inclusions, and polyglycine again [@greco2006; @krans2019].
+
+## Gross findings
+
+- Often unremarkable, or mild general atrophy. The white matter may look poor.
+- Severe atrophy should prompt a search for a second disease, as in the WashU case with Alzheimer's disease.
+
+## Microscopy
+
+### The inclusion
+
+```{r}
+grid(
+  W("WU-4ca9f9e1", "Cortical neuron near the centre: two round bodies in one nucleus. The bright pink one is the inclusion and the darker one is the nucleolus."),
+  W("WU-049a8607", "Hippocampal neuron, upper centre: a pink ball beside the nucleolus."),
+  W("WU-c73330be", "Purkinje cell with a very large, bright pink inclusion."),
+  W("WU-e765e584", "Dentate nucleus of the cerebellum: a large pink inclusion with a clear halo."))
+```
+
+- Round, 1.5 to 10 micrometres across, beside the nucleolus [@sone2016].
+- **Find the nucleolus first.** It is blue-purple on H&E. The inclusion is pink.
+
+```{r}
+grid(
+  W("WU-9d376b6f", "Ubiquitin: a sharp brown dot inside several nuclei."),
+  W("WU-d94ad235", "Electron microscopy: the pale, even inclusion (arrowhead) and the dark, uneven nucleolus (arrow) in one nucleus. Neither has a membrane."))
+```
+
+### Glia matter as much as neurons
+
+```{r}
+grid(W("WU-44f9d5f6", "White matter: several glial nuclei contain a small pink body. They are easy to miss at low power."))
+```
+
+```{r}
+P("PF-niid-3", "Panels A and D: myelin stain with pale frontal white matter. Panels B and E map affected neurons in blue; panels C and F map affected astrocytes in green. Darker means more.")
+```
+
+- In the two brains mapped, about **5--30% of neurons** and **10--30% of astrocytes** carried an inclusion [@sone2016].
+
+### Skin and other organs
+
+```{r}
+P("PF-niid-skin", "Skin biopsy. Panels a and b: a fat cell nucleus with an inclusion on H&E and p62. Panels c and d: sweat gland cells (arrowheads). Panels e and f: the filaments, without a membrane.")
+```
+
+```{r}
+P("PF-niid-2", "The same inclusion in many tissues: ganglion cell (A), cortical neuron (B), astrocyte (C), Schwann cells (E), kidney (F and N), fat cell (G and O), Purkinje cell (J) and gut neuron (M).")
+```
+
+- Skeletal muscle fibres and liver cells were spared [@sone2016].
+
+## Stains
+
+| Stain | Result |
+|---|---|
+| H&E | Pink, round, beside the nucleolus |
+| **p62 or ubiquitin** | Strongly positive. The practical screening stains |
+| 1C2 (polyglutamine) | No convincing labelling in the WashU case |
+| Myelin stain | Pale frontal white matter |
+
+## Distribution
+
+Cerebral cortex, basal ganglia, brainstem, cord, peripheral ganglia and many organs [@sone2016]. There is no staging scheme that I could find.
+
+```{r}
+P("PF-niid-4", "One person with both this disease and ALS, p62 stain. Inclusions in a ganglion cell (a), motor neurons (b), white matter astrocytes (d), ependyma (e), cord glia (f) and Purkinje cells (g).")
+```
+
+## Diagnostic criteria
+
+1. Typical p62- or ubiquitin-positive nuclear inclusions in neurons and glia.
+2. **Test *NOTCH2NLC*, and test *FMR1* as well.** Skin biopsy alone cannot separate the two diseases [@fxtasskin2021].
+3. Look for another disease that could explain the inclusions. Among 850 brain-bank samples, 10 with another main diagnosis also had p62-positive nuclear inclusions [@chen2020niid].
+
+## Mimics
+
+```{r}
+grid(
+  W("WU-aef072e0", "Marinesco body (red arrow) in a pigmented neuron, with the nucleolus beside it (blue arrow). A normal finding with age."),
+  W("WU-4ca9f9e1", "For comparison: neuronal intranuclear inclusion disease, in a cortical neuron."))
+```
+
+```{r}
+P("PF-fxtas-1", "FXTAS beside control tissue. Look at the insets: ubiquitin and p62 mark a single dot in the nucleus. The charts split affected cells into neurons and glia.")
+```
+
+| | What separates it |
+|---|---|
+| **Marinesco bodies** | Pigmented brainstem neurons only, with age. None in cortex or glia |
+| **FXTAS** | *FMR1* premutation. White matter disease, with spongy change in the middle cerebellar peduncles in 7 of 8 cases examined [@greco2006] |
+| **[Huntington disease](disease-hd.html)** | Huntingtin and polyglutamine positive; caudate loss |
+| **[Multiple system atrophy](disease-msa.html)** | Nuclear inclusions contain alpha-synuclein |
+| **[FTLD-FUS](disease-fus.html)** | Thread-like or bean-shaped nuclear inclusions, FUS positive |
+| **[FTLD-TDP](disease-ftld-tdp.html)** | Lens-shaped nuclear inclusions, TDP-43 positive |
+
+## Co-pathology
+
+- **Alzheimer's disease** in one WashU case.
+- **ALS with TDP-43 inclusions** in one autopsy, where the nuclear inclusions did not favour motor areas [@niidals2021].
+
+## Clinical correlation
+
+- **Two adult patterns** [@sone2016]. Later onset: **dementia with leukoencephalopathy**. Familial onset before 40: **limb weakness** with neuropathy. Small pupils and bladder trouble occur in both.
+- **MRI clue:** a bright line on diffusion imaging at the junction of cortex and white matter. It stays at the junction even late [@sone2016]. It was missing in about 12% of proven cases, so its absence does not exclude the disease [@niidleuko2022].
+- **Encephalitis-like attacks** were common: 19 of 34 people in a Taiwanese series. In that study the expansion explained **about 20%** of undiagnosed adult non-vascular leukoencephalopathy [@niidleuko2022].
+- **Cases outside Japan** started much younger, at a median of 11 years against 60 [@chen2020niid].
+
+<div class="inference">
+**Inference, not a finding.** In a person of European ancestry, a negative *NOTCH2NLC* test or a negative skin biopsy should not close the question: all 11 autopsy-proven European cases lacked the expansion, and cases outside Japan often lack inclusions beyond the nervous system [@chen2020niid]. In East Asia the same negative results carry more weight.
+</div>
+
+## Gaps on this page
+
+- The WashU captions do not give a gene result, so their cases may include more than one disease.
+- FXTAS is covered only as a mimic. The full autopsy series was read as an abstract.
+- Juvenile disease is not shown.
+- Points without a citation are standard teaching or come from the images shown.
+
+## References

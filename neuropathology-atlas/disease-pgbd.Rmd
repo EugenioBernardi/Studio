@@ -1,0 +1,119 @@
+---
+title: "Adult polyglucosan body disease"
+bibliography: references.bib
+link-citations: true
+---
+
+```{r, include=FALSE}
+source("_setup.R")
+```
+
+**In one line:** badly branched glycogen builds up as round bodies inside **axons and astrocyte processes** throughout the nervous system, causing a bladder, spastic and neuropathic syndrome in mid-life.
+
+## Protein
+
+- No protein aggregate: the stored material is **polyglucosan**, a poorly branched glycogen.
+- **Cause:** loss of glycogen branching enzyme from variants in both copies of *GBE1*. It is the adult form of glycogen storage disease type IV [@gsd4guide2023].
+- **A trap in testing:** 16 of 35 typical patients seemed to have only one mutation. The second lay **deep in an intron**, where routine sequencing misses it [@akman2015].
+
+## Gross findings
+
+- **Atrophy of the medulla and spinal cord** was universal on MRI in a 50-person study [@mochel2012].
+- The brain may look normal or mildly atrophic.
+
+## Microscopy
+
+### Cortex
+
+```{r}
+grid(
+  W("WU-7ed3f009", "Round, pale pink bodies with darker centres fill the cortex and crowd out the few neurons."),
+  W("WU-2dc98927", "One body (arrow) pressed against a neuron. It lies beside the cell, not in its nucleus."),
+  W("WU-d0fab9c8", "PAS stain: every magenta dot is a polyglucosan body. They reach deep into the cortex as well as under the pia."))
+```
+
+### Spinal cord
+
+```{r}
+grid(
+  W("WU-362dbc64", "Myelin and PAS stain, dorsal horn and dorsal column: a dense magenta band under the pia and dots throughout."),
+  W("WU-c21dabd9", "Lateral corticospinal tract: pale, with large numbers of magenta bodies."),
+  W("WU-b5a73918", "Neurofilament: a brown collar of axon around an unstained blue-grey body. This proves it is inside the axon."))
+```
+
+### Peripheral nerve
+
+```{r}
+grid(
+  W("WU-b90991db", "Nerve, plastic section: a pink body with rings fills one large myelinated axon."),
+  W("WU-361ca3c6", "A single teased fibre: the axon balloons around the body and is normal on both sides."),
+  W("WU-1862fe74", "Muscle, PAS: small magenta dots inside two tiny nerves, at left and upper right."),
+  W("WU-9d4f3f6e", "Electron microscopy: an even mass of short filaments (lower right), a thin rim of axon, then dark myelin."))
+```
+
+- The first detailed account found the bodies only in the **processes** of neurons and astrocytes, not in cell bodies [@robitaille1980].
+
+## Stains
+
+| Stain | Result |
+|---|---|
+| H&E | Pale pink to blue-grey, rounded, often with a darker core. Easy to mistake for small vessels |
+| **PAS** | **Strongly positive.** The best way to judge the number |
+| Neurofilament | Marks the rim of axon around the body |
+| Toluidine blue (plastic) | Varies from pink or dark to nearly invisible |
+
+## Distribution
+
+- **Central:** white matter around the ventricles, internal and external capsules, and the pyramidal tracts and medial lemnisci of the brainstem on MRI [@mochel2012]. Cord, cortex and subpial zones at autopsy.
+- **Peripheral:** large axons of sensory and mixed nerves, and tiny nerves in muscle.
+
+## Diagnostic criteria
+
+- *GBE1* variants on both copies, or low branching enzyme activity, with a fitting syndrome [@gsd4guide2023]. **Biopsy is not needed when genetics is clear.**
+- **Counting in a nerve biopsy.** The WashU author's experience, from the notes to Case 8 (WU-647ebbe0 in the [catalogue](catalogue.html)): one or two bodies in a whole nerve are non-specific and commoner with age. **More than one in each fascicle, a body outside an axon, or one larger than 30 micrometres** should raise the diagnosis.
+
+## Mimics
+
+```{r}
+grid(
+  W("WU-73ffde95", "Normal ageing: corpora amylacea lined up under the pia."),
+  W("WU-d0fab9c8", "Compare: bodies through the full depth of the cortex."))
+```
+
+| | What separates it |
+|---|---|
+| **Corpora amylacea of ageing** | Same material, different amount and place: under the pia, around vessels and ventricles, in astrocytes. The midbrain can hold thousands per cubic millimetre around the aqueduct [@camidbrain2023] |
+| **Lafora disease** | Teenage myoclonic epilepsy, *EPM2A* or *EPM2B* mutation. Bodies lie in the **cell bodies** of neurons too. The material is much alike [@lafora2020], and a **negative skin or liver biopsy does not exclude it** [@laforabiopsy1993] |
+| **Axonal spheroids** | Granular, neurofilament or APP positive, PAS weak or variable |
+| **Small vessels** | A lumen and a wall with nuclei |
+
+## Co-pathology
+
+Ageing itself adds corpora amylacea, so numbers alone mean less in older people.
+
+## Clinical correlation
+
+Among 50 people with enzyme deficiency [@mochel2012]:
+
+| Feature | Frequency |
+|---|---|
+| Neurogenic bladder, median onset at 51 | 100% |
+| Spastic paraplegia with vibration loss | 90% |
+| Axonal neuropathy | 90% |
+| Mild cognitive decline | Up to half |
+
+- Bodies in long tracts and in nerve explain the mix of upper motor neuron, sensory and neuropathic signs.
+- When cognition fails, **executive function and memory** suffer most [@apbdcog2022].
+
+<div class="inference">
+**Inference, not a finding.** The syndrome overlaps with primary progressive multiple sclerosis and hereditary spastic paraplegia. In an adult with early bladder symptoms, spastic legs, reduced ankle jerks and a thin cord on MRI, I would suggest *GBE1* testing that covers the deep intronic variant, or an enzyme assay, before a nerve biopsy.
+</div>
+
+## Gaps on this page
+
+- **Few of the WashU cases have a stated gene result.** Several are heavy polyglucosan loads of uncertain cause, and the source says so. The cortex and cord images show the lesion well, but are not proof of this disease.
+- No open-licence human brain figure was found, so all images are from WashU at 595 pixels.
+- Lafora disease is described without an image.
+- Points without a citation are standard teaching or come from the images shown.
+
+## References

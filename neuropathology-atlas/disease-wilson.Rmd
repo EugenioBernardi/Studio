@@ -1,0 +1,119 @@
+---
+title: "Wilson disease"
+bibliography: references.bib
+link-citations: true
+---
+
+```{r, include=FALSE}
+source("_setup.R")
+```
+
+**In one line:** copper toxicity from *ATP7B* mutations that destroys the **putamen** first, with abnormal astrocytes and a cirrhotic liver. It is treatable, so it must not be missed.
+
+## Protein
+
+- No protein aggregate. The fault is in **ATP7B**, the copper transporter of the liver cell.
+- Copper in the brain rises about **tenfold, and diffusely** [@wilsonneuro2019].
+- **Copper level does not match damage:** it correlates with neither the severity of the lesions nor the symptoms [@wilsonbrain2017].
+
+## Gross findings
+
+```{r}
+grid(
+  W("WU-89370b35", "Coronal slice: both putamina are discoloured, and the one on the right has broken down into cavities. The cortex looks normal."),
+  W("WU-584c3010", "Horizontal slice: brown, pitted caudate and putamen on both sides."),
+  W("WU-ba08c852", "Closer view: the putamen is discoloured and pitted. The thalamus beside it is much better preserved."))
+```
+
+- **Putamen most,** then the rest of the basal ganglia, thalamus and brainstem [@wilsonneuro2019].
+- Pons, midbrain, thalamus and dentate nucleus can be affected; corpus callosum and cortex less often [@wilsonbrain2017].
+
+## Microscopy
+
+### Low power
+
+```{r}
+grid(
+  W("WU-084df2f6", "H&E: a pale, torn, spongy putamen beside the denser white matter."),
+  W("WU-bc1735bf", "Myelin stain, same block: the internal capsule is turquoise, and the striatum has almost no stained fibres."))
+```
+
+### The glia
+
+```{r}
+grid(
+  W("WU-215296a6", "Alzheimer type II astrocyte (arrow): a large, clear nucleus with a thin rim and no visible cytoplasm."),
+  W("WU-77fa9454", "A possible Opalski cell (arrow): small dark nucleus, granular pink cytoplasm. The source is not certain, and found only this one."))
+```
+
+| Cell | Look | Specific? |
+|---|---|---|
+| **Alzheimer type II astrocyte** | Large, clear, bare nucleus | No: any cause of high ammonia |
+| **Alzheimer type I astrocyte** | Very large, often several nuclei, plentiful cytoplasm | No: seen in many disorders. It arises from cell division that fails to finish [@alzheimer1cells2022] |
+| **Opalski cell** | Rounded, granular pink cytoplasm, small dark nucleus | Described as characteristic of this disease [@wilsonbrain2017], but can be scarce |
+
+"Alzheimer" here is the describer, not the dementia.
+
+### Spheroids
+
+```{r}
+grid(
+  W("WU-256ee37e", "A granular, ragged pink spheroid in loose putamen."),
+  W("WU-725dabf2", "Myelin stain: the spheroid turns solid blue, so it is rich in membranes."))
+```
+
+Similar spheroids occur in [brain iron accumulation](disease-nbia.html). They mark damaged axons, not the cause.
+
+## Stains
+
+| Stain | Result |
+|---|---|
+| H&E | Spongy loss, gliosis, abnormal astrocytes |
+| Luxol fast blue | Pale striatum |
+| Perls (iron) | Iron in **macrophages** of the damaged putamen [@dusek2017] |
+| Rhodanine (copper) | Useful in liver. **A negative brain stain does not exclude the disease:** it was negative in one WashU case |
+
+## Distribution
+
+Putamen, then the other basal ganglia, thalamus and brainstem [@wilsonneuro2019]. No staging scheme was found.
+
+## Diagnostic criteria
+
+- **Made in life, not from the brain:** ceruloplasmin, 24-hour urinary copper, slit-lamp examination, liver copper and *ATP7B* testing.
+- **At autopsy:** cavitated or spongy putamen on both sides, with Alzheimer-type glia **and** cirrhosis. Then confirm by liver copper or genetics. This is a working summary.
+- Offer testing to brothers and sisters. The disease is recessive.
+
+## Mimics
+
+| | What separates it |
+|---|---|
+| **Hepatic encephalopathy** | Alzheimer type II cells without putaminal cavities |
+| **Acquired hepatocerebral degeneration** | Can look very similar. Needs the liver history and copper studies |
+| **Carbon monoxide, hypoxia** | Pallidum more than putamen; a history |
+| **[Multiple system atrophy](disease-msa.html)** | Glial cytoplasmic inclusions |
+| **[Brain iron accumulation](disease-nbia.html)** | Pallidum and nigra, far more iron, no liver disease |
+| **[Huntington disease](disease-hd.html)** | Caudate loss without cavities; huntingtin inclusions |
+
+## Co-pathology
+
+Liver failure adds Alzheimer type II change of its own, so these cells cannot be credited to copper alone.
+
+## Clinical correlation
+
+- **Putaminal lesions predominate in the dystonic form,** but studies linking lesion to sign are few [@wilsonbrain2017].
+- Tremor, parkinsonism, ataxia and chorea also occur, usually mixed, with slurred speech and trouble swallowing [@wilsonneuro2019].
+- **The dark basal ganglia on T2\* MRI are iron, not copper** [@dusek2017].
+- **On 7T MRI,** a bright strip along the outer edge of the pallidum was found in 38 of 41 people with neurological disease and in none of the comparison groups, which included MSA, PSP and brain iron accumulation [@wilsonswi2024].
+
+<div class="inference">
+**Inference, not a finding.** If the dark signal is iron inside macrophages that have moved into damaged tissue, it records past injury. It would then be a poor guide to whether copper-lowering treatment is working, and should not be expected to clear quickly.
+</div>
+
+## Gaps on this page
+
+- All images come from three WashU brains. No open-licence brain histology was found elsewhere.
+- No convincing Alzheimer type I cell is shown, and the Opalski cell shown is uncertain.
+- The papers cited were read as abstracts.
+- Points without a citation are standard teaching or come from the images shown.
+
+## References

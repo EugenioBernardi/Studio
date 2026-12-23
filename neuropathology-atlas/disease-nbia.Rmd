@@ -1,0 +1,163 @@
+---
+title: "Neurodegeneration with brain iron accumulation: PKAN, PLA2G6 and related diseases"
+bibliography: references.bib
+link-citations: true
+---
+
+```{r, include=FALSE}
+source("_setup.R")
+```
+
+**In one line:** a family of genetic diseases with iron in the globus pallidus and substantia nigra and swollen axons (spheroids). They share a look, but the aggregated protein differs from gene to gene.
+
+**A note on names:** Hallervorden-Spatz disease is now called **PKAN** (pantothenate kinase-associated neurodegeneration). Infantile neuroaxonal dystrophy, once Seitelberger disease, is mostly due to *PLA2G6*. The older name covered several genetic diseases, so reports from before gene testing are hard to interpret [@kruer2011]. **The WashU cases below carry the old labels, and most captions do not say whether a gene was tested.**
+
+## Protein
+
+| Disease | Gene | Alpha-synuclein | Tau |
+|---|---|---|---|
+| **PKAN** | *PANK2* [@pank2gene2001] | **None** in 3 proven cases [@li2013pkan] | Sometimes: tangles in 1 of 3, with 3R and 4R tau |
+| ***PLA2G6* disease** | *PLA2G6* [@gregory2008] | **Lewy bodies, often severe in neocortex** [@paisanruiz2012] | Often |
+| **MPAN** | *C19orf12* | **Widespread Lewy bodies** in the one brain studied [@hogarth2013] | Not stated in the abstract |
+| **BPAN** | *WDR45* | None in 1 case [@paudel2015] | **Extensive tangles**, 3R and 4R, as in Alzheimer's disease, but without amyloid |
+
+## Gross findings
+
+```{r}
+grid(
+  W("WU-08294046", "Half a brain in coronal section. The pallidum is rust-brown while the cortex is normal."),
+  W("WU-7403d58a", "Both pallida are darker than the neighbouring putamen."),
+  W("WU-706bf015", "Infantile neuroaxonal dystrophy: orange pallidum (arrow). The colour change is less constant in this disease."),
+  W("WU-59178748", "Infantile neuroaxonal dystrophy: shrunken vermis with thin, widely separated folia."))
+```
+
+- **PKAN:** rust-coloured pallidum, sometimes with cavities.
+- ***PLA2G6* disease:** cerebellar atrophy is the constant finding. It was seen on MRI in nearly all mutation carriers, and iron in only half [@gregory2008].
+- **BPAN:** the **substantia nigra** is hit hardest, brown and gelatinous [@paudel2015].
+
+### On MRI
+
+```{r}
+W("WU-69a991bb", "Eye of the tiger on T2: a bright spot (arrow) in the front of a dark pallidum, on both sides.")
+```
+
+- The bright centre is damaged, rarefied tissue. The dark surround is iron.
+- The sign was present in all 26 proven PKAN cases in one series [@mcneill2008], but it is **not specific**: it has been seen without a *PANK2* mutation [@eyetiger2011].
+
+## Microscopy
+
+### Pallidum: iron and spheroids together
+
+```{r}
+grid(
+  W("WU-a2e25446", "Two spheroids (arrowheads): round, granular and pink. Brown-black iron pigment lies above them."),
+  W("WU-5b460312", "Substantia nigra: many granular pink spheroids among black-brown pigment."),
+  W("WU-b59192a6", "Large pale spheroids at the bottom left and one at the top right, with loose, scarred tissue around a vessel."),
+  W("WU-f0407428", "Prussian blue: iron in small cells and coarse clumps."))
+```
+
+```{r}
+P("PF-pkan-2", "Genetically proven PKAN. Panels a to c: spheroids of different sizes. Panel d: iron as fine dust and in cells beside a vessel. Panel g: ubiquitin picks out the largest bodies. Panels h to k: tau tangles in one of the three cases.")
+```
+
+- **Two sizes of axonal swelling.** Small ones often keep a myelin sheath. Large "ovoid bodies" stain strongly for ubiquitin [@li2013pkan].
+- Another study of proven cases traced spheroids to **two distinct origins** and found prominent ubiquitin-positive deposits [@kruer2011].
+- **Iron sits in** astrocytes, microglia and macrophages around small vessels, and as fine dust in the tissue [@li2013pkan].
+
+### Low power: where the damage lies
+
+```{r}
+grid(
+  W("WU-63cb40fe", "H&E: the pallidum (arrowhead) is pale and small beside the darker putamen."),
+  W("WU-48d40dc3", "Iron stain, same block: the blue-green colour centres on the pallidum."),
+  W("WU-11975093", "Half a midbrain, iron stain: the blue-green area is the inner part of the substantia nigra."))
+```
+
+### *PLA2G6* disease: spheroids almost everywhere
+
+```{r}
+grid(
+  W("WU-47a2a272", "Deep grey nuclei: smooth pink spheroids of many sizes. One touches a neuron (arrow)."),
+  W("WU-43199a7f", "Hippocampus, myelin stain: the turquoise balls are spheroids and the purple cells are neurons."),
+  W("WU-2c0002f2", "Clarke's column in the cord: crowded red spheroids."),
+  W("WU-1aa1ca1e", "Cerebellum: no Purkinje cells left. The row of small nuclei (arrowheads) is Bergmann glia."))
+```
+
+```{r}
+grid(
+  W("WU-e01bc0ca", "Muscle: a swelling (arrowhead) inside a tiny nerve. This is why nerve, muscle and skin were once biopsied."),
+  W("WU-2c76a95c", "Electron microscopy: two swollen axons filled with tightly packed tubes and vesicles, one still with a thin myelin rim."),
+  W("WU-bfffc85b", "Silver stain, gracile nucleus: some spheroids are dark and others pale, so silver alone undercounts them."))
+```
+
+```{r}
+P("PF-plan-2", "Proven PLA2G6 disease. Panels A and B: Lewy bodies in the nigra (arrows). Panels C to E: dense alpha-synuclein in cortex and CA2. Panel F: tau in the temporal cortex. The people studied died between 8 and 36 years of age.")
+```
+
+### BPAN: nigra first, with tangles
+
+```{r}
+P("PF-bpan-2", "Panels a to c: nigra with spheroids, iron and few neurons. Panel d: iron in the pallidum. Panels f to k: tangles and threads in frontal cortex, positive for both 3R and 4R tau.")
+```
+
+## Stains
+
+| Stain | Result |
+|---|---|
+| Perls (Prussian blue) | Iron. **Essential:** H&E alone cannot tell iron from other brown pigment |
+| Phosphorylated neurofilament, APP | Spheroids, mostly the small ones |
+| Ubiquitin | Large spheroids and ovoid bodies |
+| **Alpha-synuclein** | **Splits the family:** *PLA2G6* and MPAN positive, PKAN and BPAN negative |
+| Phosphorylated tau, 3R and 4R | BPAN strongly positive; variable in PKAN and *PLA2G6* disease |
+
+## Distribution
+
+| | Pallidum | Nigra | Spheroids | Cerebellum |
+|---|---|---|---|---|
+| **PKAN** | Main site | Iron on MRI, but **no compacta neuron loss** in 3 proven cases [@li2013pkan] | Pallidum, then medial putamen | Not examined in that study |
+| ***PLA2G6*** | Variable iron | Lewy bodies | **Widespread:** cortex, brainstem, cord, nerve | **Severe loss** |
+| **BPAN** | Iron, no spheroids | **Main site** | Nigra, gracile and cuneate nuclei | Purkinje loss, mild in one case |
+
+The WashU cases with the older label show clear nigral damage. That differs from the proven PKAN series, and may reflect different genes under one name.
+
+## Diagnostic criteria
+
+**The diagnosis is genetic.** I found no consensus neuropathology criteria. As a working summary:
+
+1. Iron and spheroids in the pallidum, the nigra or both.
+2. Alpha-synuclein and tau stains to narrow down the gene.
+3. Sequencing to name the disease.
+
+## Mimics
+
+| | What separates it |
+|---|---|
+| **Normal ageing** | Some pallidal iron, and gracile spheroids, are expected in older people. Neuron loss is not |
+| **Aceruloplasminaemia** | Caudate and putamen most affected, iron mostly in astrocytes, deformed astrocytes with globular structures [@oide2002] |
+| **Neuroferritinopathy** | Ferritin inclusion bodies [@ferritin2019]; dentate, pallidum and putamen on MRI, often with cavities [@mcneill2008] |
+| **[Wilson disease](disease-wilson.html)** | Putamen more than pallidum, Alzheimer-type glia, cirrhosis |
+| **[Multiple system atrophy](disease-msa.html)** | Glial cytoplasmic inclusions |
+| **[Lewy body disease](disease-lbd.html)** | Same Lewy bodies, but no widespread spheroids and usually an older person |
+
+## Co-pathology
+
+Synuclein and tau here belong to the disease; they are not chance findings. Heavy cortical Lewy pathology in someone under 40 should itself prompt *PLA2G6* testing.
+
+## Clinical correlation
+
+- **PKAN:** dystonia in childhood, matching the pallidal lesion.
+- ***PLA2G6:*** infantile regression, or **dystonia-parkinsonism in young adults that responds to levodopa** and can have a normal MRI [@paisanruiz2012].
+- **BPAN:** static learning disability in childhood, then dystonia and parkinsonism in early adulthood [@paudel2015].
+- **MPAN:** cognitive decline, psychiatric change and motor neuron signs [@hogarth2013].
+
+<div class="inference">
+**Inference, not a finding.** If alpha-synuclein separates these diseases at autopsy, a synuclein seeding test in spinal fluid or skin might do the same in life: positive in *PLA2G6* disease and MPAN, negative in PKAN and BPAN. I have not found a study that tests this, and the autopsy numbers behind it are very small.
+</div>
+
+## Gaps on this page
+
+- MPAN, aceruloplasminaemia and neuroferritinopathy are described from abstracts, without images: no open-licence figures were found.
+- The BPAN description rests on one case, plus a summary of one earlier case.
+- Points without a citation are standard teaching or come from the images shown.
+
+## References

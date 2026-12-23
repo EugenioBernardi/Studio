@@ -6,7 +6,7 @@ source("R/classify.R")
 x <- bind_rows(lapply(list.files("data/cache", full.names = TRUE), readRDS))
 stopifnot(!anyNA(x$image_url), !anyDuplicated(x$page_url))
 
-history <- "\\bhistory ?-{2,}|the patient (was|is) an? |\\bthis patient (\\(case [0-9]+\\) )?(developed|suffered|had) |year[- ]old|\\b(his|her) (huntington|\\w+ )?alleles?|[0-9]+ CAG repeats|molecular genetic analysis|(patient|he|she)'?s? (motor problems|symptoms)|clinically diagnosed|\\b[0-9]+ ?(yo|y/o)\\b"
+history <- "\\bhistory ?-{2,}|the patient (was|is) an? |\\bthis patient (\\(case [0-9]+\\) )?(developed|suffered|had) |year[- ]old|\\b(his|her) (huntington|\\w+ )?alleles?|[0-9]+ CAG repeats|molecular genetic analysis|(patient|he|she)'?s? (motor problems|symptoms)|clinically diagnosed|ashkenazi|patient was homozygous|this patient is [0-9]+ years|24 hour urine|\\b[0-9]+ ?(yo|y/o)\\b"
 short_album <- \(a) sub("^[0-9]+ ", "", basename(a))
 disease <- \(a) case_when(
   startsWith(a, "NORMAL") ~ "Normal", startsWith(a, "PRION") ~ "Prion disease",

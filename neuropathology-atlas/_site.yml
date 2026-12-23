@@ -37,6 +37,10 @@ navbar:
         - {text: "FUS diseases: FTLD-FUS and ALS-FUS", href: disease-fus.html}
         - {text: Huntington disease, href: disease-hd.html}
         - {text: Prion diseases, href: disease-prion.html}
+        - {text: "Brain iron accumulation: PKAN and relatives", href: disease-nbia.html}
+        - {text: Neuronal intranuclear inclusion disease, href: disease-niid.html}
+        - {text: Adult polyglucosan body disease, href: disease-pgbd.html}
+        - {text: Wilson disease, href: disease-wilson.html}
     - text: Compare
       menu:
         - {text: The tauopathies at a glance, href: compare-tauopathies.html}

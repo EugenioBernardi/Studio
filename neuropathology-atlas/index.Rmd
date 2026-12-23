@@ -13,7 +13,7 @@ An annotated guide to microscopic neuroanatomy and the pathology of neurodegener
 
 **New to neuropathology? Start with [stains](basics-stains.html), then [basic reactions, ageing changes and artefacts](basics-tissue.html).**
 
-Written pages cover the main brain regions and the common neurodegenerative diseases. The searchable catalogue goes further: it includes rarer diseases without a page here, basic tissue reactions and adult hypoxia-ischaemia.
+Written pages cover the main brain regions, the common neurodegenerative diseases and four rarer ones. The searchable catalogue goes further: it also holds autoimmune encephalitis, basic tissue reactions and adult hypoxia-ischaemia.
 
 - **Foundations:** [stains](basics-stains.html), [basic reactions, ageing changes and artefacts](basics-tissue.html)
 - **Microanatomy:** [cerebral cortex](region-cortex.html), [hippocampus and entorhinal cortex](region-hippocampus.html), [basal ganglia, basal forebrain and thalamus](region-forebrain.html), [midbrain](region-midbrain.html), [pons and medulla](region-brainstem.html), [cerebellum](region-cerebellum.html), [motor cortex, corticospinal tract and spinal cord](region-motor.html)
@@ -22,6 +22,7 @@ Written pages cover the main brain regions and the common neurodegenerative dise
 - **FUS diseases:** [FTLD-FUS and ALS-FUS](disease-fus.html)
 - **Polyglutamine:** [Huntington disease](disease-hd.html)
 - **Prion diseases:** [Creutzfeldt-Jakob disease and the rest](disease-prion.html), [telling prion lesions apart](compare-prion.html)
+- **Rarer diseases:** [brain iron accumulation](disease-nbia.html), [neuronal intranuclear inclusion disease](disease-niid.html), [adult polyglucosan body disease](disease-pgbd.html), [Wilson disease](disease-wilson.html)
 - **Tauopathies, start here:** [at a glance](compare-tauopathies.html)
 - **4-repeat tau:** [progressive supranuclear palsy](disease-psp.html), [corticobasal degeneration](disease-cbd.html), [globular glial tauopathy](disease-ggt.html), [argyrophilic grain disease](disease-agd.html), [ageing-related tau astrogliopathy](disease-artag.html)
 - **3-repeat tau:** [Pick disease](disease-pick.html)

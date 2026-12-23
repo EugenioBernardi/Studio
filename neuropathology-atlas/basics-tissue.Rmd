@@ -137,7 +137,7 @@ grid(
 ```
 
 - **Nothing to do with Alzheimer's disease** except the name of the describer.
-- **Classic setting:** hepatic encephalopathy, in cortex and basal ganglia. See also Wilson disease in the [catalogue](catalogue.html).
+- **Classic setting:** hepatic encephalopathy, in cortex and basal ganglia. See also [Wilson disease](disease-wilson.html).
 - **Not specific.** At a cut-off of 5 cells in 20 high-power fields, sensitivity was 86% and specificity 69% [@agarwal2019].
 
 ### Rosenthal fibres and corpora amylacea
@@ -155,7 +155,7 @@ grid(
 | Shape | Irregular sausage | Round, concentric |
 | Made of | GFAP and alpha-B-crystallin [@sosunov2017] | Glucose polymers with trapped waste [@auge2017] |
 | PAS | Negative | **Strongly positive** |
-| Means | Long-standing gliosis, some tumours, Alexander disease | Ageing. Very large numbers: polyglucosan body disease |
+| Means | Long-standing gliosis, some tumours, Alexander disease | Ageing. Very large numbers: [polyglucosan body disease](disease-pgbd.html) |
 
 ## Microglia and macrophages
 
