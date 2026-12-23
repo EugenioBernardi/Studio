@@ -1,6 +1,6 @@
 name: neuropathology-atlas
 output_dir: _site
-exclude: ["artifact", "data", "scripts", "tests", "R", "images", "README.md"]
+exclude: ["artifact", "selftest", "data", "scripts", "tests", "R", "images", "README.md"]
 navbar:
   title: Neuropathology atlas
   left:
@@ -45,6 +45,7 @@ navbar:
         - {text: TDP-43 lesions and diseases, href: compare-tdp.html}
         - {text: Prion lesions, href: compare-prion.html}
         - {text: Plaques and other amyloid lesions, href: compare-plaques.html}
+    - {text: Self-test, href: selftest.html}
     - {text: Image catalogue, href: catalogue.html}
     - {text: Sources & reuse, href: sources.html}
 output:

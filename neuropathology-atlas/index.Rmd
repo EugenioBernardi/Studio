@@ -28,6 +28,7 @@ Written pages cover the main brain regions and the common neurodegenerative dise
 - **Mixed 3- and 4-repeat tau:** [Alzheimer's disease](disease-ad.html), [primary age-related tauopathy](disease-part.html), [chronic traumatic encephalopathy](disease-cte.html)
 - [Telling astrocytic tau lesions apart](compare-astrocytic-tau.html)
 - [Telling plaques and other amyloid lesions apart](compare-plaques.html)
+- [Self-test](selftest.html): `r nrow(readr::read_csv("data/selftest.csv", show_col_types = FALSE))` images to name, with the reason for each answer
 - [Image catalogue](catalogue.html): `r format(nrow(wu), big.mark = ",")` images, searchable by word, stain, region and lesion
 - [Sources and reuse terms](sources.html)
 

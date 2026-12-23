@@ -1,0 +1,19 @@
+.st{--l:var(--line,#d9dce3);--f:var(--field,#f1eef7);--k:var(--violet,#30265c);--good:light-dark(#1d6b45,#7fd3a5);--bad:light-dark(#a3301f,#f0a092)}
+.st button{font:600 16px/1.35 inherit;font-family:inherit;min-height:46px;padding:8px 20px;border:2px solid transparent;border-radius:3px;background:var(--k);color:#fff;cursor:pointer}
+.st button:focus-visible,.st select:focus-visible,.st a:focus-visible{outline:3px solid var(--dab,#8f4a16);outline-offset:2px}
+.st-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;align-items:end;margin:0 0 20px}
+.st-form label{font-weight:600;font-size:15px;margin:0}.st-form select{display:block;width:100%;height:46px;margin-top:4px;padding:0 10px;font:16px inherit;font-family:inherit;border:1px solid var(--soft,#5a5470);border-radius:3px;background:var(--bg,#fff);color:inherit}
+.st-bar{display:flex;flex-wrap:wrap;gap:4px 20px;justify-content:space-between;font-weight:600;margin:0 0 12px}
+.st-q{display:grid;grid-template-columns:minmax(0,595px) minmax(230px,1fr);gap:20px 28px;align-items:start}
+.st-q img{display:block;max-width:100%;max-height:74vh;width:auto;height:auto;background:#fff}
+.st-stem{font-size:19px;line-height:1.4;font-weight:600;margin:0 0 14px}.st-stem:focus{outline:0}
+.st-opts{display:grid;gap:10px}
+.st .st-opt{text-align:left;background:var(--f);color:inherit;font-weight:500;overflow-wrap:anywhere}.st .st-opt:not(:disabled):hover{border-color:var(--k)}
+.st .st-opt:disabled{cursor:default;opacity:1}.st .st-opt.right{border-color:var(--good)}.st .st-opt.wrong{border-color:var(--bad)}
+.st-opt b{display:block;font-size:14px}.st-opt.right b{color:var(--good)}.st-opt.wrong b{color:var(--bad)}
+.st-why{margin:16px 0 0}.st-why p{margin:0 0 10px}.st-why .s{font-size:14px;color:var(--soft,#5a5470)}
+.st-row{display:flex;flex-wrap:wrap;gap:10px}
+.st-score{font-size:26px;font-weight:600;margin:0 0 6px}.st-score:focus{outline:0}
+.st-miss{list-style:none;padding:0;margin:20px 0}.st-miss li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid var(--l);max-width:none}
+.st-miss img{width:110px;height:84px;object-fit:cover}.st-miss p{margin:0 0 4px}
+@media(max-width:860px){.st-q{grid-template-columns:minmax(0,1fr)}.st-q img{max-height:52vh}}

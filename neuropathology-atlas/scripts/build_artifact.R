@@ -1,11 +1,11 @@
 # Bundles the rendered site into _artifact/: one page, its images and the catalogue as JSON.
 # Run after rmarkdown::render_site(). Needs xml2, jsonlite, httr2 and ImageMagick's `convert`.
-suppressPackageStartupMessages({library(xml2); library(httr2)}); source("R/render.R")
+suppressPackageStartupMessages({library(xml2); library(httr2)}); source("R/render.R"); source("R/selftest.R")
 out <- "_artifact"; dir.create(file.path(out, "img"), recursive = TRUE, showWarnings = FALSE)
 nav <- yaml::read_yaml("_site.yml")$navbar$left
 groups <- Filter(\(g) !is.null(g$menu), nav)
 slug <- \(h) sub("\\.html$", "", h)
-ids <- c(unlist(lapply(groups, \(g) vapply(g$menu, \(m) slug(m$href), ""))), "sources")
+ids <- c(unlist(lapply(groups, \(g) vapply(g$menu, \(m) slug(m$href), ""))), "selftest", "sources")
 jobs <- list()
 page <- function(p) {
   d <- read_html(file.path("_site", paste0(p, ".html")))
@@ -40,7 +40,7 @@ page <- function(p) {
 pages <- paste(vapply(ids, page, ""), collapse = "\n")
 link <- \(m) sprintf('<a href="#%s">%s</a>', slug(m$href), m$text)
 lists <- paste(vapply(groups, \(g) sprintf("<div><h2>%s</h2>%s</div>", g$text, paste(vapply(g$menu, link, ""), collapse = "")), ""), collapse = "")
-menu <- paste0(lists, '<div><h2>Reference</h2><a href="#catalogue">Image catalogue</a><a href="#sources">Sources and reuse</a></div>')
+menu <- paste0(lists, '<div><h2>Practice and reference</h2><a href="#selftest">Self-test</a><a href="#catalogue">Image catalogue</a><a href="#sources">Sources and reuse</a></div>')
 six <- list(c("WU-f8fe7d18", "disease-ad", "Neuritic plaque", "Alzheimer's disease"),
   c("WU-c84f6026", "disease-psp", "Tufted astrocyte", "Progressive supranuclear palsy"),
   c("WU-6c7fb0a0", "disease-cbd", "Astrocytic plaque", "Corticobasal degeneration"),
@@ -63,17 +63,22 @@ six <- list(c("WU-f8fe7d18", "disease-ad", "Neuritic plaque", "Alzheimer's disea
   c("WU-bfee0382", "basics-tissue", "Chromatolysis", "Axon injury"))
 six <- paste(vapply(six, \(s) sprintf('<a href="#%s"><img src="img/%s.jpg" alt=""><b>%s</b><span>%s</span></a>', s[2], s[1], s[3], s[4]), ""), collapse = "")
 x <- load_catalogue()
+quiz <- selftest_questions(x, img = \(id) paste0("img/", id, ".jpg"), link = \(page, id) paste0("#", page, "--", id))
+txt <- \(f) paste(readLines(f, encoding = "UTF-8"), collapse = "\n")
 h <- paste(readLines("artifact/template.html", encoding = "UTF-8"), collapse = "\n")
-for (k in list(c("{{MENU}}", menu), c("{{LISTS}}", lists), c("{{SIX}}", six), c("{{PAGES}}", pages), c("{{N}}", format(nrow(x), big.mark = ","))))
+for (k in list(c("{{MENU}}", menu), c("{{LISTS}}", lists), c("{{SIX}}", six), c("{{PAGES}}", pages), c("{{N}}", format(nrow(x), big.mark = ",")),
+               c("{{NQ}}", nrow(quiz)), c("{{TESTCSS}}", txt("selftest/selftest.css")), c("{{TESTJS}}", txt("selftest/selftest.js")), c("{{TESTDATA}}", selftest_data(quiz))))
   h <- gsub(k[1], k[2], h, fixed = TRUE)
 writeLines(h, file.path(out, "index.html"), useBytes = TRUE)
 z <- function(v) ifelse(is.na(v), "", v)
 d <- data.frame(id = x$image_id, title = z(x$title), disease = z(x$disease), stain = z(x$stain), region = z(x$region), lesion = z(x$lesion_mentioned), caption = z(x$caption), url = x$page_url)
 rec <- vapply(split(d, seq_len(nrow(d))), \(r) as.character(jsonlite::toJSON(as.list(r), auto_unbox = TRUE)), "")
 writeLines(c("[", paste0(rec, c(rep(",", nrow(d) - 1), "")), "]"), file.path(out, "catalogue.json"), useBytes = TRUE)
+stopifnot("self-test image not on a page" = all(sub("img/", "", quiz$img) %in% names(jobs)))
 # Images keep every pixel; most are stored byte for byte (exceptions below).
 p <- file.path(out, "img", names(jobs)); own <- !grepl("^https", unlist(jobs))
-unlink(setdiff(list.files(file.path(out, "img"), full.names = TRUE), p))
+done <- sub("\\.png$", ".jpg", p)  # large PNGs that an earlier build already stored as JPEG
+unlink(setdiff(list.files(file.path(out, "img"), full.names = TRUE), c(p, done)))
 file.copy(unlist(jobs)[own], p[own], overwrite = TRUE)
 # A cut-off download still opens in a browser, so check that each file ends the way its format should.
 whole <- function(f) {
@@ -82,6 +87,9 @@ whole <- function(f) {
   if (identical(b[1:4], charToRaw("RIFF"))) return(length(b) >= 8 + sum(as.integer(b[5:8]) * 256^(0:3)))
   if (identical(b[2:4], charToRaw("PNG"))) return(grepl("49454e44", paste(end, collapse = ""), fixed = TRUE))
   grepl("ffd9", paste(end, collapse = ""), fixed = TRUE)
+}
+for (i in which(grepl("\\.png$", p) & file.exists(done))) if (whole(done[i])) {
+  h <- gsub(paste0("img/", basename(p[i])), paste0("img/", basename(done[i])), h, fixed = TRUE); unlink(p[i]); p[i] <- done[i]
 }
 get <- which(!own & !vapply(p, whole, NA))
 if (length(get)) {
