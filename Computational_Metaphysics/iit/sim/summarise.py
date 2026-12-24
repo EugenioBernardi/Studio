@@ -185,4 +185,52 @@ if S:
             say(f"- {tag}, PRIMARY difference of medians, in minus never in: {np.median(a)-np.median(b):.3f} {boot(a, b)}")
     say()
 
+K = [r for f in sorted(glob.glob(os.path.join(R, "concepts_*.csv"))) for r in csv.DictReader(open(f))]
+if K:
+    def pull(r, pre=""):
+        d = lambda *k: np.mean([float(r[pre + x]) for x in k])
+        un = d("03", "12")
+        return dict(sem=un - d("02", "13"), per=un - d("01", "23"), c1=un - d("02"), c2=un - d("13"), un=un, mean=d("02", "13", "01", "23", "03", "12"))
+    def group(mode):
+        g = {}
+        for r in K:
+            if r["mode"] == mode:
+                g.setdefault((r["seed"], r["net"]), {})[r["cond"]] = r
+        return g
+    paired = lambda a, b: f"{np.median(a - b):.3f} {boot(a - b)}, falls in {int((a - b > 1e-9).sum())}, rises in {int((a - b < -1e-9).sum())} of {len(a)}"
+    G = {k: v for k, v in group("granted").items() if len(v) == 7}
+    say("## Concepts, border granted: likeness by meaning (sem) and by sense (per), IIT_4_0_2023")
+    say(f"- networks: {len(G)}; every one is reported")
+    v = lambda c, k, pre="": np.array([pull(n[c], pre)[k] for n in G.values()])
+    for c, name in (("in", "hub inside, healthy"), ("h1", "hub inside, H1 dead"), ("h2", "hub inside, H2 dead"), ("dead", "both hub units dead"), ("out", "hub outside, healthy"), ("re_in", "hub binds a sense, inside, healthy"), ("re_dead", "hub binds a sense, dead")):
+        a, b, a2 = v(c, "sem"), v(c, "per"), v(c, "sem", "s_")
+        say(f"- {name}: sem {q(a)} CI {boot(a)}, above 0 in {int((a > 1e-9).sum())}/{len(a)} | per {q(b)} CI {boot(b)} | sem, sensory mechanisms only {q(a2)} CI {boot(a2)} | mean distance {q(v(c, 'mean'))} | phi_s above 0 for all four stimuli: {sum(n[c]['phi_ok'] == '4' for n in G.values())}")
+    say("- PREDICTION 1, sem lost with the hub, inside:", paired(v("in", "sem"), v("dead", "sem")), "| outside:", paired(v("out", "sem"), v("dead", "sem")))
+    say("  - sensory mechanisms only, inside:", paired(v("in", "sem", "s_"), v("dead", "sem", "s_")), "| outside:", paired(v("out", "sem", "s_"), v("dead", "sem", "s_")))
+    say("  - per lost with the hub, inside:", paired(v("in", "per"), v("dead", "per")))
+    own = (v("in", "c1") - v("h1", "c1") + v("in", "c2") - v("h2", "c2")) / 2
+    oth = (v("in", "c2") - v("h1", "c2") + v("in", "c1") - v("h2", "c1")) / 2
+    say(f"- PREDICTION 2, one hub unit dead: its own concept loses {q(own)} CI {boot(own)}, the other concept {q(oth)} CI {boot(oth)}, own minus other", paired(own, oth))
+    own, oth = ((v("in", a, "s_") - v("h1", a, "s_") + v("in", b, "s_") - v("h2", b, "s_")) / 2 for a, b in (("c1", "c2"), ("c2", "c1")))
+    say("  - sensory mechanisms only: own", q(own), "other", q(oth), "own minus other", paired(own, oth))
+    say("- PREDICTION 3, hub binds a sense: per lost", paired(v("re_in", "per"), v("re_dead", "per")), "| sem lost", paired(v("re_in", "sem"), v("re_dead", "sem")), "\n")
+    G = {k: v for k, v in group("free").items() if len(v) == 4}
+    say("## Concepts, border = main complex (free), IIT_4_0_2023")
+    say(f"- networks with a healthy subject for all four stimuli: {len(G)}; with a tie or without a subject after hub death:", sum(any(n[c]["tied"] == "1" or n[c]["phi_ok"] != "4" for c in n) for n in G.values()))
+    for name, test in (("hub in for at least half", lambda h: h >= .5), ("hub never in", lambda h: h == 0), ("hub in for one of four", lambda h: 0 < h < .5)):
+        X = [n for n in G.values() if test(float(n["healthy"]["hub_share"]))]
+        if not X:
+            continue
+        w = lambda c, k: np.array([pull(n[c])[k] for n in X])
+        size = np.array([np.mean([int(x) for x in n["healthy"]["sizes"].split("/")]) for n in X])
+        same = sum(len(set(n["healthy"]["borders"].split("/"))) == 1 for n in X)
+        say(f"- {name} (n={len(X)}, mean subject {q(size)} units, same units for all four stimuli in {same}):")
+        for c in ("healthy", "h1", "h2", "dead"):
+            say(f"  - {c}: sem {q(w(c, 'sem'))} CI {boot(w(c, 'sem'))}, above 0 in {int((w(c, 'sem') > 1e-9).sum())} | per {q(w(c, 'per'))} CI {boot(w(c, 'per'))}")
+        say("  - sem lost with the hub:", paired(w("healthy", "sem"), w("dead", "sem")), "| per lost:", paired(w("healthy", "per"), w("dead", "per")))
+        own = (w("healthy", "c1") - w("h1", "c1") + w("healthy", "c2") - w("h2", "c2")) / 2
+        oth = (w("healthy", "c2") - w("h1", "c2") + w("healthy", "c1") - w("h2", "c1")) / 2
+        say("  - one hub unit dead, own minus other concept:", paired(own, oth))
+    say()
+
 open(os.path.join(R, "summary.md"), "w").write(out.getvalue())
