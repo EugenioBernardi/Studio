@@ -21,3 +21,8 @@ session IIT_Exclusion_Moon in moon = HOL +
 session IIT_Hub in hub = IIT_Exclusion +
   options [document = false, timeout = 300]
   theories Hub
+
+session IIT_Likeness in likeness = HOL +
+  options [document = false, timeout = 300]
+  sessions "HOL-Combinatorics"
+  theories IIT_Likeness

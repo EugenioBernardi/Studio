@@ -31,6 +31,20 @@ sim_in <- subset(sim, hub_share >= .5); sim_out <- subset(sim, hub_share == 0)
 fade <- read_all("^atrophy_IIT_4_0_2023.*csv$")
 fade_at <- function(x) subset(fade, abs(g - x) < 1e-9)
 
+# 5. networks whose hub binds meanings (border granted)
+con <- read_all("^concepts_granted_.*csv$")
+con$id <- paste(con$seed, con$net)
+con <- con[con$id %in% names(which(table(con$id) == 7)), ]
+con <- con[order(con$id), ]
+con$sem1 <- (con$X03 + con$X12) / 2 - con$X02          # concept 1: V1-A1
+con$sem2 <- (con$X03 + con$X12) / 2 - con$X13          # concept 2: V2-A2
+con$sem  <- (con$sem1 + con$sem2) / 2
+con$per  <- (con$X03 + con$X12) / 2 - (con$X01 + con$X23) / 2
+con_at <- function(c) con[con$cond == c, ]
+boot1 <- function(a, B = 4000) paste(formatC(quantile(replicate(B, median(sample(a, replace = TRUE))), c(.025, .975)), format = "f", digits = 2), collapse = " to ")
+con_own   <- (con_at("in")$sem1 - con_at("h1")$sem1 + con_at("in")$sem2 - con_at("h2")$sem2) / 2
+con_other <- (con_at("in")$sem2 - con_at("h1")$sem2 + con_at("in")$sem1 - con_at("h2")$sem1) / 2
+
 if (sys.nframe() == 0) {
   cat("Five units, hub inside:", share(five$hub_in == 1), "\n")
   cat("  change of content, inside:", med(five_in$distance), "| outside:", med(five_out$distance, 3), "(", iqr(five_out$distance, 3), ")\n")
@@ -42,4 +56,10 @@ if (sys.nframe() == 0) {
       ") | difference", boot(sim_in$geom, sim_out$geom), "\n")
   cat("Graded loss:", nrow(fade_at(0)), "networks; 10% loss:", med(fade_at(.9)$distance), "| 25% loss:", med(fade_at(.75)$distance),
       "| still spans both senses at the end:", share(fade_at(0)$unified == 1), "\n")
+  cat("Concepts:", nrow(con_at("in")), "networks\n")
+  for (c in c("in", "dead", "out", "re_in", "re_dead"))
+    cat("  ", c, ": likeness by meaning", med(con_at(c)$sem), "(", iqr(con_at(c)$sem), ") | by sense", med(con_at(c)$per), "(", iqr(con_at(c)$per), ")\n")
+  cat("  lost with the hub, inside:", med(con_at("in")$sem - con_at("dead")$sem), "CI", boot1(con_at("in")$sem - con_at("dead")$sem),
+      "| outside:", med(con_at("out")$sem - con_at("dead")$sem), "CI", boot1(con_at("out")$sem - con_at("dead")$sem), "\n")
+  cat("  one hub unit dead, own:", med(con_own), "other:", med(con_other), "own minus other:", med(con_own - con_other), "CI", boot1(con_own - con_other), "\n")
 }

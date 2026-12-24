@@ -1,10 +1,11 @@
 # Experimental log
 
 ## Setup
-* Proof assistant: Isabelle2025 (HOL). Six sessions in `theory/`, no `sorry`, no added axioms. Two assumptions on phi_s in `hub/Hub.thy`: DEAD (a unit that cannot change state is in no irreducible system) and SPLIT (a system in two unconnected parts is reducible). Both held in every simulated network. A model shows they are consistent.
+* Proof assistant: Isabelle2025 (HOL). Seven sessions in `theory/`, no `sorry`, no added axioms. Two assumptions on phi_s in `hub/Hub.thy`: DEAD (a unit that cannot change state is in no irreducible system) and SPLIT (a system in two unconnected parts is reducible). Both held in every simulated network. A model shows they are consistent.
 * Calculations: PyPhi 2.0 (commit fca6b1f), formalisms IIT_4_0_2023 and IIT_4_0_2026. Five binary units: V1, V2, A1, A2, hub. P(on) = logistic(k * weighted input - b), random positive weights, about a quarter of networks without links between the senses ("star").
 * Conditions: hub silent in both; healthy (can fire) or dead (cannot). Same states, same drive and same next-state probabilities for the sensory units (asserted in code).
 * Second family (`large.py`, `similarity.py`): 5, 6 and 7 units (2+2+1, 2+2+2, 3+3+1: sense, sense, hub), inputs of each unit scaled to sum to one. The analysis rules stand at the top of each file and were written before the runs. Runs had time limits. Of the four runs of `large.py`, two were stopped early on the count of networks alone and a third after a first look at the results, to free the computer; the fourth ran its full time. All networks computed are reported.
+* Concept networks (`concepts.py`): six units, each of two hub units binds one thing seen and the same thing heard. Rules and predictions were committed before the runs, the analysis before the results were read. `granted`: border drawn by us, with and without the hub, in the same network. `free`: border = main complex.
 * The 2026 runs reuse the networks of seed 1, so results of the two formalisms must not be pooled.
 * Main complex = system with the highest phi_s. "Subject" is short for it.
 
@@ -227,6 +228,37 @@ theorem no_local_grounded_rule:
   shows False
 
 theorem oneshot_ungrounded: "\<not> P.GROUNDED P.ONESHOT"   (* S2 is excluded only by S1, itself excluded *)
+
+locale content =
+  fixes E :: "('u \<Rightarrow> 'u \<Rightarrow> 'w) \<Rightarrow> ('u \<Rightarrow> bool) \<Rightarrow> 'c"
+    and ren :: "('u \<Rightarrow> 'u) \<Rightarrow> 'c \<Rightarrow> 'c"
+    and d :: "'c \<Rightarrow> 'c \<Rightarrow> real"
+  assumes names: "bij p \<Longrightarrow> E (\<lambda>i j. W (p i) (p j)) (\<lambda>i. s (p i)) = ren p (E W s)"
+    and nameless: "bij p \<Longrightarrow> d (ren p x) (ren p y) = d x y"
+
+definition only where "only u = (\<lambda>i. i = u)"
+
+definition BLIND where (* the network does not tell a from b *)
+  "BLIND W a b \<longleftrightarrow> (\<forall>i j. W (transpose a b i) (transpose a b j) = W i j)"
+
+definition KILL where (* all links of the units in H are gone *)
+  "KILL z H W = (\<lambda>i j. if i \<in> H \<or> j \<in> H then z else W i j)"
+
+theorem blind_no_likeness:
+  assumes "BLIND W a b" "v \<noteq> a" "v \<noteq> b"
+  shows "d (E W (only v)) (E W (only a)) = d (E W (only v)) (E W (only b))"
+
+corollary hub_loss_ends_likeness: (* only the links of the hub told a from b *)
+  assumes "a \<notin> H" "b \<notin> H" "v \<noteq> a" "v \<noteq> b"
+    and "\<And>i j. i \<notin> H \<Longrightarrow> j \<notin> H \<Longrightarrow> W (transpose a b i) (transpose a b j) = W i j"
+  shows "d (E (KILL z H W) (only v)) (E (KILL z H W) (only a)) =
+         d (E (KILL z H W) (only v)) (E (KILL z H W) (only b))"
+
+corollary likeness_left_needs_links: (* meaning that is left must sit in links outside the hub *)
+  assumes "a \<notin> H" "b \<notin> H" "v \<noteq> a" "v \<noteq> b"
+    and "d (E (KILL z H W) (only v)) (E (KILL z H W) (only a)) \<noteq>
+         d (E (KILL z H W) (only v)) (E (KILL z H W) (only b))"
+  shows "\<exists>i j. i \<notin> H \<and> j \<notin> H \<and> W (transpose a b i) (transpose a b j) \<noteq> W i j"
 ```
 
 ## Caveats that the paper must keep
@@ -234,6 +266,8 @@ theorem oneshot_ungrounded: "\<not> P.GROUNDED P.ONESHOT"   (* S2 is excluded on
 * Unity after hub loss survived in most of the selected five-unit networks but only in about half of the larger family. Do not write that it usually survives.
 * The similarity result rests on subjects of about two units on average (at most three). The planned look at larger ones failed for lack of cases.
 * The similarity result is an analogy with the colour findings in patients, not an explanation of them.
+* That likeness by meaning is about zero after death of both hub units follows from the symmetry of the design (theorem `hub_loss_ends_likeness`); it is not an empirical finding. The empirical part is whether it is there before, with which border, and whether loss is specific.
+* In `granted` the border is not the main complex. IIT does not allow a free choice of border.
 * "Links outside the hub" may run through any other area where the senses meet, not only directly between two senses.
 * The part "the dead hub's own distinctions vanish" is true by definition and already shown by IIT's authors.
 * The early change of content under graded loss is not special to the hub: a sensory unit of the same subject gives the same picture (control above).

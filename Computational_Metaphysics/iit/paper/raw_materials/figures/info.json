@@ -12,6 +12,10 @@
   "caption": "Left: subjects of four or more units, share of the content of intact sensory units found again after hub death. Right: agreement between the tables of distances between experiences, healthy against dead hub. Every point is one network; bars are medians."
  },
  {
+  "name": "fig5_concepts.png",
+  "caption": "Left: network whose two hub units each bind one thing seen and the same thing heard; grey links are blind to meaning. Middle: likeness by meaning for a border with the hub inside, after death of both hub units, and for a border with the hub outside, same networks. Right: likeness by meaning lost when one hub unit dies, for its own concept and for the other."
+ },
+ {
   "name": "fig4_atrophy.png",
   "caption": "Graded hub loss in 39 networks whose healthy subject contained the hub and spanned both senses: content changes before unity fails."
  }

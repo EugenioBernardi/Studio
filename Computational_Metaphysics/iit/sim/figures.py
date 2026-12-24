@@ -94,6 +94,42 @@ strip(axs[1], [("Hub inside", [float(r["geom"]) for r in Q if float(r["hub_share
 fig.tight_layout()
 save(fig, "fig3_large_similarity")
 
+# 5. networks whose hub binds meanings
+K = {}
+for r in rows("concepts_granted_*.csv"):
+    K.setdefault((r["seed"], r["net"]), {})[r["cond"]] = r
+K = [n for n in K.values() if len(n) == 7]
+if K:
+    d = lambda c, *k: np.array([np.mean([float(n[c][x]) for x in k]) for n in K])
+    sem = lambda c: d(c, "03", "12") - d(c, "02", "13")
+    one = lambda c, k: d(c, "03", "12") - d(c, k)
+    own = (one("in", "02") - one("h1", "02") + one("in", "13") - one("h2", "13")) / 2
+    oth = (one("in", "13") - one("h1", "13") + one("in", "02") - one("h2", "02")) / 2
+    fig, axs = plt.subplots(1, 3, figsize=(8.6, 3), gridspec_kw=dict(width_ratios=[.95, 1.35, 1]))
+    ax = axs[0]
+    P = {"V1": (0, 1), "V2": (0, 0), "A1": (2, 1), "A2": (2, 0), "H1": (1, 1.32), "H2": (1, -.32)}
+    for a, b in (("V1", "V2"), ("A1", "A2"), ("V1", "A1"), ("V2", "A2"), ("V1", "A2"), ("V2", "A1")):
+        ax.plot(*zip(P[a], P[b]), color="#bdbdbd", lw=1, ls="-" if a[0] == b[0] else (0, (3, 3)), zorder=1)
+    for h, xs in (("H1", ("V1", "A1")), ("H2", ("V2", "A2"))):
+        for x in xs:
+            ax.plot(*zip(P[h], P[x]), color=BLUE, lw=2, zorder=1)
+    for u, (x, y) in P.items():
+        ax.scatter(x, y, s=430, color="white", edgecolor=BLUE if u[0] == "H" else INK2, lw=2 if u[0] == "H" else 1, zorder=2)
+        ax.text(x, y, u, ha="center", va="center", zorder=3, fontsize=8.5)
+    for x, y, t in ((0, 1.42, "duck\nseen"), (2, 1.42, "duck\nheard"), (0, -.42, "dog\nseen"), (2, -.42, "dog\nheard")):
+        ax.text(x, y, t, ha="center", va="bottom" if y > 0 else "top", color=INK2, fontsize=8)
+    ax.set_xlim(-.45, 2.45); ax.set_ylim(-1.05, 2.05); ax.axis("off"); ax.set_title("The hub binds meanings")
+    strip(axs[1], [("Hub inside,\nhealthy", sem("in"), BLUE), ("Hub\ndead", sem("dead"), "#8a8a8a"), ("Hub outside,\nhealthy", sem("out"), ORANGE)],
+          "Likeness by meaning", "Duck seen, duck heard")
+    strip(axs[2], [("Its own\nconcept", own, BLUE), ("The other\nconcept", oth, "#8a8a8a")],
+          "Likeness by meaning lost", "One hub unit dies")
+    for a in axs[1:]:
+        a.axhline(0, color=INK2, lw=.8, zorder=0)
+    for a, m in ((axs[1], 3), (axs[2], 2)):
+        a.set_xticks(range(m), [t.get_text().split("\n(n")[0] for t in a.get_xticklabels()])
+    fig.tight_layout()
+    save(fig, "fig5_concepts")
+
 # 3. the model: same activity, same drive, different capability (Graphviz, fixed positions)
 POS = {"V1": (0, 0), "V2": (0, 1.5), "H": (1.4, .75), "A1": (2.8, 0), "A2": (2.8, 1.5)}
 

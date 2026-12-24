@@ -1,0 +1,30 @@
+locale content =
+  fixes E :: "('u \<Rightarrow> 'u \<Rightarrow> 'w) \<Rightarrow> ('u \<Rightarrow> bool) \<Rightarrow> 'c"
+    and ren :: "('u \<Rightarrow> 'u) \<Rightarrow> 'c \<Rightarrow> 'c"
+    and d :: "'c \<Rightarrow> 'c \<Rightarrow> real"
+  assumes names: "bij p \<Longrightarrow> E (\<lambda>i j. W (p i) (p j)) (\<lambda>i. s (p i)) = ren p (E W s)"
+    and nameless: "bij p \<Longrightarrow> d (ren p x) (ren p y) = d x y"
+
+definition only where "only u = (\<lambda>i. i = u)"
+
+definition BLIND where (* the network does not tell a from b *)
+  "BLIND W a b \<longleftrightarrow> (\<forall>i j. W (transpose a b i) (transpose a b j) = W i j)"
+
+definition KILL where (* all links of the units in H are gone *)
+  "KILL z H W = (\<lambda>i j. if i \<in> H \<or> j \<in> H then z else W i j)"
+
+theorem blind_no_likeness:
+  assumes "BLIND W a b" "v \<noteq> a" "v \<noteq> b"
+  shows "d (E W (only v)) (E W (only a)) = d (E W (only v)) (E W (only b))"
+
+corollary hub_loss_ends_likeness: (* only the links of the hub told a from b *)
+  assumes "a \<notin> H" "b \<notin> H" "v \<noteq> a" "v \<noteq> b"
+    and "\<And>i j. i \<notin> H \<Longrightarrow> j \<notin> H \<Longrightarrow> W (transpose a b i) (transpose a b j) = W i j"
+  shows "d (E (KILL z H W) (only v)) (E (KILL z H W) (only a)) =
+         d (E (KILL z H W) (only v)) (E (KILL z H W) (only b))"
+
+corollary likeness_left_needs_links: (* meaning that is left must sit in links outside the hub *)
+  assumes "a \<notin> H" "b \<notin> H" "v \<noteq> a" "v \<noteq> b"
+    and "d (E (KILL z H W) (only v)) (E (KILL z H W) (only a)) \<noteq>
+         d (E (KILL z H W) (only v)) (E (KILL z H W) (only b))"
+  shows "\<exists>i j. i \<notin> H \<and> j \<notin> H \<and> W (transpose a b i) (transpose a b j) \<noteq> W i j"
