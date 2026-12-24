@@ -20,6 +20,8 @@ import { simPredictive, chanceSeen, expectationShare, PLACES } from '../models/p
 import { simMass, massInput } from '../models/neural-mass.js';
 import { simNmda, bumpWidth } from '../models/nmda.js';
 import { simReceptors, mgFree, RECEPTORS } from '../models/receptors.js';
+import { simShortTerm, steadyRelease } from '../models/shortterm.js';
+import { simFibre, steadyCurrent, potassiumRest, fibreRates } from '../models/channelopathy.js';
 const near = (a, b, tol) => assert.ok(Math.abs(a - b) <= tol, `${a} is not within ${tol} of ${b}`);
 
 test('Hodgkin-Huxley: silent, repetitive, and blocked regimes', () => {
@@ -148,4 +150,18 @@ test('Receptors: peaks match the closed form, and decay follows the closing rate
   const r = simReceptors(); for (const k of ['ampa', 'nmda', 'gaba']) { const q = RECEPTORS[k], s = q.on + q.off; near(r.peak[k], q.on / s * (1 - Math.exp(-s)), 1e-12); near(Math.log(r.open[k][200] / r.open[k][300]) / 10, q.off, 1e-9); }
   near(mgFree(0, 0), 1, 1e-12); assert.ok(mgFree(-60) < 0.1 && mgFree(-20) > 0.4);
   const gain = t => simReceptors({ transmitter: t, benzo: 3 }).peak.gaba / simReceptors({ transmitter: t }).peak.gaba; assert.ok(gain(0.05) > 1.8 && gain(1) < 1.05);
+});
+test('Short-term plasticity: long trains settle at the exact value, and the two muscle patterns differ', () => {
+  for (const o of [{ rate: 20, U: 0.5, recover: 800, facil: 0 }, { rate: 35, U: 0.05, recover: 100, facil: 1000 }, { rate: 3, U: 0.2, recover: 1000, facil: 150 }]) near(simShortTerm({ ...o, pulses: 600 }).release[599], steadyRelease(o.rate, o.U, o.recover, o.facil), 1e-10);
+  const m = o => simShortTerm({ recover: 1000, facil: 150, ...o }); assert.ok(m({ rate: 3, U: 0.2 }).decrement < 0.05);
+  assert.ok(m({ rate: 3, U: 0.2, receptors: 0.4 }).decrement > 0.2); const l = m({ rate: 50, U: 0.03 }); assert.ok(l.muscle[0] < 0.2 && l.increment > 0.6);
+});
+test('Channelopathy: the resting potential is the published one, and leak decides stiffness or paralysis', () => {
+  near(potassiumRest(4), -95, 1e-12); let rest = -90; for (let v = -90; v < -70; v += 0.01) if (steadyCurrent(v - 0.005) < 0 && steadyCurrent(v + 0.005) >= 0) rest = v;
+  assert.ok(Math.abs(rest + 85) < 0.5, `rest ${rest}`); // the published resting potential is -85 mV
+  const r = fibreRates(-45); near(r.ah / (r.ah + r.bh), 0.0081 / (0.0081 + 4.38 / 2), 1e-12);
+  assert.ok(simFibre().after === 0 && simFibre({ late: 0.01, potassium: 5 }).after > 5);
+  assert.ok(simFibre({ late: 0.01, potassium: 5, tubule: 0 }).after === 0); // myotonia needs the tubules
+  const p = simFibre({ late: 0.04, potassium: 5 }); assert.ok(p.endV > -40 && p.during < 3);
+  assert.ok(simFibre({ late: 0.04, potassium: 5, block: 0.7 }).after > 5); // a blocker brings paralysis back to myotonia
 });

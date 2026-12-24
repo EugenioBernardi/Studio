@@ -1,0 +1,59 @@
+---
+title: "Short-term plasticity, from cortex to muscle"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(message = FALSE, warning = FALSE, fig.width = 8, fig.height = 5, dpi = 120)
+library(ggplot2)
+theme_set(theme_minimal(base_size = 13))
+```
+
+Each impulse raises the chance of release `u` and spends part of the vesicle store `x`. The model is that of Tsodyks and Markram. The muscle stage is an addition for this atlas, and its parameters are illustrative.
+
+## Model
+
+```{r model}
+train <- function(rate = 20, pulses = 10, U = 0.5, recover = 800, facil = 0, receptors = 1, pause = 500) {
+  at <- c((seq_len(pulses) - 1) * 1000 / rate, (pulses - 1) * 1000 / rate + pause)   # the last one is the probe
+  u <- x <- numeric(length(at)); u[1] <- U; x[1] <- 1
+  for (i in seq_along(at)[-1]) { d <- at[i] - at[i - 1]
+    left <- if (facil > 0) u[i - 1] * exp(-d / facil) else 0
+    u[i] <- left + U * (1 - left)
+    x[i] <- 1 - (1 - x[i - 1] * (1 - u[i - 1])) * exp(-d / recover) }
+  d <- data.frame(pulse = seq_along(at), at, u, x, release = u * x)
+  d$muscle <- pnorm(log(4 * receptors * d$release / 0.2) / 0.4)
+  d$probe <- d$pulse > pulses; d
+}
+decrement <- function(d) { m <- d$muscle[!d$probe]; 1 - min(m) / m[1] }
+increment <- function(d) { m <- d$muscle[!d$probe]; max(m) / m[1] - 1 }
+```
+
+## Key numbers
+
+The atlas checks these against its own JavaScript version of the model.
+
+```{r metrics}
+muscle <- function(...) train(recover = 1000, facil = 150, ...)
+long <- train(rate = 20, pulses = 400); memory <- train(U = 0.2, recover = 200, facil = 1500, rate = 50)
+metrics <- c(depressing_steady = long$release[400], memory_last = memory$release[10], memory_probe = memory$release[11],
+             healthy_decrement = decrement(muscle(rate = 3, U = 0.2)), mg_decrement = decrement(muscle(rate = 3, U = 0.2, receptors = 0.4)),
+             lems_first = muscle(rate = 3, U = 0.03)$muscle[1], lems_decrement = decrement(muscle(rate = 3, U = 0.03)),
+             lems_increment = increment(muscle(rate = 50, U = 0.03)))
+print(round(metrics, 4))
+```
+
+## Figure
+
+```{r figure}
+d <- rbind(cbind(muscle(rate = 3, U = 0.2), who = "Healthy, 3 Hz"), cbind(muscle(rate = 3, U = 0.2, receptors = 0.4), who = "Myasthenia gravis, 3 Hz"),
+           cbind(muscle(rate = 3, U = 0.03), who = "Lambert-Eaton, 3 Hz"), cbind(muscle(rate = 50, U = 0.03), who = "Lambert-Eaton, 50 Hz"))
+ggplot(subset(d, !probe), aes(pulse, muscle)) + geom_col(width = 0.6, fill = "#6a3fb5") + facet_wrap(~who) +
+  scale_x_continuous(breaks = 1:10) + labs(x = "Stimulus", y = "Share of muscle fibres that fire")
+```
+
+## Things to try
+
+- Fit `U`, `recover` and `facil` to a recorded train with `optim()`.
+- Raise `receptors` in myasthenia to imitate a cholinesterase inhibitor, and see when the decrement disappears.
+- Add a reserve store that refills `x` faster during quick trains.

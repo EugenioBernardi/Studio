@@ -22,6 +22,8 @@ import { simPredictive, chanceSeen, expectationShare, PLACES } from '../models/p
 import { simMass, massInput } from '../models/neural-mass.js';
 import { simNmda, bumpWidth } from '../models/nmda.js';
 import { simReceptors, mgFree, RECEPTORS } from '../models/receptors.js';
+import { simShortTerm, steadyRelease } from '../models/shortterm.js';
+import { simFibre, steadyCurrent, potassiumRest, fibreRates } from '../models/channelopathy.js';
 
 const run = promisify(execFile), here = p => fileURLToPath(new URL(p, import.meta.url));
 // Each entry: [JavaScript value, absolute tolerance]. Tight where the model is deterministic, wider where noise differs.
@@ -62,6 +64,8 @@ const js = {
     return { alpha_peak: [a.peak, 0.01], alpha_sd: [a.sd, 1e-6], spike_sd: [s.sd, 1e-6], spike_max: [Math.max(...s.eeg), 1e-6], threshold: [fold, 1e-6], noisy_sd: [n.sd, 0.35], noisy_peak: [n.peak, 1] }; },
   'nmda': () => { const g = q => simNmda({ noise: 0, trials: 1, ...q }).width; return { exact: [bumpWidth(), 0.051], exact_loss_i: [bumpWidth({ lossI: .4 }), 0.051], exact_loss_e: [bumpWidth({ lossE: .1 }), 0.051], width: [g(), 1e-3], width_loss_i: [g({ lossI: .4 }), 1e-3], held_loss_e: [simNmda({ lossE: .2, trials: 100 }).held, 0.05], bias_healthy: [simNmda({ distractor: 1, trials: 300 }).bias, 1.8], bias_loss_i: [simNmda({ distractor: 1, lossI: .4, trials: 300 }).bias, 2.6] }; },
   'receptors': () => { const a = simReceptors(), low = simReceptors({ transmitter: .05 }); return { ampa_peak: [a.peak.ampa, 1e-6], nmda_peak: [a.peak.nmda, 1e-6], gaba_peak: [a.peak.gaba, 1e-6], nmda_burst: [simReceptors({ pulses: 5 }).peak.nmda, 1e-6], nmda_charge: [simReceptors({ voltage: -20 }).charge.nmda, 1e-6], mg_rest: [mgFree(-60), 1e-9], gaba_low: [low.peak.gaba, 1e-6], gaba_low_benzo: [simReceptors({ transmitter: .05, benzo: 3 }).peak.gaba, 1e-6], gaba_full_benzo: [simReceptors({ benzo: 3 }).peak.gaba, 1e-6] }; },
+  'short-term': () => { const m = o => simShortTerm({ recover: 1000, facil: 150, ...o }), mem = simShortTerm({ U: .2, recover: 200, facil: 1500, rate: 50 }), l = m({ rate: 3, U: .03 }); return { depressing_steady: [steadyRelease(20, .5, 800, 0), 1e-9], memory_last: [mem.release[9], 1e-9], memory_probe: [mem.probe, 1e-9], healthy_decrement: [m({ rate: 3, U: .2 }).decrement, 1e-5], mg_decrement: [m({ rate: 3, U: .2, receptors: .4 }).decrement, 1e-5], lems_first: [l.muscle[0], 1e-5], lems_decrement: [l.decrement, 1e-5], lems_increment: [m({ rate: 50, U: .03 }).increment, 1e-4] }; },
+  'channelopathy': () => { const h = simFibre(), m = simFibre({ late: .01, potassium: 5 }), s = simFibre({ late: .01, potassium: 5, tubule: 0 }), p = simFibre({ late: .04, potassium: 5 }); return { healthy_during: [h.during, 0], healthy_end: [h.endV, .05], myotonia_after: [m.after, 0], myotonia_peakK: [m.peakK, 1e-3], sealed_after: [s.after, 0], palsy_end: [p.endV, .05], palsy_during: [p.during, 0], rest_k5: [potassiumRest(5) + 10, 1e-9], treated_after: [simFibre({ late: .04, potassium: 5, block: .7 }).after, 0] }; },
 };
 let bad = 0;
 const only = process.argv.slice(2); // optional: names of the models to compare

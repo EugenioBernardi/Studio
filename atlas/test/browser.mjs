@@ -7,7 +7,7 @@ const ctx = await b.newContext({ viewport: { width: 1280, height: 900 }, permiss
 p.on('pageerror', e => errors.push(e.message)); await p.route(/^https?:/, r => r.abort());
 const text = s => p.locator(s).innerText(), has = async (s, t) => assert.ok((await text(s)).includes(t), `${s}: expected "${t}", got "${await text(s)}"`);
 const pixels = () => p.evaluate(() => { const c = document.querySelector('#charts canvas'), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let col = 0; for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 200 && Math.max(d[i], d[i + 1], d[i + 2]) - Math.min(d[i], d[i + 1], d[i + 2]) > 60) col++; return col; });
-await p.goto(url); assert.equal(await p.locator('a.tile').count(), 20); assert.equal(await p.locator('.plan').count(), 4);
+await p.goto(url); assert.equal(await p.locator('a.tile').count(), 22); assert.equal(await p.locator('.plan').count(), 2);
 await p.click('a[href="#hodgkin-huxley"]'); await p.waitForTimeout(200); await has('h1', 'Hodgkin'); assert.ok(await pixels() > 200, 'charts are drawn in colour');
 await p.click('text=Depolarisation block'); await p.waitForTimeout(200); await has('#say', 'depolarisation block');
 await p.focus('#s-I'); await p.keyboard.press('Home'); await p.waitForTimeout(200); await has('#say', 'no full spike'); await has('#o-I', '0');
@@ -33,6 +33,9 @@ await open('predictive-coding', 'Predictive'); await has('#say', 'follows the se
 await open('neural-mass', 'Neural mass'); await has('#say', 'alpha-like rhythm'); await pick('Quiet', 'No rhythm'); await pick('Slow spikes', 'Large slow waves'); await pick('Excitation raised', 'strong rhythm'); await pick('Slow inhibition weakened', 'No rhythm');
 await open('nmda', 'NMDA'); await has('#say', 'narrow bump'); await pick('Healthy, distracted', 'shut out'); await pick('Interneurons affected', 'smeared'); await pick('Interneurons affected, distracted', 'pulls the memory'); await pick('Pyramidal cells affected', 'fades'); await pick('Both affected', 'partly cancel');
 await open('receptors', 'Receptor'); await has('#say', 'NMDA lingers'); await pick('Burst', 'adds to the last'); await pick('Depolarised cell', 'pushed magnesium out'); await pick('No magnesium', 'Without magnesium'); await pick('Little GABA, benzodiazepine', 'GABA is scarce'); await pick('Receptors lost, benzodiazepine', 'little left');
+await open('short-term', 'Short-term'); await has('#say', 'first impulse counts most'); await pick('Memory in the synapse', 'outlives'); await pick('Healthy muscle, 3 Hz', 'margin to spare'); await pick('Myasthenia, 3 Hz', 'postsynaptic pattern'); await pick('Lambert–Eaton, 3 Hz', 'too few vesicles'); await pick('Lambert–Eaton, 50 Hz', 'presynaptic pattern');
+
+await open('channelopathy', 'Channelopath'); await has('#say', 'once or twice'); await pick('Myotonia', 'outlasts the stimulus'); await pick('Myotonia, tubules sealed', 'no after-discharge'); await pick('Paralysis', 'this is the paralysis'); await pick('Paralysis, sodium blocker', 'as far as myotonia'); await pick('Myotonia, sodium blocker', 'brief run-on');
 await open('coherence', 'Communication'); await has('#say', 'A\u2019s message is favoured'); await pick('Listen to B', 'B\u2019s message is favoured'); await pick('Coherence without a gate', 'still line up'); await pick('Delay grows by 10 ms', 'B\u2019s message is favoured');
 await open('syntax', 'Rhythms for syntax'); await has('#say', 'builds structure'); await pick('Knows only words', 'combines nothing'); await pick('Structure, varied order', 'survive'); await pick('Words, varied order', 'Only the word beat'); await pick('Scrambled', 'Only the word beat');
 await p.evaluate(() => { location.hash = 'epileptor'; }); await p.waitForTimeout(400);

@@ -1,0 +1,71 @@
+---
+title: "Channelopathy: a muscle fibre that cannot stop firing"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(message = FALSE, warning = FALSE, fig.width = 8, fig.height = 5, dpi = 120)
+library(ggplot2)
+theme_set(theme_minimal(base_size = 13))
+```
+
+A small share of sodium channels fails to inactivate, as in hyperkalaemic periodic paralysis. The gating and the conductances follow Cannon, Brown and Corey (1993); the single compartment and the tubular potassium pool are simplified for this atlas.
+
+## Model
+
+```{r model}
+G <- c(na = 150, k = 21.6, leak = 0.75); E_NA <- 48; REST_K <- 4; CLEAR <- 350; FILL <- 2e-4
+lin <- function(x, k) ifelse(abs(x) < 1e-7, k, x / (1 - exp(-x / k)))
+rates <- function(v) list(am = 0.288 * lin(v + 46, 10), bm = 1.38 * exp(-(v + 46) / 18), ah = 0.0081 * exp(-(v + 45) / 14.7),
+                          bh = 4.38 / (1 + exp(-(v + 45) / 9)), an = 0.0131 * lin(v + 40, 7), bn = 0.067 * exp(-(v + 40) / 40))
+e_k <- function(k) -95 + 25.7 * log(k / REST_K)
+currents <- function(v, m, h, n, k, late = 0, block = 0) {
+  open <- late * (1 - block); ek <- e_k(k)
+  c(na = G[["na"]] * m^3 * (open + (1 - late) * h) * (v - E_NA), k = G[["k"]] * n^4 * (v - ek), leak = G[["leak"]] * (v - ek - 10))
+}
+simulate_fibre <- function(late = 0, potassium = 4, current = 20, tubule = 1, block = 0, stim = 150, T = 400, dt = 0.01) {
+  r <- rates(e_k(potassium) + 10); v <- e_k(potassium) + 10
+  m <- r$am / (r$am + r$bm); h <- r$ah / (r$ah + r$bh); n <- r$an / (r$an + r$bn); k <- potassium
+  N <- round((T + 100) / dt); out <- vector("list", N); armed <- TRUE; spikes <- numeric(0)
+  for (i in 0:N) { t <- i * dt - 100
+    if (t >= -20 && i %% round(0.2 / dt) == 0) out[[length(out) + 1]] <- c(t = t, v = v, k = k)
+    r <- rates(v); cc <- currents(v, m, h, n, k, late, block); I <- if (t >= 0 && t < stim) current else 0
+    v <- v + dt * (I - sum(cc))
+    m <- m + (r$am / (r$am + r$bm) - m) * (1 - exp(-dt * (r$am + r$bm)))
+    h <- h + (r$ah / (r$ah + r$bh) - h) * (1 - exp(-dt * (r$ah + r$bh)))
+    n <- n + (r$an / (r$an + r$bn) - n) * (1 - exp(-dt * (r$an + r$bn)))
+    k <- k + dt * (tubule * FILL * cc[["k"]] - (k - potassium) / CLEAR)
+    if (v > 0 && armed) { spikes <- c(spikes, t); armed <- FALSE } else if (v < -30) armed <- TRUE }
+  d <- as.data.frame(do.call(rbind, out))
+  list(trace = d, spikes = spikes, during = sum(spikes >= 0 & spikes < stim), after = sum(spikes >= stim + 5),
+       endV = mean(tail(d$v, 250)), restV = d$v[1], peakK = max(d$k))
+}
+```
+
+## Key numbers
+
+The atlas checks these against its own JavaScript version of the model.
+
+```{r metrics}
+healthy <- simulate_fibre(); myotonia <- simulate_fibre(late = 0.01, potassium = 5)
+sealed <- simulate_fibre(late = 0.01, potassium = 5, tubule = 0); palsy <- simulate_fibre(late = 0.04, potassium = 5)
+metrics <- c(healthy_during = healthy$during, healthy_end = healthy$endV, myotonia_after = myotonia$after,
+             myotonia_peakK = myotonia$peakK, sealed_after = sealed$after, palsy_end = palsy$endV,
+             palsy_during = palsy$during, rest_k5 = e_k(5) + 10, treated_after = simulate_fibre(late = 0.04, potassium = 5, block = 0.7)$after)
+print(round(metrics, 4))
+```
+
+## Figure
+
+```{r figure}
+d <- rbind(cbind(healthy$trace, who = "Healthy"), cbind(myotonia$trace, who = "Myotonia"),
+           cbind(sealed$trace, who = "Myotonia, tubules sealed"), cbind(palsy$trace, who = "Paralysis"))
+ggplot(d, aes(t, v)) + geom_line(linewidth = 0.3, colour = "#6a3fb5") + facet_wrap(~who) +
+  labs(x = "Time (ms)", y = "Membrane potential (mV)")
+```
+
+## Things to try
+
+- Raise `potassium` step by step and find where after-discharges begin, then where they give way to paralysis.
+- Use `block` as a sodium-channel blocker and find the smallest dose that stops the after-discharges.
+- Add slow inactivation, which this model leaves out and which shapes the attacks of the real disease.
