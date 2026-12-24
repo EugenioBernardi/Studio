@@ -70,6 +70,14 @@ grid(W("WU-78bd6b95", "Small coiled bodies and threads in the white matter benea
 P("PF-kovacs2018-1", "Bottom two rows: ramified astrocytes of Pick disease. Compare tufted astrocytes (PSP) and astrocytic plaques (CBD) above.")
 ```
 
+### Amygdala
+
+```{r}
+P("PF-pickamy-1", "Panel A: brown tau in neurons, some as round Pick bodies. Panel B: Pick cells (arrowheads), swollen and pale, with the nucleus pushed aside.")
+```
+
+Pick disease had more tau and more activated microglia in the amygdala than corticobasal degeneration and PSP together, in a series of 47 brains [@pickamygdala2026].
+
 ## Stains
 
 | Stain | Pick bodies | Note |

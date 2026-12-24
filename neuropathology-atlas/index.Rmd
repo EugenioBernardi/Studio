@@ -11,6 +11,8 @@ source("_setup.R")
 
 An annotated guide to microscopic neuroanatomy and the pathology of neurodegenerative disease, built from the [WashU neuropathology atlas](https://neuropathologyatlas.wustl.edu/), openly licensed papers, the Allen Human Reference Atlas, the Human Protein Atlas, Wikimedia Commons and links to other teaching collections.
 
+**What is new?** [Recent papers and what they change](research-2026-q4.html), updated automatically.
+
 **New to neuropathology? Start with [stains](basics-stains.html), then [basic reactions, ageing changes and artefacts](basics-tissue.html).**
 
 Written pages cover the main brain regions, the common neurodegenerative diseases, the hereditary ataxias and four rarer diseases. The searchable catalogue goes further: it also holds autoimmune encephalitis, basic tissue reactions and adult hypoxia-ischaemia.
@@ -28,6 +30,8 @@ Written pages cover the main brain regions, the common neurodegenerative disease
 - **3-repeat tau:** [Pick disease](disease-pick.html)
 - **Mixed 3- and 4-repeat tau:** [Alzheimer's disease](disease-ad.html), [primary age-related tauopathy](disease-part.html), [chronic traumatic encephalopathy](disease-cte.html)
 - [Telling astrocytic tau lesions apart](compare-astrocytic-tau.html)
+- **Vessels:** [cerebral amyloid angiopathy](disease-caa.html)
+- [Cerebellar diseases side by side](compare-cerebellum.html)
 - [Telling plaques and other amyloid lesions apart](compare-plaques.html)
 - [Self-test](selftest.html): `r nrow(readr::read_csv("data/selftest.csv", show_col_types = FALSE))` images to name, with the reason for each answer
 - [Image catalogue](catalogue.html): `r format(nrow(wu), big.mark = ",")` images, searchable by word, stain, region and lesion

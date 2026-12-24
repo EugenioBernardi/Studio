@@ -83,6 +83,8 @@ P("PF-berg-1", "Top two rows: brown nuclei line up along the Purkinje layer (arr
 
 Blocking this pathway in SCA1 mice eased the disease, so the glia may add to the damage [@bergmann2023].
 
+Microglia join in: CD68 staining was raised across SCA1, 2 and 6. Immune genes were raised in frontal cortex as well as cerebellum [@ataxiarna2026]. See the [plate on the comparison page](compare-cerebellum.html#images-from-papers).
+
 ### SCA3: does the cerebellar cortex survive?
 
 **Sources disagree.**
@@ -184,7 +186,7 @@ I found no open-licence figure, so this is text only.
 
 ## Gaps on this page
 
-- **More than half of the papers cited here were available only as abstracts** (19 of 32). Claims from the others were checked against the full text.
+- **More than half of the papers cited here were available only as abstracts** (19 of 33). Claims from the others were checked against the full text.
 - **WashU has no album for these diseases.** The WashU images show general reactions from other conditions.
 - **No open-licence plates** were found of SCA2, SCA3 or SCA6 nuclear or cytoplasmic inclusions, the SCA7 retina, DRPLA or Friedreich ataxia.
 - The CANVAS figure exists only at 709 pixels wide.

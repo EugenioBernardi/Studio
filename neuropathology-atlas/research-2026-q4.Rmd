@@ -1,0 +1,167 @@
+---
+title: "New research: October to December 2026"
+bibliography: references.bib
+link-citations: true
+---
+
+```{r, include=FALSE}
+source("_setup.R")
+log <- readr::read_csv("data/paper_log.csv", show_col_types = FALSE)
+log <- log[log$date >= "2026-10-01" & log$date <= "2026-12-31", ]
+```
+
+Recent open-access papers listed in PubMed that change or add to what this atlas says. The newest are first.
+
+<div class="layers">
+**How papers get here.** A search looks for new neuropathology papers with a CC BY or CC0 licence. Each is then used, or set aside with a reason. The search has found `r nrow(log)` papers for this quarter: `r sum(log$status == "used")` are used here and `r sum(log$status == "skipped")` were set aside. The full list, with reasons, is [at the end](#every-paper-found). An AI model does the choosing and the writing. No neuropathologist has reviewed it.
+</div>
+
+<!-- NEW ENTRIES GO DIRECTLY BELOW THIS LINE -->
+
+## December 2026
+
+### Inflamed amyloid vessels as a model for ARIA
+
+**Finding:** in 84 biopsies, CAA-related inflammation meant severe vessel amyloid, CD8 T cells inside the vessel wall and signs of amyloid being cleared. *APOE* ε4/ε4 was found in 7 of 19 inflamed cases and 1 of 30 others [@caari2026].
+
+**Caution:** no biopsies from people treated with antibodies, and no MRI data.
+
+**Where it goes:** a new page, [cerebral amyloid angiopathy](disease-caa.html), with the figures.
+
+## November 2026
+
+### Complement in amyloid-laden vessels
+
+**Finding:** the complement protein C4b is raised in vessel walls from the earliest amyloid grade, and C3 from grade 2 [@caacomplement2026].
+
+**Caution:** nine cases and a fixed panel of proteins. It shows association, not cause.
+
+**Where it goes:** [cerebral amyloid angiopathy](disease-caa.html#grading).
+
+### Immune activation in the hereditary ataxias
+
+```{r}
+P("PF-ataxrna-7", "Part a, CD68: compare the control row with SCA1, 2 and 6. The difference is clearest in cerebellar white matter. Part b, GFAP: the astrocyte reaction.")
+```
+
+**Finding:** immune genes were switched on across several ataxias, in **frontal cortex** as well as cerebellum. SCA6, usually regarded as purely cerebellar, had many changed genes in the frontal cortex [@ataxiarna2026].
+
+**Caution:** between one and four brains per gene. RNA changes do not show which came first, the immune response or the cell loss.
+
+**Where it goes:** [spinocerebellar ataxias](disease-sca.html).
+
+### How common is CTE without contact sport?
+
+**Finding:** in seven cohorts whose members had no known contact-sport exposure, 12 of 1,604 people had CTE, or 0.75%. The pooled estimate was 1.06% [@ctebase2026].
+
+**Caution:** the 95% confidence interval of the pooled figure runs from **0.10% to 10.79%**, because one small study was an outlier. The abstract does not make this plain. Three of the seven studies had a high risk of bias.
+
+**Where it goes:** [chronic traumatic encephalopathy](disease-cte.html).
+
+### Measuring pathology, and not just staging it, in Lewy body disease
+
+**Finding:** in 399 brains, 300 of them with Lewy body disease, measured α-synuclein load predicted dementia better than Braak stage. Modelling gave **four** spreading patterns: brainstem first, early amygdala with brainstem, early cingulate with brainstem, and neocortex first [@lbdquant2026].
+
+**Caution:** the patterns are inferred from single time points, not followed over time. Only 24 cases had dementia with Lewy bodies.
+
+**Where it goes:** [Lewy body disease](disease-lbd.html).
+
+## October 2026
+
+### Lewy pathology in the putamen sits in cortical nerve endings
+
+```{r}
+P("PF-corticostr-5", "Cyan marks nerve endings from cortex, magenta marks phosphorylated synuclein. Orange arrowheads: endings that contain synuclein. The graph shows they are about twice the normal size.")
+```
+
+**Finding:** in the putamen, about half of the α-synuclein aggregates lay in endings that carry VGLUT1, the marker of input from cortex. Only 2--6% lay in the few surviving dopamine fibres [@corticostriatal2026].
+
+**Caution:** 28 patients, all at a late stage. Input from the thalamus was not tested, because its antibody failed.
+
+**Where it goes:** [Lewy body disease](disease-lbd.html).
+
+### Cortical acetylcholine and cognition in Parkinson's disease
+
+**Finding:** in 37 autopsies, lower choline acetyltransferase in neocortex went with a lower Mini-Mental State score (r = 0.48) [@chatpd2026].
+
+**Caution:** a tissue assay, not microscopy. The difference between those with and without dementia was borderline (p = 0.05).
+
+**Where it goes:** here only, for now.
+
+### The lateral tract in ALS dies back from the far end
+
+```{r}
+P("PF-umn-1", "Myelin stain. In the middle column the lateral corticospinal tracts (dashed) are pink at all three levels. They look normal in the lower motor neuron cases on the right.")
+P("PF-umn-3", "Part a: the same tract is pale for myelin, pale for axons and dark for CD68. Part b, middle column: myelin loss, sparse axons and rounded, foamy microglia.")
+```
+
+**Finding:** tract pallor was present at all levels in 6 of 6 cases with mainly upper motor neuron signs and in **0 of 6** with mainly lower motor neuron signs. Axon loss was worse in the lumbar than in the cervical cord, which fits dying back [@uppermn2026].
+
+**Caution:** cases were chosen from the two extremes, so the clean split will not hold in typical ALS. "Dying back" describes a pattern and not a cause, as the authors stress.
+
+**Where it goes:** [amyotrophic lateral sclerosis](disease-als.html).
+
+### Swollen neurons in the Pick disease amygdala
+
+```{r}
+P("PF-pickamy-1", "Panel A: brown tau in neurons, some as round Pick bodies. Panel B: Pick cells (arrowheads), swollen and pale, with the nucleus pushed aside.")
+```
+
+**Finding:** neurons holding tau were larger than their neighbours. Pick disease had more amygdala tau and more activated microglia than corticobasal degeneration and PSP together. Cases with behavioural variant frontotemporal dementia had more microglia than cases with aphasia, for a similar amount of tau [@pickamygdala2026].
+
+**Caution:** one hemisphere per brain. Within Pick disease alone, the microglial difference was only a trend (p = 0.09).
+
+**Where it goes:** [Pick disease](disease-pick.html).
+
+### CTE and Creutzfeldt-Jakob disease in the same brain
+
+```{r}
+P("PF-ctecjd-1", "Each column is one brain. Row 2: cerebellum. Row 3: prion protein, synaptic on the left and dense and plaque-like in the cerebellum on the far right. Row 4: tau around vessels at the depth of a sulcus (asterisk), the lesion that defines CTE.")
+```
+
+**Finding:** 3 of 212 people with proven Creutzfeldt-Jakob disease also had CTE, and all three had long contact-sport careers [@ctecjd2026].
+
+**Caution:** this is about the background rate in the CTE paper above, so it gives no evidence that one disease causes the other.
+
+**Where it goes:** [chronic traumatic encephalopathy](disease-cte.html).
+
+### Which plaques sit where in Alzheimer's disease
+
+```{r}
+P("PF-plaqreg-2", "Part a is a useful visual key: six kinds of amyloid deposit, side by side. Part e shows where the software went wrong.")
+```
+
+**Finding:** across 57,233 deposits in 84 brains, most were diffuse or small. **Only cored plaques rose with entorhinal tau.** Vessel amyloid did not follow the other types [@plaqueregions2026].
+
+**Caution:** software sorted the plaques, and **cored plaques were its weakest class**: fewer than half of those it called cored were truly cored in the test set. Familial cases were over-represented, at 29%.
+
+**Where it goes:** [plaques and other amyloid lesions](compare-plaques.html).
+
+### A prion disease hidden among other proteins
+
+**Finding:** two new cases of variably protease-sensitive prionopathy. One also had argyrophilic grain disease and LATE. In the other the cerebellum held small PrP plaques, whereas in the first it held none [@vpspr2026].
+
+**Caution:** two cases. The clinical picture was not typical of prion disease in either.
+
+**Where it goes:** [prion diseases](disease-prion.html).
+
+## Read as abstracts only
+
+These bear on clinical practice but were not read in full, so treat them as pointers.
+
+- **Skin biopsy for α-synuclein was a poor stand-in for spinal fluid testing.** Skin was positive in 30 of 38 people with positive spinal fluid (79%), but also in 6 of 12 with negative fluid. Twelve is a very small group [@dermalsyn2026].
+- **Factory work and Lewy bodies.** Among 1,079 brain donors, a history of production work went with 23% higher odds of Lewy bodies. The authors had no measure of what people were exposed to [@lboccupation2026].
+- **Shared genes in the TDP-43 diseases.** *GRN* and *TMEM106B* were associated with [FTLD-TDP](disease-ftld-tdp.html) types A and B, and also with [LATE and hippocampal sclerosis](disease-late.html) [@tdpgenetics2026].
+- **REM sleep behaviour disorder has a candidate nucleus in the human pons.** MRI showed shrinkage of the ventral laterodorsal tegmental nucleus, and histology supported its identity [@rbdtegmentum2026]. See [pons and medulla](region-brainstem.html).
+
+## Every paper found
+
+```{r}
+s <- log[order(log$status != "used", -as.numeric(as.Date(log$date))), ]
+knitr::kable(data.frame(Date = format(as.Date(s$date), "%d&nbsp;%b"), Paper = sprintf("[%s](https://doi.org/%s)", gsub("[", "&#91;", gsub("]", "&#93;", gsub("|", "&#124;", sub("\\.$", "", s$title), fixed = TRUE), fixed = TRUE), fixed = TRUE), s$doi),
+  Decision = ifelse(s$status == "used", "Used", ifelse(s$status == "new", "Not yet read", "Set aside")), Why = ifelse(is.na(s$reason), "", s$reason)), row.names = FALSE)
+```
+
+**What the search misses:** papers without a CC BY or CC0 licence, papers whose title and abstract do not mention tissue study, preprints, and papers that PubMed has not yet listed.
+
+## References

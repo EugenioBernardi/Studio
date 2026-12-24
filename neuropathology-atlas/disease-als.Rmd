@@ -102,6 +102,12 @@ grid(
   W("WU-36b6c476", "CD68 shows both lateral tracts and one anterior tract (arrow) in a case where the myelin stain showed much less."))
 ```
 
+**The pattern fits dying back.** In six cases with mainly upper motor neuron signs, the lateral tract was pale at every level and lost more axons in the lumbar than the cervical cord. In six with mainly lower motor neuron signs, none showed pallor [@uppermn2026]. These were extreme cases, so typical ALS will lie between them.
+
+```{r}
+P("PF-umn-1", "Middle column: the lateral tracts (dashed) are pink at all three levels. Right column, lower motor neuron cases: the tracts look normal.")
+```
+
 ## Stains
 
 | Stain | Result |
@@ -203,6 +209,6 @@ In people over 75, temporal lobe TDP-43 is common in ALS: eight of eight in one 
 ## Gaps on this page
 
 - No image of a *SOD1* inclusion or of dipeptide repeat inclusions is shown. FUS inclusions are on the [FUS page](disease-fus.html).
-- Ten of the 23 papers cited here were available only as abstracts.
+- Ten of the 24 papers cited here were available only as abstracts.
 
 ## References

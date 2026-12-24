@@ -179,7 +179,7 @@ In 889 autopsied cases [@murray2011]:
 **Pure disease is the exception in old age.** Of 50 people with dementia in a community series, 38% had Alzheimer's disease with infarcts, 30% had pure Alzheimer's disease and 12% had it with Lewy bodies. More than one diagnosis nearly tripled the odds of dementia [@schneider2007].
 
 - **[LATE](disease-late.html):** limbic TDP-43 change, staged from amygdala to hippocampus to middle frontal gyrus. Found in about a quarter of brains in community cohorts [@nelson2019].
-- **Amyloid angiopathy:** some degree in an estimated 85--95% of cases [@deture2019]. It is not part of the ABC score and must be reported separately [@montine2012].
+- **[Amyloid angiopathy](disease-caa.html):** some degree in an estimated 85--95% of cases [@deture2019]. It is not part of the ABC score and must be reported separately [@montine2012].
 - **Amygdala-predominant Lewy bodies** typically accompany advanced Alzheimer change [@montine2012].
 
 ## Clinical correlation

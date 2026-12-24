@@ -115,4 +115,14 @@ In life, the Boston criteria version 2.0 combine haemorrhagic and white-matter M
 
 Prion plaques (kuru, florid and multicentric) are on the [prion lesions page](compare-prion.html).
 
+## How common is each type?
+
+In 84 advanced cases, software sorted 57,233 deposits. Most were diffuse or small. **Only cored plaques rose with entorhinal tau** [@plaqueregions2026]. Cored plaques were also the class the software judged worst, so this needs confirming.
+
+```{r}
+P("PF-plaqreg-2", "Part a: six kinds of deposit side by side, stained the same way. Part e: where the software confused one type with another.")
+```
+
+Amyloid in vessels has [its own page](disease-caa.html).
+
 ## References

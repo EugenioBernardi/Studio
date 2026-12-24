@@ -1,6 +1,7 @@
 citation,checked_against
 acetyl2013,full text
 adu2025,full text
+adunp2025,abstract
 agarwal2019,abstract
 agdtdp2009,abstract
 ahmed2013,full text
@@ -18,11 +19,13 @@ arseni2023,full text
 arseni2024,full text
 artag2024,full text
 astrosyn2022,full text
+ataxiarna2026,full text
 attems2021,full text
 auge2017,full text
 ayaki2014,full text
 baiardi2021,full text
 baiardi2023,full text
+banerjee2022,abstract
 basile2021,full text
 baumer2010,abstract
 beach2009,full text
@@ -47,6 +50,8 @@ burke2008,full text
 buttner1982,abstract
 ca2part2021,abstract
 caa1thal2018,abstract
+caacomplement2026,full text
+caari2026,full text
 cairns2004nifid,abstract
 cali2018,full text
 cali2023,full text
@@ -55,14 +60,19 @@ canvashuin2022,abstract
 canvasmnd2022,full text
 cerebnuclei2015,full text
 charidimou2022,full text
+chatpd2026,full text
 che2014,full text
 chen2020niid,full text
 clem2026,full text
 cortexprotocol2020,full text
+corticostriatal2026,full text
 crary2014,full text
+ctebase2026,full text
+ctecjd2026,full text
 damier1999a,abstract
 damier1999b,abstract
 davidson2016c9,full text
+dermalsyn2026,abstract
 deture2019,full text
 dickson2002,abstract
 ding2016,full text
@@ -115,6 +125,8 @@ jack2024,full text
 jaunmuktane2015,abstract
 jortner2006,abstract
 kaalund2020,full text
+kanazawa2009,abstract
+kaushik2023,abstract
 kawakami2016,full text
 koeppen2007,abstract
 koeppen2009,abstract
@@ -139,12 +151,15 @@ kuemmerle1999,abstract
 kuo2017,full text
 lafora2020,full text
 laforabiopsy1993,abstract
+lbdquant2026,full text
+lboccupation2026,abstract
 lee2011,full text
 lee2013bibd,full text
 lee2017typee,full text
 li2013pkan,full text
 ling2010,abstract
 ling2020,full text
+louis2023cb,abstract
 lvmsa2023,full text
 mackenzie2007sod1,abstract
 mackenzie2011als,full text
@@ -195,9 +210,12 @@ paudel2015,full text
 pentad2023,full text
 petersen2019,full text
 piao2003,abstract
+pickamygdala2026,full text
 pickgen2024,full text
+plaqueregions2026,full text
 pls2024,abstract
 pls2026,full text
+rbdtegmentum2026,abstract
 reiner2011,full text
 reiner2013,full text
 riku2014,full text
@@ -226,17 +244,21 @@ seidel2017,abstract
 shahidehpour2021,full text
 shi2021,full text
 sikorska2009,abstract
+skrobot2016,abstract
 snowden2011,abstract
 sofroniew2010,full text
+solopova2023,abstract
 sone2016,full text
 sone2019,abstract
 sosunov2017,full text
 stn2021,full text
+storstein2009,abstract
 streit2004,abstract
 takahashi1999sca6,abstract
 takeuchi2016,full text
 tan2013,full text
 tateishi2010,abstract
+tdpgenetics2026,abstract
 terry1991,abstract
 tetter2024,full text
 thal2002,abstract
@@ -248,10 +270,14 @@ toyoshima2011,title only
 trojanowski2007,abstract
 uchihara2005,abstract
 uchihara2007,full text
+uppermn2026,full text
 urwin2010,full text
 uryu2008,abstract
+vanveluw2016,abstract
 vanwelsem2002,abstract
 vonsattel1985,abstract
+vpspr2026,full text
+wenning1996,abstract
 wenning2022,full text
 west1994,abstract
 wilsonbrain2017,abstract

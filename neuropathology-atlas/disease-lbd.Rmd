@@ -123,6 +123,7 @@ P("PF-andersen-1", "The panels in c run from cortex and amygdala down to the vag
 ```
 
 - **Within the amygdala,** the parahippocampal-amygdaloid transition area and basal nucleus carry the most α-synuclein pathology [@amygsyn2026].
+- **In the putamen,** about half the aggregates lay in nerve endings from cortex, and only 2--6% in dopamine fibres [@corticostriatal2026].
 - **Two overall patterns.** One is caudo-rostral, with most pathology in the brainstem. The other centres on the amygdala, with less in the lower brainstem and autonomic nuclei. They may match the proposed "body-first" and "brain-first" subtypes [@borghammer2021].
 - **Beyond the brain.** A study of 173 cases across 16 regions split body-first disease further, into sympathetic and parasympathetic subtypes [@andersen2025].
 
@@ -152,6 +153,8 @@ P("PF-attems-1", "Red squares must be positive, yellow may be either. Read acros
 | Braak | 0.39 | 29.4% |
 
 Despite the low threshold, neocortical pathology carried higher odds of dementia than limbic pathology: 3.14 in one brain bank and 5.0 in the other [@attems2021].
+
+**Are there two patterns, or four?** Modelling of 399 brains suggested four starting patterns: brainstem, amygdala with brainstem, cingulate with brainstem, and neocortex. Measured α-synuclein load also predicted dementia better than stage did [@lbdquant2026]. The order was inferred from single time points.
 
 ## Diagnostic criteria
 

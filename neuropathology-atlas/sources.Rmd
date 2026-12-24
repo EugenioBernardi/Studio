@@ -45,8 +45,15 @@ How each source may be used, checked on 22 December 2026. Terms change, so check
 
 This is a study and teaching resource. It is not for diagnostic use.
 
+## Automatic updates
+
+- **Search:** Europe PMC, which carries the PubMed records and each paper's licence. Only CC BY and CC0 papers are used.
+- **Choice and writing:** done by an AI model on a schedule, without a person checking first. Each paper's decision and reason are in `data/paper_log.csv` and on the [new research page](research-2026-q4.html).
+- **Rules:** a paper is read before it is cited. New findings are added beside older ones, and disagreements are shown.
+
 ## Accuracy check, December 2026
 
+- **When:** before the pages on amyloid angiopathy, the cerebellar comparison and new research were written. Those were not part of it.
 - **What was compared:** all 517 cited lines in the written pages, each set against the best-matching passages of the papers it cites.
 - **How deep it went:** of 265 papers cited, 154 could be searched in full text and 110 only as abstracts. For one (`toyoshima2011`) only the title was available. The file `data/source_access.csv` lists which is which.
 - **What it cannot show:** passages were matched by software and then read by an AI model. The papers were not each read from start to finish. A detail that appears only in the body of a paper available here as an abstract could still be wrong.

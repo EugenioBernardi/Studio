@@ -102,6 +102,8 @@ In the 68 cases of @mckee2013:
 
 - **Exposure:** in 34 American football players, stage correlated with length of career, survival after football and age at death [@mckee2013].
 - **Reported symptoms** ran from headache and poor concentration (stage I), through depression, explosivity and memory loss (II) and executive dysfunction (III), to dementia (IV) [@mckee2013].
+- **Background rate:** in seven cohorts with no known contact sport, 12 of 1,604 people had CTE. The pooled estimate was 1.06%, but its 95% interval runs from 0.10% to 10.79% [@ctebase2026].
+- **With prion disease:** 3 of 212 people with Creutzfeldt-Jakob disease also had CTE. All three had long contact-sport careers [@ctecjd2026].
 - **Read these with care.** All 68 cases were male, and brains came from people with known head-impact exposure. Such a sample cannot give the prevalence of CTE or show how specific the symptoms are.
 
 ## References

@@ -1,0 +1,117 @@
+---
+title: "Cerebellar diseases side by side"
+bibliography: references.bib
+link-citations: true
+---
+
+```{r, include=FALSE}
+source("_setup.R")
+```
+
+**In one line:** Purkinje cell loss, torpedoes and empty baskets are shared by almost every cerebellar disease. The diagnosis comes from what else is there, and from where it is.
+
+Start with the [normal cerebellum](region-cerebellum.html) if the layers are not familiar.
+
+## Three questions, in order
+
+1. **Which layer is damaged?** Purkinje cells, granule cells, white matter or deep nuclei.
+2. **Is there an inclusion or a deposit?** In glia, in nuclei, or lying free in the tissue.
+3. **What is damaged outside the cerebellum?** Pons, inferior olive, nigra, cord or cerebral cortex.
+
+## What every disease shares
+
+```{r}
+grid(
+  W("WU-80c44274", "Normal. An even row of Purkinje cells lies between the pale molecular layer and the dense granule layer."),
+  W("WU-481eca14", "Torpedo: a black swelling on the first part of a Purkinje cell's axon."),
+  W("WU-6f11e497", "Empty baskets (arrows): the fibres remain after the Purkinje cell has gone."),
+  W("WU-1aa1ca1e", "Late stage: no Purkinje cells. The row of small nuclei (arrowheads) is Bergmann glia."))
+```
+
+None of these names a disease. **How much** and **in what mix** does carry information. A study of 320 brains measured 37 features of the cerebellar cortex [@louis2023cb]:
+
+| Group | Features that differed from controls |
+|---|---|
+| Dystonia | 4 of 37 |
+| Parkinson's disease | 5 of 37 |
+| Friedreich ataxia | 10 of 37 |
+| SCA3 | 10 of 37 |
+| Essential tremor | 21 of 37 |
+| Multiple system atrophy | 21 of 37 |
+| SCA1, 2, 6, 7, 8 and 14, pooled | 27 of 37 |
+
+The count is not a measure of severity. Essential tremor and multiple system atrophy both reach 21, but changes in essential tremor were generally mild [@louis2023cb].
+
+## The deciding lesion
+
+```{r}
+grid(
+  W("WU-1e873b0b", "Multiple system atrophy: glial cytoplasmic inclusions, the dark dots in the white matter. The granule layer below has few."),
+  W("WU-45cab1fc", "Prion disease, MV2K type: magenta, spiky kuru plaques beside a Purkinje cell (PAS)."),
+  W("WU-9da05241", "Alzheimer's disease: amyloid-beta in the molecular layer, and in a vessel in the sulcus. This marks Thal phase 5."),
+  W("WU-c73330be", "Neuronal intranuclear inclusion disease: a very large pink inclusion in a Purkinje cell."),
+  W("WU-d2a78d5e", "Grumose degeneration in the dentate nucleus, here in PSP: brown clouds of nerve endings beside a pale neuron."),
+  W("WU-af3dc1bf", "Not a disease. Etat glace: an empty granule layer (blue arrow) with Purkinje cells still present (black arrow)."))
+```
+
+## Side by side
+
+| Disease | Cerebellar cortex | Dentate nucleus | White matter | Elsewhere | What settles it |
+|---|---|---|---|---|---|
+| **[Multiple system atrophy](disease-msa.html)** | Purkinje loss, worse in vermis than hemispheres [@wenning1996] | Often kept | Pale, with many inclusions | Pontine nuclei and inferior olive, usually worse than Purkinje cells [@wenning1996]; putamen | **Glial cytoplasmic inclusions** |
+| **[SCA1, 2 and 7](disease-sca.html)** | Purkinje loss | Loss | Secondary loss | Pons and olive; severe nigral loss in SCA2; retina in SCA7 | Polyglutamine stain, then the gene |
+| **[SCA3](disease-sca.html)** | Disputed | **Severe loss**, grumose | Secondary loss | Pons, nigra, motor nuclei, Clarke's column | Many nuclear inclusions, then the gene |
+| **[SCA6](disease-sca.html)** | **Severe Purkinje loss** | Not stated in the sources used | -- | Olive only mildly | Inclusions in Purkinje cytoplasm, negative for ubiquitin [@ishikawa1999] |
+| **[SCA31](disease-sca.html)** | Purkinje cells with a pale **halo** [@yoshida2014] | -- | -- | Little | The halo, then the gene |
+| **[Friedreich ataxia](disease-sca.html)** | Relatively mild | **Large neurons lost**, grumose [@koeppen2007] | -- | Dorsal root ganglia, posterior columns, Clarke's column; Betz cells [@koeppen2013] | The gene |
+| **[CANVAS](disease-sca.html)** | Purkinje loss, empty baskets | -- | -- | Posterior columns, vestibular nuclei | No inclusions; *RFC1* |
+| **[PSP](disease-psp.html)** | Tau in some Purkinje cells | Grumose, with tau | Coiled bodies | Subthalamic nucleus, nigra, pallidum | **Tufted astrocytes** |
+| **[Prion disease](disease-prion.html)** | Vacuoles in molecular layer; granule cells can be lost | Variable | -- | Cortex, striatum, thalamus | **PrP stain:** kuru, plaque-like or multicentric deposits |
+| **[*PLA2G6* disease](disease-nbia.html)** | Can lose nearly every Purkinje and granule cell | -- | -- | Spheroids; iron in only some | Spheroids, then the gene |
+| **[Intranuclear inclusion disease and FXTAS](disease-niid.html)** | Inclusions in Purkinje cells in the first; Purkinje loss in both | Inclusions | Spongy; middle peduncle in FXTAS [@greco2006] | Glia everywhere | p62-positive nuclear inclusions in **astrocytes**, then the gene |
+| **Paraneoplastic (anti-Yo)** | **Extensive Purkinje loss** | -- | -- | Microglia in brainstem | T cells and microglia; no B cells or antibody deposits in the two cases studied [@storstein2009] |
+| **Essential tremor** | Mild changes [@louis2023cb] | -- | -- | -- | No single lesion; compare with controls |
+| **Alcohol** | Loss in the upper vermis | -- | -- | Mamillary bodies if thiamine was short | Site and history |
+| **Hypoxia-ischaemia** | Red, then absent Purkinje cells | Can be hit | -- | CA1, cortical layers III and V | Pattern and timing |
+
+A dash means that this atlas has no source for it, not that it is normal. Rows without a citation rest on the linked page or on standard teaching.
+
+## Images from papers
+
+```{r}
+P("PF-canvas-1", "CANVAS. A2: Purkinje cells gone and Bergmann glia increased. A4: empty baskets, with a torpedo in the inset. B1: flattened, pale posterior columns.")
+P("PF-ataxrna-7", "Part a, CD68: microglia are sparse in the control cerebellum and more numerous in SCA1, 2 and 6, most clearly in cerebellar white matter. Part b, GFAP: the astrocyte reaction.")
+P("PF-sca31-4", "SCA31. Panel h, left: a shrunken Purkinje cell in a wide, pale pink halo.")
+```
+
+## Pairs that are easy to confuse
+
+| Pair | How to separate them |
+|---|---|
+| **MSA and the SCAs** | The gross olivopontocerebellar atrophy can be identical. Stain α-synuclein in pons and cerebellar white matter |
+| **MSA with and without ataxia** | Damage is commoner than the signs. Of 20 MSA brains, 17 had olivopontocerebellar change, but only 6 patients had shown cerebellar signs [@wenning1996] |
+| **PSP and SCA3** | Both have grumose change in the dentate and nigral loss. Tau stain, looking for tufted astrocytes |
+| **PSP with ataxia and MSA-C** | PSP can begin with ataxia: 3 of 22 Japanese cases did. Those with ataxia had more tau in Purkinje cells and more damage in the dentate [@kanazawa2009] |
+| **Kuru plaque and torpedo** | A torpedo is smooth and joined to an axon. A kuru plaque is spiky and PAS- and PrP-positive |
+| **Granule cell loss and état glacé** | État glacé has no gliosis and keeps its Purkinje cells. True loss has a glial reaction |
+
+## Which blocks to take
+
+- **Cerebellum twice:** vermis, and hemisphere with the dentate nucleus.
+- **Pons, medulla with the inferior olive, and midbrain.**
+- **Cervical cord with dorsal roots,** for Friedreich ataxia and CANVAS.
+- **Frozen tissue,** for the gene and for PrP Western blot.
+
+**Stain order:** H&E, then α-synuclein, p62, phosphorylated tau and PrP. Add a silver or neurofilament stain for baskets and torpedoes, and 1C2 if a polyglutamine disease is possible.
+
+<div class="inference">
+**Inference, not a finding.** The single most useful extra slide in an unexplained ataxia is α-synuclein on **cerebellar white matter**. It is quick to read, and it separates multiple system atrophy from the hereditary ataxias, which share its gross pattern. This stain order has not been tested as a protocol.
+</div>
+
+## Gaps on this page
+
+- **No image** here of alcoholic, paraneoplastic or essential tremor cerebellum. The WashU catalogue has none, and I found no openly licensed plate.
+- The comparative study, the multiple system atrophy counts, the PSP ataxia series and the anti-Yo report were read **only as abstracts**.
+- The alcohol and hypoxia rows are standard teaching without a citation.
+
+## References

@@ -1,0 +1,159 @@
+---
+title: "Cerebral amyloid angiopathy"
+bibliography: references.bib
+link-citations: true
+---
+
+```{r, include=FALSE}
+source("_setup.R")
+```
+
+**In one line:** amyloid-β replaces the walls of cortical and leptomeningeal vessels. They then bleed, block or, less often, become inflamed. The inflamed form is now a model for the side effects of amyloid-lowering antibodies.
+
+## Protein
+
+- **Amyloid-β,** in the vessel wall instead of the tissue. It is the same peptide as in [plaques](compare-plaques.html), but vessels hold mostly the shorter Aβ40 form.
+- **Usually found with Alzheimer's disease:** some degree in an estimated 85--95% of cases [@deture2019]. It also occurs without it.
+- **Rare hereditary forms** come from *APP* mutations, or from other proteins such as cystatin C. They are not covered here.
+
+## Gross findings
+
+- **Lobar haemorrhage,** near the surface. Deep haemorrhage points to hypertension instead.
+- **Superficial siderosis:** brown staining over the convexity from old subarachnoid bleeding.
+- **Microbleeds and microinfarcts** in cortex. Many are visible only under the microscope.
+
+## Microscopy
+
+### The vessel wall
+
+```{r}
+grid(
+  W("WU-ed4c074c", "H&E: one vessel wall is a thick, glassy pink ring. The cells that should be in it have gone."),
+  W("WU-ae79432d", "Double-barrel vessels (arrows): the wall has split, giving a vessel within a vessel."),
+  W("WU-0baa48c1", "Amyloid-beta: leptomeningeal and cortical vessels both stain, with plaques nearby."),
+  W("WU-f5c0f411", "Thioflavin S: vessel rings glow on the right, plaques more faintly on the left."))
+```
+
+### Capillaries
+
+```{r}
+grid(
+  W("WU-19de5197", "Capillary amyloid: a brown network through the cortex, with short branches and small rings."),
+  W("WU-48ca8a9f", "Amyloid spilling from capillaries into the tissue. It can be mistaken for plaques."),
+  W("WU-91698ecc", "A penetrating vessel stains along its length and then stops. The source caption places this at the grey-white junction."))
+```
+
+### What the damaged wall does
+
+```{r}
+P("PF-caari-2", "Panels d to g are the vessel damage to know: the split wall (d), clot (e), microaneurysm (f) and fibrinoid degeneration, orange-red on this stain (g). Panel h: amyloid leaking into the tissue. Panel i: capillary amyloid. Panels j to l: amyloid being cleared, ending in the ragged, moth-eaten plaque (l).")
+P("PF-caari-3", "Panels a and b: a cortical microbleed on H&E, and the iron it leaves in blue. Panels d and e: superficial siderosis, with iron in the leptomeninges and the outer cortex.")
+```
+
+The authors argue that the split wall marks places where **amyloid has been removed**, because muscle cells and amyloid are both missing there [@caari2026].
+
+**Not every microbleed on MRI is a bleed.** Of 15 cortical microbleeds examined from five brains, 2 were fresh, 9 were old iron-filled macrophages and 4 were abnormal vessels, 3 of them with fibrinoid necrosis [@vanveluw2016].
+
+## Stains
+
+| Stain | What it shows |
+|---|---|
+| H&E | Thick, pink, acellular walls; double barrels; blood |
+| Amyloid-β | Every affected vessel, capillaries included |
+| Congo red | Apple-green under polarised light. Confirms amyloid |
+| Thioflavin S | Bright vessel rings |
+| Smooth muscle actin | Muscle loss as amyloid builds up |
+| Perls | Iron from old bleeding |
+| CD68, CD3 or CD8 | Inflammation around and inside the wall |
+
+## Grading
+
+**Vonsattel grade, for one vessel:**
+
+| Grade | Vessel wall |
+|---|---|
+| 0 | No amyloid |
+| 1 | Thin rim of amyloid around intact muscle |
+| 2 | Muscle replaced by amyloid through the full wall |
+| 3 | Wall splitting, with or without microaneurysm, fibrinoid necrosis or leaked blood |
+
+These are the grades in summary; the original paper was not read for this page.
+
+```{r}
+P("PF-caacomp-4", "Read down the first column. Yellow is muscle, magenta is amyloid. Grade 0: muscle only. Grade 1: an outer rim of amyloid. Grade 2: amyloid all round. Grade 3: a double ring. The complement proteins C4b and C3 darken across the same steps.")
+```
+
+**For the whole brain,** score leptomeningeal, cortical and capillary amyloid separately in each region. A UK group of neuropathologists reached almost perfect agreement on all three when using set criteria [@skrobot2016].
+
+### Two types
+
+| | Type 1 | Type 2 |
+|---|---|---|
+| **Cortical capillaries** | Involved | Spared |
+| ***APOE* association** | ε4, more than 4 times as frequent as in type 2 | ε2 more frequent than in type 1 |
+
+These may be two entities, not two stages [@thal2002caa]. Capillary amyloid was associated with microinfarcts in CA1 and with cognitive decline [@caa1thal2018].
+
+## CAA-related inflammation, and why it matters for antibody treatment
+
+A study of 84 brain biopsies compared 25 with CAA-related inflammation and 59 without [@caari2026]:
+
+| Feature | Inflamed | Not inflamed |
+|---|---|---|
+| Vessel damage of any of the four kinds above | 88% | 27% |
+| Signs of amyloid clearance | 88% | 27% |
+| *APOE* ε4/ε4 | 7 of 19 | 1 of 30 |
+| Multinucleated giant cells | 7 of 25 | Not reported |
+
+- **Capillary amyloid** was more frequent, at 64%, in the inflamed group.
+- **The cells:** T cells, microglia and macrophages. **CD8 cells inside the vessel wall** set it apart from ordinary CAA. B cells and plasma cells were inconspicuous.
+- **The place:** mostly leptomeningeal, and often deepest in the sulci.
+
+```{r}
+P("PF-caari-4", "Panel b: CD68-positive macrophages inside a split vessel wall (arrow). Panel c: a multinucleated giant cell (arrow). Panels d and e are the same area: compare the few CD4 cells with the many CD8 cells.")
+```
+
+**The link with ARIA.** ARIA is the swelling or bleeding seen on MRI during treatment with amyloid-lowering antibodies. It shares with this disease severe vessel amyloid, clearance by macrophages, CD8 cells and the *APOE* ε4 risk. The authors propose the spontaneous disease as its natural counterpart [@caari2026]. **They had no biopsies from treated patients,** so the comparison rests on other published autopsies.
+
+What those autopsies show:
+
+- **After lecanemab, one fatal case:** severe CAA with lymphocytes around vessels, reactive macrophages and fibrinoid degeneration, in an *APOE* ε4 homozygote [@solopova2023].
+- **After aducanumab, five brains:** amyloid was cleared from cortical layer I, but not significantly from deeper layers. Areas of ARIA on MRI contained microinfarcts and haemosiderin [@adunp2025].
+
+**Complement** may take part in ordinary CAA too. C4b was raised in vessels from grade 1, and C3 from grade 2 [@caacomplement2026]. This was post-mortem tissue from nine cases, so it cannot show cause.
+
+## Diagnostic criteria
+
+- **In life:** the Boston criteria, version 2.0, combine haemorrhagic and white-matter MRI markers, and were tested against tissue [@charidimou2022].
+- **Definite CAA** needs a full post-mortem examination. **Probable CAA with supporting pathology** can be based on a biopsy or an evacuated clot.
+- **In the report:** state severity and sites separately from the Alzheimer score. CAA is [not part of the ABC score](disease-ad.html) [@montine2012].
+
+**Iatrogenic CAA.** Amyloid-β seeds can be passed on, for example by cadaveric dura used in neurosurgery. Onset is typically between the thirties and fifties, decades after exposure [@banerjee2022]. In 49 collected patients the mean age was 43, and lobar haemorrhage was the commonest presentation, at 57% [@kaushik2023]. See also [prion diseases](disease-prion.html).
+
+## Mimics
+
+| | What separates it |
+|---|---|
+| **Arteriolosclerosis** | Deep vessels, pink but negative for amyloid. Deep haemorrhage |
+| **Primary CNS vasculitis** | Inflammation without amyloid. **Always stain a vasculitis biopsy for amyloid-β** |
+| **Capillary amyloid taken for plaques** | Follow the brown lines: they branch and have a lumen |
+| **CADASIL** | Granular PAS-positive walls, negative for amyloid |
+
+## Clinical correlation
+
+- **Lobar haemorrhage,** often recurrent.
+- **Transient focal neurological episodes,** linked to superficial siderosis.
+- **Cognitive decline:** leptomeningeal CAA was one of seven vascular lesions that predicted impairment in people without significant neurodegeneration [@skrobot2016].
+
+<div class="inference">
+**Inference, not a finding.** Multiple strictly lobar microbleeds, superficial siderosis and *APOE* ε4/ε4 point to the same vessels that become inflamed in the biopsy study. Someone with all three probably has a high risk of ARIA. The biopsy study could not test this, because it had no MRI data. Follow current prescribing guidance for treatment decisions.
+</div>
+
+## Gaps on this page
+
+- **The two 2026 papers** were checked in full text. The other papers new to this page were available only as abstracts.
+- **No image** of a lobar haemorrhage, or of Congo red under polarised light.
+- **Hereditary CAA** is not covered.
+- The gross findings, the grading table, the mimics and some of the clinical points are standard teaching without a citation.
+
+## References

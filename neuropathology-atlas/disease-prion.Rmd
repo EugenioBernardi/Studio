@@ -178,6 +178,8 @@ There is no staging scheme in routine use. The **subtype** does the work that a 
 
 In life, RT-QuIC on spinal fluid has a specificity near 100% and a sensitivity of 73--89% [@ritchie2025].
 
+**Variably protease-sensitive prionopathy** is rare and easily missed. In two recent cases it lasted 7 and 3.5 years. One brain also had argyrophilic grain disease and LATE, which could have been taken as the whole explanation [@vpspr2026].
+
 ## Mimics
 
 | | What separates it |
@@ -214,6 +216,6 @@ In life, RT-QuIC on spinal fluid has a specificity near 100% and a sensitivity o
 
 - No open-licence image was found of human kuru, tonsil PrP or fatal *familial* insomnia. The thalamus shown is the sporadic form.
 - WashU gives a subtype for few of its cases.
-- The sporadic CJD review and the kuru report were checked in full text. Five of the 13 papers cited here were available only as abstracts.
+- The sporadic CJD review and the kuru report were checked in full text. Five of the 14 papers cited here were available only as abstracts.
 
 ## References

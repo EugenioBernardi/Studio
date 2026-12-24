@@ -15,7 +15,7 @@ page <- function(p) {
   for (a in xml_find_all(d, "//a[@href]")) {
     h <- xml_attr(a, "href")
     if (startsWith(h, "#")) h <- paste0("#", p, "--", substring(h, 2))
-    else if (grepl("^[a-z-]+\\.html", h)) { h <- sub("\\.html", "", h); h <- paste0("#", sub("#", "--", h)); h <- sub("^#index", "#home", h) }
+    else if (grepl("^[a-z0-9-]+\\.html", h)) { h <- sub("\\.html", "", h); h <- paste0("#", sub("#", "--", h)); h <- sub("^#index", "#home", h) }
     xml_set_attr(a, "href", h)
   }
   for (n in xml_find_all(d, "//*[@id]")) xml_set_attr(n, "id", paste0(p, "--", xml_attr(n, "id")))
