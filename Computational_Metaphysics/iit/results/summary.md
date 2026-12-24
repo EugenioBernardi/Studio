@@ -149,3 +149,43 @@
 - all, PRIMARY difference of medians, in minus never in: -0.785 [-0.823, -0.674]
 - mean healthy subject of 3+ units, hub in for at least half (n=1): agreement of similarities 0.186 [0.186, 0.186] (defined in 1, CI of median [0.186, 0.186]) | nearest neighbour changed for 0.750 [0.750, 0.750] of stimuli | mean distance between experiences 0.890 [0.890, 0.890] healthy, 0.758 [0.758, 0.758] dead | same stimulus 0.960 [0.960, 0.960]
 
+## Concepts, border granted: likeness by meaning (sem) and by sense (per), IIT_4_0_2023
+- networks: 57; every one is reported
+- hub inside, healthy: sem -0.042 [-0.084, 0.006] CI [-0.062, -0.010], above 0 in 16/57 | per -0.193 [-0.253, -0.120] CI [-0.223, -0.158] | sem, sensory mechanisms only 0.001 [-0.005, 0.011] CI [-0.001, 0.004] | mean distance 0.560 [0.524, 0.592] | phi_s above 0 for all four stimuli: 57
+- hub inside, H1 dead: sem 0.069 [0.026, 0.124] CI [0.042, 0.095], above 0 in 49/57 | per -0.120 [-0.201, -0.077] CI [-0.148, -0.094] | sem, sensory mechanisms only 0.025 [0.010, 0.046] CI [0.016, 0.034] | mean distance 0.594 [0.562, 0.635] | phi_s above 0 for all four stimuli: 11
+- hub inside, H2 dead: sem 0.050 [0.000, 0.113] CI [0.030, 0.076], above 0 in 43/57 | per -0.126 [-0.185, -0.085] CI [-0.143, -0.105] | sem, sensory mechanisms only 0.020 [0.005, 0.043] CI [0.016, 0.031] | mean distance 0.585 [0.558, 0.632] | phi_s above 0 for all four stimuli: 13
+- both hub units dead: sem 0.001 [-0.004, 0.018] CI [-0.001, 0.002], above 0 in 32/57 | per -0.107 [-0.149, -0.051] CI [-0.127, -0.083] | sem, sensory mechanisms only 0.001 [-0.004, 0.018] CI [-0.001, 0.002] | mean distance 0.541 [0.525, 0.580] | phi_s above 0 for all four stimuli: 51
+- hub outside, healthy: sem -0.001 [-0.004, 0.003] CI [-0.002, 0.001], above 0 in 27/57 | per -0.092 [-0.140, -0.047] CI [-0.123, -0.070] | sem, sensory mechanisms only -0.001 [-0.004, 0.003] CI [-0.002, 0.001] | mean distance 0.555 [0.535, 0.563] | phi_s above 0 for all four stimuli: 57
+- hub binds a sense, inside, healthy: sem -0.008 [-0.041, 0.018] CI [-0.021, -0.000], above 0 in 21/57 | per -0.111 [-0.166, -0.059] CI [-0.133, -0.079] | sem, sensory mechanisms only -0.001 [-0.019, 0.003] CI [-0.003, 0.001] | mean distance 0.645 [0.598, 0.675] | phi_s above 0 for all four stimuli: 48
+- hub binds a sense, dead: sem 0.000 [-0.004, 0.007] CI [-0.001, 0.002], above 0 in 32/57 | per -0.061 [-0.102, -0.036] CI [-0.081, -0.051] | sem, sensory mechanisms only 0.000 [-0.004, 0.007] CI [-0.001, 0.002] | mean distance 0.553 [0.526, 0.588] | phi_s above 0 for all four stimuli: 56
+- PREDICTION 1, sem lost with the hub, inside: -0.056 [-0.070, -0.021], falls in 15, rises in 42 of 57 | outside: -0.000 [-0.001, -0.000], falls in 18, rises in 39 of 57
+  - sensory mechanisms only, inside: -0.000 [-0.003, 0.001], falls in 27, rises in 30 of 57 | outside: -0.000 [-0.001, -0.000], falls in 18, rises in 39 of 57
+  - per lost with the hub, inside: -0.078 [-0.090, -0.060], falls in 5, rises in 52 of 57
+- PREDICTION 2, one hub unit dead: its own concept loses -0.084 [-0.173, -0.027] CI [-0.141, -0.044], the other concept -0.113 [-0.159, -0.068] CI [-0.150, -0.096], own minus other 0.027 [-0.005, 0.036], falls in 35, rises in 22 of 57
+  - sensory mechanisms only: own -0.103 [-0.135, -0.066] other 0.041 [-0.001, 0.089] own minus other -0.156 [-0.183, -0.119], falls in 6, rises in 51 of 57
+- PREDICTION 3, hub binds a sense: per lost -0.032 [-0.061, -0.009], falls in 16, rises in 41 of 57 | sem lost -0.005 [-0.019, -0.001], falls in 21, rises in 36 of 57 
+
+## Concepts, border = main complex (free), IIT_4_0_2023
+- networks with a healthy subject for all four stimuli: 212; with a tie or without a subject after hub death: 0
+- hub in for at least half (n=134, mean subject 2.000 [2.000, 2.938] units, same units for all four stimuli in 27):
+  - healthy: sem 0.061 [0.003, 0.493] CI [0.032, 0.204], above 0 in 103 | per 0.000 [-0.000, 0.000] CI [0.000, 0.000]
+  - h1: sem 0.004 [0.000, 0.257] CI [0.000, 0.029], above 0 in 75 | per 0.001 [0.000, 0.424] CI [0.000, 0.101]
+  - h2: sem 0.013 [0.000, 0.332] CI [0.001, 0.098], above 0 in 79 | per 0.002 [0.000, 0.320] CI [0.000, 0.098]
+  - dead: sem 0.000 [0.000, 0.000] CI [0.000, 0.000], above 0 in 21 | per 0.717 [0.012, 0.917] CI [0.495, 0.830]
+  - sem lost with the hub: 0.063 [0.028, 0.237], falls in 101, rises in 19 of 134 | per lost: -0.501 [-0.697, -0.311], falls in 30, rises in 102 of 134
+  - one hub unit dead, own minus other concept: -0.426 [-0.498, -0.198], falls in 15, rises in 84 of 134
+- hub never in (n=69, mean subject 2.000 [2.000, 2.000] units, same units for all four stimuli in 7):
+  - healthy: sem 0.000 [0.000, 0.000] CI [0.000, 0.000], above 0 in 9 | per 0.930 [0.264, 0.987] CI [0.873, 0.974]
+  - h1: sem 0.000 [0.000, 0.000] CI [0.000, 0.000], above 0 in 5 | per 0.957 [0.832, 0.983] CI [0.903, 0.977]
+  - h2: sem 0.000 [0.000, 0.000] CI [0.000, 0.000], above 0 in 5 | per 0.975 [0.879, 0.992] CI [0.952, 0.984]
+  - dead: sem 0.000 [0.000, 0.000] CI [0.000, 0.000], above 0 in 2 | per 0.981 [0.916, 0.995] CI [0.969, 0.989]
+  - sem lost with the hub: 0.000 [0.000, 0.000], falls in 10, rises in 10 of 69 | per lost: -0.003 [-0.011, -0.000], falls in 20, rises in 44 of 69
+  - one hub unit dead, own minus other concept: 0.000 [0.000, 0.000], falls in 3, rises in 14 of 69
+- hub in for one of four (n=9, mean subject 2.000 [2.000, 2.000] units, same units for all four stimuli in 0):
+  - healthy: sem 0.000 [0.000, 0.000] CI [0.000, 0.001], above 0 in 2 | per 0.468 [0.271, 0.490] CI [0.000, 0.498]
+  - h1: sem 0.000 [0.000, 0.000] CI [-0.003, 0.000], above 0 in 1 | per 0.490 [0.278, 0.805] CI [0.270, 0.869]
+  - h2: sem 0.000 [-0.000, 0.000] CI [-0.002, 0.000], above 0 in 0 | per 0.469 [0.280, 0.500] CI [0.043, 0.978]
+  - dead: sem 0.000 [0.000, 0.000] CI [-0.000, 0.000], above 0 in 0 | per 0.911 [0.843, 0.978] CI [0.042, 0.989]
+  - sem lost with the hub: 0.000 [0.000, 0.002], falls in 3, rises in 1 of 9 | per lost: -0.489 [-0.633, -0.005], falls in 1, rises in 8 of 9
+  - one hub unit dead, own minus other concept: 0.000 [0.000, 0.005], falls in 2, rises in 1 of 9
+
