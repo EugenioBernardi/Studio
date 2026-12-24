@@ -9,7 +9,8 @@ export function fibreCurrents(v, m, h, n, k, { late = 0, block = 0 } = {}) {
   return { na: G.na * m ** 3 * (open + (1 - late) * h) * (v - E_NA), k: G.k * n ** 4 * (v - ek), leak: G.leak * (v - ek - 10) };
 }
 // Potassium leaving the fibre collects in the tubules: 1 uC/cm2 raises it by 0.2 mM times `tubule`, and it clears in 350 ms.
-const fill = 2e-4; export const CLEAR = 350;
+const fill = 2e-4;
+export const CLEAR = 350;
 export function simFibre({ late = 0, potassium = 4, current = 20, tubule = 1, block = 0, stim = 150, T = 400, dt = 0.01 } = {}) {
   const p = { late, block }, r0 = fibreRates(potassiumRest(potassium) + 10), time = [], v = [], tub = [], spikes = [];
   let V = potassiumRest(potassium) + 10, m = r0.am / (r0.am + r0.bm), h = r0.ah / (r0.ah + r0.bh), n = r0.an / (r0.an + r0.bn), K = potassium, armed = true;

@@ -3,7 +3,7 @@ A repository to creat visual biologically inspired neural networks models
 
 ## Atlas of computational neuroscience
 
-`atlas/` holds an interactive map of computational neuroscience with twenty-three runnable models and one more planned. Open `atlas/dist/index.html` in a browser; it needs no server.
+`atlas/` holds an interactive map of computational neuroscience with twenty-four runnable models, every cell of its map filled. Open `atlas/dist/index.html` in a browser; it needs no server.
 
 Each model has a live simulation, its equations, what it explains, where it fails, clinical links labelled by strength of evidence, references found in PubMed, and an R Markdown companion in `atlas/companions/`.
 

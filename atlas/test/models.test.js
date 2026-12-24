@@ -20,9 +20,10 @@ import { simPredictive, chanceSeen, expectationShare, PLACES } from '../models/p
 import { simMass, massInput } from '../models/neural-mass.js';
 import { simNmda, bumpWidth } from '../models/nmda.js';
 import { simReceptors, mgFree, RECEPTORS } from '../models/receptors.js';
-import { simShortTerm, steadyRelease } from '../models/shortterm.js';
+import { simShortTerm, steadyRelease } from '../models/short-term.js';
 import { simFibre, steadyCurrent, potassiumRest, fibreRates } from '../models/channelopathy.js';
 import { simDelayed, lockedState, conductionDelay } from '../models/delays.js';
+import { simRecall, recallOnce, pull, pictureOf, restingPoints, SCENES, HIP_SIDE } from '../models/hippocampus.js';
 const near = (a, b, tol) => assert.ok(Math.abs(a - b) <= tol, `${a} is not within ${tol} of ${b}`);
 
 test('Hodgkin-Huxley: silent, repetitive, and blocked regimes', () => {
@@ -175,4 +176,14 @@ test('Delays: the simulation settles on an exactly solvable locked state', () =>
   assert.ok(simDelayed({ distance: 20 }).meanSync > 0.99 && simDelayed({ distance: 150, diameter: 1 }).meanSync < 0.05);
   const half = lockedState(100, 30, 5), full = lockedState(100, 30, 10); // half a cycle at 100 Hz opposes, a full cycle agrees
   assert.ok(!half.find(q => q.mode === 'in phase').stable && full.find(q => q.mode === 'in phase').stable);
+});
+test('Hippocampus: the wells are where the pull vanishes, and each stage fails in its own way', () => {
+  const quiet = { n: () => 0, u: () => 0.5 }, wells = restingPoints({ semantic: 0 });
+  wells.forEach((w, i) => { assert.ok(Math.hypot(...pull(w, { semantic: 0 })) < 1e-6); assert.ok(Math.hypot(w[0] - SCENES[i].at[0], w[1] - SCENES[i].at[1]) < 0.01); });
+  near(recallOnce({ cue: 0, inject: 0 }, quiet).fidelity, 1, 1e-5); // noiseless recall returns the stored picture, bar the shift the prior gives the well
+  assert.ok(recallOnce({ cue: 0, inject: 0, lag: 8 }, quiet).fidelity < 0.4);  // streams that miss each other
+  assert.ok(recallOnce({ cue: 4, inject: 0, reach: 3 }, quiet).recalled !== 4); // a memory off the narrowed manifold
+  const ok = simRecall({ cue: 0 }), ad = simRecall({ cue: 0, compress: 0.8 }), sd = simRecall({ cue: 0, compress: 0.8, semantic: 0 });
+  assert.ok(ok.right > 0.95 && ad.right < 0.9 && sd.inKind < ad.inKind); // priors keep the errors within the category
+  assert.ok(simRecall({ cue: 0, jitter: 0.45, inject: 0.7 }).swing > 0.15);
 });

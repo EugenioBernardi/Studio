@@ -51,6 +51,41 @@ Shared question: does the rhythm do the work, or only accompany it?
   against the exact order; eight communities with a lag give metastability.
   Frequencies must differ slightly, or metastability fades in long runs.
 
+## Fourth version: Marr's levels, the Systems row, and the last planned cells
+- **Marr's three levels on every page.** `src/levels.js` holds a triple per model:
+  what problem is solved, by what procedure, in what tissue. Several answer
+  "none claimed", which is itself informative.
+- **Systems row:** Marr-Albus cerebellum, Marr-Hildreth edge detection,
+  dopamine and reward prediction error, predictive coding.
+- **Neural mass** (Jansen-Rit) and **NMDA receptor hypofunction** (after Murray's
+  spiking model, reduced to a ring).
+- **Receptor kinetics:** two-state AMPA, NMDA and GABA-A with the rate constants
+  Destexhe, Mainen and Sejnowski fitted, and the Jahr-Stevens magnesium block.
+  The exact piecewise-exponential solution is what the page integrates against.
+- **Short-term plasticity:** Tsodyks-Markram, plus an added neuromuscular stage
+  that reproduces the myasthenia and Lambert-Eaton patterns. The muscle
+  parameters are illustrative and the page says so.
+- **Channelopathies:** a muscle fibre after Cannon, Brown and Corey (1993), with
+  one compartment and a tubular potassium pool. Myotonia needs the tubules;
+  more leak gives a second, depolarised resting state.
+- **Conduction delays:** two phase oscillators with a delay. Both locked
+  branches are solved exactly, and the simulation is checked against them.
+- **Hippocampal diffusion:** a toy of the SLOD proposal (Jones and Breakspear,
+  Brain 2026), read in full. Six latent scenes, a theta-scheduled diffusion, two
+  decoding streams. Each dementia is a different broken stage. The page states
+  plainly that the arithmetic is the atlas's own and that the syndromes get no
+  distinctive signature here, which is what the authors ask to be tested.
+- Every cell of the map is now a runnable model.
+
+## Lessons the build taught
+- The build derives each model's file from its id, so `models/<id>.js` must match
+  exactly. A mismatch (`shortterm.js`) broke the build silently for several
+  commits while the browser check ran against a stale page.
+- `check.sh` now fails loudly on a failed build or browser check instead of
+  showing only the tail of the error.
+- `bars` is a property of a series, not of a chart. The content test now rejects
+  a chart-level `bars`.
+
 ## Non-goals and anti-goals
 - Not an anatomical atlas, not an exhaustive encyclopedia, not clinical advice.
 - Failure would be: attractive demos with wrong dynamics, unverified citations,

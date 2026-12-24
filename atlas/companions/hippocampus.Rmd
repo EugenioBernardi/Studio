@@ -1,0 +1,88 @@
+---
+title: "Recall as guided noise: a toy of the SLOD proposal"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(message = FALSE, warning = FALSE, fig.width = 8, fig.height = 5, dpi = 120)
+library(ggplot2)
+theme_set(theme_minimal(base_size = 13))
+```
+
+A scene is a point in a two-dimensional latent space. Recall compresses a cue into that space, spreads it with noise, biases it with a semantic prior, lets it settle into a well, and decodes it again. The six stages follow Jones and Breakspear (Brain 2026); the arithmetic is a toy written for this atlas, not their model.
+
+## Model
+
+```{r model}
+SIDE <- 12
+scenes <- data.frame(name = c("a face", "a crowd", "a room", "a street", "a dog", "a bird"),
+                     x = c(1.5, 0.75, -0.75, -1.5, -0.75, 0.75), y = c(0, 1.3, 1.3, 0, -1.3, -1.3),
+                     kind = c("person", "person", "place", "place", "animal", "animal"))
+picture_of <- function(at, sharp = 1) {
+  k <- 0.6 + 0.17 * (at[1] + 1.5); cx <- 0.5 + 0.19 * at[1]; cy <- 0.5 + 0.19 * at[2]
+  g <- expand.grid(c = 0:(SIDE - 1), r = 0:(SIDE - 1))
+  d <- sqrt(((g$c + .5) / SIDE - cx)^2 + ((g$r + .5) / SIDE - cy)^2)
+  exp(-((d - 0.18 * k)^2) / (2 * (0.07 / max(0.2, sharp))^2))
+}
+pull <- function(at, cue = 1, semantic = 1, gain = 1, width = 0.4, reach = nrow(scenes)) {
+  s2 <- width^2; prior <- as.integer(scenes$kind[seq_len(reach)] == scenes$kind[cue])
+  dx <- at[1] - scenes$x[seq_len(reach)]; dy <- at[2] - scenes$y[seq_len(reach)]
+  w <- exp(5 * semantic * prior) * exp(-(dx^2 + dy^2) / (2 * s2)); k <- w / sum(w) * gain / s2
+  c(-sum(k * dx), -sum(k * dy))
+}
+recall_once <- function(cue = 1, compress = 0, inject = 0.35, jitter = 0, cycles = 10, lag = 0, sharp = 1,
+                        semantic = 1, gain = 1, reach = nrow(scenes)) {
+  steps <- 16; dt <- 0.12; target <- picture_of(c(scenes$x[cue], scenes$y[cue]), 1)
+  at <- c(scenes$x[cue], scenes$y[cue]) + compress * rnorm(2)
+  for (cyc in 0:(cycles - 1)) { slip <- jitter * rnorm(1); aligned <- max(0, cos(2 * pi * slip)); hold <- max(0.15, aligned)
+    for (i in 0:(steps - 1)) { ph <- 2 * pi * i / steps
+      up <- max(0, sin(ph + 2 * pi * slip)); down <- max(0, -sin(ph))
+      f <- pull(at, cue, semantic, gain, reach = reach)
+      heat <- inject * up * (aligned * (1 - cyc / cycles) + (1 - aligned))
+      at <- at + dt * down * hold * f + heat * sqrt(dt) * rnorm(2) } }
+  d2 <- (at[1] - scenes$x)^2 + (at[2] - scenes$y)^2; best <- which.min(d2)
+  pic <- picture_of(at, sharp); coh <- exp(-lag^2 / 50)
+  cosine <- sum(pic * target) / sqrt(sum(pic^2) * sum(target^2))
+  list(at = at, recalled = best, fidelity = cosine * coh, coherence = coh)
+}
+simulate_recall <- function(trials = 24, seed = 1, ...) {
+  set.seed(seed); runs <- lapply(seq_len(trials), function(i) recall_once(...))
+  cue <- list(...)$cue; if (is.null(cue)) cue <- 1
+  got <- sapply(runs, `[[`, "recalled"); fid <- sapply(runs, `[[`, "fidelity")
+  list(right = mean(got == cue), inKind = mean(scenes$kind[got] == scenes$kind[cue]),
+       fidelity = mean(fid), swing = sqrt(mean((fid - mean(fid))^2)),
+       distinct = length(unique(got)), coherence = runs[[1]]$coherence, at = sapply(runs, `[[`, "at"))
+}
+```
+
+Because R and JavaScript draw different random numbers, the two versions are compared on what does not depend on the draw: the wells of the landscape, the decoder, and recall with the noise switched off.
+
+## Key numbers
+
+```{r metrics}
+settle <- function(cue = 1, semantic = 0) { at <- c(scenes$x[cue], scenes$y[cue]) * 0.6
+  for (i in 1:4000) at <- at + 0.05 * pull(at, cue, semantic); at }
+quiet <- simulate_recall(trials = 1, inject = 0, cue = 1)
+metrics <- c(well_x = settle()[1], well_y = settle(2)[2], pull_at_well = sqrt(sum(pull(settle(), semantic = 0)^2)),
+             quiet_fidelity = quiet$fidelity, blurred = simulate_recall(trials = 1, inject = 0, sharp = 0.35)$fidelity,
+             lagged = simulate_recall(trials = 1, inject = 0, lag = 8)$fidelity,
+             picture_sum = sum(picture_of(c(1.5, 0))), narrow_wrong = simulate_recall(trials = 1, inject = 0, cue = 5, reach = 3)$right)
+print(round(metrics, 4))
+```
+
+## Figure
+
+```{r figure}
+r <- simulate_recall(trials = 60, inject = 0.9, compress = 0.8)
+d <- data.frame(x = r$at[1, ], y = r$at[2, ])
+ggplot(d, aes(x, y)) + geom_point(alpha = 0.5, colour = "#6a3fb5", size = 2) +
+  geom_point(data = scenes, aes(x, y), shape = 21, size = 6, stroke = 1, fill = NA, colour = "#0e8fa8") +
+  geom_text(data = scenes, aes(x, y, label = name), nudge_y = 0.28, size = 3.2) +
+  coord_equal() + labs(x = "Latent dimension 1", y = "Latent dimension 2")
+```
+
+## Things to try
+
+- Cue one scene and raise `inject` until recall turns into imagination, then find where it stops being the cued scene at all.
+- Set `semantic = 0` and see which errors leave the cued category.
+- Replace the six wells with latent points of your own, from an autoencoder trained on real images.

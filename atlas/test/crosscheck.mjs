@@ -22,9 +22,10 @@ import { simPredictive, chanceSeen, expectationShare, PLACES } from '../models/p
 import { simMass, massInput } from '../models/neural-mass.js';
 import { simNmda, bumpWidth } from '../models/nmda.js';
 import { simReceptors, mgFree, RECEPTORS } from '../models/receptors.js';
-import { simShortTerm, steadyRelease } from '../models/shortterm.js';
+import { simShortTerm, steadyRelease } from '../models/short-term.js';
 import { simFibre, steadyCurrent, potassiumRest, fibreRates } from '../models/channelopathy.js';
 import { simDelayed, lockedState, conductionDelay } from '../models/delays.js';
+import { simRecall, recallOnce, pull, pictureOf, restingPoints, SCENES, HIP_SIDE } from '../models/hippocampus.js';
 
 const run = promisify(execFile), here = p => fileURLToPath(new URL(p, import.meta.url));
 // Each entry: [JavaScript value, absolute tolerance]. Tight where the model is deterministic, wider where noise differs.
@@ -68,6 +69,7 @@ const js = {
   'short-term': () => { const m = o => simShortTerm({ recover: 1000, facil: 150, ...o }), mem = simShortTerm({ U: .2, recover: 200, facil: 1500, rate: 50 }), l = m({ rate: 3, U: .03 }); return { depressing_steady: [steadyRelease(20, .5, 800, 0), 1e-9], memory_last: [mem.release[9], 1e-9], memory_probe: [mem.probe, 1e-9], healthy_decrement: [m({ rate: 3, U: .2 }).decrement, 1e-5], mg_decrement: [m({ rate: 3, U: .2, receptors: .4 }).decrement, 1e-5], lems_first: [l.muscle[0], 1e-5], lems_decrement: [l.decrement, 1e-5], lems_increment: [m({ rate: 50, U: .03 }).increment, 1e-4] }; },
   'channelopathy': () => { const h = simFibre(), m = simFibre({ late: .01, potassium: 5 }), s = simFibre({ late: .01, potassium: 5, tubule: 0 }), p = simFibre({ late: .04, potassium: 5 }); return { healthy_during: [h.during, 0], healthy_end: [h.endV, .05], myotonia_after: [m.after, 0], myotonia_peakK: [m.peakK, 1e-3], sealed_after: [s.after, 0], palsy_end: [p.endV, .05], palsy_during: [p.during, 0], rest_k5: [potassiumRest(5) + 10, 1e-9], treated_after: [simFibre({ late: .04, potassium: 5, block: .7 }).after, 0] }; },
   'delays': () => { const near = simDelayed({ distance: 20 }), far = simDelayed({ distance: 150, diameter: 1 }), g = simDelayed({ distance: 150, diameter: 5.45, f1: 100, f2: 100, K: 30 }); return { delay_hemispheres: [conductionDelay(150, 10, 1), 1e-9], delay_demyelinated: [conductionDelay(150, 10, .35), 1e-9], near_sync: [near.meanSync, 1e-6], near_freq: [near.freq, 1e-6], far_sync: [far.meanSync, 1e-6], far_lag: [far.meanLag, 1e-6], gamma_sync: [g.meanSync, 1e-6], gamma_freq: [g.freq, 1e-6], locked_in_phase: [lockedState(10, 8, 2.7).find(q => q.mode === 'in phase').freq, 1e-9] }; },
+  'hippocampus': () => { const w = restingPoints({ semantic: 0 }), q = recallOnce({ cue: 0, inject: 0 }, { n: () => 0, u: () => .5 }); return { well_x: [w[0][0], 1e-3], well_y: [w[1][1], 1e-3], pull_at_well: [Math.hypot(...pull(w[0], { semantic: 0 })), 1e-6], quiet_fidelity: [q.fidelity, 1e-6], blurred: [recallOnce({ cue: 0, inject: 0, sharp: .35 }, { n: () => 0, u: () => .5 }).fidelity, 1e-6], lagged: [recallOnce({ cue: 0, inject: 0, lag: 8 }, { n: () => 0, u: () => .5 }).fidelity, 1e-6], picture_sum: [pictureOf([1.5, 0], 1).reduce((a, b) => a + b, 0), 1e-6], narrow_wrong: [recallOnce({ cue: 4, inject: 0, reach: 3 }, { n: () => 0, u: () => .5 }).recalled === 4 ? 1 : 0, 0] }; },
 };
 let bad = 0;
 const only = process.argv.slice(2); // optional: names of the models to compare

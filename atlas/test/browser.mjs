@@ -7,7 +7,7 @@ const ctx = await b.newContext({ viewport: { width: 1280, height: 900 }, permiss
 p.on('pageerror', e => errors.push(e.message)); await p.route(/^https?:/, r => r.abort());
 const text = s => p.locator(s).innerText(), has = async (s, t) => assert.ok((await text(s)).includes(t), `${s}: expected "${t}", got "${await text(s)}"`);
 const pixels = () => p.evaluate(() => { const c = document.querySelector('#charts canvas'), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let col = 0; for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 200 && Math.max(d[i], d[i + 1], d[i + 2]) - Math.min(d[i], d[i + 1], d[i + 2]) > 60) col++; return col; });
-await p.goto(url); assert.equal(await p.locator('a.tile').count(), 23); assert.equal(await p.locator('.plan').count(), 1);
+await p.goto(url); assert.equal(await p.locator('a.tile').count(), 24); assert.equal(await p.locator('.plan').count(), 0);
 await p.click('a[href="#hodgkin-huxley"]'); await p.waitForTimeout(200); await has('h1', 'Hodgkin'); assert.ok(await pixels() > 200, 'charts are drawn in colour');
 await p.click('text=Depolarisation block'); await p.waitForTimeout(200); await has('#say', 'depolarisation block');
 await p.focus('#s-I'); await p.keyboard.press('Home'); await p.waitForTimeout(200); await has('#say', 'no full spike'); await has('#o-I', '0');
@@ -20,7 +20,7 @@ await p.click('text=Single spike'); await p.waitForTimeout(100); await has('#say
 await p.click('text=Block'); await p.waitForTimeout(100); await has('#say', 'This is block');
 await p.click('#charts canvas >> nth=0', { position: { x: 600, y: 60 } }); await p.waitForTimeout(100); assert.notEqual(await text('#o-v0'), '\u22121.20');
 await p.goBack(); await p.waitForTimeout(200); await has('h1', 'Hodgkin'); await has('#o-I', '0');
-for (const h of ['nonsense', 'constructor', 'map', 'hippocampal-diffusion']) { await p.evaluate(x => { location.hash = x; }, h); await p.waitForTimeout(100); await has('h1', 'Atlas'); }
+for (const h of ['nonsense', 'constructor', 'map', 'not-a-model-at-all']) { await p.evaluate(x => { location.hash = x; }, h); await p.waitForTimeout(100); await has('h1', 'Atlas'); }
 await p.evaluate(() => { location.hash = 'epileptor'; }); await p.waitForTimeout(400);
 const open = async (id, h1) => { await p.evaluate(x => { location.hash = x; }, id); await p.waitForTimeout(400); await has('h1', h1); }, pick = async (name, say) => { await p.click(`[data-preset]:text-is("${name}")`); await p.waitForTimeout(500); await has('#say', say); };
 await open('parkinson-beta', 'Beta rhythm'); await has('#say', 'sustains its own rhythm'); await pick('Healthy', 'stable'); await pick('Bursts near the edge', 'bursts'); await pick('Continuous stimulation', '100% of the time'); await pick('Adaptive stimulation', 'cuts beta');
@@ -37,6 +37,7 @@ await open('short-term', 'Short-term'); await has('#say', 'first impulse counts 
 
 await open('channelopathy', 'Channelopath'); await has('#say', 'once or twice'); await pick('Myotonia', 'outlasts the stimulus'); await pick('Myotonia, tubules sealed', 'no after-discharge'); await pick('Paralysis', 'this is the paralysis'); await pick('Paralysis, sodium blocker', 'as far as myotonia'); await pick('Myotonia, sodium blocker', 'brief run-on');
 await open('delays', 'Conduction delays'); await has('#say', 'in step'); await pick('Thin axons', 'half a cycle apart'); await pick('Gamma, half a cycle apart', 'pushes the other away'); await pick('Gamma, a full cycle apart', 'whole cycle'); await pick('Rhythms that differ', 'drift in and out');
+await open('hippocampus', 'Hippocampal diffusion'); await has('#say', 'settles back on the memory'); await pick('Imagining something new', 'diversity'); await pick('Semantic dementia: no priors', 'leave the category'); await pick('Lewy body: mistimed', 'fluctuates'); await pick('Convergence failure', 'too far apart to bind'); await pick('Limbic-predominant: narrowed', 'outside what the narrowed manifold'); await pick('Aphantasia: thin detail', 'little perceptual detail');
 await open('coherence', 'Communication'); await has('#say', 'A\u2019s message is favoured'); await pick('Listen to B', 'B\u2019s message is favoured'); await pick('Coherence without a gate', 'still line up'); await pick('Delay grows by 10 ms', 'B\u2019s message is favoured');
 await open('syntax', 'Rhythms for syntax'); await has('#say', 'builds structure'); await pick('Knows only words', 'combines nothing'); await pick('Structure, varied order', 'survive'); await pick('Words, varied order', 'Only the word beat'); await pick('Scrambled', 'Only the word beat');
 await p.evaluate(() => { location.hash = 'epileptor'; }); await p.waitForTimeout(400);

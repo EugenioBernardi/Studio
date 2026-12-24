@@ -22,4 +22,4 @@ One task at a time. A task is ticked only when every step below is done.
 - [x] 11. Conduction delays
 
 ## Waiting
-- [ ] 12. Hippocampal diffusion (Jones and Breakspear, 2026): needs the full paper
+- [x] 12. Hippocampal diffusion (Jones and Breakspear, 2026): needs the full paper
