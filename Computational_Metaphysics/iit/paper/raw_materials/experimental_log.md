@@ -4,6 +4,7 @@
 * Proof assistant: Isabelle2025 (HOL). Six sessions in `theory/`, no `sorry`, no added axioms. Two assumptions on phi_s in `hub/Hub.thy`: DEAD (a unit that cannot change state is in no irreducible system) and SPLIT (a system in two unconnected parts is reducible). Both held in every simulated network. A model shows they are consistent.
 * Calculations: PyPhi 2.0 (commit fca6b1f), formalisms IIT_4_0_2023 and IIT_4_0_2026. Five binary units: V1, V2, A1, A2, hub. P(on) = logistic(k * weighted input - b), random positive weights, about a quarter of networks without links between the senses ("star").
 * Conditions: hub silent in both; healthy (can fire) or dead (cannot). Same states, same drive and same next-state probabilities for the sensory units (asserted in code).
+* Second family (`large.py`, `similarity.py`): 5, 6 and 7 units (2+2+1, 2+2+2, 3+3+1: sense, sense, hub), inputs of each unit scaled to sum to one. The analysis rules stand at the top of each file and were written before the runs. Runs had time limits. Of the four runs of `large.py`, two were stopped early on the count of networks alone and a third after a first look at the results, to free the computer; the fourth ran its full time. All networks computed are reported.
 * The 2026 runs reuse the networks of seed 1, so results of the two formalisms must not be pooled.
 * Main complex = system with the highest phi_s. "Subject" is short for it.
 
@@ -129,6 +130,35 @@
   - g 0.9  : hub 0.578 [0.386, 0.946] | sensory 0.386 [0.077, 0.466] | hub larger in 9, smaller in 3 of 13
   - g 0    : hub 1.000 [1.000, 1.000] | sensory 1.000 [0.928, 1.000] | hub larger in 5, smaller in 1 of 13
 
+## Larger networks (5 to 7 units, second family, inputs scaled to one), IIT_4_0_2023
+- networks drawn with a subject: 4750 {'2+2+1': 2374, '2+2+2': 1605, '3+3+1': 771} | left out for ties: 0
+- hub inside the healthy subject: 2021/4750 = 42.5% (95% CI 41.1-44.0)
+- subjects of four or more units: 175; hub inside 127, outside 48
+  - by family, inside / outside: {'2+2+1': '20/23', '2+2+2': '93/15', '3+3+1': '14/10'}
+  - by size, inside / outside: {4: '108/47', 5: '17/1', 6: '2/0', 7: '0/0'}
+  - PRIMARY: sensory content found again, overlap counted, hub forgiven: inside 0.021 [0.000, 0.373] (n=126, CI of median [0.000, 0.109]) | outside 0.990 [0.975, 1.000] (n=48, CI [0.983, 0.996]) | difference of medians -0.969 [-0.995, -0.885]
+  - same, identical purviews wanted: inside 0.000 [0.000, 0.000] (n=126, CI of median [0.000, 0.000]) | outside 0.967 [0.925, 1.000] (n=48, CI [0.930, 0.996]) | difference of medians -0.967 [-0.996, -0.930]
+  - sensory content that reached the hub: inside 1.000 [1.000, 1.000] (n=126, CI of median [1.000, 1.000]) | outside 0.000 [0.000, 0.000] (n=48, CI [0.000, 0.000]) | difference of medians 1.000 [1.000, 1.000]
+  - change of content, strict: inside 1.000 [1.000, 1.000] (n=127, CI of median [1.000, 1.000]) | outside 0.023 [0.002, 0.079] (n=48, CI [0.005, 0.069]) | difference of medians 0.977 [0.931, 0.995]
+  - change of content, overlap counted: inside 0.995 [0.874, 1.000] (n=127, CI of median [0.965, 1.000]) | outside 0.013 [0.002, 0.024] (n=48, CI [0.005, 0.017]) | difference of medians 0.982 [0.953, 0.993]
+  - 2+2+1: kept_soft inside 0.276 [0.075, 0.513] (n=20) | outside 0.991 [0.976, 0.998] (n=23)
+  - 2+2+2: kept_soft inside 0.000 [0.000, 0.172] (n=92) | outside 1.000 [0.984, 1.000] (n=15)
+  - 3+3+1: kept_soft inside 0.397 [0.181, 0.513] (n=14) | outside 0.972 [0.206, 0.988] (n=10)
+  - outside, subject moved to other units: 5/48 = 10.4% (95% CI 4.5-22.2)
+  - outside and subject on the same units: kept_soft 0.993 [0.980, 1.000] | change 0.015 [0.002, 0.073]
+  - hub inside, subject spanned both senses and still does: 37/79 = 46.8% (95% CI 36.2-57.7)
+  - hub outside, subject spanned both senses and still does: 47/48 = 97.9% (95% CI 89.1-99.6)
+  - one of two hub units dead, that unit in the subject (n=92): change 1.000 [1.000, 1.000], kept_soft 0.301 [0.145, 0.499]
+- star networks: spans both senses, healthy: 21/1211 = 1.7% (95% CI 1.1-2.6) | hub dead: 0/1211 = 0.0% (95% CI 0.0-0.3) 
+
+## Similarity between experiences, all sensory states, hub always silent, IIT_4_0_2023
+- networks: 377, left out for ties: 0 {'2+2+1': 308, '2+2+2': 69}
+- all, hub never in (n=68): agreement of similarities 0.976 [0.825, 0.999] (defined in 68, CI of median [0.867, 0.998]) | nearest neighbour changed for 0.062 [0.000, 0.188] of stimuli | mean distance between experiences 0.768 [0.684, 0.833] healthy, 0.767 [0.669, 0.843] dead | same stimulus 0.062 [0.009, 0.093]
+- all, hub in for some, under half (n=138): agreement of similarities 0.614 [0.454, 0.754] (defined in 138, CI of median [0.572, 0.670]) | nearest neighbour changed for 0.375 [0.250, 0.562] of stimuli | mean distance between experiences 0.887 [0.837, 0.913] healthy, 0.844 [0.772, 0.893] dead | same stimulus 0.319 [0.222, 0.446]
+- all, hub in for at least half (n=171): agreement of similarities 0.191 [0.080, 0.312] (defined in 171, CI of median [0.173, 0.221]) | nearest neighbour changed for 0.688 [0.562, 0.750] of stimuli | mean distance between experiences 0.887 [0.839, 0.909] healthy, 0.882 [0.822, 0.908] dead | same stimulus 0.765 [0.641, 0.882]
+- all, PRIMARY difference of medians, in minus never in: -0.785 [-0.823, -0.674]
+- mean healthy subject of 3+ units, hub in for at least half (n=1): agreement of similarities 0.186 [0.186, 0.186] (defined in 1, CI of median [0.186, 0.186]) | nearest neighbour changed for 0.750 [0.750, 0.750] of stimuli | mean distance between experiences 0.890 [0.890, 0.890] healthy, 0.758 [0.758, 0.758] dead | same stimulus 0.960 [0.960, 0.960]
+
 
 ## Proved statements, copied verbatim
 ```isabelle
@@ -200,7 +230,10 @@ theorem oneshot_ungrounded: "\<not> P.GROUNDED P.ONESHOT"   (* S2 is excluded on
 ```
 
 ## Caveats that the paper must keep
-* Toy networks. Most subjects with the hub inside have two units, where the result is nearly trivial. Large subjects are few.
+* Toy networks. In the first family most subjects with the hub inside have two units, where the result is nearly trivial; the second family answers this with subjects of four to six units.
+* Unity after hub loss survived in most of the selected five-unit networks but only in about half of the larger family. Do not write that it usually survives.
+* The similarity result rests on subjects of about two units on average (at most three). The planned look at larger ones failed for lack of cases.
+* The similarity result is an analogy with the colour findings in patients, not an explanation of them.
 * "Links outside the hub" may run through any other area where the senses meet, not only directly between two senses.
 * The part "the dead hub's own distinctions vanish" is true by definition and already shown by IIT's authors.
 * The early change of content under graded loss is not special to the hub: a sensory unit of the same subject gives the same picture (control above).

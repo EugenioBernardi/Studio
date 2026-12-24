@@ -90,7 +90,7 @@ strip(axs[0], [("Hub inside", [float(r["kept_soft"]) for r in B if r["hub_in"] =
       "Share of sensory content\nfound again after hub death", "Subjects of four or more units")
 strip(axs[1], [("Hub inside", [float(r["geom"]) for r in Q if float(r["hub_share"]) >= .5], BLUE),
                ("Hub never inside", [float(r["geom"]) for r in Q if float(r["hub_share"]) == 0], ORANGE)],
-      "Agreement of similarities,\nhealthy against dead hub (rank corr.)", "Which experiences are alike")
+      "Agreement of similarities,\nbefore and after (rank corr.)", "Which experiences are alike")
 fig.tight_layout()
 save(fig, "fig3_large_similarity")
 

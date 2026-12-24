@@ -8,7 +8,11 @@
   "caption": "Change of content after hub death, for networks whose healthy main complex contained the hub or did not (900 networks)."
  },
  {
-  "name": "fig3_atrophy.png",
+  "name": "fig3_large_similarity.png",
+  "caption": "Left: subjects of four or more units, share of the content of intact sensory units found again after hub death. Right: agreement between the tables of distances between experiences, healthy against dead hub. Every point is one network; bars are medians."
+ },
+ {
+  "name": "fig4_atrophy.png",
   "caption": "Graded hub loss in 39 networks whose healthy subject contained the hub and spanned both senses: content changes before unity fails."
  }
 ]

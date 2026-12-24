@@ -29,7 +29,8 @@ for n, x in (("hub", hub), ("exclusion", exc)):
 
 captions = {"fig1_model": "The model: two visual units, two auditory units and a semantic hub. Healthy silent hub against dead hub, same activity and same drive.",
             "fig2_inside_outside": "Change of content after hub death, for networks whose healthy main complex contained the hub or did not (900 networks).",
-            "fig3_atrophy": "Graded hub loss in 39 networks whose healthy subject contained the hub and spanned both senses: content changes before unity fails."}
+            "fig3_large_similarity": "Left: subjects of four or more units, share of the content of intact sensory units found again after hub death. Right: agreement between the tables of distances between experiences, healthy against dead hub. Every point is one network; bars are medians.",
+            "fig4_atrophy": "Graded hub loss in 39 networks whose healthy subject contained the hub and spanned both senses: content changes before unity fails."}
 json.dump([{"name": f"{k}.png", "caption": v} for k, v in captions.items()], open(f"{RAW}/figures/info.json", "w"), indent=1)
 
 log = open(os.path.join(here, "..", "results", "summary.md")).read().split("\n", 1)[1]
@@ -39,6 +40,7 @@ open(f"{RAW}/experimental_log.md", "w").write(f"""# Experimental log
 * Proof assistant: Isabelle2025 (HOL). Six sessions in `theory/`, no `sorry`, no added axioms. Two assumptions on phi_s in `hub/Hub.thy`: DEAD (a unit that cannot change state is in no irreducible system) and SPLIT (a system in two unconnected parts is reducible). Both held in every simulated network. A model shows they are consistent.
 * Calculations: PyPhi 2.0 (commit fca6b1f), formalisms IIT_4_0_2023 and IIT_4_0_2026. Five binary units: V1, V2, A1, A2, hub. P(on) = logistic(k * weighted input - b), random positive weights, about a quarter of networks without links between the senses ("star").
 * Conditions: hub silent in both; healthy (can fire) or dead (cannot). Same states, same drive and same next-state probabilities for the sensory units (asserted in code).
+* Second family (`large.py`, `similarity.py`): 5, 6 and 7 units (2+2+1, 2+2+2, 3+3+1: sense, sense, hub), inputs of each unit scaled to sum to one. The analysis rules stand at the top of each file and were written before the runs. Runs had time limits. Of the four runs of `large.py`, two were stopped early on the count of networks alone and a third after a first look at the results, to free the computer; the fourth ran its full time. All networks computed are reported.
 * The 2026 runs reuse the networks of seed 1, so results of the two formalisms must not be pooled.
 * Main complex = system with the highest phi_s. "Subject" is short for it.
 
@@ -50,7 +52,10 @@ open(f"{RAW}/experimental_log.md", "w").write(f"""# Experimental log
 {open(f"{RAW}/snippets/exclusion.txt").read()}```
 
 ## Caveats that the paper must keep
-* Toy networks. Most subjects with the hub inside have two units, where the result is nearly trivial. Large subjects are few.
+* Toy networks. In the first family most subjects with the hub inside have two units, where the result is nearly trivial; the second family answers this with subjects of four to six units.
+* Unity after hub loss survived in most of the selected five-unit networks but only in about half of the larger family. Do not write that it usually survives.
+* The similarity result rests on subjects of about two units on average (at most three). The planned look at larger ones failed for lack of cases.
+* The similarity result is an analogy with the colour findings in patients, not an explanation of them.
 * "Links outside the hub" may run through any other area where the senses meet, not only directly between two senses.
 * The part "the dead hub's own distinctions vanish" is true by definition and already shown by IIT's authors.
 * The early change of content under graded loss is not special to the hub: a sensory unit of the same subject gives the same picture (control above).

@@ -95,16 +95,18 @@ fig("fig2_inside_outside")
 
 <!-- FACTS. Agreement of similarities, healthy against dead hub: hub inside for at least half of the stimuli `r med(sim_in$geom)` (n = `r nrow(sim_in)`),
 never inside `r med(sim_out$geom)` (n = `r nrow(sim_out)`). The senses do the same thing in both conditions.
+CARE: these subjects are SMALL, about two units on average; larger ones were too rare to test. Say so.
 CARE: this is an analogy with the colour findings, not an explanation of them. The model has no colours. -->
 
 ```{r fig3, out.width="100%", fig.cap="Figure 3. [Your legend.]"}
 fig("fig3_large_similarity")
 ```
 
-## Content changes early, unity often survives
+## Content changes before unity fails
 
 <!-- FACTS, `r nrow(fade_at(0))` selected networks. Median change at 10% hub loss `r med(fade_at(.9)$distance)`, at 25% `r med(fade_at(.75)$distance)`.
 Subject still spans both senses after complete loss: `r share(fade_at(0)$unified == 1)`.
+In the second family unity survived in only `r share(subset(big_in, uni_h == 1)$uni_l == 1)` of the larger subjects, so do not write "usually".
 MUST SAY: losing a sensory unit of the same subject does the same. The hub is special for what it carries and where it lies, not for how it breaks. -->
 
 ```{r fig4, out.width="100%", fig.cap="Figure 4. [Your legend.]"}
@@ -114,7 +116,8 @@ fig("fig4_atrophy")
 ## Unity after hub loss needs a route that bypasses the hub
 
 <!-- THEOREM in words: if the senses meet only in the hub, no subject spans both after its death; if one does, some link bypasses the hub,
-direct or through other multisensory areas. In a real brain this is a mild requirement. Do not oversell it. -->
+direct or through other multisensory areas. In the second family some star networks spanned both senses before hub death and none did after it.
+In a real brain the requirement is mild. Do not oversell it. -->
 
 ## The number of subjects depends on the exclusion rule
 
