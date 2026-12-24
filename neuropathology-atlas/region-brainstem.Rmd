@@ -67,11 +67,21 @@ P("PF-brainstem-H", "The cerebellar nuclei are outlined above; the inferior oliv
 grid(W("WU-955f5961", "By eye: the olive is the wavy outline just behind each pyramid."))
 ```
 
+```{r}
+P("AL-olive", "Left: the olive is a folded ribbon in the lower half. Right: its neurons, evenly sized and rounded, with cell-poor white matter between the folds.")
+```
+
 ## Mid-medulla: the vagal complex
 
 ```{r}
 P("PF-brainstem-I", "At the lower centre, find DMX, then XII below it, and the green cells of the solitary nucleus (NTS) above.")
 ```
+
+```{r}
+P("AL-medulla", "Left: half of the lower medulla, with the central canal at the left edge. Right, enlarged: brown-pigmented neurons lie in the vagal region, and the large dark motor neurons of the hypoglossal nucleus lie below them.")
+```
+
+The region names on that plate are mine, from position and cell type. The atlas's outlines were not reliable on this section.
 
 - **Dorsal motor nucleus of the vagus (DMX) and hypoglossal nucleus (XII):** the medial cholinergic groups [@brainstematlas2023].
 - **Solitary nucleus:** densely packed catecholaminergic neurons. Most of its TH-positive cells do not contain melanin [@brainstematlas2023].
@@ -98,7 +108,7 @@ grid(
 
 ## Gaps on this page
 
-- No high-power view of the healthy raphe or vagal nucleus is shown.
+- No high-power view of the healthy raphe is shown, and the vagal nucleus is shown only at medium power.
 - The healthy locus coeruleus comes from one adult brain [@ding2016]. The atlas's own outlines did not line up with the cells on that section, so they are left out.
 
 ## References

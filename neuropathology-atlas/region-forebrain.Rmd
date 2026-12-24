@@ -31,6 +31,13 @@ P("AL-cells-basalis", "Nucleus basalis: large, dark neurons in loose clusters, f
 - **Nucleus basalis of Meynert:** the main cholinergic supply to the cortex, and a target in Alzheimer's and Lewy body disease. This is standard anatomy.
 - **It is not a compact ball.** On this section it is a broken band, so one small block can miss it.
 
+### Both segments of the pallidum
+
+```{r}
+P("AL-pallidum", "Internal (GPi) and external (GPe) segments, separated by a thin sheet of fibres. The left panel shows how little contrast there is without the outlines.")
+P("AL-cells-gpi", "Internal pallidum: a few large neurons among many small glial nuclei. This sparse look is normal, so count against a control before calling neuron loss.")
+```
+
 ## Amygdala
 
 ```{r}
@@ -69,6 +76,8 @@ P("PF-stn-1", "Panel C is the Nissl stain. Compare the varied cell shapes, and h
 
 **The surgical names overlap.** By inhibitory-terminal staining, Hassler's Vim and most of Vop both belong to the cerebellar territory [@motorthal2018]. The [colour-coded sagittal maps](https://doi.org/10.1523/ENEURO.0060-18.2018) are open access; they are linked because the available copies are small.
 
+The other thalamic nuclei have [their own page](region-thalamus.html).
+
 ## Lateral geniculate nucleus
 
 ```{r}
@@ -101,7 +110,7 @@ For the classic disease of the striatum, see [Huntington disease](disease-hd.htm
 
 ## Gaps on this page
 
-- No cell-level view of the pallidum is shown, and the internal segment is not on the section used.
+- No cell-level view of the external pallidum is shown.
 - The atlas sections come from one adult brain [@ding2016]. They show what healthy tissue looks like, not how much people vary.
 
 ## References

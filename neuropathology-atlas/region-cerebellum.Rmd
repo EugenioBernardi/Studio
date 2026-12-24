@@ -32,6 +32,11 @@ This table is standard anatomy and has no single citation.
 P("PF-cerebnuclei-1", "Left: the four nuclei outlined from front to back. Right: their cells side by side. Use the colour key in the legend.")
 ```
 
+```{r}
+P("AL-dentate", "The dentate nucleus in one healthy brain: a crumpled ribbon open on its inner side. The deep blue around it is the granular layer of the cortex.")
+P("AL-cells-dentate", "Its neurons: large and well separated. In disease, look first at whether they are still there.")
+```
+
 | Nucleus | Position | Cells [@cerebnuclei2015] |
 |---|---|---|
 | **Dentate** | Most lateral; a folded band with a medial hilus | Mostly large, rounded, multipolar. The dorsal part is denser than the ventral |

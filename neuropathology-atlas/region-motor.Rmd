@@ -16,6 +16,10 @@ source("_setup.R")
 P("PF-betz-1", "Panel C: Betz cells (black arrows) dwarf the ordinary pyramidal cells around them (red arrows). Dendrites leave the cell body all the way round, not just from the apex and base.")
 ```
 
+```{r}
+P("AL-cells-betz", "Healthy Betz cells on a plain cell stain, in small groups. Nothing else in the cortex is this size.")
+```
+
 - **Where area 4 is:** mostly buried on the posterior face of the precentral gyrus, which is the anterior wall of the central sulcus, and only partly on its crest. Its posterior border lies near the floor of the central sulcus. Gyral landmarks do not mark its edges exactly [@nolan2024betz].
 - **What defines it:** Betz cells in layer Vb [@nolan2024betz].
 - **What a Betz cell looks like:** very large, with coarse Nissl substance, lipofuscin packed at one pole, and dendrites around the whole circumference [@nolan2024betz].
@@ -30,6 +34,12 @@ grid(
   W("WU-3d425746", "Thoracic cord: slim anterior horns, and Clarke's columns (arrowheads) at the base of the dorsal horns."),
   W("WU-7fce9a9d", "Healthy anterior horn: large multipolar neurons with plenty of neuropil between them."),
   W("WU-d73513b6", "One motor neuron: central pale nucleus, single nucleolus, speckled Nissl substance, and a pale axon hillock (arrow)."))
+```
+
+```{r}
+grid(
+  W("WU-4a32f842", "Thoracic cord with two well-filled intermediolateral columns (arrows)."),
+  W("WU-e8df7b7a", "The same kind of column close up: a small triangular group of autonomic neurons at the lateral horn."))
 ```
 
 | Structure | Where | Why check it |

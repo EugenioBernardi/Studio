@@ -191,4 +191,6 @@ In 889 autopsied cases [@murray2011]:
 **Inference, not a finding.** If clearance after antibody treatment is mainly superficial, a large fall in amyloid PET signal need not mean that the whole cortical thickness is clear, and Thal phase may still read as advanced. Reports on treated brains should give the drug, the dose and the time since the last infusion, and describe amyloid by cortical layer.
 </div>
 
+**The thalamus is involved early.** Tau reaches the anterodorsal nucleus at Braak stage 0 in some brains [@sarkany2024]; see the [thalamus page](region-thalamus.html).
+
 ## References

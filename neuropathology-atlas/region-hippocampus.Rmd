@@ -46,6 +46,13 @@ One protocol, applied to 22 hippocampi, separates the subfields by staining inte
 P("PF-pentad-2", "Compare CA1 (E) with CA2 (F): the step from pale and sparse to dark and crowded is the easiest border to find.")
 ```
 
+```{r}
+P("AL-hippocampus", "The whole hippocampus on one healthy section. The dentate gyrus is the thin, very dark line. Follow the pyramidal layer out of its mouth and around to the subiculum.")
+P("AL-cells-hippocampus", "The same section at one magnification. Dentate granule cells form a solid band; CA4 is scattered; CA3 to CA2 is tight and dark; CA1 is broad and loose. That loose look of CA1 is normal, not neuron loss.")
+```
+
+The atlas's own outlines did not line up with the tissue on this section, so the field names on these two plates are mine, read from the shape of the ribbon. The plates come from one adult brain [@ding2016].
+
 **The CA1 to subiculum border is not agreed.** This protocol recognises a separate prosubiculum between them [@pentad2023], and the WashU author found that references differ. State which scheme you used when you report counts.
 
 ```{r}
@@ -61,6 +68,10 @@ P("PF-pentad-5", "In C, islands of small dark cells (arrowheads) overlie the sub
 grid(
   W("WU-754bcdaa", "Rounded cell islands just beneath the pial surface."),
   W("WU-a1a105b1", "Closer view: large, dark neurons grouped in clusters, with paler neuropil between them."))
+```
+
+```{r}
+P("AL-entorhinal", "Left: the islands of layer II show as a row of dark beads under the surface. Right: one island close up, with a cell-poor gap below it.")
 ```
 
 ## What disease does here

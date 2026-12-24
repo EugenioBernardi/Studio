@@ -74,6 +74,8 @@ grid(
   W("WU-b9079581", "The same stripe on a whole-mount H&E section (arrowheads)."))
 ```
 
+For six areas side by side at one scale, see [cortical areas compared](region-areas.html).
+
 ## von Economo neurons
 
 ```{r}

@@ -1,0 +1,115 @@
+---
+title: "Ventricles, choroid plexus and meninges"
+bibliography: references.bib
+link-citations: true
+---
+
+```{r, include=FALSE}
+source("_setup.R")
+```
+
+**In one line:** the linings of the brain have odd-looking normal features, and several are regularly mistaken for disease.
+
+## Ependyma
+
+```{r}
+grid(
+  W("WU-7f96d985", "Newborn. The cilia stain brown along the surface of the lining cells."),
+  W("WU-ade6e663", "Electron microscopy: long cilia and short microvilli project into the ventricle."),
+  W("WU-3d47ca69", "Loose ependymal cells beside the lateral ventricle, over the caudate. A common, normal finding."))
+```
+
+- **What it is:** a single layer of ciliated cells between the ventricle and the brain. This is standard anatomy.
+- **It does not grow back.** When ependymal cells were stripped from mouse ventricles, the surface healed with a glial scar, not with new ependyma [@shook2014].
+- **Gaps are linked to large ventricles.** In post-mortem human brains, extensive gliosis on the ventricular surface went with ventricular enlargement [@shook2014].
+
+```{r}
+grid(
+  W("WU-79831552", "Granular ependymitis: the lining is missing over a small nodule of glia (arrow)."),
+  W("WU-8443445d", "Segments of lining pinched off below the surface (arrowhead)."))
+```
+
+**"Ependymitis" is a misleading name.** It is a scar with many causes, and does not by itself mean active infection.
+
+<div class="inference">
+**Inference, not a finding.** The mouse experiment showed that stripping the ependyma can enlarge the ventricles without any loss of neurons. So large ventricles in an older person are not automatically evidence of brain atrophy; the lining deserves a look too.
+</div>
+
+## Choroid plexus
+
+```{r}
+grid(
+  W("WU-23063b0b", "Fronds covered by one layer of cuboidal cells, each with a core of vessels and connective tissue."),
+  W("WU-a82155c7", "The root of the plexus: clusters of cap cells and calcification are normal here."))
+```
+
+- **Epithelium, not ependyma:** the cells are cuboidal and sit on a vascular core.
+- **Ageing:** fibrosis and calcification are expected in older people, as the WashU author notes.
+- **A trap at the root:** cap cell clusters can suggest a tumour, and Rosenthal fibres can suggest a glioma or Alexander disease. Both are normal there.
+
+## Area postrema
+
+```{r}
+grid(
+  W("WU-688ca03c", "Low power: a pale, loose area at the edge of the floor of the fourth ventricle."),
+  W("WU-f5b62883", "Higher power: loosely arranged cells with many small capillaries."))
+```
+
+- **Why it looks loose:** its capillaries are fenestrated, so it has no ordinary blood-brain barrier. Do not read the loose texture as oedema or an old infarct.
+- **Why it matters:** it is the site of the hiccups and vomiting of [neuromyelitis optica](disease-nmo.html).
+
+## Meninges
+
+```{r}
+grid(
+  W("WU-8546377e", "Arachnoid (arrow) with two clusters of cap cells beside it. The pia is almost invisible at this power."),
+  W("WU-12efd096", "Parasagittal fibrosis: the arachnoid is thickened with collagen and the space beneath it narrowed. Arrow: cap cells."),
+  W("WU-a3702de4", "The same change by eye, near the midline, with enlarged arachnoid granulations."))
+```
+
+- **Arachnoid:** an outer mesothelial layer and a compact central layer. Collagen strands coated with leptomeningeal cells cross the subarachnoid space to join the pia [@alcolado1988].
+- **Pia:** delicate but continuous. Its cells are joined by desmosomes and gap junctions; no tight junctions were seen [@alcolado1988].
+- **Whitish parasagittal thickening** is common with age. Pus and tumour are not limited to this strip, so the site helps. This is standard teaching.
+
+### Is the perivascular space part of the subarachnoid space?
+
+**An older anatomical study says no.** The pia turns back from the brain surface to coat the vessels, so the perivascular space joins the subpial space and not the subarachnoid space. In people who had died soon after subarachnoid haemorrhage, red cells had not entered the perivascular spaces [@hutchings1986].
+
+**This bears on current debate.** Theories of fluid clearance rely on exchange along these vessels. The study shows that large particles were stopped in dead tissue; it does not show that dissolved molecules are stopped in life. For the disease of these vessels, see [cerebral amyloid angiopathy](disease-caa.html).
+
+## Central canal
+
+```{r}
+grid(
+  W("WU-1e1b2fe0", "Newborn: an open canal with a neat lining."),
+  W("WU-204a506c", "Adult: no canal, only scattered ependymal cells."))
+```
+
+**A closed canal is normal in adults.** The WashU author puts the usual time of closure around puberty. The leftover cells are not a tumour or an infiltrate.
+
+## Look-alikes to remember
+
+```{r}
+grid(
+  W("WU-28e5856f", "The interpeduncular recess. Vessels and pia at the edge show that this is normal space and not a lacunar infarct."),
+  W("WU-121c607e", "Denticulate ligaments (arrow) tether the cord at each side."))
+```
+
+| What you see | Easily mistaken for | What settles it |
+|---|---|---|
+| Cap cell clusters | Meningioma, metastasis | Small, orderly, at the arachnoid or plexus root |
+| Loose ependymal cells | Infiltrate, tumour | Bland cells next to the ventricle |
+| Closed central canal | Ependymoma | Scattered bland cells, no mass |
+| Area postrema | Oedema, infarct | Site, and the many capillaries |
+| Interpeduncular recess | Lacunar infarct | Pia and vessels line it |
+
+The last column is my summary of the captions and standard teaching.
+
+## Gaps on this page
+
+- **Image size:** every image here is a 595-pixel WashU preview.
+- **No dura, and no normal arachnoid granulation** under the microscope.
+- **Fluid clearance is only touched on.** The recent literature was not reviewed for this page.
+- **Depth of reading:** all three papers were read as abstracts, plus the figure legends of the ependymal study.
+
+## References

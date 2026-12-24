@@ -35,7 +35,7 @@ Stain, region and lesion labels are automatic, taken from titles and captions. R
 | `scripts/UPDATING.md` | How the automatic updates work, and their rules |
 | `data/wustl_images.csv` | One row per WashU image |
 | `data/paper_figures.csv` | Openly licensed figures from papers and image collections, with licence, link and legend |
-| `plates/`, `scripts/allen_plates.py` | Plates cropped from the Allen Human Reference Atlas, and the script that makes them. Non-commercial use only |
+| `plates/`, `scripts/allen_plates.py` | Plates cropped from the Allen Human Reference Atlas, and the script behind the first ten. The later ones were cut with the same service; `data/allen_crops.csv` gives their positions. Non-commercial use only |
 | `references.bib` | References |
 | `data/source_access.csv` | For each cited paper, whether it was checked in full text or only as an abstract |
 | `scripts/harvest_wustl.R`, then `scripts/build_catalogue.R` | Rebuild the catalogue (about 20 minutes, resumable) |
@@ -61,7 +61,7 @@ Copy `disease-psp.Rmd`, pick images by `image_id`, and add the page to `_site.ym
 
 ## Status
 
-Written: two foundation pages (stains; basic reactions and artefacts), seven regions, thirty-two diseases, nine comparison pages and a quarterly page of new research. The navigation menu in `_site.yml` lists them.
+Written: two foundation pages (stains; basic reactions and artefacts), ten regions, thirty-two diseases, nine comparison pages and a quarterly page of new research. The navigation menu in `_site.yml` lists them.
 Self-test: the questions are rows in `data/selftest.csv`; add a row to add a question. The image can be any `image_id` from the WashU catalogue or `figure_id` from `data/paper_figures.csv`. It must already be on the page named in the `page` column.
 The spinocerebellar ataxia page uses paper figures, because WashU has no album for them.
 

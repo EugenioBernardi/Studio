@@ -83,6 +83,10 @@ P("PF-che-8", "Follow one muscle through the four levels. The levator nucleus (c
 - **"Edinger--Westphal" is two populations.** The preganglionic part (EWpg) is cholinergic and projects to the ciliary ganglion. The centrally projecting part (EWcp) is peptidergic, contains urocortin 1, and is not a pupil nucleus [@kozicz2011].
 - **Vertical saccades start next door.** The riMLF lies dorsomedial to the front pole of the red nucleus and rostral to the interstitial nucleus of Cajal [@buttner1982].
 
+```{r}
+P("AL-cells-midbrain", "Left, oculomotor nucleus: large, dark motor neurons in a tight group. Right, red nucleus: far fewer cells, widely spaced among fibres. Both are healthy.")
+```
+
 ## What each disease does here
 
 ### PSP: tau everywhere except the peduncles
@@ -139,7 +143,7 @@ Neuron loss in the nigra is part of the minimal criteria [@dickson2002], so nigr
 
 ## Gaps on this page
 
-- No high-power view of healthy red nucleus or tectum is shown.
+- No high-power view of the healthy tectum is shown.
 - The healthy nigra comes from one adult brain [@ding2016], and pigment increases with age.
 - Annotated whole slides that would fill the gap are in the [Munich collection](sources.html), after free registration.
 

@@ -1,0 +1,92 @@
+---
+title: "Thalamus"
+bibliography: references.bib
+link-citations: true
+---
+
+```{r, include=FALSE}
+source("_setup.R")
+```
+
+**In one line:** the thalamus is not one target but many. Each disease picks its own nuclei, so the level of the block decides what you can say.
+
+## Middle of the thalamus
+
+```{r}
+P("AL-thalamus-mid", "Left, untouched; right, outlined. MD mediodorsal, CM centromedian, Pf parafascicular, LD laterodorsal, LP lateral posterior, VPL and VPM ventral posterior lateral and medial, R reticular. Find the thin reticular nucleus first: it wraps the lateral edge like a shell.")
+```
+
+## Back of the thalamus
+
+```{r}
+P("AL-thalamus-pulvinar", "PuM, PuL and PuI are the medial, lateral and inferior pulvinar. MGN is the medial geniculate. The dark, layered lateral geniculate (LGN) is the easiest landmark at this level.")
+```
+
+## The nuclei close up
+
+```{r}
+P("AL-cells-thalamus", "Same magnification throughout. Compare the crowded anteroventral nucleus with the small, pale cells of the centromedian. In the reticular nucleus the cells are thin and stretched between fibre bundles.")
+```
+
+| Nucleus | Main connections (standard anatomy) | How it looks here |
+|---|---|---|
+| **Anterior group** | Mammillary body, cingulate and retrosplenial cortex | Medium to large, closely packed cells |
+| **Mediodorsal** | Prefrontal cortex | Evenly mixed, medium-sized cells |
+| **Centromedian and parafascicular** | Striatum | Small, pale cells; the parafascicular part is denser |
+| **Ventral posterior** | Body and face sensation | Scattered large, dark neurons |
+| **Pulvinar** | Visual, parietal and temporal association cortex | Evenly spaced cells with no obvious grouping |
+| **Reticular** | Other thalamic nuclei; inhibitory | Sparse, elongated cells among fibres |
+
+**Nissl alone is not enough for fine borders.** Parvalbumin marks mainly the primary sensory nuclei and the reticular nucleus. Calbindin marks the medial, intralaminar and midline nuclei. Calretinin overlaps with calbindin medially, and also marks the anterior group [@morel1997].
+
+The motor nuclei (ventral anterior and ventral lateral) are described on the [basal ganglia page](region-forebrain.html).
+
+## Lateral geniculate nucleus
+
+```{r}
+P("AL-lgn", "Left: curved cell layers with pale gaps between them. Right, same scale: the magnocellular cells are large, dark and clumped; the parvocellular cells are smaller and crowded.")
+```
+
+- **Two populations:** magnocellular layers lie ventrally and parvocellular layers dorsally. This is standard anatomy.
+- **Do not call the pale gaps between layers gliosis or infarction.** They are normal.
+
+More views, in myelin stain and H&E, are on the [basal ganglia page](region-forebrain.html).
+
+## What each disease does here
+
+| Disease | Nuclei | What was found |
+|---|---|---|
+| **Alzheimer's disease** | Anterodorsal, worst of all | Amyloid is widespread in the thalamus, but tangles concentrate in a few limbic nuclei [@braak1991thal] |
+| **PSP** | Caudal intralaminar (centromedian, parafascicular) | 40--55% of neurons lost, with tangles in neurons and glia [@henderson2000] |
+| **PSP** | Posterior ventral lateral | 22% smaller, 30% fewer neurons [@halliday2005] |
+| **Parkinson's disease** | Caudal intralaminar | 40--55% of neurons lost, with Lewy bodies [@henderson2000] |
+| **Parkinson's disease** | Motor nuclei | Preserved, with only rare Lewy bodies [@halliday2005] |
+| **Fatal familial insomnia** | Mediodorsal and anterior | See [prion diseases](disease-prion.html) |
+
+**Two points worth holding on to:**
+
+- **Loss without many tangles.** In PSP, tangles accounted for at most 10% of the cells lost in the thalamus [@henderson2000].
+- **Spared limbic nuclei.** Neither PSP nor Parkinson's disease reduced neuron numbers in the limbic nuclei [@henderson2000], which are the ones Alzheimer's disease attacks.
+
+### Alzheimer's disease starts here early
+
+```{r}
+P("PF-adthal-1", "Follow the anterodorsal nucleus (ADn) down the left side: a few stained processes at Braak stage 0, a dense patch at stage III, and a black, packed nucleus at stage VI. The mediodorsal nucleus (MD) beside it stays much paler.")
+```
+
+- **Before the cortex.** In a series of 25 cases, tau was found in the anterodorsal nucleus even at Braak stage 0: in four of the six brains examined [@sarkany2024].
+- **A specific cell.** It favoured the calretinin-positive excitatory neurons, and was also present in terminals that probably come from the mammillary body [@sarkany2024].
+- **The clinical argument.** A review proposes that early memory loss reflects damage to the whole Papez circuit, including the anterior thalamus, and not only the hippocampus [@aggleton2016].
+
+<div class="inference">
+**Inference, not a finding.** A standard thalamic block taken at the level of the centromedian nucleus misses the anterodorsal nucleus. If memory loss seems out of proportion to the hippocampal pathology, take a second, more anterior block before calling the thalamus spared.
+</div>
+
+## Gaps on this page
+
+- **No anterior overview.** The atlas's outlines did not line up with the tissue on that section, so only the close-up of the anteroventral nucleus is shown. The anterodorsal nucleus appears only in the tau figure.
+- **Mediodorsal and lateral geniculate labels are mine.** The atlas file gave no outline for them on these sections.
+- **One brain** supplies every cell-stain plate [@ding2016].
+- **Depth of reading:** the tau study was searched in full text. The others were read as abstracts.
+
+## References

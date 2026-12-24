@@ -1,0 +1,85 @@
+---
+title: "Cortical areas compared"
+bibliography: references.bib
+link-citations: true
+---
+
+```{r, include=FALSE}
+source("_setup.R")
+```
+
+**In one line:** the six-layer cortex is a theme with variations. Two features do most of the work when you name an area: how strong layer IV is, and how big the neurons of layer V are.
+
+The layers themselves, and how to tell cells apart, are on the [cerebral cortex page](region-cortex.html).
+
+## Six areas at one scale
+
+```{r}
+P("AL-cortex-strips", "All six strips come from one brain at one magnification, with the pial surface at the top. Compare the depth of the pale top layer, then look for a dense band of tiny cells halfway down (layer IV), then the size of the cells below it.")
+```
+
+| Area | Layer IV | What gives it away here |
+|---|---|---|
+| **Primary visual (17)** | Very strong and split | Two dense bands with a pale stripe between them; the cortex is thin, so white matter starts within the strip |
+| **Primary auditory (41)** | Strong | Small, crowded cells almost throughout, lined up in fine vertical columns |
+| **Prefrontal (46)** | Present but modest | The balanced textbook pattern: every layer is visible and none dominates |
+| **Anterior cingulate (24)** | Not visible as a band | Wide, pale layer I; the deep layers are the darkest part |
+| **Primary motor (4)** | Not visible as a band | Betz cells, far larger than anything around them |
+| **Entorhinal** | Replaced by a cell-poor zone in places | Islands of large dark cells just under a wide layer I |
+
+The descriptions are what can be seen in the plate. The general scheme is described in the protocol cited on the [cortex page](region-cortex.html) [@cortexprotocol2020].
+
+## Primary visual cortex
+
+```{r}
+P("AL-v1", "Follow the double dark band around the folds. The pale line inside it matches the stripe of Gennari, which can be seen by eye on a cut brain.")
+```
+
+- **Why the stripe matters:** it is the one cortical border you can find without a microscope. If you need a certain landmark in the occipital block, use it. This is standard anatomy.
+- **In disease:** sample it when a rapidly progressive dementia began with visual loss (the Heidenhain form of [Creutzfeldt-Jakob disease](disease-prion.html)), and when looking for [cerebral amyloid angiopathy](disease-caa.html), which favours the occipital lobe. Both points are standard teaching.
+
+## Primary auditory cortex
+
+- **Where:** on Heschl's gyrus. Three subdivisions with a well-developed layer IV have been separated along it, in ten brains [@morosan2001].
+- **The folds do not mark the edges.** Its borders do not consistently match the gyri and sulci [@morosan2001]. The same warning applies to [area 4](region-motor.html).
+
+## Primary motor cortex
+
+```{r}
+P("AL-cells-betz", "Healthy Betz cells in area 4: very large, very dark, and sitting in small groups. The many smaller triangular cells around them are ordinary pyramidal neurons.")
+```
+
+- **They are few.** Betz cells make up about a tenth of the pyramidal cells in layer Vb, and the largest lie medially [@rivara2003].
+- **They cluster.** Clustering was greatest about two-thirds of the way out from the midline [@rivara2003]. A block from elsewhere can look poor in Betz cells and still be normal.
+
+<div class="inference">
+**Inference, not a finding.** Because Betz cells are few, clustered and graded in size, one motor cortex section without them is weak evidence of motor neuron disease. Compare several sections from a known position, and look for the other signs on the [ALS page](disease-als.html).
+</div>
+
+## Entorhinal cortex
+
+The islands of layer II are shown at higher power on the [hippocampus page](region-hippocampus.html).
+
+## How thickness changes across the cortex
+
+In a three-dimensional map of the layers in one whole brain, total thickness increased from primary sensory areas to higher sensory areas, mainly through layers III, V and VI. From motor to frontal association cortex the pattern ran the other way [@wagstyl2020].
+
+**Practical point:** a thin visual cortex is normal. Compare thickness only with the same area in a control.
+
+## Which areas to compare in disease
+
+| Question | Area to look at | Page |
+|---|---|---|
+| Has Alzheimer pathology reached the last stage? | Primary visual cortex | [Alzheimer's disease](disease-ad.html) |
+| Is the upper motor neuron affected? | Area 4 | [ALS](disease-als.html) |
+| Is there frontotemporal lobar degeneration? | Anterior cingulate | [FTLD-TDP](disease-ftld-tdp.html) |
+| Where do tangles start? | Transentorhinal and entorhinal cortex | [Hippocampus](region-hippocampus.html) |
+
+## Gaps on this page
+
+- **One brain.** All plates come from a single adult donor [@ding2016]. Areas vary between people.
+- **Layers are not marked.** I did not draw layer borders, because the atlas does not supply them at this scale.
+- **No insula or somatosensory strip.** The insular sample did not show the expected pattern clearly enough to use.
+- Of the papers cited here for the first time, all were read as abstracts only.
+
+## References
