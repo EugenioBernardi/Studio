@@ -1,0 +1,208 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,setspace,listings,microtype}
+\usepackage[authoryear,round]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+\graphicspath{{../raw_materials/figures/}}
+\onehalfspacing
+\lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,columns=fullflexible,literate=
+ {\\<Longrightarrow>}{{$\Longrightarrow$}}2 {\\<longleftrightarrow>}{{$\longleftrightarrow$}}2 {\\<longrightarrow>}{{$\longrightarrow$}}2
+ {\\<Rightarrow>}{{$\Rightarrow$}}1 {\\<And>}{{$\bigwedge$}}1 {\\<lbrakk>}{{$[\![$}}1 {\\<rbrakk>}{{$]\!]$}}1 {\\<forall>}{{$\forall$}}1 {\\<exists>}{{$\exists$}}1
+ {\\<not>}{{$\neg$}}1 {\\<and>}{{$\land$}}1 {\\<or>}{{$\lor$}}1 {\\<in>}{{$\in$}}1 {\\<notin>}{{$\notin$}}1 {\\<noteq>}{{$\neq$}}1
+ {\\<union>}{{$\cup$}}1 {\\<inter>}{{$\cap$}}1 {\\<^sub>}{{\_}}1 {\\<le>}{{$\le$}}1 {\\<subseteq>}{{$\subseteq$}}1}
+
+\title{Does losing meaning change experience? Semantic dementia and the borders of the conscious subject in integrated information theory}
+\author{[Author names and affiliations to be added]}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+People with semantic dementia lose what things mean while much of their seeing and hearing is spared. Has their experience changed, or only their knowledge? Integrated information theory should say, because it holds that every meaning is a content of experience. We show that its answer turns on one structural fact: whether the semantic hub in the anterior temporal lobes lies inside the main complex, the set of units that the theory identifies with the conscious subject. We compared a healthy but silent hub with a dead one in 900 small random hub-and-spoke networks, with the same activity and the same drive to the sensory units in both conditions. When the hub was inside the main complex, almost nothing of the original content survived its death. When it was outside, content was nearly unchanged in most cases. In larger subjects that spanned two senses, content changed early in a graded loss, as it did when a sensory unit was lost, while the unity of the senses usually survived. We also prove, with a proof assistant, that if the senses meet only in the hub, no subject can span both after the hub is lost. Unified audiovisual experience after complete hub loss thus requires a route between the senses that bypasses the hub. The theory therefore faces a choice. Either the anterior temporal hub belongs to the substrate of consciousness, or its loss reaches experience only by altering the cortex that remains. Semantic dementia could show which.
+\end{abstract}
+
+\section{Introduction}
+
+A person with semantic dementia may copy a drawing of a duck well and, asked to draw it again after a short delay, give it four legs \citep{bozeat2003}. The same person may fail to recognise a familiar object when it is shown in another view or another colour, even with no delay \citep{ikeda2005}. Drawing from the name shows a graded loss: features shared by many things outlast those that set one thing apart \citep{anand2024}. What these patients lose is conceptual knowledge, across words, pictures, sounds and objects \citep{hodges1992,patterson2007}. When they look at the duck, is their experience the one we have, minus some knowledge about it? Or is the experience itself different?
+
+The question is usually left to philosophy, because behaviour does not settle it. A theory of consciousness should settle it, or at least say what the answer depends on. Integrated information theory (IIT) seems unusually well placed. It identifies an experience with the cause--effect structure of a physical substrate, the \emph{main complex}, and it says of meaning: ``every meaning is identical to a sub-structure within a current $\Phi$-structure---a content of experience'' \citep{albantakis2023}. The slogan is that the meaning is the feeling \citep{albantakis2023,mayner2024}. If so, a disorder of meaning is a disorder of experience, or it is not a disorder of meaning in the sense of the theory.
+
+IIT's authors have drawn this conclusion for visual object agnosia. Patients who can copy an object faithfully without understanding what they copy are said to be incapable of experiencing objects as objects, and the loss is placed at high levels of the visual hierarchy \citep{tononiboly2025}. Semantic dementia is a harder case, for two reasons. The lost store is not visual. On the hub-and-spoke account it is a hub, common to all modalities, that ties the modality-specific regions together \citep{patterson2007,lambonralph2010,lambonralph2017}. And the hub is not where IIT expects the main complex to be. The disease centres on the anterior temporal lobes, whereas IIT places the main complex primarily in posterior cortex \citep{tononi2016,albantakis2023,cogitate2025}.
+
+The clinical picture is often summarised as loss of meaning with spared senses and spared medial temporal lobes. The second half of that summary is wrong, and it matters here. The anterior hippocampus, the amygdala and the entorhinal cortex are atrophied in semantic dementia, usually more on the left \citep{chan2001,galton2001,rosen2002,chapleau2016,lan2024}. The posterior hippocampus is relatively spared, which may help explain why recent episodic memory holds up \citep{chapleau2016}. Nor is the damage confined to the hub over time: visual regions become involved \citep{hoffman2012}, the hub's white-matter links to modality-specific regions are affected \citep{chen2020}, and the degeneration disturbs the wider network \citep{guo2013}. We therefore treat hub loss as an idealisation, and return to the real disease in the Discussion.
+
+This paper asks what IIT is committed to when a semantic hub is lost. We separate three questions. Does the \emph{content} of experience change? Does the subject remain \emph{unified} across the senses? And does the answer depend on \emph{which exclusion rule} IIT uses to draw the borders of the subject? We answer them with exact calculations on small networks and with proofs checked by machine. The central result is conditional. If the hub is inside the main complex, content must change, whatever the senses receive. If it is outside, content is nearly unchanged unless the remaining cortex is itself altered. Semantic dementia is thus a probe of where the borders of the conscious subject lie.
+
+\section{Methods and Materials}
+
+\subsection{The parts of IIT that we use}
+
+We use IIT 4.0 \citep{albantakis2023}. A candidate system is a set of units in a state. Its system integrated information $\varphi_s$ measures how much its cause--effect power is lost under the partition that harms it least. Candidates that overlap compete, and the winners are \emph{complexes}. We call the complex with the highest $\varphi_s$ the \emph{main complex} or, for short, the \emph{subject}. The content of its experience is its cause--effect structure. This is built from \emph{distinctions}: a subset of units (the mechanism), the units over which it specifies a cause and an effect (its purviews), and a value $\varphi_d$. Distinctions are bound by relations. $\Phi$ sums the integrated information of all of them.
+
+IIT 4.0 states exclusion in two ways. Under the \emph{one-shot} rule (its Eq.~26) a system is a complex if it has strictly higher $\varphi_s$ than every overlapping candidate. The paper calls this a sufficient requirement. Under the \emph{recursive} rule (Eqs.~24 and 25) the best system is taken first, everything that overlaps it is removed, and the search is repeated on what is left. That the two can differ is known: \citet{marshall2023} study the recursive search, and the PyPhi documentation gives an example. We use both, since how many subjects remain after a lesion can depend on the choice.
+
+\subsection{Silence and death}
+
+A unit that is silent but intact could have fired. A dead unit could not. IIT treats them differently, because cause--effect power depends on what a unit could do and not only on what it does \citep{tononi2004,oizumi2014,albantakis2023}. This is the known \emph{silent neuron} prediction, and whether it can be tested is disputed \citep{bartlett2022,ponce2026}. We use it to isolate the effect of the hub. In both conditions the hub is silent at the moment of interest. The sensory units therefore have the same state, receive the same drive, and have the same probabilities for their next state. Only the capability of the hub differs.
+
+\subsection{Networks}
+
+Each network has five binary units (Figure~\ref{fig:model}): two of one sense (V1, V2), two of another (A1, A2), and one hub. A unit $j$ switches on with probability $1/(1+\exp(-(k\sum_i w_{ij}x_i-b)))$, where $x_i$ is 1 if unit $i$ is on and 0 otherwise. A silent hub thus sends nothing, just as a dead one does. For each network we drew random positive weights, a strength for links within a sense, a strength for links with the hub, and a strength for direct links between the senses. The last was exactly zero in about a quarter of the networks. We call these \emph{star} networks, since their senses meet only in the hub. The slope $k$, the threshold $b$ and the state of the sensory units were random too. Hub death sets the hub's probability of firing to zero in every state.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.85\textwidth]{fig1_model.pdf}
+\caption{\textbf{The model.} Two units of one sense (V), two of another (A) and a semantic hub. Dashed lines: direct links between the senses, absent in star networks (only two of the four links are drawn). At the moment of interest the hub is silent in both conditions, so the activity of all units and the drive to the sensory units are the same. The conditions differ only in whether the hub could have fired.}
+\label{fig:model}
+\end{figure}
+
+We computed $\varphi_s$ for all candidate systems and the distinctions and $\Phi$ of the main complex with PyPhi \citep{mayner2018}, version 2.0, under its 2023 version of the IIT 4.0 formalism. As a check on the formalism, we repeated the analysis under the 2026 version for the 300 networks of the first of three random seeds.
+
+\subsection{Measures}
+
+\emph{Change of content} compares two cause--effect structures through their distinctions. Two distinctions match if they have the same mechanism and the same cause and effect purviews, and a matched pair contributes twice the smaller of its two $\varphi_d$ values. The measure is one minus the matched share of all $\varphi_d$. It is 0 for identical structures and 1 if nothing matches. It does not include relations, whose number depends on the distinctions.
+
+Two further measures look only at distinctions whose mechanism consists of intact sensory units. \emph{Reach} is the share of their $\varphi_d$ whose cause or effect purview includes the hub in the healthy network. \emph{Kept} is the share found again after hub death. Requiring identical purviews may be too strict, since a purview that included the hub cannot survive as it was. In a gentler version we struck the hub from the healthy purviews first.
+
+\subsection{Graded loss and a control}
+
+To follow a subject that is large enough to be of interest, we drew further networks and kept those whose healthy main complex contained the hub and at least one unit of each sense. This is a rare case: 39 of about 1,220 networks under the 2023 formalism. We then reduced the hub's probability of firing in nine steps from intact to none.
+
+Structures in IIT may be fragile, so that any change to any unit would produce the same picture. As a control we applied small losses (0.1\%, 1\%, 5\%, 10\%) and a complete loss to the hub and, separately, to a silent sensory unit of the same subject.
+
+\subsection{Proofs}
+
+We formalised complexes, both exclusion rules and hub loss in Isabelle/HOL. No proof is left open, and no axiom is added beyond those of the logic. The results on hub loss rest on two assumptions about $\varphi_s$, stated openly:
+\begin{description}
+\item[Dead.] A unit that cannot change state is in no irreducible system. IIT 4.0 says that such a unit cannot contribute to a complex.
+\item[Split.] A system that falls into two parts with no connection between them is reducible.
+\end{description}
+We assume these and do not derive them from the full definition of $\varphi_s$. They held in every simulated network: a dead hub was never in a system with $\varphi_s>0$, and in star networks no system spanning both senses had $\varphi_s>0$ after hub death. We also show that the two assumptions are consistent, by giving a model in which a subject spans two senses after hub loss.
+
+\section{Results}
+
+\subsection{Content depends on whether the hub was inside}
+
+We analysed 900 networks under the 2023 formalism. The hub was inside the healthy main complex in 287 (31.9\%, 95\% CI 28.9--35.0). There, hub death left almost nothing of the original content: the median change was 1.00 (Figure~\ref{fig:inside}). Where the hub was outside, the median change was 0.019 (interquartile range 0.003--0.067). The 2026 formalism gave the same picture in the 299 networks without ties (hub inside in 96; median change 1.00 inside and 0.020 outside). The change with the hub outside was not zero, because in IIT the past states of units outside a system are weighted by their probability, and a dead hub shifts those weights. In 71 of 613 networks (11.6\%) with the hub outside, this small shift was enough to move the main complex to other units.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig2_inside_outside.pdf}
+\caption{\textbf{Hub death changes content if the hub was part of the subject.} Change of content between a healthy silent hub and a dead hub, in 900 networks with identical activity and identical drive to the sensory units. Right panel, last bar: networks in which the main complex moved to other units.}
+\label{fig:inside}
+\end{figure}
+
+Part of the first result is true by definition. The dead hub leaves the subject, so its own distinctions go. The point of interest is what happens to the distinctions made by the \emph{intact} sensory units. Most subjects were small: 249 of the 287 had only one or two units, and in a pair made of the hub and one sensory unit the result is close to trivial. The larger subjects are more telling. In the four subjects that contained all five units, a median of 87\% of the $\varphi_d$ of the sensory distinctions reached into the hub, and 11\% was found again after its death. In the six with four units, the figures were 100\% and 0\%. When the hub was struck from the healthy purviews first, the shares kept were 19\% and 13\%. Losing the hub thus did not subtract a part from an otherwise preserved structure. It changed what the surviving sensory units specified. The numbers of large subjects are small, and we give them as description only.
+
+\subsection{Content changes early, unity often survives}
+
+In the 39 networks whose healthy subject held the hub and spanned both senses, content changed early in a graded loss (Figure~\ref{fig:atrophy}). A 10\% loss of the hub's firing probability gave a median change of 0.45, and a 25\% loss 0.87. Two things contribute. In 15 of the 39 networks the 10\% loss had already changed which units made up the subject. In the 24 where the units stayed the same, the median change was 0.27.
+
+The unity of the subject was more robust. After complete loss, the main complex still spanned both senses in 31 of 39 networks (79.5\%, 95\% CI 64.5--89.2). In 28 (71.8\%) it did so at every step on the way. Under the 2026 formalism, 9 of the 13 networks kept from the first seed still spanned both senses after complete loss. All 39 had direct links between the senses, as the theorem in the next section requires of the 31.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig3_atrophy.pdf}
+\caption{\textbf{Content changes before unity fails.} Graded loss of the hub in 39 networks whose healthy subject contained the hub and spanned both senses. Left: change of content relative to the healthy network. Right: share of networks whose main complex still spanned both senses, and still contained the hub.}
+\label{fig:atrophy}
+\end{figure}
+
+The control shows that the hub is not special in this respect. A 0.1\% loss of either unit left content as it was, so the structures are not fragile to the point of being meaningless. A 1\% loss gave a median change of 0.004 for the hub and 0.004 for a sensory unit of the same subject. A 10\% loss gave 0.45 and 0.39. In paired comparison the hub's loss had the larger effect in 18 of the 39 networks and the smaller in 19. What matters is that the hub is a member of the subject. That it joins the senses adds nothing that we could detect. The early change of content is therefore what IIT predicts for the loss of any unit of the main complex, and semantic dementia is informative because of where its hub lies and what it carries, not because hubs obey other rules.
+
+\subsection{Unity after hub loss needs a route that bypasses the hub}
+
+The following holds for any finite network under the two assumptions, and for both exclusion rules. The proofs are short; the value of the formal version is that nothing else is assumed.
+
+\begin{enumerate}
+\item \emph{The subject changes.} If the hub was part of a complex, that complex no longer exists once the hub is dead, whatever the senses receive and whatever the sensory units do.
+\item \emph{A star splits.} If the senses meet only in the hub, no complex after hub loss contains units of two senses.
+\item \emph{Unity needs links.} If a complex after hub loss spans two senses, there is a direct link between units of different senses outside the hub.
+\item \emph{A hub that is outside can go unnoticed.} If the hub was in no complex at all, and its death changes no $\varphi_s$ among the systems without it, every complex stays the same.
+\end{enumerate}
+
+In the third statement every unit other than the hub is assigned to a class, here a sense. The proof does not care what the classes are. If other regions where the senses meet are given a class of their own, such as multisensory areas of the superior temporal and parietal cortex, a link through them also counts. The clinical reading is therefore this. Suppose a patient's hub is wholly lost, and the patient still has one experience that is both visual and auditory. Then, for IIT, the senses were joined by some route that bypasses the hub, direct or through other areas. A pure star is excluded. In a brain with several multisensory regions this is a mild requirement, and we do not claim that it decides between accounts of the semantic system. In the simulations, no star network had a main complex spanning both senses after hub death (0 of 228). None had one before it either, so the simulations confirm the assumption without showing a loss of unity.
+
+\subsection{How many subjects remain depends on the exclusion rule}
+
+The two exclusion rules gave different numbers of subjects in 88.3\% of the healthy networks (95\% CI 86.1--90.3) and in 50.0\% of the networks with a dead hub (46.7--53.3). The main complex itself is the same under both. What differs is whether further, separate subjects exist beside it. In a separate survey of 100 random four-unit networks the rules disagreed in 27.
+
+The formal analysis explains why. We proved the following for finite systems; the full statements are in the Appendix and the repository.
+\begin{itemize}
+\item Every complex of the one-shot rule is a complex of the recursive rule. The reverse fails.
+\item Call a selection of systems \emph{grounded} if every excluded system with $\varphi_s>0$ is beaten by an overlapping system that is itself selected. The recursive rule is the only non-overlapping selection of integrated systems that is grounded, provided that no ties survive. The one-shot rule can exclude a system in favour of a rival that is itself excluded, so that nothing conscious stands where the excluded system was.
+\item Groundedness has a price. Under the recursive rule, whether a system is conscious can depend on a system that it does not touch, at any distance, through a chain of overlapping rivals. No rule that looks only at overlapping rivals can always give a non-overlapping, grounded selection.
+\item If two overlapping systems tie for the highest value, no selection is both non-overlapping and grounded.
+\end{itemize}
+For semantic dementia this means that the count of subjects after a lesion is not fixed by IIT until the rule is. A claim that the patient's senses have come apart into several subjects would have to say which rule it uses.
+
+\section{Discussion}
+
+\subsection{A choice for the theory}
+
+The results put a choice to IIT. The following three statements do not fit together:
+\begin{enumerate}
+\item Concepts, such as that of a duck, are contents of experience.
+\item The hub that carries them lies outside the main complex.
+\item Losing the hub removes these concepts from experience while the remaining cortex keeps its activity and its connections.
+\end{enumerate}
+By the first, a lost concept is a lost content. By the second and our results, loss of the hub alone leaves content nearly unchanged. IIT is committed to the first \citep{albantakis2023,tononiboly2025}. It can avoid the conflict in two ways.
+
+It can bring the hub inside, and extend the main complex to the anterior temporal lobes. Then a person with semantic dementia does not have our experience minus some knowledge. Seeing the duck is itself different, although the eyes and the visual cortex may do the same thing at that moment. This is a strong claim, but it matches what IIT says of object agnosia.
+
+Or it can leave the hub outside and drop the third statement. Loss of the hub would then reach experience only by changing the cortex that remains, through altered input or through secondary degeneration. The concepts that enter experience would be those specified by high levels of the posterior sensory hierarchies, and the amodal store would be knowledge without feeling. The disturbance of the wider network in the disease \citep{guo2013,hoffman2012} makes this route credible. But it has a consequence: a patient whose posterior cortex worked normally at some moment would at that moment experience the duck as we do, and yet not know what it was.
+
+The two readings correspond to an old dispute. Some philosophers hold that conceptual understanding has a phenomenal character of its own, and others deny it \citep{carruthers2011}. Semantic dementia has the form of a test case, and IIT turns the dispute into a question about the borders of a complex.
+
+\subsection{What could be tested}
+
+At a single moment nothing can be tested by asking the patient. In our comparison the sensory units have the same state and the same probabilities for their next state in both conditions. If report depends on them, it will be the same too. This is a form of the objection that IIT allows experience to differ where function does not \citep{doerig2019}, and it applies to the silent neuron prediction in general \citep{bartlett2022,ponce2026}. Over longer times the conditions diverge, because a healthy hub does not stay silent. Tests must use that divergence, and they bear on IIT only together with assumptions about report and anatomy.
+
+With this caution, three lines of work seem useful.
+\begin{itemize}
+\item \emph{Judgements that need no naming.} If experience itself has changed, the similarity between things as they look should change too. Patients' choices are known to follow superficial over conceptual similarity \citep{lambonralph2010}. What is needed is a task about appearance alone, where knowledge gives no advantage, given while objects are in view and compared with responses in posterior cortex. An altered space of appearance with normal posterior responses would favour a hub inside the complex. An altered space that is explained by altered posterior responses would favour a hub outside.
+\item \emph{Unity.} Integration of sight and sound in advanced disease, together with the state of the pathways that bypass the anterior temporal lobes, bears on the third statement above. Unified experience with complete hub loss and no other route would contradict IIT, given the two assumptions and a correct account of the wiring.
+\item \emph{Order of loss.} In the model, content changes well before unity fails. The same order in patients is a prediction for the case in which the hub is inside, though not one that sets the hub apart from other members of the complex.
+\end{itemize}
+
+Studies of insight in semantic dementia \citep{savage2015} and of the sense of self \citep{duval2012} show that patients can be asked about their own condition. Existing data are about behaviour, however. We do not take them as evidence that experience has changed.
+
+\subsection{Relation to earlier work}
+
+The difference between inactive and inactivated units, and the collapse of the structure that an inactivated unit contributed to, are part of IIT and were shown by its authors in a small system \citep{oizumi2014,albantakis2023}. The application to disorders of object recognition is theirs too \citep{tononiboly2025}. What we add is the case of an amodal hub, the split between hubs inside and outside the main complex, the comparison of content with unity in a graded loss, and the theorem on routes that bypass the hub. In a limited search we found no earlier analysis of semantic dementia with IIT. That the axiom of exclusion does not by itself deliver the maximality in the postulate has been argued before \citep{moon2019}, and the step from axioms to postulates is widely discussed \citep{bayne2018,chisciure2022}. Our notion of a grounded selection has the form of a stable set in the theory of argumentation \citep{dung1995}. A broader assessment of IIT is given by \citet{barrett2026}.
+
+\subsection{Limits}
+
+The networks have five units, and a unit of the model is not a brain region. Subjects large enough to be of interest were rare and were selected for the purpose, so the numbers describe the model and estimate nothing in patients. Our measure of content counts distinctions with identical purviews and leaves relations out. The authors of IIT note that structures of small systems change more abruptly than those of large ones \citep{albantakis2023}, so the early change of content may be weaker at realistic scale. Whether the conditional result holds for large systems is supported by the proofs only as far as the subject itself changes; how much its content changes is an empirical matter for the model.
+
+The hub of the model dies alone. The disease does not work that way, as noted in the Introduction. Finally, everything here is conditional on IIT, which is contested. A recent adversarial test found results that challenge key tenets of the theory as well as those of its rival \citep{cogitate2025}. Our analysis shows what the theory says about semantic dementia. It does not show that what it says is true.
+
+\section{Conclusions}
+
+IIT says that meanings are contents of experience. Semantic dementia takes meanings away. Whether, for the theory, it also changes how the world is experienced depends on whether the anterior temporal hub is part of the conscious subject. If it is, experience changes, early and even at moments when the senses and their activity are as before, while the unity of the senses can survive if some route bypasses the hub. If it is not, hub loss reaches experience only through what it does to the cortex that remains. IIT owes a position on this, and the clinic has patients who can help to find it.
+
+\section*{Data availability}
+All proofs, simulation code, results and figure scripts are in the project repository. [A public archive with a DOI is to be created before submission.]
+
+\section*{Funding}
+[To be completed by the authors.]
+
+\section*{Conflict of interest}
+[To be completed by the authors.]
+
+\section*{Use of artificial intelligence}
+The formal proofs, the simulation code, the literature search and this draft were prepared with an AI coding assistant (Claude Code, Anthropic) under the direction of the authors. The proofs were checked by Isabelle/HOL. [The authors must review and verify the text, code and references before submission, and state here that they have done so. The same disclosure belongs in the cover letter.]
+
+\bibliographystyle{plainnat}
+\bibliography{../references}
+
+\appendix
+\section{Formal statements}
+The statements below are copied by script from the checked theory files. Proofs are in the repository. \texttt{after} and \texttt{before} are the complexes under the recursive rule with a dead and a healthy hub, and \texttt{after1} those under the one-shot rule.
+\lstinputlisting{../raw_materials/snippets/hub.txt}
+\lstinputlisting{../raw_materials/snippets/exclusion.txt}
+\end{document}

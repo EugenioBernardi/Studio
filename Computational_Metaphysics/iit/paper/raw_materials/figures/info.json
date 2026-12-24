@@ -1,0 +1,14 @@
+[
+ {
+  "name": "fig1_model.png",
+  "caption": "The model: two visual units, two auditory units and a semantic hub. Healthy silent hub against dead hub, same activity and same drive."
+ },
+ {
+  "name": "fig2_inside_outside.png",
+  "caption": "Change of content after hub death, for networks whose healthy main complex contained the hub or did not (900 networks)."
+ },
+ {
+  "name": "fig3_atrophy.png",
+  "caption": "Graded hub loss in 39 networks whose healthy subject contained the hub and spanned both senses: content changes before unity fails."
+ }
+]

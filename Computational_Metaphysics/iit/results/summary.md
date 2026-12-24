@@ -59,44 +59,64 @@
 - nothing kept at all: 78/84 = 92.9% (95% CI 85.3-96.7) 
 
 ## Hub fades in a subject that spans both senses, IIT_4_0_2023
-- networks kept: 21 of about 756 drawn; complete and free of ties: 21
-- size of healthy subject: {3: 7, 4: 10, 5: 4}
-- healthy, share of sensory distinctions reaching the hub: 1.000 [0.889, 1.000]
-- hub dead, sensory distinctions found again: 0.000 [0.000, 0.000]
-- hub dead, big Phi after / before: 0.086 [0.003, 0.560]
-- hub dead, subject still spans both senses: 17/21 = 81.0% (95% CI 60.0-92.3)
+- networks kept: 39 of about 1223 drawn; complete and free of ties: 39
+- size of healthy subject: {3: 13, 4: 16, 5: 10}
+- healthy, share of sensory distinctions reaching the hub: 1.000 [0.885, 1.000]
+- hub dead, sensory distinctions found again: 0.000 [0.000, 0.057]
+- hub dead, big Phi after / before: 0.028 [0.002, 0.191]
+- hub dead, subject still spans both senses: 31/39 = 79.5% (95% CI 64.5-89.2)
   - star: 0/0
-  - direct links: 17/21 = 81.0% (95% CI 60.0-92.3)
+  - direct links: 31/39 = 79.5% (95% CI 64.5-89.2)
 - g : hub still inside | spans both senses | structure distance from healthy
-  -  1.0: 21/21 | 21/21 | 0.000 [0.000, 0.000]
-  -  0.9: 18/21 | 18/21 | 0.665 [0.308, 0.978]
-  - 0.75: 15/21 | 15/21 | 0.919 [0.615, 1.000]
-  -  0.6: 9/21 | 19/21 | 1.000 [0.875, 1.000]
-  - 0.45: 5/21 | 19/21 | 1.000 [0.933, 1.000]
-  -  0.3: 1/21 | 17/21 | 1.000 [0.978, 1.000]
-  - 0.15: 0/21 | 17/21 | 1.000 [1.000, 1.000]
-  - 0.05: 0/21 | 17/21 | 1.000 [1.000, 1.000]
-  -  0.0: 0/21 | 17/21 | 1.000 [1.000, 1.000]
-- change of distance per step, border moves: 0.241 [0.000, 0.823] | border stays: 0.000 [0.000, 0.000] 
+  -  1.0: 39/39 | 39/39 | 0.000 [0.000, 0.000]
+  -  0.9: 35/39 | 36/39 | 0.449 [0.226, 0.917]
+  - 0.75: 29/39 | 33/39 | 0.873 [0.574, 1.000]
+  -  0.6: 19/39 | 37/39 | 0.933 [0.751, 1.000]
+  - 0.45: 8/39 | 35/39 | 1.000 [0.918, 1.000]
+  -  0.3: 2/39 | 33/39 | 1.000 [0.942, 1.000]
+  - 0.15: 0/39 | 31/39 | 1.000 [0.954, 1.000]
+  - 0.05: 0/39 | 31/39 | 1.000 [0.954, 1.000]
+  -  0.0: 0/39 | 31/39 | 1.000 [0.954, 1.000]
+- networks whose unity never broke at any step: 28/39 = 71.8% (95% CI 56.2-83.5)
+- a 10% loss leaves the subject's units unchanged: 24/39 = 61.5% (95% CI 45.9-75.1) and then distance: 0.273 [0.181, 0.384]
+- change of distance per step, border moves: 0.377 [0.189, 0.898] | border stays: 0.035 [0.000, 0.242] 
 
 ## Hub fades in a subject that spans both senses, IIT_4_0_2026
-- networks kept: 8 of about 230 drawn; complete and free of ties: 8
-- size of healthy subject: {3: 3, 4: 3, 5: 2}
+- networks kept: 13 of about 452 drawn; complete and free of ties: 13
+- size of healthy subject: {3: 4, 4: 7, 5: 2}
 - healthy, share of sensory distinctions reaching the hub: 1.000 [1.000, 1.000]
 - hub dead, sensory distinctions found again: 0.000 [0.000, 0.000]
-- hub dead, big Phi after / before: 0.026 [0.001, 0.113]
-- hub dead, subject still spans both senses: 5/8 = 62.5% (95% CI 30.6-86.3)
+- hub dead, big Phi after / before: 0.030 [0.001, 0.095]
+- hub dead, subject still spans both senses: 9/13 = 69.2% (95% CI 42.4-87.3)
   - star: 0/1 = 0.0% (95% CI 0.0-79.3)
-  - direct links: 5/7 = 71.4% (95% CI 35.9-91.8)
+  - direct links: 9/12 = 75.0% (95% CI 46.8-91.1)
 - g : hub still inside | spans both senses | structure distance from healthy
-  -  1.0: 8/8 | 8/8 | 0.000 [0.000, 0.000]
-  -  0.9: 6/8 | 6/8 | 0.806 [0.530, 1.000]
-  - 0.75: 6/8 | 6/8 | 0.960 [0.711, 1.000]
-  -  0.6: 6/8 | 6/8 | 1.000 [0.917, 1.000]
-  - 0.45: 3/8 | 6/8 | 1.000 [1.000, 1.000]
-  -  0.3: 2/8 | 6/8 | 1.000 [0.962, 1.000]
-  - 0.15: 0/8 | 5/8 | 1.000 [1.000, 1.000]
-  - 0.05: 0/8 | 5/8 | 1.000 [1.000, 1.000]
-  -  0.0: 0/8 | 5/8 | 1.000 [1.000, 1.000]
-- change of distance per step, border moves: 0.181 [0.000, 0.466] | border stays: 0.000 [0.000, 0.000] 
+  -  1.0: 13/13 | 13/13 | 0.000 [0.000, 0.000]
+  -  0.9: 11/13 | 11/13 | 0.578 [0.386, 0.946]
+  - 0.75: 11/13 | 11/13 | 0.712 [0.628, 1.000]
+  -  0.6: 11/13 | 11/13 | 0.950 [0.672, 1.000]
+  - 0.45: 6/13 | 11/13 | 1.000 [0.949, 1.000]
+  -  0.3: 4/13 | 11/13 | 1.000 [0.926, 1.000]
+  - 0.15: 0/13 | 9/13 | 1.000 [1.000, 1.000]
+  - 0.05: 0/13 | 9/13 | 1.000 [1.000, 1.000]
+  -  0.0: 0/13 | 9/13 | 1.000 [1.000, 1.000]
+- networks whose unity never broke at any step: 9/13 = 69.2% (95% CI 42.4-87.3)
+- a 10% loss leaves the subject's units unchanged: 8/13 = 61.5% (95% CI 35.5-82.3) and then distance: 0.391 [0.239, 0.481]
+- change of distance per step, border moves: 0.335 [0.198, 0.743] | border stays: 0.144 [0.030, 0.327] 
+
+## Control: small loss on the hub or on a silent sensory unit of the same subject, IIT_4_0_2023
+- networks with a silent sensory unit in the subject: 39
+  - g 0.999: hub 0.000 [0.000, 0.000] | sensory 0.000 [0.000, 0.000] | hub larger in 21, smaller in 18 of 39
+  - g 0.99 : hub 0.004 [0.002, 0.082] | sensory 0.004 [0.002, 0.050] | hub larger in 19, smaller in 20 of 39
+  - g 0.95 : hub 0.197 [0.063, 0.348] | sensory 0.177 [0.079, 0.270] | hub larger in 20, smaller in 18 of 39
+  - g 0.9  : hub 0.449 [0.226, 0.917] | sensory 0.386 [0.246, 0.966] | hub larger in 18, smaller in 19 of 39
+  - g 0    : hub 1.000 [0.954, 1.000] | sensory 1.000 [0.973, 1.000] | hub larger in 9, smaller in 9 of 39
+
+## Control: small loss on the hub or on a silent sensory unit of the same subject, IIT_4_0_2026
+- networks with a silent sensory unit in the subject: 13
+  - g 0.999: hub 0.000 [0.000, 0.001] | sensory 0.000 [0.000, 0.000] | hub larger in 10, smaller in 3 of 13
+  - g 0.99 : hub 0.005 [0.003, 0.035] | sensory 0.004 [0.002, 0.056] | hub larger in 7, smaller in 6 of 13
+  - g 0.95 : hub 0.189 [0.137, 0.331] | sensory 0.076 [0.014, 0.327] | hub larger in 9, smaller in 4 of 13
+  - g 0.9  : hub 0.578 [0.386, 0.946] | sensory 0.386 [0.077, 0.466] | hub larger in 9, smaller in 3 of 13
+  - g 0    : hub 1.000 [1.000, 1.000] | sensory 1.000 [0.928, 1.000] | hub larger in 5, smaller in 1 of 13
 

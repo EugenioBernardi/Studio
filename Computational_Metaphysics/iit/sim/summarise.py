@@ -106,7 +106,23 @@ for f, rows in load("atrophy_*.csv").items():
     jump, slow = [], []
     for n in N:
         for a, b in zip(gs, gs[1:]):
+            if float(n[a]["distance"]) > 0.95:      # nothing left to lose: a step of 0 says nothing
+                break
             step = float(n[b]["distance"]) - float(n[a]["distance"])
             (jump if n[a]["main"] != n[b]["main"] else slow).append(step)
+    say("- networks whose unity never broke at any step:", pct(sum(all(r["unified"] == "1" for r in n.values()) for n in N), len(N)))
+    first = [n for n in N if n[0.9]["main"] == n[1.0]["main"]]
+    say("- a 10% loss leaves the subject's units unchanged:", pct(len(first), len(N)), "and then distance:", q(col([n[0.9] for n in first], "distance")))
     say("- change of distance per step, border moves:", q(np.array(jump)), "| border stays:", q(np.array(slow)), "\n")
+for f, rows in load("fragility_*.csv").items():
+    say(f"## Control: small loss on the hub or on a silent sensory unit of the same subject, {f}")
+    both = {r["drawn"] + r["seed"] for r in rows if r["unit"] == "sense"}
+    say(f"- networks with a silent sensory unit in the subject: {len(both)}")
+    for g in ("0.999", "0.99", "0.95", "0.9", "0"):
+        c = {u: {r["seed"] + "/" + r["drawn"]: float(r["distance"]) for r in rows if r["unit"] == u and r["g"] == g} for u in ("hub", "sense")}
+        k = sorted(set(c["hub"]) & set(c["sense"]))
+        h, s = (np.array([c[u][i] for i in k]) for u in ("hub", "sense"))
+        say(f"  - g {g:5}: hub {q(h)} | sensory {q(s)} | hub larger in {int((h > s + 1e-9).sum())}, smaller in {int((h < s - 1e-9).sum())} of {len(k)}")
+    say()
+
 open(os.path.join(R, "summary.md"), "w").write(out.getvalue())

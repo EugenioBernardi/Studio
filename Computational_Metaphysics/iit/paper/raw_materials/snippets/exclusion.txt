@@ -1,0 +1,42 @@
+definition INTEGRATED where "INTEGRATED C \<longleftrightarrow> (\<forall>x. C x \<longrightarrow> cand x)"
+
+definition NO_OVERLAP where "NO_OVERLAP C \<longleftrightarrow> (\<forall>x y. C x \<and> C y \<and> ov x y \<longrightarrow> x = y)"
+
+definition GROUNDED where   (* nothing is excluded except by a stronger system that itself exists *)
+  "GROUNDED C \<longleftrightarrow> (\<forall>x. cand x \<and> \<not> C x \<longrightarrow> (\<exists>y. C y \<and> beats y x))"
+
+definition NO_TIES where
+  "NO_TIES \<longleftrightarrow> (\<forall>x y. cand x \<and> cand y \<and> ov x y \<and> x \<noteq> y \<longrightarrow> phi x \<noteq> phi y)"
+
+definition ONESHOT where
+  "ONESHOT x \<longleftrightarrow> cand x \<and> (\<forall>y. y \<noteq> x \<and> ov x y \<longrightarrow> phi y < phi x)"
+
+definition FIX where "FIX C \<longleftrightarrow> (\<forall>x. C x \<longleftrightarrow> cand x \<and> \<not> (\<exists>y. C y \<and> beats y x))"
+
+theorem FIX_unique: assumes "FIX C" shows "C = RECUR"
+
+theorem oneshot_no_overlap: "NO_OVERLAP ONESHOT"   (* ties allowed; axiom not assumed *)
+
+theorem oneshot_sub_recursive: "ONESHOT x \<Longrightarrow> RECUR x"   (* Eq. 26 is sufficient, as IIT says *)
+
+theorem good_iff:   (* no assumption about ties *)
+  "INTEGRATED C \<and> NO_OVERLAP C \<and> GROUNDED C \<longleftrightarrow> C = RECUR \<and> NO_OVERLAP RECUR"
+
+corollary characterisation:
+  "NO_TIES \<Longrightarrow> INTEGRATED C \<and> NO_OVERLAP C \<and> GROUNDED C \<longleftrightarrow> C = RECUR"
+
+theorem tie_impossibility:  (* no selection at all can be non-overlapping and grounded *)
+  assumes "x \<noteq> y" "ov x y" "UNBEATEN x" "UNBEATEN y"
+  shows "\<not> (\<exists>C. NO_OVERLAP C \<and> GROUNDED C)"
+
+theorem oneshot_local:
+  assumes "substrate ov" "phi x = phi' x" "\<And>y. ov x y \<Longrightarrow> phi y = phi' y"
+  shows "substrate.ONESHOT ov phi x = substrate.ONESHOT ov phi' x"
+
+theorem no_local_grounded_rule:
+  assumes good: "\<And>phi. substrate.NO_TIES o3 phi \<Longrightarrow> substrate.INTEGRATED phi (rule phi)
+                   \<and> substrate.NO_OVERLAP o3 (rule phi) \<and> substrate.GROUNDED o3 phi (rule phi)"
+      and local: "\<And>phi phi' x. (\<forall>y. o3 x y \<longrightarrow> phi y = phi' y) \<Longrightarrow> rule phi x = rule phi' x"
+  shows False
+
+theorem oneshot_ungrounded: "\<not> P.GROUNDED P.ONESHOT"   (* S2 is excluded only by S1, itself excluded *)

@@ -1,0 +1,22 @@
+definition UNIFIED where "UNIFIED X \<longleftrightarrow> (\<exists>a\<in>X - {hub}. \<exists>b\<in>X - {hub}. sense a \<noteq> sense b)"
+
+definition STAR where   (* the senses meet only in the hub *)
+  "STAR \<longleftrightarrow> (\<forall>a b. a \<noteq> hub \<and> b \<noteq> hub \<and> conn a b \<longrightarrow> sense a = sense b)"
+
+theorem hub_leaves: "after X \<Longrightarrow> hub \<notin> X"
+
+theorem subject_changes: "before X \<Longrightarrow> hub \<in> X \<Longrightarrow> \<not> after X"
+
+theorem star_splits: assumes "STAR" "after X" shows "\<not> UNIFIED X"
+
+corollary unity_needs_links:
+  assumes "after X" "UNIFIED X"
+  shows "\<exists>a b. a \<noteq> hub \<and> b \<noteq> hub \<and> conn a b \<and> sense a \<noteq> sense b"
+
+corollary unity_needs_links_oneshot:
+  assumes "after1 X" "UNIFIED X"
+  shows "\<exists>a b. a \<noteq> hub \<and> b \<noteq> hub \<and> conn a b \<and> sense a \<noteq> sense b"
+
+theorem outside_stable:
+  assumes "\<And>X. hub \<notin> X \<Longrightarrow> phi\<^sub>d X = phi\<^sub>h X" "\<And>X. hub \<in> X \<Longrightarrow> \<not> before X" "hub \<notin> X"
+  shows "after X = before X"
