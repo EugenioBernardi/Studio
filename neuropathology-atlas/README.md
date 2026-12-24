@@ -42,7 +42,7 @@ Stain, region and lesion labels are automatic, taken from titles and captions. R
 | `scripts/download_images.R` | Optional local copy of the images, by disease |
 | `scripts/check_links.R` | Checks that the images still load |
 | `scripts/build_artifact.R`, `artifact/template.html` | Bundle the rendered site as one shareable page in `_artifact/` |
-| `scripts/pack_artifact.R` | Turn that into `_publish/`, the folder to upload. An artifact holds at most 512 files, so photos are packed page by page |
+| `scripts/pack_artifact.R` | Turn that into `_publish/`, the folder to upload. An artifact holds at most 512 files and 256 MiB, so photos are packed page by page and recompressed without loss. Needs `jpegtran` and `cwebp` |
 | `tests/testthat.R` | Tests |
 
 Patient histories stay at the source, because this repository is public.

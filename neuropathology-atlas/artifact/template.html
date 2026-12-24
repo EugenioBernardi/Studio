@@ -80,10 +80,11 @@ function route(){const h=decodeURIComponent(location.hash.slice(1)),p=h.split('-
  for(const x of pages)x.hidden=x!==pg;$('menu').open=false;
  for(const a of document.querySelectorAll('#menu a'))a.getAttribute('href')==='#'+pg.id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
  const t=h.includes('--')&&$(h);t?t.scrollIntoView():scrollTo(0,0);unpack(pg,t);if(pg.id==='catalogue')load()}
-// Photos packed by scripts/pack_artifact.R: fetch each file this page needs once, then fill in its images.
-const packs={},pack=n=>packs[n]??=fetch('img/pack-'+n+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>{delete packs[n];return null});
+// Photos packed by scripts/pack_artifact.R: each bundle is the page's photos end to end.
+// Fetch it once, then cut out each image by its byte range.
+const packs={},pack=n=>packs[n]??=fetch('img/pack-'+n+'.jpg').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(()=>{delete packs[n];return null});
 async function unpack(pg,t){const im=[...pg.querySelectorAll('img[data-pack]:not([src])')];if(!im.length)return;const y=scrollY;
- await Promise.all([...new Set(im.map(i=>i.dataset.pack))].map(async n=>{const d=await pack(n);for(const i of im)if(i.dataset.pack===n){if(d)i.src=d[i.dataset.file];else i.alt='This image did not load. Open the page again to retry.'}}));
+ await Promise.all([...new Set(im.map(i=>i.dataset.pack))].map(async n=>{const d=await pack(n);for(const i of im)if(i.dataset.pack===n){if(d){const[a,z]=i.dataset.at.split('-').map(Number);const f=new FileReader();f.onload=()=>i.src=f.result;f.readAsDataURL(new Blob([d.slice(a,z)],{type:i.dataset.type}))}else i.alt='This image did not load. Open the page again to retry.'}}));
  if(t&&!pg.hidden&&Math.abs(scrollY-y)<4)t.scrollIntoView()}
 addEventListener('hashchange',route);
 document.addEventListener('click',e=>{if(!$('menu').contains(e.target)||e.target.closest('#menu a'))$('menu').open=false;
