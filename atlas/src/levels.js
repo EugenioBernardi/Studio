@@ -22,4 +22,5 @@ export const LEVELS = {
   'receptors': ['None claimed for the receptor alone. The NMDA type can report that two events coincided.', 'Bind, open, close, each at a fixed rate. Magnesium adds a voltage-operated gate.', 'Fully specified. The rates were fitted to recorded synaptic currents.'],
   'short-term': ['Filter a train of impulses in time: stress what is new, or what persists.', 'Two running tallies per synapse, one of recent use and one of supplies.', 'Vesicle stores and residual calcium in the terminal. The model names them but does not simulate them.'],
   'channelopathy': ['None. This is a model of how a cell misbehaves, not of a computation it performs.', 'Gates that open and close with voltage, and an ion that builds up outside.', 'The channel protein itself, with the rate constants measured from muscle.'],
+  'delays': ['Keep two distant regions in a fixed timing relation, so that signals arrive when the receiver can use them.', 'Each region shifts its phase towards the other\u2019s delayed phase.', 'Axon length, diameter and myelin set the delay. The oscillation itself is abstract.'],
 };

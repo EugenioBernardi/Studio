@@ -1,0 +1,72 @@
+---
+title: "Conduction delays between two rhythmic regions"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(message = FALSE, warning = FALSE, fig.width = 8, fig.height = 5, dpi = 120)
+library(ggplot2)
+theme_set(theme_minimal(base_size = 13))
+```
+
+Two regions oscillate and pull on each other, but each sees the other as it was a few milliseconds ago. The delay comes from distance, axon diameter and myelin; conduction velocity is taken as 5.5 times the diameter in micrometres.
+
+## Model
+
+```{r model}
+conduction_delay <- function(distance, diameter, myelin) distance / (myelin * 5.5 * diameter)
+simulate_delayed <- function(distance = 100, diameter = 10, myelin = 1, K = 8, f1 = 10, f2 = 10, noise = 0, seed = 1, T = 4000) {
+  delay <- conduction_delay(distance, diameter, myelin); dt <- 0.05
+  steps <- round(T / dt); back <- max(1, round(delay / dt)); set.seed(seed)
+  w <- 2 * pi * c(f1, f2) / 1000; h1 <- numeric(steps + back + 1); h2 <- h1; h2[1:(back + 1)] <- pi / 2
+  z <- matrix(rnorm(2 * steps), nrow = 2)
+  for (i in seq_len(steps)) { j <- i + back
+    h1[j + 1] <- h1[j] + dt * (w[1] + K / 1000 * sin(h2[j - back] - h1[j])) + noise * sqrt(dt) * z[1, i]
+    h2[j + 1] <- h2[j] + dt * (w[2] + K / 1000 * sin(h1[j - back] - h2[j])) + noise * sqrt(dt) * z[2, i] }
+  keep <- seq(1, steps, by = 40); d <- data.frame(t = (keep - 1) * dt, a = sin(h1[keep + back]), b = sin(h2[keep + back]))
+  diff <- h2[keep + back] - h1[keep + back]; d$sync <- abs(cos(diff / 2)); d$lag <- atan2(sin(diff), cos(diff))
+  half <- seq(floor(nrow(d) / 2) + 1, nrow(d)); mid <- back + round(steps / 2)
+  list(delay = delay, trace = d, meanSync = mean(d$sync[half]),
+       meanLag = atan2(mean(sin(d$lag[half])), mean(cos(d$lag[half]))),
+       freq = ((h1[back + steps] - h1[mid]) + (h2[back + steps] - h2[mid])) / 2 / (2 * pi) / ((steps - round(steps / 2)) * dt / 1000))
+}
+locked_state <- function(f, K, delay) {           # exact locked frequencies, in phase and antiphase
+  tau <- delay / 1000; out <- NULL
+  for (mode in c("in phase", "antiphase")) { sign <- if (mode == "in phase") -1 else 1
+    h <- function(q) q - f - sign * K / (2 * pi) * sin(2 * pi * q * tau)
+    g <- seq(max(0.01, f - K / 2), f + K / 2, by = 0.002)
+    for (i in head(seq_along(g), -1)) if (h(g[i]) * h(g[i + 1]) <= 0) {
+      r <- uniroot(h, c(g[i], g[i + 1]), tol = 1e-12)$root
+      out <- rbind(out, data.frame(mode, freq = r, stable = if (sign < 0) cos(2 * pi * r * tau) > 0 else cos(2 * pi * r * tau) < 0)) } }
+  out
+}
+```
+
+## Key numbers
+
+The atlas checks these against its own JavaScript version of the model.
+
+```{r metrics}
+near <- simulate_delayed(distance = 20); far <- simulate_delayed(distance = 150, diameter = 1)
+gamma <- simulate_delayed(distance = 150, diameter = 5.45, f1 = 100, f2 = 100, K = 30)
+metrics <- c(delay_hemispheres = conduction_delay(150, 10, 1), delay_demyelinated = conduction_delay(150, 10, 0.35),
+             near_sync = near$meanSync, near_freq = near$freq, far_sync = far$meanSync, far_lag = far$meanLag,
+             gamma_sync = gamma$meanSync, gamma_freq = gamma$freq,
+             locked_in_phase = subset(locked_state(10, 8, 2.7), mode == "in phase")$freq[1])
+print(round(metrics, 4))
+```
+
+## Figure
+
+```{r figure}
+d <- rbind(cbind(near$trace, who = "20 mm, thick axons"), cbind(far$trace, who = "150 mm, thin axons"))
+ggplot(subset(d, t < 600), aes(t)) + geom_line(aes(y = a), colour = "#6a3fb5", linewidth = 0.6) +
+  geom_line(aes(y = b), colour = "#0e8fa8", linewidth = 0.6) + facet_wrap(~who, ncol = 1) +
+  labs(x = "Time (ms)", y = "Phase (sine)")
+```
+
+## Things to try
+
+- Sweep the delay and plot the settled phase lag: the regions flip between in phase and antiphase every half cycle.
+- Put your own tract lengths and diameters from diffusion imaging into `conduction_delay`.
+- Give each region its own natural frequency and find how far apart they can be before they stop locking.

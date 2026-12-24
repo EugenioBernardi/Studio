@@ -19,7 +19,7 @@ One task at a time. A task is ticked only when every step below is done.
 - [x] 8. Receptor kinetics
 - [x] 9. Short-term plasticity
 - [x] 10. Channelopathies
-- [ ] 11. Conduction delays
+- [x] 11. Conduction delays
 
 ## Waiting
 - [ ] 12. Hippocampal diffusion (Jones and Breakspear, 2026): needs the full paper

@@ -20,6 +20,7 @@ import { simNmda, bumpWidth } from '../models/nmda.js';
 import { simReceptors, mgFree, RECEPTORS } from '../models/receptors.js';
 import { simShortTerm, steadyRelease } from '../models/shortterm.js';
 import { simFibre, steadyCurrent, potassiumRest, fibreRates } from '../models/channelopathy.js';
+import { simDelayed, lockedState, conductionDelay } from '../models/delays.js';
 
 const seq = (a, b, n) => Array.from({ length: n }, (_, i) => a + (b - a) * i / (n - 1));
 const fx = (x, d = 1) => Number.isFinite(x) ? x.toFixed(d) : 'none';
@@ -135,6 +136,13 @@ export const REFS = {
   cannon91: ['Cannon SC, Brown RH, Corey DP', 1991, 'A sodium channel defect in hyperkalemic periodic paralysis: potassium-induced failure of inactivation', 'Neuron 6:619', '10.1016/0896-6273(91)90064-7', '1849724'],
   wolff17: ['Wolff M, et al.', 2017, 'Genetic and phenotypic heterogeneity suggest therapeutic implications in SCN2A-related disorders', 'Brain 140:1316', '10.1093/brain/awx054', '28379373'],
   rich05: ['Rich MM, Pinter MJ', 2005, 'Resting potential-dependent regulation of the voltage sensitivity of sodium channel gating in rat skeletal muscle in vivo', 'J Gen Physiol 126:161', '10.1085/jgp.200509337', '16009727', 'Its Table I lists the 1993 parameters used here beside the authors\u2019 own revisions.'],
+  pajevic: ['Pajevic S, Basser PJ, Fields RD', 2014, 'Role of myelin plasticity in oscillations and synchrony of neuronal activity', 'Neuroscience 276:135', '10.1016/j.neuroscience.2013.11.007', '24291730'],
+  ghosh: ['Ghosh A, Rho Y, McIntosh AR, K\u00f6tter R, Jirsa VK', 2008, 'Noise during rest enables the exploration of the brain\u2019s dynamic repertoire', 'PLoS Comput Biol 4:e1000196', '10.1371/journal.pcbi.1000196', '18846206'],
+  deco09: ['Deco G, Jirsa V, McIntosh AR, Sporns O, K\u00f6tter R', 2009, 'Key role of coupling, delay, and noise in resting brain fluctuations', 'Proc Natl Acad Sci USA 106:10302', '10.1073/pnas.0901831106', '19497858'],
+  rushton: ['Rushton WAH', 1951, 'A theory of the effects of fibre size in medullated nerve', 'J Physiol 115:101', '10.1113/jphysiol.1951.sp004655', '14889433', 'PubMed holds no abstract for it, so only its citation was checked.'],
+  waxman: ['Waxman SG', 1980, 'Determinants of conduction velocity in myelinated nerve fibers', 'Muscle Nerve 3:141', '10.1002/mus.880030207', '6245357'],
+  halliday: ['Halliday AM, McDonald WI, Mushin J', 1972, 'Delayed visual evoked response in optic neuritis', 'Lancet 1:982', '10.1016/s0140-6736(72)91155-5', '4112367', 'PubMed holds no abstract for it, so only its citation was checked.'],
+  green17: ['Green AJ, et al.', 2017, 'Clemastine fumarate as a remyelinating therapy for multiple sclerosis (ReBUILD): a randomised, controlled, double-blind, crossover trial', 'Lancet 390:2481', '10.1016/S0140-6736(17)32346-2', '29029896'],
 };
 
 export const COLS = ['Biophysics', 'Dynamics', 'Computation', 'Disease'];
@@ -142,7 +150,7 @@ export const ROWS = [ // a string is a finished model, a pair is a planned one
   ['Synapse', 'receptors', 'short-term', 'stdp', 'nmda'],
   ['Neuron', 'hodgkin-huxley', 'fitzhugh-nagumo', 'integrate-and-fire', 'channelopathy'],
   ['Circuit', 'ei-balance', 'gamma', 'attractor-memory', 'parkinson-beta'],
-  ['Between regions', ['Conduction delays', 'How distance and myelin time the traffic between regions'], 'coherence', 'syntax', ['Hippocampal diffusion', 'Recall as guided noise, and how dementias might break it']],
+  ['Between regions', 'delays', 'coherence', 'syntax', ['Hippocampal diffusion', 'Recall as guided noise, and how dementias might break it']],
   ['Systems', 'edge-detection', 'cerebellum', 'predictive-coding', 'dopamine'],
   ['Whole brain and behaviour', 'neural-mass', 'kuramoto', 'drift-diffusion', 'epileptor'],
 ];
@@ -571,6 +579,27 @@ export const MODELS = {
     clinic: [['Established', 'In hyperkalaemic periodic paralysis, raising potassium outside the fibre makes a share of its sodium channels fail to inactivate. This was shown in muscle from patients.', ['cannon91']], ['Plausible', 'Stiffness and weakness may be two settings of one mechanism, with paralysis beginning where the leak exceeds what the fibre can offset. The threshold here is modelled, not measured in patients.', ['cannon93']], ['Plausible', 'In SCN2A disorders, sodium-channel blockers helped most children whose seizures began before three months, and seldom helped those with later onset. Truncating variants appeared only in the later-onset group.', ['wolff17']]],
     links: [['hodgkin-huxley', 'is the model this fibre is built on'], ['receptors', 'covers the channels opened by transmitter instead of voltage'], ['short-term', 'covers the synapse that drives the muscle'], ['fitzhugh-nagumo', 'shows in two dimensions why a cell can have two resting states']],
     refs: ['cannon93', 'rich05'] },
+
+  'delays': {
+    title: 'Conduction delays', tag: 'How distance and myelin time the traffic between regions',
+    lead: 'Two regions pull each other into step, but each sees the other as it was a few milliseconds ago. Whether that lag helps or hinders depends on how it compares with the period of the rhythm.',
+    sliders: [S('distance', 'Distance between them', 10, 300, 10, 150, 'mm'), S('diameter', 'Axon diameter', 0.2, 10, 0.05, 10, '\u03bcm'), S('myelin', 'Myelin', 0.2, 1, 0.05, 1, '\u00d7'), S('K', 'Coupling', 1, 40, 1, 8, 'Hz'), S('f1', 'Natural rhythm of the first', 4, 120, 1, 10, 'Hz'), S('f2', 'Natural rhythm of the second', 4, 120, 1, 10, 'Hz'), S('noise', 'Noise', 0, 0.05, 0.005, 0)],
+    presets: [['A short hop', { distance: 20 }], ['Across the hemispheres', {}], ['Thin axons', { diameter: 1 }], ['Demyelinated', { myelin: .35 }], ['Gamma, half a cycle apart', { diameter: 5.45, f1: 100, f2: 100, K: 30 }], ['Gamma, a full cycle apart', { diameter: 2.7, f1: 100, f2: 100, K: 30 }], ['Rhythms that differ', { f2: 12 }]],
+    run: p => { const r = simDelayed(p), locked = lockedState((p.f1 + p.f2) / 2, p.K, r.delay), stable = locked.filter(q => q.stable), show = r.time.filter(t => t < 600).length,
+      ds = seq(0.5, 60, 120), inp = [], anti = [], inx = [], anx = []; for (const d of ds) for (const q of lockedState((p.f1 + p.f2) / 2, p.K, d)) { if (!q.stable) continue; if (q.mode === 'in phase') { inx.push(d); inp.push(q.freq); } else { anx.push(d); anti.push(q.freq); } }
+      const deg = r.meanLag * 180 / Math.PI, both = stable.length > 1; return {
+      say: Math.abs(p.f1 - p.f2) > 1 && r.meanSync < .95 ? 'The two rhythms differ too much to lock fully. They drift in and out, settling at a steady average lag.' : r.meanSync > .9 && Math.abs(deg) < 30 ? both ? 'They are in step. At this delay an antiphase state is stable too, so the starting conditions decide which one they fall into.' : r.cycles > 0.75 ? 'They are in step: the lag is close to a whole cycle, so each signal arrives just as the other begins again.' : 'They are in step, and the delay is short against the period, so the coupling pulls them together.' : r.meanSync < .2 ? 'They have settled half a cycle apart. Each arriving signal pushes the other away rather than towards it, so the coupling holds them opposed.' : 'They are neither in step nor opposed, and the lag sits in between.',
+      read: [['Conduction delay', fx(r.delay, 1) + ' ms'], ['Conduction velocity', fx(p.myelin * 5.5 * p.diameter, 1) + ' m/s'], ['Delay in cycles of the rhythm', fx(r.cycles, 2)], ['Synchrony', fx(r.meanSync, 3)], ['Settled phase lag', fx(deg, 0) + '\u00b0'], ['Rhythm when locked', fx(r.freq, 2) + ' Hz'], ['Stable states here', stable.length ? stable.map(q => q.mode + ' at ' + fx(q.freq, 2) + ' Hz').join(', ') : 'none']],
+      charts: [
+        { title: 'The two rhythms', x: 'Time (ms)', y: 'Phase (sine)', h: 200, xr: [0, 600], yr: [-1.15, 1.15], series: [{ name: 'first', x: r.time.slice(0, show), y: r.p[0].slice(0, show), c: 1 }, { name: 'second', x: r.time.slice(0, show), y: r.p[1].slice(0, show), c: 2 }] },
+        { title: 'How closely they keep step', x: 'Time (ms)', y: 'Synchrony', h: 160, xr: [0, r.time[r.time.length - 1]], yr: [0, 1.05], series: [{ x: r.time, y: r.sync, c: 3 }] },
+        { title: 'Stable locked states against delay', x: 'Conduction delay (ms)', y: 'Rhythm (Hz)', h: 190, xr: [0, 60], yr: [(p.f1 + p.f2) / 2 - p.K / 2 - .5, (p.f1 + p.f2) / 2 + p.K / 2 + .5], points: true, series: [{ name: 'in phase', x: inx, y: inp, c: 1 }, { name: 'antiphase', x: anx, y: anti, c: 3 }], dots: [[Math.min(60, r.delay), r.freq, true, 'now']] }] }; },
+    eq: [['\\dot\\phi_1 = \\omega_1 + K\\sin\\big(\\phi_2(t-\\tau) - \\phi_1(t)\\big)', 'Each region is pulled towards the other\u2019s phase as it was \u03c4 ago'], ['\\tau = \\frac{d}{v}, \\qquad v \\approx 5.5\\,\\text{(diameter in \u03bcm)}\\ \\mathrm{m/s}', 'Delay from distance, diameter and myelin'], ['\\Omega = f - \\frac{K}{2\\pi}\\sin(2\\pi\\Omega\\tau)', 'Exact in-phase locking, stable while cos(2\u03c0\u03a9\u03c4) > 0'], ['\\Omega = f + \\frac{K}{2\\pi}\\sin(2\\pi\\Omega\\tau)', 'Exact antiphase locking, stable while cos(2\u03c0\u03a9\u03c4) < 0']],
+    explains: ['Why the same wiring can synchronise a slow rhythm and oppose a fast one: what counts is the delay measured in cycles.', 'Why two coupled regions settle at a rhythm that differs from either of their own.', 'Why myelin matters for timing and not only for speed, and why a change in myelin could retune a network.', 'Why whole-brain models need the real tract lengths: without delays they synchronise far too readily.'],
+    fails: ['Each region is one phase. Real regions have amplitude as well, which can shrink instead of shifting when the timing is wrong.', 'The velocity rule is for healthy myelinated axons, and the myelin slider scales it crudely. Real demyelination also blocks conduction and spreads the arrival times.', 'A tract has fibres of many diameters, so the delay is a distribution. Here it is a single number.', 'Two regions is not a brain. With many regions, delays give travelling waves and metastable states this page cannot show.'],
+    clinic: [['Established', 'Demyelination of the optic nerve delays the visual evoked response, which is why the P100 latency is measured in clinic. PubMed holds no abstract for the original report, so only its citation was checked here.', ['halliday']], ['Established', 'In a crossover trial of 50 people with multiple sclerosis, clemastine shortened the P100 delay by 1.7 ms per eye, which the authors read as partial remyelination.', ['green17']], ['Plausible', 'Changes in myelin may retune which regions can synchronise. In this modelling study a 5 ms shift turned an interaction near 100 Hz from constructive to destructive. Try the two gamma presets.', ['pajevic']], ['Speculative', 'Whole-brain models need realistic delays and noise to reproduce resting-state activity, which suggests that white matter disease alters that activity through timing as well as through loss of connections.', ['deco09', 'ghosh']]],
+    links: [['kuramoto', 'is the same coupling without a delay, and with many oscillators'], ['coherence', 'asks what synchrony between regions is for'], ['neural-mass', 'gives each region its rhythm'], ['gamma', 'is the fast rhythm most vulnerable to a lag']],
+    refs: ['pajevic', 'rushton', 'waxman'] },
 };
 
 // Small previews on the map, drawn from the real models.
@@ -597,4 +626,5 @@ export const THUMBS = {
   'receptors': () => { const r = simReceptors({ pulses: 3, rate: 20, window: 200 }); return { xr: [0, 200], yr: [0, 1.05], series: [{ x: r.time, y: r.open.ampa, c: 1 }, { x: r.time, y: r.open.nmda, c: 2 }, { x: r.time, y: r.open.gaba, c: 3 }] }; },
   'short-term': () => { const r = simShortTerm({ pulses: 8 }), f = simShortTerm({ pulses: 8, U: .05, recover: 100, facil: 1000 }), n = r.time.map((_, i) => i + 1); return { xr: [0, 9.3], yr: [0, .55], bars: .32, series: [{ x: n, y: r.release, c: 1 }, { x: n.map(q => q + .38), y: f.release, c: 2 }] }; },
   'channelopathy': () => { const r = simFibre({ late: .01, potassium: 5, T: 320 }); return { xr: [-20, 420], yr: [-95, 45], series: [{ x: r.time, y: r.v, c: 1 }] }; },
+  'delays': () => { const r = simDelayed({ diameter: 1 }), n = r.time.filter(t => t < 500).length; return { xr: [0, 500], yr: [-1.15, 1.15], series: [{ x: r.time.slice(0, n), y: r.p[0].slice(0, n), c: 1 }, { x: r.time.slice(0, n), y: r.p[1].slice(0, n), c: 3 }] }; },
 };

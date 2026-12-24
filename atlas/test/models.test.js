@@ -22,6 +22,7 @@ import { simNmda, bumpWidth } from '../models/nmda.js';
 import { simReceptors, mgFree, RECEPTORS } from '../models/receptors.js';
 import { simShortTerm, steadyRelease } from '../models/shortterm.js';
 import { simFibre, steadyCurrent, potassiumRest, fibreRates } from '../models/channelopathy.js';
+import { simDelayed, lockedState, conductionDelay } from '../models/delays.js';
 const near = (a, b, tol) => assert.ok(Math.abs(a - b) <= tol, `${a} is not within ${tol} of ${b}`);
 
 test('Hodgkin-Huxley: silent, repetitive, and blocked regimes', () => {
@@ -164,4 +165,14 @@ test('Channelopathy: the resting potential is the published one, and leak decide
   assert.ok(simFibre({ late: 0.01, potassium: 5, tubule: 0 }).after === 0); // myotonia needs the tubules
   const p = simFibre({ late: 0.04, potassium: 5 }); assert.ok(p.endV > -40 && p.during < 3);
   assert.ok(simFibre({ late: 0.04, potassium: 5, block: 0.7 }).after > 5); // a blocker brings paralysis back to myotonia
+});
+test('Delays: the simulation settles on an exactly solvable locked state', () => {
+  for (const o of [{ distance: 20 }, { distance: 150 }, { distance: 150, diameter: 1 }, { distance: 150, diameter: 5.45, f1: 100, f2: 100, K: 30 }]) {
+    const r = simDelayed(o), match = lockedState(o.f1 ?? 10, o.K ?? 8, r.delay).filter(q => q.stable).map(q => Math.abs(q.freq - r.freq));
+    assert.ok(Math.min(...match) < 0.02, `${JSON.stringify(o)}: ${r.freq} not among ${match}`);
+  }
+  near(conductionDelay(150, 10, 1), 150 / 55, 1e-12); // distance in mm over velocity in m/s
+  assert.ok(simDelayed({ distance: 20 }).meanSync > 0.99 && simDelayed({ distance: 150, diameter: 1 }).meanSync < 0.05);
+  const half = lockedState(100, 30, 5), full = lockedState(100, 30, 10); // half a cycle at 100 Hz opposes, a full cycle agrees
+  assert.ok(!half.find(q => q.mode === 'in phase').stable && full.find(q => q.mode === 'in phase').stable);
 });
