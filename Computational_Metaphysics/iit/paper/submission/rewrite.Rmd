@@ -1,0 +1,167 @@
+---
+title: "[Your title]"
+author: "[Name, full affiliation, e-mail]"
+output:
+  word_document: default
+bibliography: ../references.bib
+csl: ../apa.csl
+link-citations: false
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE)
+source("numbers.R")
+fig <- function(x) knitr::include_graphics(file.path("../raw_materials/figures", paste0(x, ".png")))
+```
+
+<!--
+HOW TO USE THIS FILE
+Text between these comment marks never reaches the Word file. It lists what each section has to do and the
+facts it can use. Write your own sentences below each comment. Numbers written as inline R code are computed from the raw data,
+so they stay right if the data change. Citations: [@rogers2015] or @rogers2015. Knit to Word for submission.
+Keep a note of what you changed and why: Elsevier asks authors to keep records of AI use.
+YOURS = only you can write this.
+-->
+
+# Abstract {-}
+
+<!-- At most 250 words, no citations. Order that works: clinical puzzle; what the theory claims; the one structural
+fact on which its answer turns; what was done; main result in larger subjects; similarity result; unity theorem; what follows. -->
+
+**Keywords:** semantic dementia; integrated information theory; consciousness; semantic hub; perception; phenomenal content
+
+# Introduction
+
+<!-- 1.1 THE PATIENT.
+YOURS: open with a person you have examined, or the kind of moment you know from the clinic. What did they do with an object they
+no longer knew? What made you ask whether they still SAW it as you do? This is where the question came from, so say so.
+(A recognisable patient needs written consent; a composite needs the word "composite".) -->
+
+<!-- 1.2 WHAT THE TESTS SHOW. Point: basic perception spared, but what counts as alike shifts.
+- faces matched normally early on, 74 patients [@yadollahikhales2024]
+- 10 patients: subtle colour differences seen normally; grouping of colours impaired; matching after 3 s best at red, green, blue
+  and worst in between, the reverse of controls; same pattern, but small, with the sample in view [@rogers2015]
+- 3 patients: free sorting of faces gave pleasant / unpleasant / neutral, not anger / fear / disgust / sadness; identity sorting perfect in
+  the 2 who did it [@lindquist2014]
+- chimeras accepted, nonsense objects rejected, matching across views normal [@hovius2003]; typicality drives errors [@rogers2003]
+- RIVAL EXPLANATION to name here: perirhinal damage [@barense2010]
+- none of this measures experience -->
+
+<!-- 1.3 WHAT THE THEORY SAYS. "every meaning is identical to a sub-structure within a current Phi-structure---a content of
+experience" [@albantakis2023]. The authors apply it to object agnosia [@tononiboly2025]. Why semantic dementia is harder: the store is amodal
+[@patterson2007; @lambonralph2017] and sits outside the posterior cortex where they expect the main complex [@tononi2016; @cogitate2025]. -->
+
+<!-- 1.4 THE REAL DISEASE. Correct the textbook line: anterior hippocampus, amygdala and entorhinal cortex ARE atrophied
+[@chan2001; @galton2001; @rosen2002; @chapleau2016; @lan2024]; visual regions follow [@hoffman2012]; hub connections suffer [@chen2020; @guo2013].
+YOURS: does this match the scans you have seen? -->
+
+<!-- 1.5 THE QUESTIONS. Content? Which experiences are alike? Unity across the senses? Does the exclusion rule matter?
+State the conditional answer already here. -->
+
+# Methods
+
+<!-- 2.1 Theory in one paragraph: units, phi_s, main complex = "subject", distinctions, Phi. For readers who are not theorists.
+2.2 Silence and death: the hub is silent in both conditions; only its capability differs. Credit: [@tononi2004; @oizumi2014; @albantakis2023].
+    Dispute on testability: [@bartlett2022; @ponce2026].
+2.3 Networks: first family (900 networks, 5 units); second family (5, 6 and 7 units, inputs scaled to one). Figure 1.
+2.4 Measures: change of content; reach; kept; lenient kept (main measure for larger subjects); agreement of similarities.
+    Say that the rules for the last two were fixed before the runs, and that the similarity analysis was prompted by the colour study.
+2.5 Graded loss (39 networks, SELECTED: hub inside and both senses in the subject) and the control with a sensory unit.
+2.6 Proofs: Isabelle/HOL, two assumptions on phi_s, Dead and Split. ASSUMED, not derived. True in every simulated network.
+2.7 AI tools: required here for code, proofs and plots. YOURS: what you checked yourself, and how.
+The manuscript PDF has the exact formulas and parameter ranges. -->
+
+```{r fig1, out.width="80%", fig.cap="Figure 1. [Your legend.]"}
+fig("fig1_model")
+```
+
+# Results
+
+## Content depends on whether the hub is inside the subject
+
+<!-- FACTS, five units. Hub inside in `r share(five$hub_in == 1)`. Median change of content: inside `r med(five_in$distance)`,
+outside `r med(five_out$distance, 3)` (quartiles `r iqr(five_out$distance, 3)`).
+Say plainly: part of this is true by definition, and most of these subjects have one or two units. -->
+
+<!-- FACTS, larger subjects (the answer to that objection). `r nrow(big_in)` with the hub inside, `r nrow(big_out)` outside.
+Share of the sensory units' own content found again after hub death: inside `r med(big_in$kept_soft)` (`r iqr(big_in$kept_soft)`),
+outside `r med(big_out$kept_soft)` (`r iqr(big_out$kept_soft)`). -->
+
+```{r fig2, out.width="100%", fig.cap="Figure 2. [Your legend.]"}
+fig("fig2_inside_outside")
+```
+
+## Which experiences are alike
+
+<!-- FACTS. Agreement of similarities, healthy against dead hub: hub inside for at least half of the stimuli `r med(sim_in$geom)` (n = `r nrow(sim_in)`),
+never inside `r med(sim_out$geom)` (n = `r nrow(sim_out)`). The senses do the same thing in both conditions.
+CARE: this is an analogy with the colour findings, not an explanation of them. The model has no colours. -->
+
+```{r fig3, out.width="100%", fig.cap="Figure 3. [Your legend.]"}
+fig("fig3_large_similarity")
+```
+
+## Content changes early, unity often survives
+
+<!-- FACTS, `r nrow(fade_at(0))` selected networks. Median change at 10% hub loss `r med(fade_at(.9)$distance)`, at 25% `r med(fade_at(.75)$distance)`.
+Subject still spans both senses after complete loss: `r share(fade_at(0)$unified == 1)`.
+MUST SAY: losing a sensory unit of the same subject does the same. The hub is special for what it carries and where it lies, not for how it breaks. -->
+
+```{r fig4, out.width="100%", fig.cap="Figure 4. [Your legend.]"}
+fig("fig4_atrophy")
+```
+
+## Unity after hub loss needs a route that bypasses the hub
+
+<!-- THEOREM in words: if the senses meet only in the hub, no subject spans both after its death; if one does, some link bypasses the hub,
+direct or through other multisensory areas. In a real brain this is a mild requirement. Do not oversell it. -->
+
+## The number of subjects depends on the exclusion rule
+
+<!-- Short, or move to the appendix: this journal's readers need two sentences. The two rules in IIT 4.0 can disagree on how many
+subjects are left; the main one is the same. Known in part: [@marshall2023]. -->
+
+# Discussion
+
+<!-- 4.1 THE CHOICE. These three do not fit together: (1) concepts are contents of experience; (2) the hub is outside the main
+complex; (3) losing the hub removes concepts from experience while the rest of the cortex keeps its activity and connections.
+Way out A: hub inside; then the duck LOOKS different. Way out B: hub outside; then experience changes only through altered posterior cortex.
+Link to the debate on cognitive phenomenology [@carruthers2011].
+YOURS: which of the two fits the patients you have known, and why? This is the paragraph reviewers will remember. -->
+
+<!-- 4.2 HOW TO TEST IT. Appearance tasks without naming (colour, faces) together with posterior cortical responses;
+normal posterior responses with altered similarity favour A, altered posterior responses favour B. Unity: sight and sound in late disease.
+At a single moment no report can tell the conditions apart [@doerig2019].
+YOURS: which of these could really be done, in which patients, at which stage? -->
+
+<!-- 4.3 EARLIER WORK and 4.4 LIMITS. Must stay: toy networks; idealised hub loss; Dead and Split assumed; relations left out of the
+content measure; the theory is contested [@cogitate2025; @barrett2026]; the paper shows what the theory says, not that it is true. -->
+
+# Conclusions
+
+<!-- Three or four sentences. End with the choice the theory owes, or with the patient. -->
+
+# CRediT authorship contribution statement {-}
+
+<!-- Only roles you really had. The idea to use semantic dementia as the test case was yours: that is Conceptualization.
+Your full rewrite: Writing - original draft, Writing - review & editing. An AI tool gets no role. -->
+
+# Declaration of competing interest {-}
+
+# Funding {-}
+
+This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
+
+# Data availability {-}
+
+<!-- The journal wants a repository link. Deposit theory/, sim/ and results/ (for example on Zenodo or OSF) and give the DOI. -->
+
+# Declaration of generative AI and AI-assisted technologies in the manuscript preparation process {-}
+
+<!-- Elsevier's form. Describe what really happened, also after your rewrite. Example of an honest version:
+During the preparation of this work, the author used Claude Code (Anthropic) in order to write the proof scripts, the simulation and
+analysis code and the plots, to search the literature, and to prepare a structured outline and a first draft, which the author then
+rewrote in full. After using this tool, the author reviewed and edited the content as needed and takes full responsibility for the content of the
+published article. -->
+
+# References {-}

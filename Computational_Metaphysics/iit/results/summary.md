@@ -120,3 +120,28 @@
   - g 0.9  : hub 0.578 [0.386, 0.946] | sensory 0.386 [0.077, 0.466] | hub larger in 9, smaller in 3 of 13
   - g 0    : hub 1.000 [1.000, 1.000] | sensory 1.000 [0.928, 1.000] | hub larger in 5, smaller in 1 of 13
 
+## Larger networks (5 to 7 units, second family, inputs scaled to one), IIT_4_0_2023
+- networks drawn with a subject: 4433 {'2+2+1': 2374, '2+2+2': 1522, '3+3+1': 537} | left out for ties: 0
+- hub inside the healthy subject: 1914/4433 = 43.2% (95% CI 41.7-44.6)
+- subjects of four or more units: 158; hub inside 115, outside 43
+  - by family, inside / outside: {'2+2+1': '20/23', '2+2+2': '82/14', '3+3+1': '13/6'}
+  - by size, inside / outside: {4: '97/43', 5: '17/0', 6: '1/0', 7: '0/0'}
+  - PRIMARY: sensory content found again, overlap counted, hub forgiven: inside 0.068 [0.000, 0.404] (n=114, CI of median [0.000, 0.146]) | outside 0.990 [0.975, 1.000] (n=43, CI [0.983, 0.997]) | difference of medians -0.922 [-0.992, -0.843]
+  - same, identical purviews wanted: inside 0.000 [0.000, 0.000] (n=114, CI of median [0.000, 0.000]) | outside 0.966 [0.924, 1.000] (n=43, CI [0.930, 0.997]) | difference of medians -0.966 [-0.997, -0.930]
+  - sensory content that reached the hub: inside 1.000 [1.000, 1.000] (n=114, CI of median [1.000, 1.000]) | outside 0.000 [0.000, 0.000] (n=43, CI [0.000, 0.000]) | difference of medians 1.000 [1.000, 1.000]
+  - change of content, strict: inside 1.000 [1.000, 1.000] (n=115, CI of median [1.000, 1.000]) | outside 0.017 [0.003, 0.080] (n=43, CI [0.005, 0.073]) | difference of medians 0.983 [0.927, 0.995]
+  - change of content, overlap counted: inside 0.983 [0.859, 1.000] (n=115, CI of median [0.956, 1.000]) | outside 0.013 [0.003, 0.024] (n=43, CI [0.005, 0.017]) | difference of medians 0.970 [0.943, 0.992]
+  - 2+2+1: kept_soft inside 0.276 [0.075, 0.513] (n=20) | outside 0.991 [0.976, 0.998] (n=23)
+  - 2+2+2: kept_soft inside 0.000 [0.000, 0.273] (n=81) | outside 1.000 [0.983, 1.000] (n=14)
+  - 3+3+1: kept_soft inside 0.419 [0.188, 0.513] (n=13) | outside 0.638 [0.206, 0.979] (n=6)
+  - outside, subject moved to other units: 4/43 = 9.3% (95% CI 3.7-21.6)
+  - outside and subject on the same units: kept_soft 0.991 [0.980, 1.000] | change 0.015 [0.002, 0.073]
+  - hub inside, subject spanned both senses and still does: 36/75 = 48.0% (95% CI 37.1-59.1)
+  - hub outside, subject spanned both senses and still does: 42/43 = 97.7% (95% CI 87.9-99.6)
+  - one of two hub units dead, that unit in the subject (n=81): change 1.000 [1.000, 1.000], kept_soft 0.299 [0.150, 0.499]
+- star networks: spans both senses, healthy: 20/1127 = 1.8% (95% CI 1.2-2.7) | hub dead: 0/1127 = 0.0% (95% CI 0.0-0.3) 
+
+## Similarity between experiences, all sensory states, hub always silent, IIT_4_0_2023
+- networks: 1, left out for ties: 0 {'2+2+1': 1}
+- all, hub in for some, under half (n=1): agreement of similarities 0.453 [0.453, 0.453] (defined in 1, CI of median [0.453, 0.453]) | nearest neighbour changed for 0.438 [0.438, 0.438] of stimuli | mean distance between experiences 0.821 [0.821, 0.821] healthy, 0.629 [0.629, 0.629] dead | same stimulus 0.396 [0.396, 0.396]
+

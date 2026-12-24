@@ -125,4 +125,64 @@ for f, rows in load("fragility_*.csv").items():
         say(f"  - g {g:5}: hub {q(h)} | sensory {q(s)} | hub larger in {int((h > s + 1e-9).sum())}, smaller in {int((h < s - 1e-9).sum())} of {len(k)}")
     say()
 
+def boot(x, y=None, B=4000):
+    """bootstrap 95% interval of a median, or of the difference of two medians"""
+    g = np.random.default_rng(0)
+    m = lambda a: np.median(g.choice(a, (B, len(a))), axis=1)
+    d = m(x) if y is None else m(x) - m(y)
+    return "[%.3f, %.3f]" % tuple(np.percentile(d, [2.5, 97.5]))
+
+
+L = [r for f in sorted(glob.glob(os.path.join(R, "large_*.csv"))) for r in csv.DictReader(open(f))]
+if L:
+    say("## Larger networks (5 to 7 units, second family, inputs scaled to one), IIT_4_0_2023")
+    dead = [r for r in L if r["cond"] == "dead"]
+    ok = [r for r in dead if r["tied"] == "0"]
+    fams = sorted({r["family"] for r in L})
+    say("- networks drawn with a subject:", len(dead), {f: sum(r["family"] == f for r in dead) for f in fams}, "| left out for ties:", len(dead) - len(ok))
+    say("- hub inside the healthy subject:", pct(sum(r["hub_in"] == "1" for r in ok), len(ok)))
+    big = [r for r in ok if int(r["size_h"]) >= 4]
+    I, O = ([r for r in big if r["hub_in"] == k] for k in "10")
+    say(f"- subjects of four or more units: {len(big)}; hub inside {len(I)}, outside {len(O)}")
+    say("  - by family, inside / outside:", {f: "%d/%d" % (sum(r["family"] == f for r in I), sum(r["family"] == f for r in O)) for f in fams})
+    say("  - by size, inside / outside:", {n: "%d/%d" % (sum(int(r["size_h"]) == n for r in I), sum(int(r["size_h"]) == n for r in O)) for n in (4, 5, 6, 7)})
+    for k, name in (("kept_soft", "PRIMARY: sensory content found again, overlap counted, hub forgiven"), ("kept", "same, identical purviews wanted"),
+                    ("reach", "sensory content that reached the hub"), ("dist", "change of content, strict"), ("dist_soft", "change of content, overlap counted")):
+        a, b = col(I, k), col(O, k)
+        say(f"  - {name}: inside {q(a)} (n={len(a)}, CI of median {boot(a)}) | outside {q(b)} (n={len(b)}, CI {boot(b)}) | difference of medians {np.median(a)-np.median(b):.3f} {boot(a, b)}")
+    for f in fams:
+        a, b = (col([r for r in S if r["family"] == f], "kept_soft") for S in (I, O))
+        say(f"  - {f}: kept_soft inside {q(a)} (n={len(a)}) | outside {q(b)} (n={len(b)})")
+    say("  - outside, subject moved to other units:", pct(sum(r["main_h"] != r["main_l"] for r in O), len(O)))
+    same = [r for r in O if r["main_h"] == r["main_l"]]
+    say("  - outside and subject on the same units: kept_soft", q(col(same, "kept_soft")), "| change", q(col(same, "dist")))
+    for name, S in (("inside", I), ("outside", O)):
+        U = [r for r in S if r["uni_h"] == "1"]
+        say(f"  - hub {name}, subject spanned both senses and still does:", pct(sum(r["uni_l"] == "1" for r in U), len(U)))
+    half = {(r["family"], r["seed"], r["net"]): r for r in L if r["cond"] == "half"}
+    H = [half[k] for r in I if (k := (r["family"], r["seed"], r["net"])) in half and half[k]["tied"] == "0"]
+    first = [r for r in H if str(int(r["family"][0]) + int(r["family"][2])) in r["main_h"]]
+    say(f"  - one of two hub units dead, that unit in the subject (n={len(first)}): change {q(col(first, 'dist'))}, kept_soft {q(col(first, 'kept_soft'))}")
+    star = [r for r in ok if float(r["lat"]) == 0]
+    say("- star networks: spans both senses, healthy:", pct(sum(r["uni_h"] == "1" for r in star), len(star)), "| hub dead:", pct(sum(r["uni_l"] == "1" for r in star), len(star)), "\n")
+
+S = [r for f in sorted(glob.glob(os.path.join(R, "similarity_*.csv"))) for r in csv.DictReader(open(f))]
+if S:
+    say("## Similarity between experiences, all sensory states, hub always silent, IIT_4_0_2023")
+    ok = [r for r in S if r["tied"] == "0"]
+    say(f"- networks: {len(S)}, left out for ties: {len(S)-len(ok)}", {f: sum(r["family"] == f for r in ok) for f in sorted({r["family"] for r in ok})})
+    G = {"hub never in": [r for r in ok if float(r["hub_share"]) == 0], "hub in for some, under half": [r for r in ok if 0 < float(r["hub_share"]) < .5],
+         "hub in for at least half": [r for r in ok if float(r["hub_share"]) >= .5]}
+    for tag, cut in (("all", 0), ("mean healthy subject of 3+ units", 3)):
+        for g, X in G.items():
+            X = [r for r in X if float(r["size_h"]) >= cut]
+            if X:
+                a = col(X, "geom")
+                say(f"- {tag}, {g} (n={len(X)}): agreement of similarities {q(a)} (defined in {len(a)}, CI of median {boot(a)}) | nearest neighbour changed for {q(col(X, 'nn_changed'))} of stimuli"
+                    f" | mean distance between experiences {q(col(X, 'mean_h'))} healthy, {q(col(X, 'mean_d'))} dead | same stimulus {q(col(X, 'same_stim'))}")
+        a, b = (col([r for r in G[g] if float(r["size_h"]) >= cut], "geom") for g in ("hub in for at least half", "hub never in"))
+        if len(a) and len(b):
+            say(f"- {tag}, PRIMARY difference of medians, in minus never in: {np.median(a)-np.median(b):.3f} {boot(a, b)}")
+    say()
+
 open(os.path.join(R, "summary.md"), "w").write(out.getvalue())

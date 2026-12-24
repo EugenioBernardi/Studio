@@ -68,7 +68,31 @@ axs[1].text(58, 24, "still contains the hub", ha="left", va="bottom")
 for ax in axs:
     ax.set_xlabel("Hub loss (%)"); ax.yaxis.grid(True, color=GRID, lw=.6); ax.set_axisbelow(True)
 fig.tight_layout()
-save(fig, "fig3_atrophy")
+save(fig, "fig4_atrophy")
+
+# 4. larger subjects, and similarity between experiences
+def strip(ax, groups, ylab, title):
+    rng = np.random.default_rng(0)
+    for x, (lab, d, c) in enumerate(groups):
+        ax.scatter(x + rng.uniform(-.2, .2, len(d)), d, s=9, color=c, alpha=.45, lw=0)
+        ax.plot([x - .28, x + .28], [np.median(d)] * 2, color=INK, lw=2, solid_capstyle="round")
+        ax.text(x + .31, np.median(d), f"{np.median(d):.2f}", va="center", ha="left")
+    ax.set_xticks(range(len(groups)), [f"{g[0]}\n(n = {len(g[1])})" for g in groups])
+    ax.set_xlim(-.5, len(groups) - .25)
+    ax.set_ylabel(ylab); ax.set_title(title); ax.yaxis.grid(True, color=GRID, lw=.6); ax.set_axisbelow(True)
+
+
+B = [r for r in rows("large_*.csv") if r["cond"] == "dead" and r["tied"] == "0" and int(r["size_h"]) >= 4 and r["kept_soft"]]
+Q = [r for r in rows("similarity_*.csv") if r["tied"] == "0" and r["geom"]]
+fig, axs = plt.subplots(1, 2, figsize=(6.8, 3))
+strip(axs[0], [("Hub inside", [float(r["kept_soft"]) for r in B if r["hub_in"] == "1"], BLUE),
+               ("Hub outside", [float(r["kept_soft"]) for r in B if r["hub_in"] == "0"], ORANGE)],
+      "Share of sensory content\nfound again after hub death", "Subjects of four or more units")
+strip(axs[1], [("Hub inside", [float(r["geom"]) for r in Q if float(r["hub_share"]) >= .5], BLUE),
+               ("Hub never inside", [float(r["geom"]) for r in Q if float(r["hub_share"]) == 0], ORANGE)],
+      "Agreement of similarities,\nhealthy against dead hub (rank corr.)", "Which experiences are alike")
+fig.tight_layout()
+save(fig, "fig3_large_similarity")
 
 # 3. the model: same activity, same drive, different capability (Graphviz, fixed positions)
 POS = {"V1": (0, 0), "V2": (0, 1.5), "H": (1.4, .75), "A1": (2.8, 0), "A2": (2.8, 1.5)}
