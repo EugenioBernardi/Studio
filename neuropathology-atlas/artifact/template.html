@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en-GB"><head><meta charset="utf-8">
 <title>Neuropathology atlas</title>
-<meta name="claude:search" content="An illustrated atlas of microscopic neuroanatomy and neurodegenerative disease. Read disease, region and comparison pages with annotated micrographs, staging tables, diagnostic criteria and references, or search a catalogue of several thousand captioned images. White pages with haematoxylin violet and tau-stain brown. Also: neuropathology textbook, tauopathy guide, histology reference.">
+<meta name="claude:search" content="An illustrated atlas of microscopic neuroanatomy and neurodegenerative, prion and autoimmune brain disease. Read disease, region and comparison pages with annotated micrographs, staging tables, diagnostic criteria and references, or search a catalogue of several thousand captioned images. White pages with haematoxylin violet and tau-stain brown. Also: neuropathology textbook, tauopathy guide, histology reference.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,600&family=Figtree:wght@400;500;600;700&display=swap">
 <style>
@@ -79,7 +79,12 @@ const $=i=>document.getElementById(i),pages=[...document.querySelectorAll('[data
 function route(){const h=decodeURIComponent(location.hash.slice(1)),p=h.split('--')[0],pg=pages.find(x=>x.id===p)||pages[0];
  for(const x of pages)x.hidden=x!==pg;$('menu').open=false;
  for(const a of document.querySelectorAll('#menu a'))a.getAttribute('href')==='#'+pg.id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
- const t=h.includes('--')&&$(h);t?t.scrollIntoView():scrollTo(0,0);if(pg.id==='catalogue')load()}
+ const t=h.includes('--')&&$(h);t?t.scrollIntoView():scrollTo(0,0);unpack(pg,t);if(pg.id==='catalogue')load()}
+// Photos packed by scripts/pack_artifact.R: fetch each file this page needs once, then fill in its images.
+const packs={},pack=n=>packs[n]??=fetch('img/pack-'+n+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>{delete packs[n];return null});
+async function unpack(pg,t){const im=[...pg.querySelectorAll('img[data-pack]:not([src])')];if(!im.length)return;const y=scrollY;
+ await Promise.all([...new Set(im.map(i=>i.dataset.pack))].map(async n=>{const d=await pack(n);for(const i of im)if(i.dataset.pack===n){if(d)i.src=d[i.dataset.file];else i.alt='This image did not load. Open the page again to retry.'}}));
+ if(t&&!pg.hidden&&Math.abs(scrollY-y)<4)t.scrollIntoView()}
 addEventListener('hashchange',route);
 document.addEventListener('click',e=>{if(!$('menu').contains(e.target)||e.target.closest('#menu a'))$('menu').open=false;
  const a=e.target.closest('a[href^="#"]');if(a&&a.getAttribute('href')===location.hash){e.preventDefault();route()}});
