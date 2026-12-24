@@ -1,0 +1,68 @@
+---
+title: "A neural mass model of the EEG"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(message = FALSE, warning = FALSE, fig.width = 8, fig.height = 5, dpi = 120)
+library(ggplot2)
+theme_set(theme_minimal(base_size = 13))
+```
+
+Three averaged populations stand for a patch of cortex: pyramidal cells, and the excitatory and inhibitory cells they talk to. This is the model of Jansen and Rit (1995) with its standard parameter values.
+
+## Model
+
+```{r model}
+wave <- function(v) 5 / (1 + exp(0.56 * (6 - v)))           # potential (mV) to firing rate (per s)
+slope <- function(y, p, A, B, C) c(y[4], y[5], y[6],
+  A * 100 * wave(y[2] - y[3]) - 200 * y[4] - 1e4 * y[1],
+  A * 100 * (p + 0.8 * C * wave(C * y[1])) - 200 * y[5] - 1e4 * y[2],
+  B * 50 * C / 4 * wave(C / 4 * y[1]) - 100 * y[6] - 2500 * y[3])
+simulate_mass <- function(drive = 220, noise = 0, A = 3.25, B = 22, C = 135, seconds = 6, warm = 2) {
+  dt <- 0.0005; n <- round((seconds + warm) / dt); skip <- round(warm / dt); y <- numeric(6); p <- drive
+  eeg <- numeric(n %/% 4); m <- 0
+  for (i in 0:(n - 1)) {
+    if (i %% 2 == 0) p <- drive + noise * rnorm(1)
+    if (i >= skip && (i - skip) %% 4 == 0) { m <- m + 1; eeg[m] <- y[2] - y[3] }
+    k1 <- slope(y, p, A, B, C); k2 <- slope(y + dt / 2 * k1, p, A, B, C)
+    k3 <- slope(y + dt / 2 * k2, p, A, B, C); k4 <- slope(y + dt * k3, p, A, B, C)
+    y <- y + dt / 6 * (k1 + 2 * k2 + 2 * k3 + k4)
+  }
+  data.frame(time = (seq_len(m) - 1) * 0.002, eeg = eeg[1:m])
+}
+spectrum_of <- function(x, dt = 0.002) { n <- length(x); i <- 0:(n - 1); f <- seq(0.5, 30, 0.25)
+  h <- (x - mean(x)) * (1 - cos(2 * pi * i / n))
+  data.frame(f, amp = sapply(f, function(q) 2 * Mod(sum(h * exp(-1i * 2 * pi * q * dt * i))) / n)) }
+steady_input <- function(eeg, A = 3.25, B = 22, C = 135) {   # input that holds the EEG at a steady value
+  y0 <- A / 100 * wave(eeg); y2 <- B / 50 * C / 4 * wave(C / 4 * y0); 100 / A * (eeg + y2) - 0.8 * C * wave(C * y0) }
+```
+
+## Key numbers
+
+The atlas checks these against its own JavaScript version of the model.
+
+```{r metrics}
+set.seed(3)
+spread <- function(x) sqrt(mean((x - mean(x))^2)); peak <- function(x) { s <- spectrum_of(x); s$f[which.max(s$amp)] }
+alpha <- simulate_mass()$eeg; spikes <- simulate_mass(drive = 120)$eeg; noisy <- simulate_mass(noise = 100)$eeg
+v <- seq(0, 5, 0.001); p <- steady_input(v)
+metrics <- c(alpha_peak = peak(alpha), alpha_sd = spread(alpha), spike_sd = spread(spikes), spike_max = max(spikes),
+             threshold = p[which(diff(p) < 0)[1]], noisy_sd = spread(noisy), noisy_peak = peak(noisy))
+print(round(metrics, 3))
+```
+
+## Figure
+
+```{r figure}
+cases <- list("Input 60: quiet" = 60, "Input 120: slow spikes" = 120, "Input 220: alpha" = 220)
+d <- do.call(rbind, lapply(names(cases), function(k) cbind(simulate_mass(drive = cases[[k]], noise = 10, seconds = 4), k = k)))
+d$k <- factor(d$k, names(cases))
+ggplot(d, aes(time, eeg)) + geom_line(colour = "#6a3fb5") + facet_wrap(~k, ncol = 1, scales = "free_y") + labs(x = "Time (s)", y = "Simulated EEG (mV)")
+```
+
+## Things to try
+
+- Plot peak frequency against `B` and `C` as a map, and mark where the rhythm disappears.
+- Fit `A`, `B` and `drive` to the spectrum of a resting EEG with `optim()`. Try several starting points: different settings can fit equally well.
+- Couple two copies with a delay, as Jansen and Rit did.

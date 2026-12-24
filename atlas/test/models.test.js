@@ -17,6 +17,8 @@ import { simCerebellum, adaptationExact } from '../models/cerebellum.js';
 import { simEdges, logGain, bestGrating, VIEW } from '../models/edge-detection.js';
 import { simDopamine, longRunValue } from '../models/dopamine.js';
 import { simPredictive, chanceSeen, expectationShare, PLACES } from '../models/predictive-coding.js';
+import { simMass, massInput } from '../models/neural-mass.js';
+import { simNmda, bumpWidth } from '../models/nmda.js';
 const near = (a, b, tol) => assert.ok(Math.abs(a - b) <= tol, `${a} is not within ${tol} of ${b}`);
 
 test('Hodgkin-Huxley: silent, repetitive, and blocked regimes', () => {
@@ -128,4 +130,16 @@ test('Predictive coding: settles at the precision-weighted mean with balanced er
   for (const q of [{}, { prior: 3, stimulus: 0 }, { shift: 12, senses: 2 }]) { const r = simPredictive(q); r.percept.forEach((v, i) => near(v, r.exact[i], 0.01)); near(r.sensory.at(-1), r.top.at(-1), 0.02); }
   for (const q of [{ stimulus: .4, prior: 2 }, { prior: 3 }, { noise: .6 }]) { const r = simPredictive({ ...q, trials: 40000 }); near(r.seen, chanceSeen(q.stimulus ?? 1, q), 0.01); near(r.blank, chanceSeen(0, q), 0.01); }
   near(expectationShare({ prior: 1, senses: 3 }), 0.25, 1e-12);
+});
+test('Neural mass: rests on the closed-form steady state, and alpha exists only within its limits', () => {
+  for (const drive of [40, 80, 105]) { const r = simMass({ drive, warm: 4, seconds: 1 }); near(massInput(r.eeg.at(-1)), drive, 0.01); }
+  const at = drive => simMass({ drive, warm: 25, seconds: 2 }).sd; assert.ok(at(310) > 0.2 && at(322) < 0.05); // rhythm ends near 316
+  const r = simMass(); assert.ok(r.peak >= 10 && r.peak <= 12); assert.ok(simMass({ drive: 116 }).peak < 4);
+});
+test('NMDA: bump width matches the exact solution, and memory fails where no solution exists', () => {
+  for (const q of [{}, { lossI: .2 }, { lossI: .6 }, { lossE: .1 }, { lossE: .2, lossI: .4 }]) near(simNmda({ ...q, noise: 0, trials: 1 }).width, bumpWidth(q), 0.6);
+  assert.equal(bumpWidth({ lossE: .2 }), null); assert.equal(simNmda({ lossE: .2, noise: 0, trials: 1 }).held, 0);
+});
+test('NMDA: a distractor pulls the memory only when interneurons lose drive', () => {
+  const pull = q => simNmda({ distractor: 1.2, trials: 100, ...q }).bias; assert.ok(Math.abs(pull({})) < 2 && pull({ lossI: .5 }) > 4);
 });

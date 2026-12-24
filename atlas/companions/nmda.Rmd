@@ -1,0 +1,67 @@
+---
+title: "NMDA receptor hypofunction in a memory circuit"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(message = FALSE, warning = FALSE, fig.width = 8, fig.height = 5, dpi = 120)
+library(ggplot2)
+theme_set(theme_minimal(base_size = 13))
+```
+
+A direction is remembered as a bump of activity on a ring of cells. NMDA receptors on pyramidal cells keep the bump alive. Those on interneurons keep it narrow. The idea follows the spiking model of Murray et al. (2014), reduced here to an Amari field with numbers chosen for the atlas.
+
+## Model
+
+```{r model}
+n_dir <- 120; step <- 3; reach <- 18; exc <- 0.06; inh <- 0.0175; level <- 0.5; tau <- 0.1
+ring_gap <- function(i, j) { d <- abs(i - j) * step; pmin(d, 360 - d) }
+bump_width <- function(loss_e = 0, loss_i = 0) {            # stable solution of support(width) = level
+  w <- seq(360, 1, -0.05)
+  s <- exc * (1 - loss_e) * reach * sqrt(2 * pi) * (pnorm(w / reach) - 0.5) - inh * (1 - loss_i) * w
+  if (any(s >= level)) w[which(s >= level)[1]] else NA
+}
+simulate_nmda <- function(loss_e = 0, loss_i = 0, noise = 0.1, distractor = 0, delay = 3, trials = 20, dt = 0.01) {
+  g <- outer(1:n_dir, 1:n_dir, ring_gap)
+  W <- step * (exc * (1 - loss_e) * exp(-g^2 / (2 * reach^2)) - inh * (1 - loss_i))
+  K <- exp(-g^2 / (2 * 12^2)); N <- K * (g <= 24) / sqrt(sum(K[1, ]^2)); cue_at <- 61; other_at <- 86
+  u <- matrix(-1, n_dir, trials); fire <- function(u) 1 / (1 + exp(-(u - level) / 0.05))
+  first <- list()
+  for (s in 0:(round((0.75 + delay) / dt) - 1)) { t <- s * dt
+    f <- fire(u); if (s %% 5 == 0) first[[length(first) + 1]] <- f[, 1]
+    inp <- (t >= 0.25 && t < 0.75) * 2 * K[, cue_at] + (t >= 0.75 + delay / 2 && t < 1.05 + delay / 2) * distractor * K[, other_at]
+    u <- u + dt / tau * (-u + W %*% f + inp) + noise * sqrt(dt / tau) * (N %*% matrix(rnorm(n_dir * trials), n_dir)) }
+  a <- (1:n_dir - cue_at) * step * pi / 180; on <- colSums(f) >= 2
+  recall <- atan2(colSums(f * sin(a)), colSums(f * cos(a))) * 180 / pi
+  list(map = do.call(cbind, first), final = f[, 1], width = sum(f[, 1]) * step, held = mean(on),
+       rms = sqrt(mean(recall[on]^2)), bias = mean(recall[on]))
+}
+```
+
+## Key numbers
+
+The atlas checks these against its own JavaScript version of the model.
+
+```{r metrics}
+set.seed(4)
+metrics <- c(exact = bump_width(), exact_loss_i = bump_width(0, 0.4), exact_loss_e = bump_width(0.1, 0),
+             width = simulate_nmda(noise = 0, trials = 1)$width, width_loss_i = simulate_nmda(noise = 0, trials = 1, loss_i = 0.4)$width,
+             held_loss_e = simulate_nmda(loss_e = 0.2, trials = 100)$held,
+             bias_healthy = simulate_nmda(distractor = 1, trials = 300)$bias, bias_loss_i = simulate_nmda(distractor = 1, loss_i = 0.4, trials = 300)$bias)
+print(round(metrics, 3))
+```
+
+## Figure
+
+```{r figure}
+show <- function(r, name) data.frame(dir = rep((1:n_dir - 61) * step, ncol(r$map)), t = rep((seq_len(ncol(r$map)) - 1) * 0.05, each = n_dir), f = c(r$map), name)
+d <- rbind(show(simulate_nmda(trials = 1), "Healthy"), show(simulate_nmda(loss_i = 0.4, trials = 1), "Interneurons lose 40%"), show(simulate_nmda(loss_e = 0.2, trials = 1), "Pyramidal cells lose 20%"))
+ggplot(d, aes(t, dir, fill = f)) + geom_raster() + facet_wrap(~name, ncol = 1) + scale_fill_gradient(low = "#f6f3fc", high = "#6a3fb5", name = "firing") +
+  labs(x = "Time (s): cue from 0.25 to 0.75", y = "Direction (degrees)")
+```
+
+## Things to try
+
+- Map `bump_width()` over both losses and mark where memory fails.
+- Fit `loss_i` to the spread of errors in a spatial working memory task, and check how well it can be recovered.
+- Move `other_at` closer to the cue and see when a healthy circuit is captured too.

@@ -15,6 +15,8 @@ import { simCerebellum, adaptationExact } from '../models/cerebellum.js';
 import { simEdges, logGain, bestGrating, VIEW } from '../models/edge-detection.js';
 import { simDopamine, longRunValue } from '../models/dopamine.js';
 import { simPredictive, chanceSeen, expectationShare, PLACES } from '../models/predictive-coding.js';
+import { simMass, massInput } from '../models/neural-mass.js';
+import { simNmda, bumpWidth } from '../models/nmda.js';
 
 const seq = (a, b, n) => Array.from({ length: n }, (_, i) => a + (b - a) * i / (n - 1));
 const fx = (x, d = 1) => Number.isFinite(x) ? x.toFixed(d) : 'none';
@@ -103,16 +105,27 @@ export const REFS = {
   powers: ['Powers AR, Mathys C, Corlett PR', 2017, 'Pavlovian conditioning-induced hallucinations result from overweighting of perceptual priors', 'Science 357:596', '10.1126/science.aan3458', '28798131'],
   corlett: ['Corlett PR, et al.', 2019, 'Hallucinations and strong priors', 'Trends Cogn Sci 23:114', '10.1016/j.tics.2018.12.001', '30583945'],
   edwards: ['Edwards MJ, et al.', 2012, 'A Bayesian account of \u2018hysteria\u2019', 'Brain 135:3495', '10.1093/brain/aws129', '22641838'],
+  jansen: ['Jansen BH, Rit VG', 1995, 'Electroencephalogram and visual evoked potential generation in a mathematical model of coupled cortical columns', 'Biol Cybern 73:357', '10.1007/BF00199471', '7578475'],
+  wilsoncowan: ['Wilson HR, Cowan JD', 1972, 'Excitatory and inhibitory interactions in localized populations of model neurons', 'Biophys J 12:1', '10.1016/S0006-3495(72)86068-5', '4332108'],
+  grimbert: ['Grimbert F, Faugeras O', 2006, 'Bifurcation analysis of Jansen\u2019s neural mass model', 'Neural Comput 18:3052', '10.1162/neco.2006.18.12.3052', '17052158'],
+  wendling: ['Wendling F, et al.', 2002, 'Epileptic fast activity can be explained by a model of impaired GABAergic dendritic inhibition', 'Eur J Neurosci 15:1499', '10.1046/j.1460-9568.2002.01985.x', '12028360'],
+  jeong: ['Jeong J', 2004, 'EEG dynamics in patients with Alzheimer\u2019s disease', 'Clin Neurophysiol 115:1490', '10.1016/j.clinph.2004.01.001', '15203050'],
+  bhattacharya: ['Bhattacharya BS, Coyle D, Maguire LP', 2011, 'A thalamo-cortico-thalamic neural mass model to study alpha rhythms in Alzheimer\u2019s disease', 'Neural Netw 24:631', '10.1016/j.neunet.2011.02.009', '21435838'],
+  murray: ['Murray JD, et al.', 2014, 'Linking microcircuit dysfunction to cognitive impairment: effects of disinhibition associated with schizophrenia in a cortical working memory model', 'Cereb Cortex 24:859', '10.1093/cercor/bhs370', '23203979'],
+  wang99: ['Wang XJ', 1999, 'Synaptic basis of cortical persistent activity: the importance of NMDA receptors to working memory', 'J Neurosci 19:9587', '10.1523/JNEUROSCI.19-21-09587.1999', '10531461'],
+  homayoun: ['Homayoun H, Moghaddam B', 2007, 'NMDA receptor hypofunction produces opposite effects on prefrontal cortex interneurons and pyramidal neurons', 'J Neurosci 27:11496', '10.1523/JNEUROSCI.2213-07.2007', '17959792'],
+  krystal: ['Krystal JH, et al.', 1994, 'Subanesthetic effects of the noncompetitive NMDA antagonist, ketamine, in humans', 'Arch Gen Psychiatry 51:199', '10.1001/archpsyc.1994.03950030035004', '8122957'],
+  dalmau: ['Dalmau J, et al.', 2008, 'Anti-NMDA-receptor encephalitis: case series and analysis of the effects of antibodies', 'Lancet Neurol 7:1091', '10.1016/S1474-4422(08)70224-2', '18851928'],
 };
 
 export const COLS = ['Biophysics', 'Dynamics', 'Computation', 'Disease'];
 export const ROWS = [ // a string is a finished model, a pair is a planned one
-  ['Synapse', ['Receptor kinetics', 'How AMPA, NMDA and GABA currents take their shape'], ['Short-term plasticity', 'Synapses that tire or warm up within a second'], 'stdp', ['NMDA receptor hypofunction', 'Circuit effects of weaker NMDA signalling']],
+  ['Synapse', ['Receptor kinetics', 'How AMPA, NMDA and GABA currents take their shape'], ['Short-term plasticity', 'Synapses that tire or warm up within a second'], 'stdp', 'nmda'],
   ['Neuron', 'hodgkin-huxley', 'fitzhugh-nagumo', 'integrate-and-fire', ['Channelopathies', 'From a changed channel to a changed neuron']],
   ['Circuit', 'ei-balance', 'gamma', 'attractor-memory', 'parkinson-beta'],
   ['Between regions', ['Conduction delays', 'How distance and myelin time the traffic between regions'], 'coherence', 'syntax', ['Hippocampal diffusion', 'Recall as guided noise, and how dementias might break it']],
   ['Systems', 'edge-detection', 'cerebellum', 'predictive-coding', 'dopamine'],
-  ['Whole brain and behaviour', ['Neural mass models', 'Averaged tissue that produces an EEG'], 'kuramoto', 'drift-diffusion', 'epileptor'],
+  ['Whole brain and behaviour', 'neural-mass', 'kuramoto', 'drift-diffusion', 'epileptor'],
 ];
 export const ROUTES = [
   ['From channel to seizure', 'A sodium channel, a circuit that loses its brake, then a whole region that seizes.', ['hodgkin-huxley', 'ei-balance', 'epileptor']],
@@ -443,6 +456,44 @@ export const MODELS = {
     clinic: [['Plausible', 'Some hallucinations may come from expectations given too much weight. In a conditioning task, people who hear voices were more prone to hear tones that were not played. Modelling pointed to overweighted expectations.', ['powers']], ['Speculative', 'Psychosis as a whole is not simply \u201cstrong expectations\u201d. Other work finds weak ones. The two might be reconciled if they apply to different levels.', ['corlett']], ['Speculative', 'Functional neurological symptoms may arise when a belief about the body is held with undue certainty, and attention adds to it. This is a theoretical account that fits several bedside observations.', ['edwards']]],
     links: [['dopamine', 'uses prediction errors to learn about reward'], ['edge-detection', 'is the opposite view: seeing without expecting'], ['attractor-memory', 'also completes what is missing, from memory']],
     refs: ['raoballard'] },
+
+  'neural-mass': {
+    title: 'Neural mass models', tag: 'Averaged tissue that produces an EEG',
+    lead: 'An electrode hears millions of cells at once, so model the crowd. Three averaged populations are enough to produce alpha, silence, or large slow spikes, depending on how hard they are driven.',
+    sliders: [S('drive', 'Input from elsewhere', 0, 400, 5, 220, '/s'), S('noise', 'Fluctuation of the input', 0, 150, 5, 20, '/s'), S('A', 'Strength of excitation', 2, 6, 0.05, 3.25, 'mV'), S('B', 'Strength of slow inhibition', 10, 40, 0.5, 22, 'mV'), S('C', 'Connections inside the patch', 60, 300, 5, 135)],
+    presets: [['Alpha', {}], ['Quiet', { drive: 60, noise: 10 }], ['Slow spikes', { drive: 120, noise: 5 }], ['Excitation raised', { A: 4.5 }], ['Slow inhibition weakened', { B: 14 }], ['Slow inhibition raised', { B: 28 }], ['Fewer connections', { C: 105 }]],
+    run: p => { const r = simMass(p), lo = Math.min(...r.eeg), hi = Math.max(...r.eeg), pad = Math.max(.5, (hi - lo) * .1), v = seq(-10, 22, 1601), curve = v.map(q => massInput(q, p)), keep = v.map((_, i) => i).filter(i => curve[i] > -60 && curve[i] < 460), small = r.sd < .35, f = fx(r.peak, 1); return {
+      say: small ? 'No rhythm of its own. What is left is the input\u2019s own fluctuation, filtered by the tissue.' : r.sd > 1.9 && r.peak < 7 ? `Large slow waves at about ${f} Hz, with spike-like peaks.` : r.sd > 1.9 ? `A strong rhythm at about ${f} Hz, larger than the resting one.` : r.peak >= 8 && r.peak <= 13 ? `An alpha-like rhythm at about ${f} Hz.` : `A small rhythm at about ${f} Hz.`,
+      read: [['Strongest frequency', small ? 'no clear rhythm' : f + ' Hz'], ['Size (standard deviation)', fx(r.sd, 2) + ' mV'], ['Range', `${fx(lo, 1)} to ${fx(hi, 1)} mV`]],
+      charts: [
+        { title: 'Simulated EEG', x: 'Time (s)', y: 'mV', h: 220, xr: [0, 6], yr: [lo - pad, hi + pad], series: [{ name: 'EEG', x: r.time, y: r.eeg, c: 1 }] },
+        { title: 'Its spectrum', x: 'Frequency (Hz)', y: 'Amplitude (mV)', h: 170, xr: [0, 30], yr: [0, Math.max(.05, ...r.amp) * 1.1], band: [8, 13, 'alpha'], series: [{ name: 'amplitude', x: r.freq, y: r.amp, c: 1 }] },
+        { title: 'Steady states, and how far the EEG swings', x: 'Input (per s)', y: 'mV', h: 210, xr: [-50, 450], yr: [Math.min(-3, lo - 1), Math.max(14, hi + 1)], series: [{ name: 'steady states', x: keep.map(i => curve[i]), y: keep.map(i => v[i]), c: 2, path: true }, { name: 'range of this EEG', x: [p.drive, p.drive], y: [lo, hi], c: 1, path: true }] }] }; },
+    eq: [['\\ddot y_0 = A a\\,S(y_1-y_2) - 2a\\dot y_0 - a^2 y_0', 'Pyramidal cells. Their net potential, y\u2081 \u2212 y\u2082, is the simulated EEG'], ['\\ddot y_1 = A a\\,[\\,p + 0.8C\\,S(C y_0)] - 2a\\dot y_1 - a^2 y_1', 'Excitation of the pyramidal cells: outside input p and the excitatory loop'], ['\\ddot y_2 = B b\\,\\tfrac{C}{4}\\,S(\\tfrac{C}{4} y_0) - 2b\\dot y_2 - b^2 y_2', 'Their inhibition, slower and stronger'], ['S(v) = \\frac{5}{1+e^{0.56\\,(6-v)}}', 'Average potential turned into average firing rate, at most 5 per second']],
+    explains: ['Why one patch of tissue can show alpha, near silence or large slow spikes without any change in its wiring.', 'Why the shift from alpha to spikes is sudden. The steady state folds back at an input near 114 per second.', 'Why rhythms depend on the balance of loops: weakening slow inhibition abolishes alpha instead of freeing it.', 'Why an EEG rhythm cannot be read back to one cause. Several settings give the same frequency.'],
+    fails: ['It says nothing about single cells, layers or spikes. Every number is an average.', 'The alpha rhythm here arises within cortex. In the brain the thalamus takes part.', 'It has one kind of inhibition, so it cannot make the fast activity seen at seizure onset. Wendling\u2019s version adds a fast one.', 'The slow spikes look epileptiform, but they are one patch\u2019s waveform, not a clinical spike-and-wave discharge.', 'Skull, distance and electrode are ignored, so the size in millivolts is not that of a scalp EEG.'],
+    clinic: [['Established', 'The EEG slows in Alzheimer\u2019s disease. The spectrum shifts to lower frequencies and fast rhythms become less coherent between regions.', ['jeong']], ['Plausible', 'Impaired inhibition onto dendrites could explain fast activity at seizure onset. A neural mass model with that change resembled recordings from electrodes inside the brain.', ['wendling']], ['Speculative', 'Loss of synapses in the thalamus might slow and weaken alpha in Alzheimer\u2019s. This comes from a model of the thalamus and cortex together. The page\u2019s single patch cannot test it.', ['bhattacharya']]],
+    links: [['epileptor', 'describes the same kind of tissue by its behaviour, without naming cells'], ['gamma', 'builds a rhythm from single cells instead of averages'], ['kuramoto', 'shows what happens when many such rhythms are coupled'], ['ei-balance', 'has the same two forces, cell by cell']],
+    refs: ['jansen', 'wilsoncowan', 'grimbert'] },
+
+  'nmda': {
+    title: 'NMDA receptor hypofunction', tag: 'Circuit effects of weaker NMDA signalling', slow: true,
+    lead: 'A direction is held in mind as a bump of firing. NMDA receptors on pyramidal cells keep it alive, and those on interneurons keep it narrow. Losing either does harm, but not the same harm.',
+    sliders: [S('lossI', 'NMDA signal lost on interneurons', 0, 0.7, 0.05, 0), S('lossE', 'NMDA signal lost on pyramidal cells', 0, 0.4, 0.05, 0), S('distractor', 'Distractor strength', 0, 2, 0.1, 0), S('noise', 'Noise', 0, 0.3, 0.02, 0.1), S('delay', 'Time to remember', 1, 6, 0.5, 3, 's')],
+    presets: [['Healthy', {}], ['Healthy, distracted', { distractor: 1 }], ['Interneurons affected', { lossI: .4 }], ['Interneurons affected, distracted', { lossI: .5, distractor: 1.2 }], ['Pyramidal cells affected', { lossE: .2 }], ['Both affected', { lossI: .4, lossE: .2 }]],
+    run: p => { const r = simNmda(p), exact = bumpWidth(p), fine = bumpWidth(), x = [], y = [], loss = seq(0, .7, 71), wide = loss.map(v => bumpWidth({ ...p, lossI: v })), on = loss.map((_, i) => i).filter(i => wide[i]), dirs = Array.from(r.final, (_, i) => (i - 60) * 3), pull = p.distractor > 0 && r.held > .5 && r.bias > 4; r.map.forEach((row, t) => row.forEach((v, i) => { if (v > .5) { x.push(t * .05); y.push((i - 60) * 3); } })); return {
+      say: r.held < .5 ? 'The memory fades once the cue is gone. Excitation is too weak to sustain it.' : pull ? 'The distractor pulls the memory towards itself, because inhibition no longer keeps it out.' : r.width > 1.25 * fine + 8 ? 'The memory survives but is smeared over too many directions.' : p.lossE && p.lossI ? 'Two losses partly cancel. The bump is close to its healthy width, yet the circuit is not healthy.' : p.distractor ? 'The memory holds, and the distractor is shut out.' : 'The memory holds as a narrow bump long after the cue is gone.',
+      read: [['Trials remembered', pct(r.held)], ['Width of the bump', fx(r.width, 0) + '\u00b0'], ['Exact width without noise', exact ? fx(exact, 0) + '\u00b0' : 'no stable bump'], ['Typical recall error', r.held ? fx(r.rms, 1) + '\u00b0' : 'nothing recalled'], ['Mean pull towards 75\u00b0', r.held ? fx(r.bias, 1) + '\u00b0' : 'nothing recalled']],
+      charts: [
+        { title: 'One trial: which cells fire', x: 'Time (s)', y: 'Preferred direction (degrees)', h: 260, xr: [0, .75 + p.delay], yr: [-180, 180], band: [.25, .75, 'cue'], series: [{ name: 'firing', x, y, c: 1, points: true }], dots: p.distractor ? [[.9 + p.delay / 2, 75, false, 'distractor']] : [] },
+        { title: 'Activity at the end of the delay', x: 'Preferred direction (degrees, cue at 0)', y: 'Relative firing', h: 170, xr: [-180, 180], yr: [0, 1.1], series: [{ name: 'activity', x: dirs, y: Array.from(r.final), c: 1 }] },
+        { title: 'Exact width as interneurons lose NMDA signal', x: 'Signal lost on interneurons', y: 'Width (degrees)', h: 180, xr: [0, .7], yr: [0, 180], series: [{ name: 'width', x: on.length ? on.map(i => loss[i]) : [0], y: on.length ? on.map(i => wide[i]) : [0], c: 2 }], dots: exact ? [[p.lossI, exact, true, 'now']] : [] }] }; },
+    eq: [['\\tau\\,\\dot u(\\theta) = -u + \\int W(\\theta-\\theta\u2032)\\,f(u(\\theta\u2032))\\,d\\theta\u2032 + \\text{cue} + \\text{noise}', 'Drive u to cells preferring direction \u03b8. The slow NMDA time constant \u03c4 is 100 ms'], ['W(d) = g_E(1-\\ell_E)\\,e^{-d^2/2\\sigma^2} - g_I(1-\\ell_I)', 'Neighbours excite and everyone inhibits. Each loss \u2113 weakens one of the two'], ['\\int_0^{w} W(d)\\,dd = 0.5', 'Exact width w of a bump that sustains itself. If no w fits, nothing can be remembered']],
+    explains: ['Why blocking an excitatory receptor can raise cortical activity: interneurons lose their drive first.', 'Why the same receptor loss gives different deficits depending on which cells it hits.', 'Why distractors get in when inhibition is weak.', 'Why working memory needs slow receptors. In Wang\u2019s model, fast ones could not hold activity stable at realistic firing rates.'],
+    fails: ['Murray\u2019s spiking model also predicts more variable recall. This reduced version shows little of that until the loss is large.', 'Which cells a drug or antibody affects most is contested. The atlas lets you choose. It does not tell you which is right.', 'In people, NMDA receptors do much more than hold a memory. Learning, for one, is left out.', 'Other theories of working memory do without steady firing, for example by storing items in short-lived synaptic changes.', 'All strengths were chosen for the atlas, not fitted.'],
+    clinic: [['Established', 'In anti-NMDA-receptor encephalitis, patients\u2019 antibodies remove the receptors from the cell surface, and the effect reverses when the antibodies are gone. All 100 patients in this series had psychiatric symptoms or memory problems, and 76 had seizures.', ['dalmau']], ['Plausible', 'Ketamine, which blocks NMDA receptors, caused symptoms resembling schizophrenia and impaired delayed recall in 19 healthy volunteers. Resemblance does not prove a shared cause.', ['krystal']], ['Plausible', 'Weakened inhibition may blur working memory. Ketamine increased errors in healthy volunteers in the pattern that a circuit model had predicted.', ['murray']]],
+    links: [['ei-balance', 'shows what weaker inhibition does to ordinary firing'], ['attractor-memory', 'holds memories in the wiring instead of in ongoing activity'], ['gamma', 'needs the same interneurons for its rhythm']],
+    refs: ['wang99', 'homayoun'] },
 };
 
 // Small previews on the map, drawn from the real models.
@@ -464,4 +515,6 @@ export const THUMBS = {
   'edge-detection': () => { const r = simEdges({ noise: .1 }); return { grids: [['', Array.from(r.image, v => Math.max(0, Math.min(1, v)))], ['', Array.from(r.edges)]], side: VIEW }; },
   'dopamine': () => { const r = simDopamine({}); return { xr: [0, 3], yr: [-1.1, 1.1], series: [{ x: r.time, y: r.omitted, c: 3, bars: .1 }, { x: r.time, y: r.given, c: 1, bars: .1 }] }; },
   'predictive-coding': () => { const r = simPredictive({ shift: 14, prior: 3, noise: .1 }), x = seq(0, PLACES - 1, PLACES); return { xr: [0, PLACES - 1], yr: [-.3, 1.3], series: [{ x, y: r.input, c: 2, thin: true }, { x, y: r.expected, c: 3, dash: true }, { x, y: r.percept, c: 1 }] }; },
+  'neural-mass': () => { const r = simMass({ drive: 120, seconds: 3 }); return { xr: [0, 3], yr: [0, 12], series: [{ x: r.time, y: r.eeg, c: 1 }] }; },
+  'nmda': () => { const r = simNmda({ lossI: .3, trials: 1 }), x = [], y = []; r.map.forEach((row, t) => row.forEach((v, i) => { if (v > .5) { x.push(t); y.push(i); } })); return { xr: [0, r.map.length], yr: [20, 100], series: [{ x, y, c: 1, points: true }] }; },
 };
