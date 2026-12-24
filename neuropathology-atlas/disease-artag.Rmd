@@ -61,9 +61,9 @@ Phospho-tau immunohistochemistry is what finds it, and 4R tau is also positive. 
 
 @kovacs2018 describe sequences rather than one scale. Without a primary tauopathy, the main patterns are:
 
-- **Subpial:** amygdala and basal forebrain first, then lobes and brainstem.
-- **White matter:** the same start, then lobes or, less often, brainstem.
-- **Grey matter:** striatum first, then amygdala, cortex or brainstem.
+- **Subpial:** three patterns. The amygdala and basal forebrain can come first, or be reached last after the lobes or brainstem.
+- **White matter:** two patterns, usually amygdala and basal forebrain first, then lobes or, less often, brainstem.
+- **Grey matter:** two pathways. One starts in the striatum and moves to cortex, amygdala or brainstem. The other starts in the **amygdala**, then reaches striatum or cortex, and later the brainstem.
 
 ## How to record it
 

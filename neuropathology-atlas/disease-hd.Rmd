@@ -167,6 +167,6 @@ W("WU-16648c0d", "This is Alzheimer's disease, not Huntington disease. The cauda
 
 - No open-licence image was found of selective interneuron survival. The clearest figure [@reiner2013] is non-commercial, so it is cited but not shown.
 - No juvenile case is shown.
-- The original grading paper was read as an abstract; the details of each grade come from a later review read in full [@reiner2011].
+- The original grading paper was available only as an abstract; the details of each grade come from a later review checked in full text [@reiner2011].
 
 ## References

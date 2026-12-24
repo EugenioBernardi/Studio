@@ -203,6 +203,6 @@ In people over 75, temporal lobe TDP-43 is common in ALS: eight of eight in one 
 ## Gaps on this page
 
 - No image of a *SOD1* inclusion or of dipeptide repeat inclusions is shown. FUS inclusions are on the [FUS page](disease-fus.html).
-- Many papers, including both staging papers, were read as abstracts only.
+- Ten of the 23 papers cited here were available only as abstracts.
 
 ## References

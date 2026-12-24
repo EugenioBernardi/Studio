@@ -141,6 +141,6 @@ Points 1 and 3 follow the classification papers above. The list as a whole is a 
 
 - **No image of type D or type E.** The only open plate of type E found includes a panel under a non-commercial licence.
 - The WashU atlas has no FTLD-TDP album. The cases shown are labelled FTLD with ALS or FTLD-TDP with hippocampal sclerosis, without a type.
-- The classification and staging papers were read as abstracts, or through later papers that describe them.
+- Four of the 15 papers cited here were available only as abstracts.
 
 ## References

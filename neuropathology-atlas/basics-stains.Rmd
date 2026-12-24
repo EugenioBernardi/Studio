@@ -64,7 +64,7 @@ grid(
   W("WU-e8d75207", "Nissl stain at high power. Red arrow: normal, with clumps throughout. Blue arrow: chromatolysis, with the centre cleared."))
 ```
 
-- **Nissl** stains ribosomes, so glial and endothelial nuclei show too. It is the stain behind the classical maps of the cortex: see [cortex](region-cortex.html).
+- **Nissl** dyes bind nucleic acids: the ribosomal RNA of neurons, and the DNA in every nucleus. So glial and endothelial nuclei show too. It is the stain behind the classical maps of the cortex: see [cortex](region-cortex.html).
 - **NeuN** marks most mature neurons only. **Some neurons are normally negative**, including Purkinje cells, inferior olivary neurons and many nigral neurons. A blank Purkinje layer on NeuN is not cell loss.
 
 ## Luxol fast blue: myelin

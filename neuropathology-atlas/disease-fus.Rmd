@@ -147,6 +147,6 @@ I found no consensus scoring criteria. A working sequence:
 - WashU has one NIFID case and no labelled aFTLD-U, BIBD or ALS-FUS.
 - The best morphology figure exists only at 600 pixels wide.
 - No image of a *FUS*-mutation spinal cord is shown.
-- For most of these papers only the abstract was read. The late-onset BIBD paper was read in full.
+- Half of the papers cited here (7 of 14) were available only as abstracts.
 
 ## References

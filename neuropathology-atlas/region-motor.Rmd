@@ -16,7 +16,7 @@ source("_setup.R")
 P("PF-betz-1", "Panel C: Betz cells (black arrows) dwarf the ordinary pyramidal cells around them (red arrows). Dendrites leave the cell body all the way round, not just from the apex and base.")
 ```
 
-- **Where area 4 is:** mostly buried on the posterior bank of the precentral gyrus, and only partly on its crest. Its posterior border lies near the floor of the central sulcus. Gyral landmarks do not mark its edges exactly [@nolan2024betz].
+- **Where area 4 is:** mostly buried on the posterior face of the precentral gyrus, which is the anterior wall of the central sulcus, and only partly on its crest. Its posterior border lies near the floor of the central sulcus. Gyral landmarks do not mark its edges exactly [@nolan2024betz].
 - **What defines it:** Betz cells in layer Vb [@nolan2024betz].
 - **What a Betz cell looks like:** very large, with coarse Nissl substance, lipofuscin packed at one pole, and dendrites around the whole circumference [@nolan2024betz].
 - **They are a minority.** About a tenth of layer Vb pyramidal cells, and about 2--3% of pyramidal tract neurons [@rivara2003; @nolan2024betz].
@@ -103,7 +103,7 @@ The sparing is relative. Severe, stage 4 cases sometimes involved Onuf's nucleus
 
 ## Blocks to take
 
-1. **Precentral gyrus,** across the central sulcus so that area 4 on the posterior bank is included. Ink the gyrus before slicing.
+1. **Precentral gyrus,** cut across the central sulcus so that its anterior wall, where most of area 4 lies, is included. Ink the gyrus before slicing.
 2. **Medulla** at the level of the hypoglossal nucleus and pyramids.
 3. **Cord** at cervical, thoracic, lumbar and sacral levels, with roots.
 4. **Muscle,** if weakness is part of the question.

@@ -18,7 +18,7 @@ source("_setup.R")
 |---|---|---|---|
 | **PKAN** | *PANK2* [@pank2gene2001] | **None** in 3 proven cases [@li2013pkan] | Sometimes: tangles in 1 of 3, with 3R and 4R tau |
 | ***PLA2G6* disease** | *PLA2G6* [@gregory2008] | **Lewy bodies, often severe in neocortex** [@paisanruiz2012] | Often |
-| **MPAN** | *C19orf12* | **Widespread Lewy bodies** in the one brain studied [@hogarth2013] | Not stated in the abstract |
+| **MPAN** | *C19orf12* | **Widespread Lewy bodies** in the one brain studied [@hogarth2013] | Not found in the sources checked |
 | **BPAN** | *WDR45* | None in 1 case [@paudel2015] | **Extensive tangles**, 3R and 4R, as in Alzheimer's disease, but without amyloid |
 
 ## Gross findings

@@ -241,6 +241,6 @@ grid(
 - Developmental, tumour, infective and demyelinating pathology are outside this atlas, although some appear in the catalogue.
 - No image of dystrophic microglia or a microglial nodule is shown.
 - Timings are approximate and vary with temperature, age and treatment.
-- For most of the cited papers only the abstract was read.
+- Half of the papers cited here (6 of 12) were available only as abstracts.
 
 ## References

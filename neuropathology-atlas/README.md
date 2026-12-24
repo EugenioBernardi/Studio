@@ -33,6 +33,7 @@ Stain, region and lesion labels are automatic, taken from titles and captions. R
 | `data/paper_figures.csv` | Openly licensed figures from papers and image collections, with licence, link and legend |
 | `plates/`, `scripts/allen_plates.py` | Plates cropped from the Allen Human Reference Atlas, and the script that makes them. Non-commercial use only |
 | `references.bib` | References |
+| `data/source_access.csv` | For each cited paper, whether it was checked in full text or only as an abstract |
 | `scripts/harvest_wustl.R`, then `scripts/build_catalogue.R` | Rebuild the catalogue (about 20 minutes, resumable) |
 | `scripts/download_images.R` | Optional local copy of the images, by disease |
 | `scripts/check_links.R` | Checks that the images still load |

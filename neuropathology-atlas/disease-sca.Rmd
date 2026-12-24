@@ -24,7 +24,7 @@ source("_setup.R")
 | **SCA17** | *TBP*, TATA-binding protein | Nuclear inclusions **much more widespread than in other SCAs** [@rolfs2003] |
 | **DRPLA** | *ATN1*, atrophin-1 | Small nuclear inclusions in neurons and some glia [@hayashi1998]; diffuse nuclear build-up is the commoner change [@drpla2012] |
 | **SCA14** | *PRKCG*, protein kinase C gamma | The kinase itself, in Purkinje cell cytoplasm [@wong2018] |
-| **SCA27B** | *FGF14*, intronic GAA repeat | No specific inclusion given in the abstracts I read |
+| **SCA27B** | *FGF14*, intronic GAA repeat | No specific inclusion found in the sources checked |
 | **SCA31** | Intronic TGGAA repeat [@yoshida2014] | No classic inclusion; a **halo** around Purkinje cells |
 
 The first seven are polyglutamine diseases, like [Huntington disease](disease-hd.html).
@@ -112,13 +112,13 @@ The method may explain part of this: serial thick sections can show modest loss 
 | **SCA2** | Loss [@scherzed2012] | Loss | Loss | **Severe loss** [@schols2015] | TDP-43 |
 | **SCA3** | Disputed, see above | **Severe loss** | Pons yes; olive often spared, though reports conflict [@bettencourt2011] | **Severe loss** [@schols2015] | Motor nuclei, Clarke's column |
 | **SCA6** | **Severe loss** | Not stated | Olive only mildly affected [@takahashi1999sca6] | Not stated | No ubiquitin-positive nuclear inclusions |
-| **SCA7** | Loss | Loss | Olive | Not stated | **Retina**; also anterior horn and posterior columns [@horton2013] |
+| **SCA7** | Loss | Loss | Olive; base of pons in 3 of 4 brains | Affected | **Retina**; also subthalamic nucleus, lateral geniculate, anterior horn and posterior columns [@horton2013] |
 | **SCA8** | Loss | Not stated | Not stated | **Severe loss** [@sca8tau2023] | Tau in some |
 | **SCA17** | Loss | Variable | Olive in some | Variable | Caudate; nuclear inclusions widespread |
 | **SCA27B** | Loss, vermis worst | Not stated | Not stated | Not stated | Late onset, episodes |
 | **DRPLA** | Inclusions | **Loss** | Inclusions | Not stated | **Pallidum (outer part), subthalamic nucleus, red nucleus** |
 
-"Not stated" means that the abstract I read did not say; it does not mean spared.
+"Not stated" means that I did not find it in the sources checked; it does not mean spared.
 
 **Inclusions do not mark the dying cells.** In the SCA3 thalamus, nuclear inclusions were everywhere, whether or not neurons were lost [@rub2006]. In the brainstem, regions with more nuclear inclusions had *less* degeneration, whereas granular staining in the cytoplasm tracked the damage [@seidel2017].
 
@@ -184,7 +184,7 @@ I found no open-licence figure, so this is text only.
 
 ## Gaps on this page
 
-- **Most of it rests on abstracts.** For the papers whose figures appear here, one SCA31 study and one SCA3 review, I also read the relevant sections and legends.
+- **More than half of the papers cited here were available only as abstracts** (19 of 32). Claims from the others were checked against the full text.
 - **WashU has no album for these diseases.** The WashU images show general reactions from other conditions.
 - **No open-licence plates** were found of SCA2, SCA3 or SCA6 nuclear or cytoplasmic inclusions, the SCA7 retina, DRPLA or Friedreich ataxia.
 - The CANVAS figure exists only at 709 pixels wide.

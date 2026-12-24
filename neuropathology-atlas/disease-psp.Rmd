@@ -44,7 +44,7 @@ grid(
 
 ### Astrocytes: tufted astrocytes
 
-Tau is most prominent in the proximal parts of the processes. Bielschowsky silver shows these cells inconsistently, while Gallyas performs almost as well as tau immunohistochemistry [@roemer2022].
+Tau is most prominent in the proximal parts of the processes. Bielschowsky silver shows these cells inconsistently, while Gallyas performs almost as well as tau immunohistochemistry, though its quality varies from case to case [@roemer2022].
 
 ```{r}
 grid(

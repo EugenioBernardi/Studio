@@ -113,7 +113,7 @@ Liver failure adds Alzheimer type II change of its own, so these cells cannot be
 
 - All images come from three WashU brains. No open-licence brain histology was found elsewhere.
 - No convincing Alzheimer type I cell is shown, and the Opalski cell shown is uncertain.
-- The papers cited were read as abstracts.
+- Four of the five papers cited here were available only as abstracts.
 - Points without a citation are standard teaching or come from the images shown.
 
 ## References

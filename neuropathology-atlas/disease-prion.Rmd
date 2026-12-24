@@ -149,7 +149,7 @@ P("PF-prnp-r136s", "R136S, inherited from both parents: multicentric plaques thr
 
 - **Iatrogenic CJD** followed human pituitary growth hormone and dura mater grafts [@imran2011].
 - **Amyloid-beta came with it.** In 8 people who died of growth-hormone CJD aged 36 to 51, four had moderate or severe amyloid-beta deposits [@jaunmuktane2015]. Later series found the same in about half of cases, often as [amyloid angiopathy](compare-plaques.html) [@ritchie2017; @cali2018].
-- **Kuru:** numerous kuru plaques, mostly in the cerebellum. Peripheral tissues were negative for PrP in one late case, unlike variant CJD [@brandner2008].
+- **Kuru:** defined by unusually prominent, widespread plaques with a single core. The cerebellum is the classical site, but the load varies: in one patient who died in 2003 the caudate and thalamus were worst affected and cerebellar plaques were only occasional. Peripheral tissues were negative for PrP, unlike variant CJD [@brandner2008].
 
 ## Stains
 
@@ -214,6 +214,6 @@ In life, RT-QuIC on spinal fluid has a specificity near 100% and a sensitivity o
 
 - No open-licence image was found of human kuru, tonsil PrP or fatal *familial* insomnia. The thalamus shown is the sporadic form.
 - WashU gives a subtype for few of its cases.
-- The sporadic CJD review was read in full. Most other papers were read as abstracts.
+- The sporadic CJD review and the kuru report were checked in full text. Five of the 13 papers cited here were available only as abstracts.
 
 ## References
