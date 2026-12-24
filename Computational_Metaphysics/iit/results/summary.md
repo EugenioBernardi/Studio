@@ -165,7 +165,20 @@
   - sensory mechanisms only: own -0.103 [-0.135, -0.066] other 0.041 [-0.001, 0.089] own minus other -0.156 [-0.183, -0.119], falls in 6, rises in 51 of 57
 - PREDICTION 3, hub binds a sense: per lost -0.032 [-0.061, -0.009], falls in 16, rises in 41 of 57 | sem lost -0.005 [-0.019, -0.001], falls in 21, rises in 36 of 57 
 
+## EXPLORATORY: concepts, border granted, hub unit of the shown concept active, IIT_4_0_2023
+- networks: 57 (the same as above)
+- hub inside, healthy: sem -0.137 [-0.282, 0.000] CI [-0.208, -0.084], above 0 in 13/57 | sem_s, sensory mechanisms only -0.224 [-0.455, -0.004] CI [-0.342, -0.119], above 0 in 3 | per -0.138 [-0.322, -0.052] | phi_s above 0 for all four stimuli: 0
+- hub inside, H1 dead: sem -0.006 [-0.068, 0.129] CI [-0.037, 0.032], above 0 in 26/57 | sem_s, sensory mechanisms only -0.006 [-0.066, 0.183] CI [-0.028, 0.043], above 0 in 28 | per -0.180 [-0.305, -0.054] | phi_s above 0 for all four stimuli: 0
+- hub inside, H2 dead: sem 0.007 [-0.069, 0.096] CI [-0.026, 0.072], above 0 in 30/57 | sem_s, sensory mechanisms only 0.026 [-0.065, 0.129] CI [-0.017, 0.096], above 0 in 32 | per -0.222 [-0.278, -0.107] | phi_s above 0 for all four stimuli: 0
+- hub outside, healthy: sem -0.248 [-0.366, -0.124] CI [-0.294, -0.181], above 0 in 4/57 | sem_s, sensory mechanisms only -0.248 [-0.366, -0.124] CI [-0.294, -0.181], above 0 in 4 | per -0.276 [-0.375, -0.113] | phi_s above 0 for all four stimuli: 6
+- both dead: sem 0.001 [-0.004, 0.018] CI [-0.001, 0.002], above 0 in 32/57 | sem_s, sensory mechanisms only 0.001 [-0.004, 0.018] CI [-0.001, 0.002], above 0 in 32 | per -0.107 [-0.149, -0.051] | phi_s above 0 for all four stimuli: 51
+- (1) sem_s lost with the hub, inside: -0.297 [-0.376, -0.145], falls in 10, rises in 47 of 57 | outside: -0.262 [-0.362, -0.184], falls in 5, rises in 52 of 57
+- (2) sem_s, one hub unit dead: own -0.637 [-0.744, -0.459] other -0.027 [-0.283, 0.080] | own minus other -0.586 [-0.606, -0.514], falls in 1, rises in 56 of 57
+- (1) sem lost with the hub, inside: -0.151 [-0.215, -0.099], falls in 16, rises in 41 of 57 | outside: -0.262 [-0.362, -0.184], falls in 5, rises in 52 of 57
+- (2) sem, one hub unit dead: own -0.407 [-0.499, -0.282] other 0.044 [-0.022, 0.134] | own minus other -0.482 [-0.498, -0.430], falls in 4, rises in 53 of 57
+
 ## Concepts, border = main complex (free), IIT_4_0_2023
+- the active sensory unit is in the healthy subject: 81/848 = 9.6% (95% CI 7.8-11.7)
 - networks with a healthy subject for all four stimuli: 212; with a tie or without a subject after hub death: 0
 - hub in for at least half (n=134, mean subject 2.000 [2.000, 2.938] units, same units for all four stimuli in 27):
   - healthy: sem 0.061 [0.003, 0.493] CI [0.032, 0.204], above 0 in 103 | per 0.000 [-0.000, 0.000] CI [0.000, 0.000]
@@ -188,4 +201,29 @@
   - dead: sem 0.000 [0.000, 0.000] CI [-0.000, 0.000], above 0 in 0 | per 0.911 [0.843, 0.978] CI [0.042, 0.989]
   - sem lost with the hub: 0.000 [0.000, 0.002], falls in 3, rises in 1 of 9 | per lost: -0.489 [-0.633, -0.005], falls in 1, rises in 8 of 9
   - one hub unit dead, own minus other concept: 0.000 [0.000, 0.005], falls in 2, rises in 1 of 9
+
+## EXPLORATORY: concepts, border = main complex, hub unit of the shown concept active, IIT_4_0_2023
+- the active sensory unit is in the healthy subject: 39/404 = 9.7% (95% CI 7.1-12.9)
+- networks with a healthy subject for all four stimuli: 101; with a tie or without a subject after hub death: 0
+- hub in for at least half (n=76, mean subject 2.000 [2.000, 2.500] units, same units for all four stimuli in 9):
+  - healthy: sem 0.445 [0.000, 0.892] CI [0.242, 0.496], above 0 in 50 | per 0.000 [0.000, 0.000] CI [0.000, 0.000]
+  - h1: sem 0.218 [0.000, 0.367] CI [0.177, 0.256], above 0 in 51 | per 0.000 [0.000, 0.155] CI [0.000, 0.004]
+  - h2: sem 0.224 [0.000, 0.472] CI [0.079, 0.275], above 0 in 49 | per 0.000 [0.000, 0.194] CI [0.000, 0.001]
+  - dead: sem 0.000 [0.000, 0.000] CI [0.000, 0.000], above 0 in 10 | per 0.715 [0.075, 0.897] CI [0.412, 0.815]
+  - sem lost with the hub: 0.440 [0.229, 0.494], falls in 53, rises in 3 of 76 | per lost: -0.645 [-0.718, -0.324], falls in 12, rises in 61 of 76
+  - one hub unit dead, own minus other concept: -0.020 [-0.255, 0.000], falls in 24, rises in 39 of 76
+- hub never in (n=21, mean subject 2.000 [2.000, 2.000] units, same units for all four stimuli in 5):
+  - healthy: sem 0.000 [-0.007, 0.010] CI [-0.004, 0.000], above 0 in 6 | per 0.001 [0.000, 0.251] CI [0.000, 0.238]
+  - h1: sem 0.000 [-0.006, 0.003] CI [-0.006, 0.000], above 0 in 6 | per 0.196 [0.000, 0.250] CI [0.000, 0.244]
+  - h2: sem 0.000 [-0.004, 0.000] CI [-0.002, 0.000], above 0 in 5 | per 0.208 [0.000, 0.881] CI [0.000, 0.261]
+  - dead: sem 0.000 [0.000, 0.000] CI [0.000, 0.000], above 0 in 2 | per 0.923 [0.260, 0.992] CI [0.372, 0.990]
+  - sem lost with the hub: 0.000 [-0.005, 0.000], falls in 6, rises in 7 of 21 | per lost: -0.266 [-0.872, 0.000], falls in 6, rises in 13 of 21
+  - one hub unit dead, own minus other concept: 0.000 [0.000, 0.049], falls in 10, rises in 3 of 21
+- hub in for one of four (n=4, mean subject 2.000 [2.000, 2.000] units, same units for all four stimuli in 0):
+  - healthy: sem 0.000 [-0.011, 0.000] CI [-0.045, 0.000], above 0 in 0 | per 0.456 [0.276, 0.471] CI [-0.246, 0.499]
+  - h1: sem 0.000 [0.000, 0.001] CI [0.000, 0.003], above 0 in 1 | per 0.780 [0.571, 0.912] CI [0.259, 0.992]
+  - h2: sem 0.000 [-0.010, 0.000] CI [-0.042, 0.001], above 0 in 1 | per 0.387 [0.196, 0.609] CI [-0.009, 0.910]
+  - dead: sem 0.000 [0.000, 0.001] CI [0.000, 0.004], above 0 in 1 | per 0.902 [0.713, 0.956] CI [0.264, 0.996]
+  - sem lost with the hub: 0.000 [-0.049, 0.000], falls in 0, rises in 1 of 4 | per lost: -0.489 [-0.510, -0.412], falls in 0, rises in 4 of 4
+  - one hub unit dead, own minus other concept: 0.105 [0.000, 0.235], falls in 2, rises in 0 of 4
 

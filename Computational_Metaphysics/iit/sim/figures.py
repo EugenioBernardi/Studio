@@ -71,12 +71,12 @@ fig.tight_layout()
 save(fig, "fig4_atrophy")
 
 # 4. larger subjects, and similarity between experiences
-def strip(ax, groups, ylab, title):
+def strip(ax, groups, ylab, title, half=.28):
     rng = np.random.default_rng(0)
     for x, (lab, d, c) in enumerate(groups):
         ax.scatter(x + rng.uniform(-.2, .2, len(d)), d, s=9, color=c, alpha=.45, lw=0)
-        ax.plot([x - .28, x + .28], [np.median(d)] * 2, color=INK, lw=2, solid_capstyle="round")
-        ax.text(x + .31, np.median(d), f"{np.median(d):.2f}", va="center", ha="left")
+        ax.plot([x - half, x + half], [np.median(d)] * 2, color=INK, lw=2, solid_capstyle="round")
+        ax.text(x + half + .03, np.median(d), f"{np.median(d):.2f}".replace("-0.00", "0.00").replace("-", "\u2212"), va="center", ha="left")
     ax.set_xticks(range(len(groups)), [f"{g[0]}\n(n = {len(g[1])})" for g in groups])
     ax.set_xlim(-.5, len(groups) - .25)
     ax.set_ylabel(ylab); ax.set_title(title); ax.yaxis.grid(True, color=GRID, lw=.6); ax.set_axisbelow(True)
@@ -102,10 +102,12 @@ K = [n for n in K.values() if len(n) == 7]
 if K:
     d = lambda c, *k: np.array([np.mean([float(n[c][x]) for x in k]) for n in K])
     sem = lambda c: d(c, "03", "12") - d(c, "02", "13")
-    one = lambda c, k: d(c, "03", "12") - d(c, k)
-    own = (one("in", "02") - one("h1", "02") + one("in", "13") - one("h2", "13")) / 2
-    oth = (one("in", "13") - one("h1", "13") + one("in", "02") - one("h2", "02")) / 2
-    fig, axs = plt.subplots(1, 3, figsize=(8.6, 3), gridspec_kw=dict(width_ratios=[.95, 1.35, 1]))
+    X = {}
+    for r in rows("concepts_free_*.csv"):
+        X.setdefault((r["seed"], r["net"]), {})[r["cond"]] = r
+    X = [n for n in X.values() if float(n["healthy"]["hub_share"]) >= .5]
+    f = lambda c, *k: np.array([np.mean([float(n[c][x]) for x in ("03", "12")]) - np.mean([float(n[c][x]) for x in k]) for n in X])
+    fig, axs = plt.subplots(1, 3, figsize=(9.6, 3), gridspec_kw=dict(width_ratios=[.75, 1.05, 1.4]))
     ax = axs[0]
     P = {"V1": (0, 1), "V2": (0, 0), "A1": (2, 1), "A2": (2, 0), "H1": (1, 1.32), "H2": (1, -.32)}
     for a, b in (("V1", "V2"), ("A1", "A2"), ("V1", "A1"), ("V2", "A2"), ("V1", "A2"), ("V2", "A1")):
@@ -119,14 +121,15 @@ if K:
     for x, y, t in ((0, 1.42, "duck\nseen"), (2, 1.42, "duck\nheard"), (0, -.42, "dog\nseen"), (2, -.42, "dog\nheard")):
         ax.text(x, y, t, ha="center", va="bottom" if y > 0 else "top", color=INK2, fontsize=8)
     ax.set_xlim(-.45, 2.45); ax.set_ylim(-1.05, 2.05); ax.axis("off"); ax.set_title("The hub binds meanings")
-    strip(axs[1], [("Hub inside,\nhealthy", sem("in"), BLUE), ("Hub\ndead", sem("dead"), "#8a8a8a"), ("Hub outside,\nhealthy", sem("out"), ORANGE)],
-          "Likeness by meaning", "Duck seen, duck heard")
-    strip(axs[2], [("Its own\nconcept", own, BLUE), ("The other\nconcept", oth, "#8a8a8a")],
-          "Likeness by meaning lost", "One hub unit dies")
-    for a in axs[1:]:
-        a.axhline(0, color=INK2, lw=.8, zorder=0)
-    for a, m in ((axs[1], 3), (axs[2], 2)):
-        a.set_xticks(range(m), [t.get_text().split("\n(n")[0] for t in a.get_xticklabels()])
+    GREY = "#8a8a8a"
+    strip(axs[1], [("inside,\nhealthy", sem("in"), BLUE), ("dead", sem("dead"), GREY), ("outside,\nhealthy", sem("out"), ORANGE)],
+          "Likeness by meaning", f"Border drawn by us (n = {len(K)})", .2)
+    strip(axs[2], [("meaning,\nhealthy", f("healthy", "02", "13"), BLUE), ("meaning,\ndead", f("dead", "02", "13"), GREY),
+                   ("sense,\nhealthy", f("healthy", "01", "23"), BLUE), ("sense,\ndead", f("dead", "01", "23"), GREY)],
+          "Likeness", f"Border = main complex (n = {len(X)})", .2)
+    for a, m in ((axs[1], 3), (axs[2], 4)):
+        a.axhline(0, color=INK2, lw=.8, zorder=0); a.set_ylim(-1.05, 1.05); a.tick_params(axis="x", labelsize=8)
+        a.set_xticks(range(m), [t.get_text().split("\n(n")[0] for t in a.get_xticklabels()]); a.set_xlim(-.5, m - .2)
     fig.tight_layout()
     save(fig, "fig5_concepts")
 

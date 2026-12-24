@@ -26,7 +26,7 @@ YOURS = only you can write this.
 # Abstract {-}
 
 <!-- At most 250 words, no citations. Order that works: clinical puzzle; what the theory claims; the one structural
-fact on which its answer turns; what was done; main result in larger subjects; similarity result; unity theorem; what follows. -->
+fact on which its answer turns; what was done; main result in larger subjects; the prediction about meaning that failed; the two theorems; what follows. -->
 
 **Keywords:** semantic dementia; integrated information theory; consciousness; semantic hub; perception; phenomenal content
 
@@ -66,6 +66,8 @@ State the conditional answer already here. -->
 2.3 Networks: first family (900 networks, 5 units); second family (5, 6 and 7 units, inputs scaled to one). Figure 1.
 2.4 Measures: change of content; reach; kept; lenient kept (main measure for larger subjects); agreement of similarities.
     Say that the rules for the last two were fixed before the runs, and that the similarity analysis was prompted by the colour study.
+    Likeness by meaning (new): networks whose hub links one thing seen with the same thing heard. Rules and predictions committed before the runs.
+    The follow-up with an active hub came AFTER the results were known: call it exploratory.
 2.5 Graded loss (39 networks, SELECTED: hub inside and both senses in the subject) and the control with a sensory unit.
 2.6 Proofs: Isabelle/HOL, two assumptions on phi_s, Dead and Split. ASSUMED, not derived. True in every simulated network.
 2.7 AI tools: required here for code, proofs and plots. YOURS: what you checked yourself, and how.
@@ -96,11 +98,28 @@ fig("fig2_inside_outside")
 <!-- FACTS. Agreement of similarities, healthy against dead hub: hub inside for at least half of the stimuli `r med(sim_in$geom)` (n = `r nrow(sim_in)`),
 never inside `r med(sim_out$geom)` (n = `r nrow(sim_out)`). The senses do the same thing in both conditions.
 CARE: these subjects are SMALL, about two units on average; larger ones were too rare to test. Say so.
-CARE: this is an analogy with the colour findings, not an explanation of them. The model has no colours. -->
+CARE: these networks have no concepts. This shows rearrangement, not loss of meaning. -->
 
 ```{r fig3, out.width="100%", fig.cap="Figure 3. [Your legend.]"}
 fig("fig3_large_similarity")
 ```
+
+## Likeness by meaning: a prediction that mostly failed
+
+<!-- FACTS, border drawn by us (`r nrow(con_at("in"))` networks). Likeness by meaning, hub inside and healthy: `r med(con_at("in")$sem)` (`r iqr(con_at("in")$sem)`), where above 0
+would mean "duck seen" is like "duck heard". Hub outside `r med(con_at("out")$sem)`, hub dead `r med(con_at("dead")$sem)`.
+One hub unit dead: its own concept lost `r med(con_own)`, the other `r med(con_other)`. So the loss is not specific.
+Border = main complex (`r length(free_nets)` networks, hub inside): by meaning `r med(free_at("healthy")$sem)` to `r med(free_at("dead")$sem)`, by sense `r med(free_at("healthy")$per)` to `r med(free_at("dead")$per)`.
+DO NOT sell this as the clinical pattern: the active sensory unit was in the subject in only 9.6% of cases, and the loss was not specific.
+Patients do lose the same items across tasks [@bozeat2000]. Do not hide the failed predictions: they are what makes the rest believable. -->
+
+```{r fig5, out.width="100%", fig.cap="Figure 4. [Your legend.]"}
+fig("fig5_concepts")
+```
+
+<!-- THEOREM in words, any size: if exchanging "duck heard" and "dog heard" leaves the surviving network as it was, then "duck seen" is exactly as
+close to one as to the other. So any likeness by meaning left in a patient must rest on links outside the hub. A short symmetry argument: do not oversell it.
+YOURS: do your patients keep some links between sight and sound of very familiar things? -->
 
 ## Content changes before unity fails
 
@@ -109,7 +128,7 @@ Subject still spans both senses after complete loss: `r share(fade_at(0)$unified
 In the second family unity survived in only `r share(subset(big_in, uni_h == 1)$uni_l == 1)` of the larger subjects, so do not write "usually".
 MUST SAY: losing a sensory unit of the same subject does the same. The hub is special for what it carries and where it lies, not for how it breaks. -->
 
-```{r fig4, out.width="100%", fig.cap="Figure 4. [Your legend.]"}
+```{r fig4, out.width="100%", fig.cap="Figure 5. [Your legend.]"}
 fig("fig4_atrophy")
 ```
 
@@ -131,6 +150,13 @@ complex; (3) losing the hub removes concepts from experience while the rest of t
 Way out A: hub inside; then the duck LOOKS different. Way out B: hub outside; then experience changes only through altered posterior cortex.
 Link to the debate on cognitive phenomenology [@carruthers2011].
 YOURS: which of the two fits the patients you have known, and why? This is the paragraph reviewers will remember. -->
+
+<!-- WHERE IS THE MEANING? If meaning is a content of experience, two experiences of the same meaning should share something. In the networks they did not.
+The theory can answer that "duck" is our label and not the system's own meaning. Then it owes an account of what these patients have lost.
+YOURS: what do they lose, in your words? -->
+
+<!-- RIVAL THEORIES, half a page [@seth2022]: global workspace [@mashour2020]: a silent hub makes no difference at that moment, a lost meaning can no longer be broadcast;
+recurrent processing [@lamme2006]: the duck looks the same, only access is lost. Say that this is your reading. -->
 
 <!-- 4.2 HOW TO TEST IT. Appearance tasks without naming (colour, faces) together with posterior cortical responses;
 normal posterior responses with altered similarity favour A, altered posterior responses favour B. Unity: sight and sound in late disease.

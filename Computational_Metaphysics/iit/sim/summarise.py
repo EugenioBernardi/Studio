@@ -185,7 +185,7 @@ if S:
             say(f"- {tag}, PRIMARY difference of medians, in minus never in: {np.median(a)-np.median(b):.3f} {boot(a, b)}")
     say()
 
-K = [r for f in sorted(glob.glob(os.path.join(R, "concepts_*.csv"))) for r in csv.DictReader(open(f))]
+K = [r for f in sorted(glob.glob(os.path.join(R, "concepts*_*.csv"))) for r in csv.DictReader(open(f))]
 if K:
     def pull(r, pre=""):
         d = lambda *k: np.mean([float(r[pre + x]) for x in k])
@@ -214,23 +214,40 @@ if K:
     own, oth = ((v("in", a, "s_") - v("h1", a, "s_") + v("in", b, "s_") - v("h2", b, "s_")) / 2 for a, b in (("c1", "c2"), ("c2", "c1")))
     say("  - sensory mechanisms only: own", q(own), "other", q(oth), "own minus other", paired(own, oth))
     say("- PREDICTION 3, hub binds a sense: per lost", paired(v("re_in", "per"), v("re_dead", "per")), "| sem lost", paired(v("re_in", "sem"), v("re_dead", "sem")), "\n")
-    G = {k: v for k, v in group("free").items() if len(v) == 4}
-    say("## Concepts, border = main complex (free), IIT_4_0_2023")
-    say(f"- networks with a healthy subject for all four stimuli: {len(G)}; with a tie or without a subject after hub death:", sum(any(n[c]["tied"] == "1" or n[c]["phi_ok"] != "4" for c in n) for n in G.values()))
-    for name, test in (("hub in for at least half", lambda h: h >= .5), ("hub never in", lambda h: h == 0), ("hub in for one of four", lambda h: 0 < h < .5)):
-        X = [n for n in G.values() if test(float(n["healthy"]["hub_share"]))]
-        if not X:
-            continue
-        w = lambda c, k: np.array([pull(n[c])[k] for n in X])
-        size = np.array([np.mean([int(x) for x in n["healthy"]["sizes"].split("/")]) for n in X])
-        same = sum(len(set(n["healthy"]["borders"].split("/"))) == 1 for n in X)
-        say(f"- {name} (n={len(X)}, mean subject {q(size)} units, same units for all four stimuli in {same}):")
-        for c in ("healthy", "h1", "h2", "dead"):
-            say(f"  - {c}: sem {q(w(c, 'sem'))} CI {boot(w(c, 'sem'))}, above 0 in {int((w(c, 'sem') > 1e-9).sum())} | per {q(w(c, 'per'))} CI {boot(w(c, 'per'))}")
-        say("  - sem lost with the hub:", paired(w("healthy", "sem"), w("dead", "sem")), "| per lost:", paired(w("healthy", "per"), w("dead", "per")))
-        own = (w("healthy", "c1") - w("h1", "c1") + w("healthy", "c2") - w("h2", "c2")) / 2
-        oth = (w("healthy", "c2") - w("h1", "c2") + w("healthy", "c1") - w("h2", "c1")) / 2
-        say("  - one hub unit dead, own minus other concept:", paired(own, oth))
-    say()
+    G = {k: v for k, v in group("granted_on").items() if len(v) == 5}
+    if G:
+        say("## EXPLORATORY: concepts, border granted, hub unit of the shown concept active, IIT_4_0_2023")
+        say(f"- networks: {len(G)} (the same as above)")
+        for c, name in (("in", "hub inside, healthy"), ("h1", "hub inside, H1 dead"), ("h2", "hub inside, H2 dead"), ("out", "hub outside, healthy"), ("dead", "both dead")):
+            a, b, a2 = v(c, "sem"), v(c, "per"), v(c, "sem", "s_")
+            say(f"- {name}: sem {q(a)} CI {boot(a)}, above 0 in {int((a > 1e-9).sum())}/{len(a)} | sem_s, sensory mechanisms only {q(a2)} CI {boot(a2)}, above 0 in {int((a2 > 1e-9).sum())} | per {q(b)} | phi_s above 0 for all four stimuli: {sum(n[c]['phi_ok'] == '4' for n in G.values())}")
+        for pre, name in (("s_", "sem_s"), ("", "sem")):
+            say(f"- (1) {name} lost with the hub, inside:", paired(v("in", "sem", pre), v("dead", "sem", pre)), "| outside:", paired(v("out", "sem", pre), v("dead", "sem", pre)))
+            own, oth = ((v("in", a, pre) - v("h1", a, pre) + v("in", b, pre) - v("h2", b, pre)) / 2 for a, b in (("c1", "c2"), ("c2", "c1")))
+            say(f"- (2) {name}, one hub unit dead: own {q(own)} other {q(oth)} | own minus other", paired(own, oth))
+        say()
+    for mode, title in (("free", "## Concepts, border = main complex (free), IIT_4_0_2023"), ("free_on", "## EXPLORATORY: concepts, border = main complex, hub unit of the shown concept active, IIT_4_0_2023")):
+      G = {k: v for k, v in group(mode).items() if len(v) == 4}
+      if not G:
+          continue
+      say(title)
+      act = [str(u) in n["healthy"]["borders"].split("/")[u] for n in G.values() for u in range(4)]
+      say("- the active sensory unit is in the healthy subject:", pct(sum(act), len(act)))
+      say(f"- networks with a healthy subject for all four stimuli: {len(G)}; with a tie or without a subject after hub death:", sum(any(n[c]["tied"] == "1" or n[c]["phi_ok"] != "4" for c in n) for n in G.values()))
+      for name, test in (("hub in for at least half", lambda h: h >= .5), ("hub never in", lambda h: h == 0), ("hub in for one of four", lambda h: 0 < h < .5)):
+          X = [n for n in G.values() if test(float(n["healthy"]["hub_share"]))]
+          if not X:
+              continue
+          w = lambda c, k: np.array([pull(n[c])[k] for n in X])
+          size = np.array([np.mean([int(x) for x in n["healthy"]["sizes"].split("/")]) for n in X])
+          same = sum(len(set(n["healthy"]["borders"].split("/"))) == 1 for n in X)
+          say(f"- {name} (n={len(X)}, mean subject {q(size)} units, same units for all four stimuli in {same}):")
+          for c in ("healthy", "h1", "h2", "dead"):
+              say(f"  - {c}: sem {q(w(c, 'sem'))} CI {boot(w(c, 'sem'))}, above 0 in {int((w(c, 'sem') > 1e-9).sum())} | per {q(w(c, 'per'))} CI {boot(w(c, 'per'))}")
+          say("  - sem lost with the hub:", paired(w("healthy", "sem"), w("dead", "sem")), "| per lost:", paired(w("healthy", "per"), w("dead", "per")))
+          own = (w("healthy", "c1") - w("h1", "c1") + w("healthy", "c2") - w("h2", "c2")) / 2
+          oth = (w("healthy", "c2") - w("h1", "c2") + w("healthy", "c1") - w("h2", "c1")) / 2
+          say("  - one hub unit dead, own minus other concept:", paired(own, oth))
+      say()
 
 open(os.path.join(R, "summary.md"), "w").write(out.getvalue())

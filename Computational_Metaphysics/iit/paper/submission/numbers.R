@@ -45,6 +45,14 @@ boot1 <- function(a, B = 4000) paste(formatC(quantile(replicate(B, median(sample
 con_own   <- (con_at("in")$sem1 - con_at("h1")$sem1 + con_at("in")$sem2 - con_at("h2")$sem2) / 2
 con_other <- (con_at("in")$sem2 - con_at("h1")$sem2 + con_at("in")$sem1 - con_at("h2")$sem1) / 2
 
+# 6. the same with the main complex as border
+free <- read_all("^concepts_free_.*csv$")
+free <- free[order(free$net), ]
+free$sem <- (free$X03 + free$X12) / 2 - (free$X02 + free$X13) / 2
+free$per <- (free$X03 + free$X12) / 2 - (free$X01 + free$X23) / 2
+free_nets <- subset(free, cond == "healthy")$net[subset(free, cond == "healthy")$hub_share >= .5]
+free_at <- function(c) free[free$cond == c & free$net %in% free_nets, ]
+
 if (sys.nframe() == 0) {
   cat("Five units, hub inside:", share(five$hub_in == 1), "\n")
   cat("  change of content, inside:", med(five_in$distance), "| outside:", med(five_out$distance, 3), "(", iqr(five_out$distance, 3), ")\n")
@@ -61,5 +69,7 @@ if (sys.nframe() == 0) {
     cat("  ", c, ": likeness by meaning", med(con_at(c)$sem), "(", iqr(con_at(c)$sem), ") | by sense", med(con_at(c)$per), "(", iqr(con_at(c)$per), ")\n")
   cat("  lost with the hub, inside:", med(con_at("in")$sem - con_at("dead")$sem), "CI", boot1(con_at("in")$sem - con_at("dead")$sem),
       "| outside:", med(con_at("out")$sem - con_at("dead")$sem), "CI", boot1(con_at("out")$sem - con_at("dead")$sem), "\n")
+  cat("  border = main complex, hub inside:", length(free_nets), "networks; by meaning", med(free_at("healthy")$sem), "to", med(free_at("dead")$sem),
+      "| by sense", med(free_at("healthy")$per), "to", med(free_at("dead")$per), "\n")
   cat("  one hub unit dead, own:", med(con_own), "other:", med(con_other), "own minus other:", med(con_own - con_other), "CI", boot1(con_own - con_other), "\n")
 }

@@ -25,7 +25,7 @@ Numbers, figures, paper materials (needs PyPhi 2.0 at commit `fca6b1f`, matplotl
 python sim/summarise.py && python sim/figures.py paper/raw_materials/figures && python paper/build_materials.py
 ```
 
-The simulations themselves (`lesion.py`, `gentle.py`, `atrophy.py`, `fragility.py`, `survey.py`, `large.py`, `similarity.py`) take minutes per seed; usage is at the top of each file. `atrophy.py` was stopped by a time limit, so a rerun on another machine can keep a different number of networks per seed; the networks and their order are fixed by the seed.
+The simulations themselves (`lesion.py`, `gentle.py`, `atrophy.py`, `fragility.py`, `survey.py`, `large.py`, `similarity.py`, `concepts.py`, `concepts_on.py`, `active.py`) take minutes per seed; usage is at the top of each file. `atrophy.py` was stopped by a time limit, so a rerun on another machine can keep a different number of networks per seed; the networks and their order are fixed by the seed.
 
 PaperOrchestra (needs a Gemini or OpenAI key; sends the materials to that provider and to Semantic Scholar):
 

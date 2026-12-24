@@ -34,11 +34,11 @@ for n, x in (("hub", hub), ("exclusion", exc), ("likeness", lik)):
 captions = {"fig1_model": "The model: two visual units, two auditory units and a semantic hub. Healthy silent hub against dead hub, same activity and same drive.",
             "fig2_inside_outside": "Change of content after hub death, for networks whose healthy main complex contained the hub or did not (900 networks).",
             "fig3_large_similarity": "Left: subjects of four or more units, share of the content of intact sensory units found again after hub death. Right: agreement between the tables of distances between experiences, healthy against dead hub. Every point is one network; bars are medians.",
-            "fig5_concepts": "Left: network whose two hub units each bind one thing seen and the same thing heard; grey links are blind to meaning. Middle: likeness by meaning for a border with the hub inside, after death of both hub units, and for a border with the hub outside, same networks. Right: likeness by meaning lost when one hub unit dies, for its own concept and for the other.",
+            "fig5_concepts": "Left: network whose two hub units each bind one thing seen and the same thing heard; grey links are blind to meaning. Middle: likeness by meaning for a border with the hub inside, after death of both hub units, and for a border with the hub outside, same networks. Right: likeness by meaning and by sense when the border is the main complex, before and after death of both hub units.",
             "fig4_atrophy": "Graded hub loss in 39 networks whose healthy subject contained the hub and spanned both senses: content changes before unity fails."}
 json.dump([{"name": f"{k}.png", "caption": v} for k, v in captions.items()], open(f"{RAW}/figures/info.json", "w"), indent=1)
 
-log = open(os.path.join(here, "..", "results", "summary.md")).read().split("\n", 1)[1]
+log = open(os.path.join(here, "..", "results", "summary.md")).read().split("\n", 1)[1] + open(os.path.join(here, "..", "results", "active.md")).read()[1:].replace("# Active", "## Active")
 open(f"{RAW}/experimental_log.md", "w").write(f"""# Experimental log
 
 ## Setup
@@ -64,6 +64,8 @@ open(f"{RAW}/experimental_log.md", "w").write(f"""# Experimental log
 * The similarity result rests on subjects of about two units on average (at most three). The planned look at larger ones failed for lack of cases.
 * The similarity result is an analogy with the colour findings in patients, not an explanation of them.
 * That likeness by meaning is about zero after death of both hub units follows from the symmetry of the design (theorem `hub_loss_ends_likeness`); it is not an empirical finding. The empirical part is whether it is there before, with which border, and whether loss is specific.
+* Most predictions about likeness by meaning FAILED: with the granted border a healthy hub did not make same-meaning stimuli alike, loss was not specific to the dead concept, and the rewired control failed. With the main complex as border meaning gave way to sense, but the subject left out the active sensory unit in about 90% of cases and the loss was not specific. Do not present this as the clinical pattern.
+* `concepts_on.py` was planned after the results of `concepts.py` were read: exploratory.
 * In `granted` the border is not the main complex. IIT does not allow a free choice of border.
 * "Links outside the hub" may run through any other area where the senses meet, not only directly between two senses.
 * The part "the dead hub's own distinctions vanish" is true by definition and already shown by IIT's authors.
