@@ -1,0 +1,37 @@
+albantakis2023 10.1371/journal.pcbi.1011465
+marshall2023 10.3390/e25020334
+oizumi2014 10.1371/journal.pcbi.1003588
+tononi2004 10.1186/1471-2202-5-42
+tononi2016 10.1038/nrn.2016.44
+haun2019 10.3390/e21121160
+mayner2018 10.1371/journal.pcbi.1006343
+bartlett2022 10.1093/nc/niac015
+ponce2026 10.1093/nc/niag037
+ellia2025 10.1093/nc/niaf014
+doerig2019 10.1016/j.concog.2019.04.002
+moon2019 10.3390/e21040405
+chisciure2022 10.1007/s11229-022-03704-z
+bayne2018 10.1093/nc/niy007
+patterson2007 10.1038/nrn2277
+lambonralph2010 10.1073/pnas.0907307107
+lambonralph2017 10.1038/nrn.2016.150
+hodges1992 10.1093/brain/115.6.1783
+bozeat2003 ? A duck with four legs: Investigating the structure of conceptual knowledge using picture drawing in semantic dementia Bozeat
+ikeda2005 ? A horse of a different colour: Do patients with semantic dementia recognise different versions of the same object as the same? Ikeda
+anand2024 10.3758/s13421-024-01578-9
+hoffman2012 10.1093/brain/aws282
+chan2001 ? Patterns of temporal lobe atrophy in semantic dementia and Alzheimer's disease Chan 2001 Annals of Neurology
+galton2001 ? Differing patterns of temporal atrophy in Alzheimer's disease and semantic dementia Galton
+rosen2002 ? Patterns of brain atrophy in frontotemporal dementia and semantic dementia Rosen
+chapleau2016 ? Atrophy in Alzheimer's Disease and Semantic Dementia: An ALE Meta-Analysis of Voxel-Based Morphometry Studies Chapleau
+lan2024 ? Exploring graded profiles of hippocampal atrophy along the anterior-posterior axis in semantic dementia and Alzheimer's disease
+guo2013 10.1093/brain/awt222
+chen2020 10.1093/brain/awaa057
+savage2015 10.3233/JAD-142703
+duval2012 10.1016/j.neuropsychologia.2011.11.019
+blanchette2010 10.1007/978-3-642-14052-5_11
+dung1995 10.1016/0004-3702(94)00041-X
+santander2025 10.1073/pnas.2520190122
+boly2017 10.1523/JNEUROSCI.3218-16.2017
+cogitate2025 10.1038/s41586-025-08888-1
+koch2016 10.1038/nrn.2016.22

@@ -1,0 +1,23 @@
+session IIT_Exclusion in base = HOL +
+  options [document = false, timeout = 300]
+  theories Exclusion
+
+session IIT_Exclusion_Ties in ties = IIT_Exclusion +
+  options [document = false, timeout = 300]
+  theories Ties
+
+session IIT_Exclusion_Locality in locality = IIT_Exclusion +
+  options [document = false, timeout = 300]
+  theories Locality
+
+session IIT_Exclusion_Hemispheres in hemispheres = IIT_Exclusion +
+  options [document = false, timeout = 300]
+  theories Hemispheres
+
+session IIT_Exclusion_Moon in moon = HOL +
+  options [document = false, timeout = 300]
+  theories Moon2019
+
+session IIT_Hub in hub = IIT_Exclusion +
+  options [document = false, timeout = 300]
+  theories Hub
