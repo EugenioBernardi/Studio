@@ -21,6 +21,7 @@ import { simDopamine, longRunValue } from '../models/dopamine.js';
 import { simPredictive, chanceSeen, expectationShare, PLACES } from '../models/predictive-coding.js';
 import { simMass, massInput } from '../models/neural-mass.js';
 import { simNmda, bumpWidth } from '../models/nmda.js';
+import { simReceptors, mgFree, RECEPTORS } from '../models/receptors.js';
 
 const run = promisify(execFile), here = p => fileURLToPath(new URL(p, import.meta.url));
 // Each entry: [JavaScript value, absolute tolerance]. Tight where the model is deterministic, wider where noise differs.
@@ -60,6 +61,7 @@ const js = {
   'neural-mass': () => { const a = simMass(), s = simMass({ drive: 120 }), n = simMass({ noise: 100 }); let fold = 0; for (let v = 0, q = -1e9; ; v += 0.001) { const w = massInput(v); if (w < q) { fold = q; break; } q = w; }
     return { alpha_peak: [a.peak, 0.01], alpha_sd: [a.sd, 1e-6], spike_sd: [s.sd, 1e-6], spike_max: [Math.max(...s.eeg), 1e-6], threshold: [fold, 1e-6], noisy_sd: [n.sd, 0.35], noisy_peak: [n.peak, 1] }; },
   'nmda': () => { const g = q => simNmda({ noise: 0, trials: 1, ...q }).width; return { exact: [bumpWidth(), 0.051], exact_loss_i: [bumpWidth({ lossI: .4 }), 0.051], exact_loss_e: [bumpWidth({ lossE: .1 }), 0.051], width: [g(), 1e-3], width_loss_i: [g({ lossI: .4 }), 1e-3], held_loss_e: [simNmda({ lossE: .2, trials: 100 }).held, 0.05], bias_healthy: [simNmda({ distractor: 1, trials: 300 }).bias, 1.8], bias_loss_i: [simNmda({ distractor: 1, lossI: .4, trials: 300 }).bias, 2.6] }; },
+  'receptors': () => { const a = simReceptors(), low = simReceptors({ transmitter: .05 }); return { ampa_peak: [a.peak.ampa, 1e-6], nmda_peak: [a.peak.nmda, 1e-6], gaba_peak: [a.peak.gaba, 1e-6], nmda_burst: [simReceptors({ pulses: 5 }).peak.nmda, 1e-6], nmda_charge: [simReceptors({ voltage: -20 }).charge.nmda, 1e-6], mg_rest: [mgFree(-60), 1e-9], gaba_low: [low.peak.gaba, 1e-6], gaba_low_benzo: [simReceptors({ transmitter: .05, benzo: 3 }).peak.gaba, 1e-6], gaba_full_benzo: [simReceptors({ benzo: 3 }).peak.gaba, 1e-6] }; },
 };
 let bad = 0;
 const only = process.argv.slice(2); // optional: names of the models to compare

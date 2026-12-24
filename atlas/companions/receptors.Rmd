@@ -1,0 +1,62 @@
+---
+title: "Receptor kinetics: AMPA, NMDA and GABA-A"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(message = FALSE, warning = FALSE, fig.width = 8, fig.height = 5, dpi = 120)
+library(ggplot2)
+theme_set(theme_minimal(base_size = 13))
+```
+
+Each receptor is either closed or open. Transmitter opens it at one rate and it closes at another. The rate constants are the fits of Destexhe, Mainen and Sejnowski, and the magnesium block is that of Jahr and Stevens (1990).
+
+## Model
+
+This version integrates the equations step by step. The atlas uses their exact solution, so agreement between the two is a real check.
+
+```{r model}
+receptor <- list(ampa = c(on = 1.1, off = 0.19, rev = 0), nmda = c(on = 0.072, off = 0.0066, rev = 0), gaba = c(on = 5, off = 0.18, rev = -80))
+mg_free <- function(v, mg = 1) 1 / (1 + exp(-0.062 * v) * mg / 3.57)
+simulate_receptor <- function(kind, pulses = 1, rate = 50, transmitter = 1, voltage = -60, mg = 1, benzo = 1, lost = 0, blocked = 0, window = 400) {
+  q <- receptor[[kind]]; on <- q["on"] * (if (kind == "gaba") benzo else 1); every <- round(1000 / rate, 1)
+  dt <- 0.02; t <- (0:(window / dt)) * dt; since <- t - 10 + 1e-9
+  bound <- since >= 0 & (since %% every) < 1 & floor(since / every) < pulses; r <- numeric(length(t))
+  f <- function(r, T) on * T * (1 - r) - q["off"] * r
+  for (i in seq_along(t)[-1]) { T <- transmitter * bound[i - 1]; x <- r[i - 1]          # fourth-order Runge-Kutta
+    k1 <- f(x, T); k2 <- f(x + dt / 2 * k1, T); k3 <- f(x + dt / 2 * k2, T); k4 <- f(x + dt * k3, T)
+    r[i] <- x + dt / 6 * (k1 + 2 * k2 + 2 * k3 + k4) }
+  drive <- switch(kind, nmda = (1 - blocked) * mg_free(voltage, mg), gaba = 1 - lost, 1)
+  data.frame(t, open = r, current = drive * r * (voltage - q["rev"]), kind)[seq(1, length(t), 5), ]
+}
+```
+
+## Key numbers
+
+The atlas checks these against its own JavaScript version of the model.
+
+```{r metrics}
+charge <- function(d) sum(d$current) * 0.1 / 1000
+metrics <- c(ampa_peak = max(simulate_receptor("ampa")$open), nmda_peak = max(simulate_receptor("nmda")$open),
+             gaba_peak = max(simulate_receptor("gaba")$open), nmda_burst = max(simulate_receptor("nmda", pulses = 5)$open),
+             nmda_charge = charge(simulate_receptor("nmda", voltage = -20)), mg_rest = mg_free(-60),
+             gaba_low = max(simulate_receptor("gaba", transmitter = 0.05)$open),
+             gaba_low_benzo = max(simulate_receptor("gaba", transmitter = 0.05, benzo = 3)$open),
+             gaba_full_benzo = max(simulate_receptor("gaba", benzo = 3)$open))
+print(round(metrics, 4))
+```
+
+## Figure
+
+```{r figure}
+d <- do.call(rbind, lapply(names(receptor), simulate_receptor, pulses = 5))
+ggplot(d, aes(t, open, colour = kind)) + geom_line(linewidth = 0.8) +
+  scale_colour_manual(values = c(ampa = "#6a3fb5", nmda = "#0e8fa8", gaba = "#c2286b"), name = NULL) +
+  labs(x = "Time (ms)", y = "Share of receptors open")
+```
+
+## Things to try
+
+- Fit `on` and `off` to an averaged synaptic current of your own with `optim()`.
+- Plot the current of the NMDA receptor against voltage at several magnesium levels.
+- Give `gaba` a second, slower closed state and see how the decay changes.

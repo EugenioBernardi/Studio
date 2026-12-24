@@ -17,6 +17,7 @@ import { simDopamine, longRunValue } from '../models/dopamine.js';
 import { simPredictive, chanceSeen, expectationShare, PLACES } from '../models/predictive-coding.js';
 import { simMass, massInput } from '../models/neural-mass.js';
 import { simNmda, bumpWidth } from '../models/nmda.js';
+import { simReceptors, mgFree, RECEPTORS } from '../models/receptors.js';
 
 const seq = (a, b, n) => Array.from({ length: n }, (_, i) => a + (b - a) * i / (n - 1));
 const fx = (x, d = 1) => Number.isFinite(x) ? x.toFixed(d) : 'none';
@@ -116,11 +117,16 @@ export const REFS = {
   homayoun: ['Homayoun H, Moghaddam B', 2007, 'NMDA receptor hypofunction produces opposite effects on prefrontal cortex interneurons and pyramidal neurons', 'J Neurosci 27:11496', '10.1523/JNEUROSCI.2213-07.2007', '17959792'],
   krystal: ['Krystal JH, et al.', 1994, 'Subanesthetic effects of the noncompetitive NMDA antagonist, ketamine, in humans', 'Arch Gen Psychiatry 51:199', '10.1001/archpsyc.1994.03950030035004', '8122957'],
   dalmau: ['Dalmau J, et al.', 2008, 'Anti-NMDA-receptor encephalitis: case series and analysis of the effects of antibodies', 'Lancet Neurol 7:1091', '10.1016/S1474-4422(08)70224-2', '18851928'],
+  destexhe: ['Destexhe A, Mainen ZF, Sejnowski TJ', 1994, 'Synthesis of models for excitable membranes, synaptic transmission and neuromodulation using a common kinetic formalism', 'J Comput Neurosci 1:195', '10.1007/BF00961734', '8792231', 'The rate constants used here are listed in the authors\u2019 later chapter in Methods in Neuronal Modeling.'],
+  jahr: ['Jahr CE, Stevens CF', 1990, 'Voltage dependence of NMDA-activated macroscopic conductances predicted by single-channel kinetics', 'J Neurosci 10:3178', '10.1523/JNEUROSCI.10-09-03178.1990', '1697902'],
+  rogers: ['Rogers CJ, Twyman RE, Macdonald RL', 1994, 'Benzodiazepine and beta-carboline regulation of single GABAA receptor channels of mouse spinal neurones in culture', 'J Physiol 475:69', '10.1113/jphysiol.1994.sp020050', '7514665'],
+  naylor: ['Naylor DE, Liu H, Wasterlain CG', 2005, 'Trafficking of GABA(A) receptors, loss of inhibition, and a mechanism for pharmacoresistance in status epilepticus', 'J Neurosci 25:7724', '10.1523/JNEUROSCI.4944-04.2005', '16120773'],
+  chen: ['Chen HS, et al.', 1992, 'Open-channel block of N-methyl-D-aspartate (NMDA) responses by memantine: therapeutic advantage against NMDA receptor-mediated neurotoxicity', 'J Neurosci 12:4427', '10.1523/JNEUROSCI.12-11-04427.1992', '1432103'],
 };
 
 export const COLS = ['Biophysics', 'Dynamics', 'Computation', 'Disease'];
 export const ROWS = [ // a string is a finished model, a pair is a planned one
-  ['Synapse', ['Receptor kinetics', 'How AMPA, NMDA and GABA currents take their shape'], ['Short-term plasticity', 'Synapses that tire or warm up within a second'], 'stdp', 'nmda'],
+  ['Synapse', 'receptors', ['Short-term plasticity', 'Synapses that tire or warm up within a second'], 'stdp', 'nmda'],
   ['Neuron', 'hodgkin-huxley', 'fitzhugh-nagumo', 'integrate-and-fire', ['Channelopathies', 'From a changed channel to a changed neuron']],
   ['Circuit', 'ei-balance', 'gamma', 'attractor-memory', 'parkinson-beta'],
   ['Between regions', ['Conduction delays', 'How distance and myelin time the traffic between regions'], 'coherence', 'syntax', ['Hippocampal diffusion', 'Recall as guided noise, and how dementias might break it']],
@@ -494,6 +500,25 @@ export const MODELS = {
     clinic: [['Established', 'In anti-NMDA-receptor encephalitis, patients\u2019 antibodies remove the receptors from the cell surface, and the effect reverses when the antibodies are gone. All 100 patients in this series had psychiatric symptoms or memory problems, and 76 had seizures.', ['dalmau']], ['Plausible', 'Ketamine, which blocks NMDA receptors, caused symptoms resembling schizophrenia and impaired delayed recall in 19 healthy volunteers. Resemblance does not prove a shared cause.', ['krystal']], ['Plausible', 'Weakened inhibition may blur working memory. Ketamine increased errors in healthy volunteers in the pattern that a circuit model had predicted.', ['murray']]],
     links: [['ei-balance', 'shows what weaker inhibition does to ordinary firing'], ['attractor-memory', 'holds memories in the wiring instead of in ongoing activity'], ['gamma', 'needs the same interneurons for its rhythm']],
     refs: ['wang99', 'homayoun'] },
+
+  'receptors': {
+    title: 'Receptor kinetics', tag: 'How AMPA, NMDA and GABA currents take their shape',
+    lead: 'A puff of transmitter lasts about a millisecond. What the cell feels lasts from a few milliseconds to half a second, because each receptor opens and closes at its own pace.',
+    sliders: [S('pulses', 'Transmitter pulses', 1, 10, 1, 1), S('rate', 'Pulse rate', 5, 200, 5, 50, 'Hz'), S('transmitter', 'Transmitter per pulse', 0.01, 1, 0.01, 1, 'mM'), S('voltage', 'Membrane potential', -90, 40, 5, -60, 'mV'), S('mg', 'Magnesium outside the cell', 0, 4, 0.1, 1, 'mM'), S('benzo', 'GABA binding speed (benzodiazepine)', 1, 5, 0.5, 1, '\u00d7'), S('lost', 'GABA receptors lost from the synapse', 0, 0.95, 0.05, 0), S('blocked', 'NMDA channels blocked by a drug', 0, 1, 0.05, 0)],
+    presets: [['One release', {}], ['Burst', { pulses: 5 }], ['Depolarised cell', { voltage: -20 }], ['No magnesium', { mg: 0 }], ['Little GABA', { transmitter: .05 }], ['Little GABA, benzodiazepine', { transmitter: .05, benzo: 3 }], ['Receptors lost, benzodiazepine', { transmitter: .05, benzo: 3, lost: .7 }]],
+    run: p => { const r = simReceptors(p), base = simReceptors({ ...p, benzo: 1 }), all = [...r.current.ampa, ...r.current.nmda, ...r.current.gaba], lo = Math.min(-1, ...all), hi = Math.max(1, ...all), v = seq(-90, 40, 131), iv = mg => v.map(q => mgFree(q, mg) * q), share = mgFree(p.voltage, p.mg), gain = r.peak.gaba / base.peak.gaba - 1; return {
+      say: p.lost >= .5 ? 'With most GABA receptors gone from the synapse, a benzodiazepine has little left to act on.' : p.benzo > 1 && gain > .15 ? 'GABA is scarce, so faster binding opens many more receptors.' : p.benzo > 1 ? 'GABA already fills nearly every receptor, so faster binding adds almost nothing.' : p.blocked >= .5 ? 'The drug leaves only a small NMDA current. AMPA is untouched.' : share > .5 && p.mg < .3 ? 'Without magnesium, NMDA channels conduct at rest and pass a large, long current.' : share > .3 ? 'Depolarisation has pushed magnesium out, and the slow NMDA current flows.' : p.transmitter < .2 ? 'So little transmitter opens only a share of the receptors.' : p.pulses > 2 ? 'NMDA receptors close so slowly that each pulse adds to the last.' : 'AMPA and GABA currents end within tens of milliseconds. NMDA lingers, mostly blocked by magnesium.',
+      read: [['Peak open: AMPA, NMDA, GABA', [r.peak.ampa, r.peak.nmda, r.peak.gaba].map(q => pct(q)).join(', ')], ['NMDA channels free of magnesium', pct(share)], ['NMDA charge', fx(r.charge.nmda * 1000, 0) + ' fC'], ['AMPA charge', fx(r.charge.ampa * 1000, 0) + ' fC'], ['GABA charge', fx(r.charge.gaba * 1000, 0) + ' fC']],
+      charts: [
+        { title: 'Receptors open', x: 'Time (ms)', y: 'Share', h: 200, xr: [0, 400], yr: [0, 1.05], series: [{ name: 'AMPA', x: r.time, y: r.open.ampa, c: 1 }, { name: 'NMDA', x: r.time, y: r.open.nmda, c: 2 }, { name: 'GABA', x: r.time, y: r.open.gaba, c: 3 }] },
+        { title: 'Current through one synapse', x: 'Time (ms)', y: 'pA (1 nS each)', h: 220, xr: [0, 400], yr: [lo * 1.08, hi * 1.08], hline: [0, ''], series: [{ name: 'AMPA', x: r.time, y: r.current.ampa, c: 1 }, { name: 'NMDA', x: r.time, y: r.current.nmda, c: 2 }, { name: 'GABA', x: r.time, y: r.current.gaba, c: 3 }] },
+        { title: 'NMDA current against voltage', x: 'Membrane potential (mV)', y: 'pA if all open', h: 180, xr: [-90, 40], yr: [Math.min(-20, ...iv(p.mg)) * 1.08, 42], hline: [0, ''], series: [{ name: 'this magnesium', x: v, y: iv(p.mg), c: 2 }, { name: '1 mM', x: v, y: iv(1), c: 1, dash: true }], dots: [[p.voltage, share * p.voltage, true, 'cell']] }] }; },
+    eq: [['\\dot r = \\alpha\\,[T]\\,(1-r) - \\beta\\,r', 'Share r of receptors open. Transmitter T opens them, and they close at rate \u03b2'], ['I = g\\,r\\,(V - E)', 'Current. E is 0 mV for AMPA and NMDA and \u221280 mV for GABA'], ['B(V) = \\frac{1}{1 + e^{-0.062\\,V}\\,[\\mathrm{Mg}]/3.57}', 'Share of NMDA channels that magnesium leaves free'], ['r(t) = r_\\infty + (r_0-r_\\infty)\\,e^{-(\\alpha T+\\beta)t}', 'Exact solution while transmitter is constant, used by this page']],
+    explains: ['Why one synapse can signal on two timescales, with AMPA for timing and NMDA for integration.', 'Why NMDA receptors detect coincidence: they need transmitter and depolarisation together.', 'Why a drug that speeds GABA binding helps most where GABA is scarce, and does little at a saturated synapse.', 'Why a drug cannot restore inhibition when its receptors have left the synapse.'],
+    fails: ['Two states cannot show desensitisation. Under prolonged transmitter, real AMPA receptors shut, and these do not.', 'Real benzodiazepines also lengthen the synaptic current, which a change in binding alone does not reproduce here.', 'The NMDA drug slider ignores voltage and use. Real open-channel blockers depend on both.', 'All receptors get the same transmitter pulse, and every synapse is given 1 nS. Real synapses differ.', 'The constants come from recordings at particular temperatures and cells. They are not human values.'],
+    clinic: [['Established', 'Benzodiazepines make GABA-A channels open more often, not for longer. In mouse neurons, diazepam raised opening frequency in a way that fits faster GABA binding.', ['rogers']], ['Plausible', 'Status epilepticus may become resistant to benzodiazepines because GABA-A receptors leave the synapse. This was shown in rats. Try \u201cReceptors lost, benzodiazepine\u201d.', ['naylor']], ['Plausible', 'Memantine may be tolerated because it blocks open NMDA channels briefly and most when glutamate is excessive, leaving ordinary signalling largely intact. The evidence here is from cells and rats.', ['chen']]],
+    links: [['stdp', 'relies on NMDA receptors as coincidence detectors'], ['nmda', 'shows what weaker NMDA signalling does to a circuit'], ['gamma', 'gets its tempo from how fast GABA receptors close'], ['hodgkin-huxley', 'uses the same mathematics for channels gated by voltage']],
+    refs: ['destexhe', 'jahr'] },
 };
 
 // Small previews on the map, drawn from the real models.
@@ -517,4 +542,5 @@ export const THUMBS = {
   'predictive-coding': () => { const r = simPredictive({ shift: 14, prior: 3, noise: .1 }), x = seq(0, PLACES - 1, PLACES); return { xr: [0, PLACES - 1], yr: [-.3, 1.3], series: [{ x, y: r.input, c: 2, thin: true }, { x, y: r.expected, c: 3, dash: true }, { x, y: r.percept, c: 1 }] }; },
   'neural-mass': () => { const r = simMass({ drive: 120, seconds: 3 }); return { xr: [0, 3], yr: [0, 12], series: [{ x: r.time, y: r.eeg, c: 1 }] }; },
   'nmda': () => { const r = simNmda({ lossI: .3, trials: 1 }), x = [], y = []; r.map.forEach((row, t) => row.forEach((v, i) => { if (v > .5) { x.push(t); y.push(i); } })); return { xr: [0, r.map.length], yr: [20, 100], series: [{ x, y, c: 1, points: true }] }; },
+  'receptors': () => { const r = simReceptors({ pulses: 3, rate: 20, window: 200 }); return { xr: [0, 200], yr: [0, 1.05], series: [{ x: r.time, y: r.open.ampa, c: 1 }, { x: r.time, y: r.open.nmda, c: 2 }, { x: r.time, y: r.open.gaba, c: 3 }] }; },
 };

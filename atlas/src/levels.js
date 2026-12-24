@@ -19,4 +19,5 @@ export const LEVELS = {
   'predictive-coding': ['Working out what is out there from unreliable senses and past experience.', 'Guess, measure the errors, weight each by its trust, and adjust the guess until they balance.', 'Feedback connections are proposed to carry predictions and feedforward ones errors. Which cells do what is not settled.'],
   'neural-mass': ['None claimed. It explains a signal we measure, not a task the brain performs.', 'Two loops, one exciting and one inhibiting with a lag, each turning average potential into average firing.', 'Pyramidal cells and two groups of interneurons in one cortical column, all as averages.'],
   'nmda': ['Holding a detail in mind for a few seconds after it is gone.', 'Let neighbours excite each other enough to keep going, and let inhibition keep the activity narrow.', 'Prefrontal pyramidal cells and interneurons, with slow NMDA receptors on both.'],
+  'receptors': ['None claimed for the receptor alone. The NMDA type can report that two events coincided.', 'Bind, open, close, each at a fixed rate. Magnesium adds a voltage-operated gate.', 'Fully specified. The rates were fitted to recorded synaptic currents.'],
 };

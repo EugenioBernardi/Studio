@@ -19,6 +19,7 @@ import { simDopamine, longRunValue } from '../models/dopamine.js';
 import { simPredictive, chanceSeen, expectationShare, PLACES } from '../models/predictive-coding.js';
 import { simMass, massInput } from '../models/neural-mass.js';
 import { simNmda, bumpWidth } from '../models/nmda.js';
+import { simReceptors, mgFree, RECEPTORS } from '../models/receptors.js';
 const near = (a, b, tol) => assert.ok(Math.abs(a - b) <= tol, `${a} is not within ${tol} of ${b}`);
 
 test('Hodgkin-Huxley: silent, repetitive, and blocked regimes', () => {
@@ -142,4 +143,9 @@ test('NMDA: bump width matches the exact solution, and memory fails where no sol
 });
 test('NMDA: a distractor pulls the memory only when interneurons lose drive', () => {
   const pull = q => simNmda({ distractor: 1.2, trials: 100, ...q }).bias; assert.ok(Math.abs(pull({})) < 2 && pull({ lossI: .5 }) > 4);
+});
+test('Receptors: peaks match the closed form, and decay follows the closing rate', () => {
+  const r = simReceptors(); for (const k of ['ampa', 'nmda', 'gaba']) { const q = RECEPTORS[k], s = q.on + q.off; near(r.peak[k], q.on / s * (1 - Math.exp(-s)), 1e-12); near(Math.log(r.open[k][200] / r.open[k][300]) / 10, q.off, 1e-9); }
+  near(mgFree(0, 0), 1, 1e-12); assert.ok(mgFree(-60) < 0.1 && mgFree(-20) > 0.4);
+  const gain = t => simReceptors({ transmitter: t, benzo: 3 }).peak.gaba / simReceptors({ transmitter: t }).peak.gaba; assert.ok(gain(0.05) > 1.8 && gain(1) < 1.05);
 });

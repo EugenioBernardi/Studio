@@ -16,7 +16,7 @@ One task at a time. A task is ticked only when every step below is done.
 - [x] 5. Predictive coding
 - [x] 6. Neural mass models
 - [x] 7. NMDA receptor hypofunction
-- [ ] 8. Receptor kinetics
+- [x] 8. Receptor kinetics
 - [ ] 9. Short-term plasticity
 - [ ] 10. Channelopathies
 - [ ] 11. Conduction delays
