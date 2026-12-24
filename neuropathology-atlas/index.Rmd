@@ -32,7 +32,7 @@ Written pages cover the main brain regions, the common neurodegenerative disease
 - [Telling astrocytic tau lesions apart](compare-astrocytic-tau.html)
 - **Autoimmune encephalitis:** [which cell does the damage](compare-encephalitis.html), [surface antibodies: NMDA receptor and LGI1](disease-aie.html), [paraneoplastic](disease-paraneoplastic.html), [anti-IgLON5 disease](disease-iglon5.html), [Rasmussen encephalitis and GFAP astrocytopathy](disease-rasmussen.html)
 - **Infection:** [viral encephalitis](disease-viral.html), [PML and HIV](disease-pml.html)
-- **Myelin:** [MS, NMO, MOGAD and ADEM compared](compare-demyelination.html), [neuromyelitis optica](disease-nmo.html), [MOG antibody disease](disease-mogad.html)
+- **Myelin:** [multiple sclerosis](disease-ms.html), [MS, NMO, MOGAD and ADEM compared](compare-demyelination.html), [neuromyelitis optica](disease-nmo.html), [MOG antibody disease](disease-mogad.html)
 - **Vessels:** [cerebral amyloid angiopathy](disease-caa.html)
 - [Cerebellar diseases side by side](compare-cerebellum.html)
 - [Telling plaques and other amyloid lesions apart](compare-plaques.html)

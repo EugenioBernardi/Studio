@@ -1,0 +1,230 @@
+---
+title: "Multiple sclerosis (MS)"
+bibliography: references.bib
+link-citations: true
+---
+
+```{r, include=FALSE}
+source("_setup.R")
+```
+
+**In one line:** sharp-edged plaques that lose **myelin and oligodendrocytes** but keep their **astrocytes** and many of their axons. They occur in white matter, cortex and deep grey matter. The disability follows the axons.
+
+To separate MS from NMO, MOGAD and ADEM, see [the comparison page](compare-demyelination.html).
+
+## Cause
+
+The target antigen is unknown. Two things are seen in the tissue:
+
+- **CD8 T cells dominate**, with many CD20 B cells, at every stage. CD4 cells are sparse. Many CD8 cells look like **resident memory cells** that stay in the brain [@machado2018].
+- **B cells slowly turn into plasma cells** in place [@machado2018].
+
+So part of the inflammation lives behind the blood-brain barrier, in the tissue itself.
+
+## Gross findings
+
+```{r}
+grid(
+  W("WU-5d9b793e", "Dawson's fingers (arrows): grey streaks running outward from the ventricles along veins."),
+  W("WU-d0a5243a", "One finger, close up. The edge is sharp and the lesion follows a vessel."),
+  W("WU-d90f7244", "A plaque seen through the pia of the spinal cord. It is grey and gelatinous, but the cord is not hollowed out."))
+```
+
+**Where to look:** beside the ventricles, corpus callosum, optic nerves and chiasm, floor of the fourth ventricle, edge of the pons, cervical cord, **and cortex**.
+
+## Microscopy: the plaque
+
+**Myelin goes, axons largely stay.** Look at pairs of stains, never at one alone.
+
+```{r}
+grid(
+  W("WU-12b50bb9", "Myelin stain. A large pale plaque with smaller ones beside the ventricle."),
+  W("WU-2bd5758f", "The same plaque, stained for axons. It is paler than its surroundings but far from empty."))
+```
+
+```{r}
+W("WU-008b6f4d", "Both at once, in the cord: myelin blue, axons orange. At the arrow only orange is left.")
+```
+
+**One optic tract, three stains:**
+
+```{r}
+grid(
+  W("WU-1ecb3a45", "Myelin. Blue survives only at the bottom, with an edge like a cut."),
+  W("WU-e15a3e66", "Olig2, for oligodendrocytes. They are dense where myelin survives and sparse in the plaque."),
+  W("WU-0b092dfa", "CD68, for macrophages and microglia. They fill the plaque and gather along the border."))
+```
+
+### Axons are injured early
+
+Cut axons were present in **all 47 lesions** in a classic study, and they tracked with inflammation [@trapp1998]:
+
+| Where | Cut axons per mm³ |
+|---|---|
+| Active lesion | 11,236 |
+| Edge of a chronic active lesion | 3,138 |
+| Centre of a chronic active lesion | 875 |
+| Control white matter | Less than 1 |
+
+## Lesion stages
+
+```{r}
+P("PF-mslesions-1", "Myelin is brown, microglia black. c: active, cells throughout. d: mixed, cells at the rim and an empty centre. e: inactive (arrow) beside a remyelinated lesion (arrowhead). g to i: the three cortical types.")
+```
+
+| Stage | Microglia and macrophages | Share of 5,710 white matter lesions |
+|---|---|---|
+| **Active** | Throughout | 24% |
+| **Mixed active and inactive** (chronic active, smouldering) | **At the rim** | 33% |
+| **Inactive** | Few | 27% |
+| **Remyelinated** (shadow plaque) | Few | 16% |
+
+Shares are from 182 autopsies, mostly of progressive disease [@luchetti2018]. **More than half the lesions were still active somewhere.** The scheme is the 2017 consensus [@kuhlmann2017].
+
+```{r}
+P("PF-mscells-5", "a: macrophages (CD68) fill an active lesion to its edge. b, c: T cells and B cells are far fewer. d to f: counts by stage. Note that the three vertical scales differ.")
+```
+
+### The mixed lesion, seen whole
+
+```{r}
+grid(
+  W("WU-c56f3fa3", "H&E. The plaque has two zones: a cellular outer part (arrow) and a burnt-out part beside the ventricle (arrowhead)."),
+  W("WU-cc8a86c9", "Next section, myelin stain. Both zones have lost their myelin equally. This stain cannot tell them apart."),
+  W("WU-7f155f46", "The active edge, closer. It is less sharp than the edge of an old plaque, and cells crowd round the vessels."))
+```
+
+### The iron rim
+
+```{r}
+P("PF-msiron-1", "Read down the left column (slowly expanding lesion): myelin debris at the edge, a band of microglia, then the same band full of iron. The other two columns lack the band.")
+```
+
+- Microglia at the edge of some lesions **store iron**. This makes the **paramagnetic rim** on MRI. In seven patients followed for 3.5 years, rim lesions grew while others did not [@dalbianco2017].
+- **Not every expanding lesion has a visible rim.** Only 11 of 24 passed the threshold for MRI, and 6 of 49 inactive lesions did too [@dalbianco2017].
+- **Clinically:** 56% of 192 patients had at least one rim. Those with four or more became disabled younger [@absinta2019].
+
+## Remyelination
+
+Shadow plaques are illustrated on the [comparison page](compare-demyelination.html).
+
+- **It varies between people.** In 20% of 51 autopsies, 60 to 96% of the lesion area had remyelinated, including some with progressive disease [@patrikios2006].
+- **It fails for different reasons** [@hess2020]. In some active lesions, mature oligodendrocytes are present but make no myelin. In mixed lesions the oligodendrocytes are gone, and remyelination is almost absent.
+
+### Myelin from the wrong cell
+
+**Schwann cells** can enter the cord and brainstem and remyelinate central axons.
+
+```{r}
+grid(
+  W("WU-38d54a74", "Two kinds of myelin in one field. Purple is from Schwann cells (arrowhead), blue-green from oligodendrocytes (arrow)."),
+  W("WU-345aa48c", "P0, a protein of peripheral myelin only. All the brown fibres were myelinated by Schwann cells."))
+```
+
+It is usually near the pia or a root entry zone. Don't mistake it for a schwannoma.
+
+## Grey matter
+
+### Cortex
+
+| Type | Site |
+|---|---|
+| **I, leukocortical** | Crosses cortex and white matter |
+| **II, intracortical** | Small, round a vessel |
+| **III, subpial** | From the pia down to layer 3 or 4 |
+
+- Cortical lesions hold **13 times fewer T cells** than white matter lesions, but neurites are cut there and neurons die [@peterson2001].
+- **They are not only late.** In early MS biopsies, 38% of patients had cortical demyelination, often inflamed [@lucchinetti2011].
+- Some schemes add a **type IV**, where the whole thickness is lost [@luchetti2018].
+
+### Meninges
+
+```{r}
+P("PF-mscord-1", "Spinal meninges. B: a packed nest of B cells. C: the network of follicular dendritic cells that marks it as lymphoid tissue. H: B cells in red, with dividing nuclei in green. I: scattered B cells without a nest.")
+```
+
+- Nests like these were found in 40% of 123 people with secondary progressive MS. Those with nests had an **earlier onset, faster progression and more cortical damage** [@howell2011]. An earlier series found 41% [@magliozzi2007].
+- In the cord they were rarer: 3 of 11 people who had them in the brain [@reali2020].
+
+### Deep grey matter
+
+Plaques favour the **caudate and hypothalamus** and can appear early. Neurons are also lost diffusely, outside plaques [@haider2014].
+
+## Spinal cord
+
+```{r}
+W("WU-52015d93", "Three levels, myelin stain. Blue survives only in small islands. The plaques ignore tract borders.")
+```
+
+Over nearly 30 years of disease, **axon density in the corticospinal tract fell by about 60%, but cord area by only about 20%** [@petrova2018]. Grey matter lost more myelin than white matter.
+
+## Primary progressive MS
+
+```{r}
+W("WU-526323df", "Pons, myelin stain. Most of the section is pale. The corticospinal bundles and the superior cerebellar peduncles are partly spared.")
+```
+
+The lesions are the same in kind. This case is unusually severe, so don't take it as typical.
+
+## Where the studies disagree
+
+**Does inflammation burn out?**
+
+| Study | Finding |
+|---|---|
+| 67 autopsies [@frischer2009] | In older people with very long disease, infiltrates and axonal injury **fall to the level of age-matched controls** |
+| 182 autopsies [@luchetti2018] | After a mean of 29 years, 57% of lesions are still active or mixed. Even after 42 to 64 years, 34% are |
+
+They count different things: the first lymphocytes and injured axons, the second mainly microglia in lesions. A third study, of 2,476 plaques, found active plaques mostly in early disease and **smouldering ones almost only in progressive disease** [@frischer2015].
+
+**Are there different kinds of MS?** Lucchinetti described four patterns of active demyelination. They differed between people but were the same within one person [@lucchinetti2000]. The Dutch authors note that late disease does not show the four patterns [@luchetti2018].
+
+## Diagnostic criteria
+
+Diagnosis is clinical and by MRI. The 2024 McDonald criteria [@montalban2025] bring in features that come straight from pathology:
+
+| Criterion | What it is in tissue |
+|---|---|
+| **Central vein sign** | A plaque formed round a vein, as in Dawson's fingers |
+| **Paramagnetic rim** | Iron in microglia at a smouldering edge |
+| **Optic nerve** as a fifth site | Plaques in the nerve and chiasm |
+| **Kappa free light chains** in CSF | Plasma cells inside the nervous system |
+
+The right-hand column is my reading, not part of the criteria.
+
+## Mimics
+
+| Looks like | But |
+|---|---|
+| **[NMO](disease-nmo.html)** | Astrocytes and AQP4 lost |
+| **[MOGAD](disease-mogad.html), ADEM** | Loss in sleeves round veins |
+| **[PML](disease-pml.html)** | Swollen oligodendrocyte nuclei, JC virus. Think of it when lesions grow on natalizumab |
+| **Infarct** | Axons cut as well as myelin |
+| **Glioma** | A tumour-like plaque can fool a biopsy |
+
+```{r}
+grid(
+  W("WU-1527828b", "Tumour-like MS. The arrows mark Creutzfeldt cells, astrocytes with several tiny nuclei. They can be taken for tumour mitoses."),
+  W("WU-8a7f4805", "Same setting, neurofilament. Axons fill the lesion, which favours demyelination."),
+  W("WU-a50e760b", "For contrast, the edge of an infarct, silver stain. The arrowheads mark swollen ends of cut axons."))
+```
+
+**Before calling a biopsy a glioma,** stain for macrophages, myelin and axons. Many macrophages should stop you.
+
+## Clinical correlation
+
+- **Relapses** go with active plaques, **progression** with smouldering plaques, cortical damage and axon loss.
+- **More severe disease** goes with more mixed lesions and a higher lesion load. Men had more mixed lesions than women [@luchetti2018].
+
+<div class="inference">
+**Inference, not a finding.** If 60% of axons can go while cord area falls by only 20%, then **a stable MRI does not mean a stable cord**. In someone whose walking is getting worse, unchanged lesions and a near-normal cord area should not be taken as proof that the disease is quiet. The figures come from autopsies of long-standing disease, not from following patients.
+</div>
+
+## Gaps on this page
+
+- **Five of the papers behind this page were searched in full** [@dalbianco2017; @luchetti2018; @hess2020; @reali2020; @petrova2018]. The others were read as abstracts.
+- **Autopsy series over-represent severe, long disease,** and biopsies over-represent odd cases. Ordinary early MS is seldom seen under the microscope.
+- **Treatment:** most of these brains predate modern drugs.
+- The WashU photographs are 595 pixels wide.
+
+## References

@@ -109,7 +109,7 @@ A biopsy is rarely needed. If one is done, **ask for AQP4 and GFAP by name.**
 
 | Looks like | But |
 |---|---|
-| **[Multiple sclerosis](compare-demyelination.html)** | Astrocytes survive. Few granulocytes. Subpial ribbons in cortex |
+| **[Multiple sclerosis](disease-ms.html)** | Astrocytes survive. Few granulocytes. Subpial ribbons in cortex |
 | **[MOG antibody disease](disease-mogad.html)** | AQP4 preserved. Demyelination round venules |
 | **[GFAP astrocytopathy](disease-rasmussen.html)** | AQP4 can also fall. T cells and macrophages lead |
 | **Infarct of the cord** | AQP4 stays from the first hours to the chronic stage [@misu2007] |

@@ -54,6 +54,7 @@ navbar:
       menu:
         - {text: Viral encephalitis, href: disease-viral.html}
         - {text: PML and HIV, href: disease-pml.html}
+        - {text: Multiple sclerosis, href: disease-ms.html}
         - {text: Neuromyelitis optica, href: disease-nmo.html}
         - {text: MOG antibody disease, href: disease-mogad.html}
         - {text: "MS, NMO, MOGAD and ADEM compared", href: compare-demyelination.html}

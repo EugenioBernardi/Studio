@@ -53,7 +53,7 @@ This is a study and teaching resource. It is not for diagnostic use.
 
 ## Accuracy check, December 2026
 
-- **When:** before the pages on amyloid angiopathy, the cerebellar comparison and new research were written. Those were not part of it. The autoimmune encephalitis pages came later still. Of the 33 papers they cite, 13 were searched in full text and the rest read as abstracts. The pages on infection and myelin came last: of 36 papers added for them, 7 were searched in full text.
+- **When:** before the pages on amyloid angiopathy, the cerebellar comparison and new research were written. Those were not part of it. The autoimmune encephalitis pages came later still. Of the 33 papers they cite, 13 were searched in full text and the rest read as abstracts. The pages on infection and myelin came last: of 54 papers added for them, 12 were searched in full text.
 - **What was compared:** all 517 cited lines in the written pages, each set against the best-matching passages of the papers it cites.
 - **How deep it went:** of 265 papers cited, 154 could be searched in full text and 110 only as abstracts. For one (`toyoshima2011`) only the title was available. The file `data/source_access.csv` lists which is which.
 - **What it cannot show:** passages were matched by software and then read by an AI model. The papers were not each read from start to finish. A detail that appears only in the body of a paper available here as an abstract could still be wrong.

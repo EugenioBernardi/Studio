@@ -10,7 +10,7 @@ source("_setup.R")
 
 **In one line:** ask three questions. **Is AQP4 lost? Is the demyelination round veins or in a sharp plaque? Is the surface of the cortex involved?**
 
-| | Multiple sclerosis (MS) | [NMO](disease-nmo.html) | [MOGAD](disease-mogad.html) | ADEM |
+| | [Multiple sclerosis (MS)](disease-ms.html) | [NMO](disease-nmo.html) | [MOGAD](disease-mogad.html) | ADEM |
 |---|---|---|---|---|
 | **Target** | Myelin and oligodendrocytes; antigen unknown | **Astrocyte**, AQP4 | Myelin, MOG | Myelin |
 | **Shape** | **Sharp plaque** | Necrosis, cavities; long in the cord | Round veins, **merging** | **Thin sleeves round veins** |
@@ -23,6 +23,8 @@ source("_setup.R")
 The ADEM column and parts of the MS column are general knowledge where no source is given.
 
 ## Multiple sclerosis: the sharp plaque
+
+For the whole picture, see [multiple sclerosis](disease-ms.html).
 
 ```{r}
 grid(
@@ -141,7 +143,7 @@ Usually regarded as a variant of MS. The bands can be seen on MRI.
 
 ## Gaps on this page
 
-- **MS has no page of its own yet.** This section covers only what separates it from the others.
+- This page covers only what separates MS from the others. The rest is on [the MS page](disease-ms.html).
 - Three of the studies were searched in full: cortex [@junker2020], MOGAD [@mogad2020] and NMO lesion types [@misu2013]. The rest were read as abstracts.
 - The WashU photographs are 595 pixels wide.
 

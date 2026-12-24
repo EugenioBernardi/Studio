@@ -78,7 +78,7 @@ The 2023 criteria need three things [@banwell2023]:
 | Looks like | But |
 |---|---|
 | **ADEM** | Same pattern. Test for the antibody |
-| **[Multiple sclerosis](compare-demyelination.html)** | Sharp, expanding plaques. CD8 cells lead. Long subpial ribbons |
+| **[Multiple sclerosis](disease-ms.html)** | Sharp, expanding plaques. CD8 cells lead. Long subpial ribbons |
 | **[NMO](disease-nmo.html)** | AQP4 and astrocytes lost |
 | **Acute haemorrhagic leukoencephalitis** | Same pattern, with ring haemorrhages and fibrin |
 

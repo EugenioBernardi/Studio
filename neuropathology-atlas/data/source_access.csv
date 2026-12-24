@@ -1,4 +1,5 @@
 citation,checked_against
+absinta2019,abstract
 absinta2021,abstract
 acetyl2013,full text
 adu2025,full text
@@ -80,6 +81,7 @@ covid2022,full text
 crary2014,full text
 ctebase2026,full text
 ctecjd2026,full text
+dalbianco2017,full text
 dalmau2007,abstract
 damier1999a,abstract
 damier1999b,abstract
@@ -109,6 +111,8 @@ fitzpatrick2017,full text
 forman2002,abstract
 fosmn2019,full text
 fratkin2004,abstract
+frischer2009,abstract
+frischer2015,abstract
 fxtasskin2021,full text
 gadsurgery2022,full text
 garman2011,abstract
@@ -129,16 +133,19 @@ greco2006,abstract
 gregory2008,abstract
 gsd4guide2023,abstract
 gutekunst1999,abstract
+haider2014,abstract
 hallinan2021,full text
 hayashi1998,abstract
 hensman2014,abstract
 herndon2009,full text
+hess2020,full text
 hickman2021,full text
 hickman2022,full text
 hirsch2017tia1,full text
 hogarth2013,abstract
 hoglinger2017,full text
 horton2013,full text
+howell2011,abstract
 hyman1984,abstract
 iglon2014,abstract
 iglon2016,full text
@@ -195,8 +202,12 @@ ling2010,abstract
 ling2020,full text
 louis2023cb,abstract
 lucas2023,full text
+lucchinetti2000,abstract
+lucchinetti2011,abstract
+luchetti2018,full text
 lvmsa2023,full text
 maat2015,abstract
+machado2018,abstract
 mackenzie2007sod1,abstract
 mackenzie2011als,full text
 mackenzie2011fus,abstract
@@ -204,6 +215,7 @@ mackenzie2011tdp,full text
 mackenzie2013dpr,abstract
 mackenzie2017tdp,abstract
 mackenzie2020pls,abstract
+magliozzi2007,abstract
 manetto1992,abstract
 mannen1982,abstract
 martinez2011,abstract
@@ -219,6 +231,7 @@ misu2013,full text
 mizuno2012,abstract
 mochel2012,full text
 mogad2020,abstract
+montalban2025,abstract
 montine2012,full text
 moors2021,full text
 motorthal2018,full text
@@ -251,10 +264,13 @@ paolicelli2022,full text
 parchi1999,abstract
 pardo2004,abstract
 partcog2021,full text
+patrikios2006,abstract
 paudel2015,full text
 pcd2022,full text
 pentad2023,full text
 petersen2019,full text
+peterson2001,abstract
+petrova2018,full text
 piao2003,abstract
 pickamygdala2026,full text
 pickgen2024,full text
@@ -267,6 +283,7 @@ popescu2011,abstract
 pstat2025,full text
 rasmussen2005,abstract
 rbdtegmentum2026,abstract
+reali2020,full text
 reiner2011,full text
 reiner2013,full text
 retcr2016,full text
@@ -326,6 +343,7 @@ theofilas2017,full text
 thu2010,abstract
 togo2002,abstract
 toyoshima2011,title only
+trapp1998,abstract
 trojanowski2007,abstract
 tuzun2009,abstract
 uchihara2005,abstract
