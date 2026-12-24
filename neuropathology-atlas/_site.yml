@@ -43,6 +43,13 @@ navbar:
         - {text: Adult polyglucosan body disease, href: disease-pgbd.html}
         - {text: Wilson disease, href: disease-wilson.html}
         - {text: Spinocerebellar ataxias, href: disease-sca.html}
+    - text: Autoimmune
+      menu:
+        - {text: "Encephalitis with surface antibodies: NMDA receptor, LGI1", href: disease-aie.html}
+        - {text: "Paraneoplastic encephalitis: Hu, Yo, Ma2, GAD65", href: disease-paraneoplastic.html}
+        - {text: Anti-IgLON5 disease, href: disease-iglon5.html}
+        - {text: Rasmussen encephalitis and GFAP astrocytopathy, href: disease-rasmussen.html}
+        - {text: "Which cell does the damage?", href: compare-encephalitis.html}
     - text: Compare
       menu:
         - {text: The tauopathies at a glance, href: compare-tauopathies.html}

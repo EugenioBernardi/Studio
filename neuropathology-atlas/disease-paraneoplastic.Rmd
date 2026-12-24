@@ -1,0 +1,156 @@
+---
+title: "Paraneoplastic encephalitis: antibodies to proteins inside the neuron"
+bibliography: references.bib
+link-citations: true
+---
+
+```{r, include=FALSE}
+source("_setup.R")
+```
+
+**In one line:** a cancer sets off **CD8 T cells** that kill neurons in the brain, cerebellum and sensory ganglia. The antibody in the blood is a marker of the attack, not the weapon.
+
+For antibodies to proteins on the cell surface, see [autoimmune encephalitis](disease-aie.html).
+
+## The antibodies
+
+| Antibody | Usual target | Usual cancer |
+|---|---|---|
+| **Hu (ANNA-1)** | Dorsal root ganglia, limbic system, cerebellum, brainstem | Small-cell lung |
+| **Yo (PCA-1)** | Purkinje cells | Breast, ovary |
+| **Ma2** | Limbic system, hypothalamus, upper brainstem | Testis |
+| **CRMP5 (CV2)** | Striatum, cerebellum, nerve, optic nerve | Small-cell lung, thymoma |
+| **GAD65** | Hippocampus, cerebellum, cord | **Usually none** |
+
+In 200 people with anti-Hu disease, sensory neuropathy was the main syndrome in 54%, and a tumour was found in 83%. The neurological illness came first in 71% [@grausHu2001].
+
+**The images from WashU** come from one person with **three antibodies**: anti-Hu, anti-CRMP5 and anti-NMDA receptor. The changes therefore cannot be pinned on any one of them, although T cells on neurons are what anti-Hu disease shows.
+
+## Gross findings
+
+```{r}
+grid(W("WU-fb5b90db", "The brain can look almost normal. The caudate and putamen keep their shape, and the source notes discoloured, shrunken pallidum and discoloured amygdala."))
+```
+
+## Microscopy: striatum and pallidum
+
+```{r}
+grid(
+  W("WU-44f1c42a", "A thick cuff of lymphocytes around a vessel at the top, and many more loose in the tissue."),
+  W("WU-698b691b", "A microglial nodule at the centre: a tight cluster of small dark nuclei, often marking a dead neuron."),
+  W("WU-401cc312", "Gemistocytic astrocytes: plump pink cells everywhere, with inflammatory cells between them."))
+```
+
+### Which cells
+
+```{r}
+grid(
+  W("WU-ad7cbad4", "CD3: T cells round the vessels and spreading through the tissue."),
+  W("WU-52e541d0", "CD3, high power: a cluster of T cells in the tissue."),
+  W("WU-1932520c", "CD20: the vessel cuff is almost unstained, so there are very few B cells."),
+  W("WU-2ff2f231", "CD68: thin, rod-shaped microglia."))
+```
+
+## Microscopy: dorsal root ganglion
+
+This is the lesion behind the **sensory neuronopathy** of anti-Hu disease.
+
+```{r}
+grid(
+  W("WU-2a919e27", "A whole ganglion, crowded with small dark nuclei."),
+  W("WU-2895be16", "Nodules of Nageotte. Tight clusters of satellite cells sit where neurons have died. Several surviving neurons are nearby."),
+  W("WU-f23d6516", "CD8: cytotoxic T cells pressed against three pale neurons."),
+  W("WU-1533c517", "CD8: a dense cluster of cytotoxic T cells beside a neuron."),
+  W("WU-36a0b958", "Neurofilament: a basket of fine new axons wraps a rounded nest of cells. The source reads this as sprouting from neighbours."))
+```
+
+## Microscopy: cerebellum
+
+```{r}
+grid(
+  W("WU-ca93d58d", "Low power: the folia look normal at first. Check the line between the pink and purple layers, where the Purkinje cells should be."),
+  W("WU-1cb414fc", "Closer: no Purkinje cells at all. Bergmann glia fill the line, and their processes streak upwards."),
+  W("WU-1ae0fb50", "CD68: microglia line up along those same processes in the molecular layer."),
+  W("WU-0de4f968", "CD68: a knot of microglia at a dying Purkinje cell, with a trail up its dendrites."),
+  W("WU-39a6b052", "Dentate nucleus: patchy neuronal loss, and lymphocytes round a vessel."),
+  W("WU-9a56ca9c", "Inferior olive: neuronal loss, gliosis and a patch of inflammation."))
+```
+
+### Anti-Yo against a surface antibody
+
+```{r}
+P("PF-pcdsub-4", "Left half: anti-Yo. Microglial nodules (A), packed with CD8 T cells (D). Right half: antibodies to the P/Q calcium channel, a surface protein. No nodules, and only scattered T cells (Q, R).")
+P("PF-pcdsub-3", "Calbindin, top row. In the control (D) Purkinje cells form a full brown row. In anti-Yo disease (C) few are left, and those are pale.")
+```
+
+- **Anti-Yo:** Purkinje cells lost everywhere, with nodules of microglia and granzyme-B-positive CD8 cells [@pcd2022]. An earlier report of two cases also found T cells and microglia, but no B cells [@storstein2009].
+- **Anti-P/Q channel:** loss only in the **upper vermis**, few T cells, no complement [@pcd2022]. This is one autopsy.
+- **Trap:** the upper vermis is also where [alcohol](compare-cerebellum.html) does its damage.
+
+## GAD65 and the hippocampus
+
+```{r}
+P("PF-gadhs-5", "NeuN, top row. A: ordinary hippocampal sclerosis, with neurons lost in CA1. B: GAD65 disease, with the loss in the hilus (arrow) and much of the dentate gyrus. Below: GFAP shows the scar in the same places.")
+```
+
+- Four people with GAD65 encephalitis had epilepsy surgery. **None became seizure-free** [@gadsurgery2022].
+- GAD65 disease has less inflammation and a lower share of CD8 cells than the tumour-linked antibodies [@bien2012].
+- Under the microscope it could not be told from anti-drebrin disease, but gene activity differed, in two patients of each [@drebrin2026].
+
+## How the neurons die
+
+1. **CD8 T cells touch neurons and carry granzyme B** [@bien2012].
+2. The neurons switch on **pSTAT1**, a sign that they have been exposed to interferon-gamma [@pstat2025].
+3. Most of the CD8 cells have become **resident**: 86%, against 16% in surface-antibody disease [@pstat2025]. That may help explain why the damage carries on.
+4. Death did not look like classical apoptosis in 11 anti-Hu brains: no caspase-3 and no complement [@bernal2002].
+
+## Stains
+
+| Stain | What to look for |
+|---|---|
+| H&E | Cuffs, microglial nodules, lost neurons |
+| **CD8 with granzyme B** | Cells touching neurons: the key finding |
+| CD20, CD138 | Few in the tissue |
+| CD68, Iba1 | Nodules and rods |
+| Calbindin | Purkinje cells |
+| Neurofilament | Empty baskets, sprouting in ganglia |
+| pSTAT1 | Research marker, positive in neurons |
+
+## Which blocks to take
+
+Hippocampus and amygdala, striatum, hypothalamus, midbrain, pons, medulla with olive, cerebellar vermis and hemisphere with dentate, cord at several levels, and **dorsal root ganglia**. The ganglia are easily forgotten.
+
+## Diagnostic criteria
+
+- The 2021 criteria score the clinical picture, the antibody and the cancer, to give a possible, probable or definite diagnosis [@graus2021].
+- **High-risk antibodies** are found with cancer in more than 70% of cases. Intermediate-risk ones: 30 to 70% [@graus2021].
+- No separate neuropathological criteria were found.
+
+## Mimics
+
+| | What separates it |
+|---|---|
+| **Viral encephalitis** | Can look identical. Needs viral stains or PCR |
+| **[Rasmussen encephalitis](disease-rasmussen.html)** | One hemisphere only |
+| **[Autoimmune encephalitis, surface antibody](disease-aie.html)** | Few CD8 cells on neurons |
+| **[Friedreich ataxia](disease-sca.html)** | Nodules of Nageotte, but without T cells |
+| **[Multiple system atrophy](disease-msa.html)** | Glial cytoplasmic inclusions |
+| **Metastasis** | Tumour cells in the meninges or tissue |
+
+## Clinical correlation
+
+- **Poor response to immunotherapy** is general in this group, against good early response with surface antibodies [@pittock2011]. Lost neurons do not return.
+- Treating the cancer early is the main hope of halting it.
+
+<div class="inference">
+**Inference, not a finding.** Weeks may separate the first symptom from the loss of most Purkinje cells or ganglion neurons. In a subacute cerebellar syndrome or sensory neuronopathy, it is therefore reasonable to start the search for cancer, and to discuss treatment, before the antibody result returns.
+</div>
+
+## Gaps on this page
+
+- The WashU images come from **one person with three antibodies**.
+- No image of Ma2 disease, and none of anti-Hu disease alone.
+- The Yo and calcium-channel comparison, the GAD65 surgery series and the pSTAT1 study were read in full text, by targeted reading. The rest were read **only as abstracts**.
+- The antibody table is standard teaching. Points without a citation are the same, or come from the images shown.
+
+## References

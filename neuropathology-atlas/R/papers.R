@@ -8,6 +8,7 @@ topics <- c(
   fus_hd_prion = '"Huntington" OR "Huntington\'s" OR prion OR "Creutzfeldt" OR "FTLD-FUS"',
   cerebellum = '"spinocerebellar ataxia" OR "Friedreich" OR "CANVAS" OR "RFC1" OR "cerebellar degeneration" OR ataxia',
   rare = '"intranuclear inclusion disease" OR "brain iron accumulation" OR polyglucosan OR "Wilson disease"',
+  autoimmune = '"autoimmune encephalitis" OR "limbic encephalitis" OR "NMDA receptor encephalitis" OR "NMDAR encephalitis" OR LGI1 OR CASPR2 OR IgLON5 OR "Rasmussen encephalitis" OR paraneoplastic OR "GFAP astrocytopathy"',
   anatomy = 'cytoarchitecture OR cytoarchitectonic OR "human cortex" OR "human hippocampus" OR "human brainstem" OR "human cerebellum"')
 
 paper_query <- function(topic, from, to) sprintf(paste(

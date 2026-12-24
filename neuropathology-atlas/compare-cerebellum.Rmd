@@ -69,7 +69,7 @@ grid(
 | **[Prion disease](disease-prion.html)** | Vacuoles in molecular layer; granule cells can be lost | Variable | -- | Cortex, striatum, thalamus | **PrP stain:** kuru, plaque-like or multicentric deposits |
 | **[*PLA2G6* disease](disease-nbia.html)** | Can lose nearly every Purkinje and granule cell | -- | -- | Spheroids; iron in only some | Spheroids, then the gene |
 | **[Intranuclear inclusion disease and FXTAS](disease-niid.html)** | Inclusions in Purkinje cells in the first; Purkinje loss in both | Inclusions | Spongy; middle peduncle in FXTAS [@greco2006] | Glia everywhere | p62-positive nuclear inclusions in **astrocytes**, then the gene |
-| **Paraneoplastic (anti-Yo)** | **Extensive Purkinje loss** | -- | -- | Microglia in brainstem | T cells and microglia; no B cells or antibody deposits in the two cases studied [@storstein2009] |
+| **[Paraneoplastic (anti-Yo)](disease-paraneoplastic.html)** | **Extensive Purkinje loss** | -- | -- | Microglia in brainstem | T cells and microglia; no B cells or antibody deposits in the two cases studied [@storstein2009] |
 | **Essential tremor** | Mild changes [@louis2023cb] | -- | -- | -- | No single lesion; compare with controls |
 | **Alcohol** | Loss in the upper vermis | -- | -- | Mamillary bodies if thiamine was short | Site and history |
 | **Hypoxia-ischaemia** | Red, then absent Purkinje cells | Can be hit | -- | CA1, cortical layers III and V | Pattern and timing |
@@ -110,7 +110,7 @@ P("PF-sca31-4", "SCA31. Panel h, left: a shrunken Purkinje cell in a wide, pale 
 
 ## Gaps on this page
 
-- **No image** here of alcoholic, paraneoplastic or essential tremor cerebellum. The WashU catalogue has none, and I found no openly licensed plate.
+- **No image** here of alcoholic or essential tremor cerebellum. Paraneoplastic cerebellum is shown on [its own page](disease-paraneoplastic.html#microscopy-cerebellum).
 - The comparative study, the multiple system atrophy counts, the PSP ataxia series and the anti-Yo report were read **only as abstracts**.
 - The alcohol and hypoxia rows are standard teaching without a citation.
 

@@ -53,6 +53,7 @@ Sources are on each disease page.
 | CBD or Pick disease (both have ballooned neurons) | 3R and 4R stains; Gallyas |
 | Pick disease or GGT (both can have round neuronal inclusions) | 3R and 4R stains |
 | PSP or GGT | Gallyas on the astrocytes; the boundary is not fully settled |
+| PSP or [anti-IgLON5 disease](disease-iglon5.html) | 3R stain, tufted astrocytes, and the antibody. They can overlap [@iglon2023] |
 | PART or early Alzheimer's disease | Amyloid-β stain |
 | Grains or Alzheimer threads | Shape, and the 4R-only profile |
 | CTE or ARTAG | Neuronal tau around a deep sulcal vessel |

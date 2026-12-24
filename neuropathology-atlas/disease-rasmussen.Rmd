@@ -1,0 +1,104 @@
+---
+title: "Rasmussen encephalitis and GFAP astrocytopathy"
+bibliography: references.bib
+link-citations: true
+---
+
+```{r, include=FALSE}
+source("_setup.R")
+```
+
+**In one line:** two diseases in which T cells reach the astrocyte. **Rasmussen encephalitis** destroys one hemisphere, usually in a child. **GFAP astrocytopathy** inflames the meninges, brain and cord, and usually responds to steroids.
+
+## Rasmussen encephalitis
+
+### Cause
+
+- **T cells, not antibodies.** No antibody destruction was found in 20 cases [@bauer2007].
+- The same CD8 clones expand in blood and brain, and some are shared between patients [@retcr2016]. That suggests a common target, still unknown.
+
+### Gross findings
+
+Atrophy of **one hemisphere**, often starting round the insula. No image is available here.
+
+### Microscopy and staging
+
+Pardo and colleagues staged 45 hemispheres [@pardo2004]. Stages are summarised here from a later paper that used them [@retrm2025]:
+
+| Stage | Cortex |
+|---|---|
+| **0** | Looks normal |
+| **1** | Small foci of T cells and microglia. Neurons nearly intact |
+| **2** | T cells across the cortex. Neurons being injured |
+| **3** | Clear neuronal loss and atrophy |
+| **4** | Cortex destroyed, spongy or cavitated |
+
+```{r}
+P("PF-rasstage-1", "Microglia are blue, T cells red. Stage 1: one small cluster (arrowhead). Stage 2: cells everywhere. Stages 3 and 4: holes (VAC) open up as neurons vanish. Graph e: T cells fall as the illness goes on.")
+```
+
+- **All stages can sit side by side in one hemisphere** [@retrm2025].
+- **CD8 cells with granzyme B touch neurons,** and also **astrocytes**, which die by apoptosis. This astrocyte loss was not seen in the comparison diseases [@bauer2007].
+- **T cells take up residence.** Resident cells rise from 28% to 49% of T cells between stage 1 and stages 3 to 4. Older lesions also show the exhaustion marker PD-1 [@retrm2025].
+
+### Diagnostic criteria
+
+The European consensus sets clinical and tissue criteria [@rasmussen2005]. I read only its abstract, so it is not summarised here.
+
+### Mimics
+
+| | What separates it |
+|---|---|
+| **Focal cortical dysplasia** | Abnormal neurons and layers, few T cells. The two can coexist |
+| **Viral encephalitis** | Virus; usually both sides |
+| **[Paraneoplastic encephalitis](disease-paraneoplastic.html)** | Adults, both sides, a cancer |
+| **Stroke or vasculitis** | Vascular territory; vessel wall damage |
+
+<div class="inference">
+**Inference, not a finding.** Because normal and burnt-out cortex can lie beside active cortex, a small biopsy that looks normal, or shows only scar, does **not** exclude Rasmussen encephalitis. A useful biopsy would include all cortical layers and white matter, from an area that is active on MRI and not from the most atrophic part.
+</div>
+
+## GFAP astrocytopathy
+
+### Protein
+
+- **Marker:** antibodies to GFAP in **spinal fluid**.
+- GFAP lies inside the astrocyte, so the antibody is probably a marker and T cells the cause.
+
+### Microscopy
+
+The main source is two autopsies and nine biopsies [@gfap2024]:
+
+- **Lymphocytes round vessels and in the meninges,** in grey and white matter, with both T and B cells.
+- **CD8 cells beside astrocytes,** carrying perforin and granzymes. Another study of eight biopsies also found CD8 cells dominant [@gfapcd8].
+- **Astrocytes mostly survive** in people, although the outer glial border can be broken.
+- **Granulomas** in one autopsy. With meningeal inflammation, this can be taken for sarcoidosis or tuberculosis.
+- **C4d on astrocytes** in the lymphocytic cases, without the final complement step (C9neo).
+
+```{r}
+P("PF-gfapmen-4", "The granulomatous case. e and f: a red T cell touching a blue astrocyte. g: a vessel packed with inflammatory cells, with a giant cell in the inset (h). i to l: mostly T cells, fewer B cells.")
+P("PF-gfappia-8", "a to c: inflammation in the meninges and the outer cortex. g to j: GFAP staining is patchy where it is inflamed and intact next door (j). k and l: aquaporin-4 is reduced along the surface.")
+```
+
+### Mimics
+
+| | What separates it |
+|---|---|
+| **Neuromyelitis optica** | Astrocytes destroyed, wide aquaporin-4 loss, complement |
+| **MOG antibody disease** | Myelin lost round veins, aquaporin-4 **kept** [@mogad2020] |
+| **Sarcoidosis, tuberculosis** | Granulomas elsewhere; organisms |
+| **Lymphoma** | Atypical, clonal B cells |
+| **Primary vasculitis** | Destruction of the vessel wall |
+
+### Clinical correlation
+
+- Meningitis, encephalitis and myelitis in varying mixtures, with swollen optic discs in some.
+- **On MRI, enhancing lines run outwards from the ventricles.** In one autopsy they matched widened perivascular spaces full of B cells [@gfap2024].
+
+## Gaps on this page
+
+- WashU has no case of either disease. The paper figures were taken from the open PDFs, which hold sharper versions than the web pages.
+- The T-cell, T-cell receptor and GFAP pathology studies were read in full text, by targeted reading. The rest were read **only as abstracts**.
+- Points without a citation are standard teaching.
+
+## References

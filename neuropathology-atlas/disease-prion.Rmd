@@ -188,6 +188,7 @@ In life, RT-QuIC on spinal fluid has a specificity near 100% and a sensitivity o
 | **Focal vacuoles in temporal cortex or amygdala** in [Lewy body disease](disease-lbd.html) | Synuclein positive, PrP negative. Can be indistinguishable on H&E [@budka1995] |
 | **Status spongiosus** | Irregular cavities in scar, after severe neuron loss of any cause |
 | **Oedema, hypoxia, artefact** | Holes around cells and vessels, or in white matter. See [artefacts](basics-tissue.html#artefacts) |
+| **[Autoimmune encephalitis](compare-encephalitis.html)** | Lymphocytes and microglia, no vacuoles or PrP. Treatable, so always worth excluding: it explained 22 of 181 suspected cases that were not definite CJD in a Dutch series [@maat2015] |
 | **Rapid Alzheimer's or Lewy body disease** | Clinically similar; the tissue settles it |
 
 ## Co-pathology

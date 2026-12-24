@@ -1,0 +1,104 @@
+---
+title: "Anti-IgLON5 disease"
+bibliography: references.bib
+link-citations: true
+---
+
+```{r, include=FALSE}
+source("_setup.R")
+```
+
+**In one line:** an antibody disease that becomes a **tauopathy**. A sleep disorder with stridor, bulbar signs and unsteady gait, with tau in the hypothalamus and the tegmentum of the brainstem.
+
+It belongs with both the [autoimmune encephalitides](disease-aie.html) and the [tauopathies](compare-tauopathies.html).
+
+## Protein
+
+- **Antibody target:** IgLON5, an adhesion protein on the neuron surface. The antibodies are mostly **IgG4** [@iglon2014].
+- **Tau:** usually **3-repeat and 4-repeat** together, almost all in neurons. In 3 of the 15 brains with a brainstem tauopathy, 4-repeat tau dominated [@iglon2024].
+- **Genetic risk:** HLA-DRB1\*10:01 with DQB1\*05:01.
+
+## Distribution
+
+```{r}
+P("PF-iglondist-1", "Tau is brown. a: hypothalamus and basal forebrain, with a clean cortex. f and g: the tegmentum of the pons and medulla is dark, while the base is pale. d: hippocampus, densest in CA2.")
+```
+
+**Cortex clean, tegmentum dark.** That low-power pattern is the clue.
+
+## Microscopy
+
+```{r}
+P("PF-iglontau-2", "a: tangles and threads in CA2. d: fine dots and a ring round neurons in the hypoglossal nucleus. e: a bush of fine processes in the olive. f: dots between granule cells. h and i: 3-repeat and 4-repeat tau, both positive.")
+```
+
+- Tangles, pretangles and **many threads**; few glial inclusions.
+- **Before any tau appears:** gliosis, microglia and some **enlarged neurons** in the reticular formation [@iglon2024].
+
+## Staging
+
+From 22 autopsies [@iglon2024]:
+
+| Stage | Share | Tau in the brainstem | What else |
+|---|---|---|---|
+| **1** | 7 (32%) | None, or isolated threads | Gliosis and microglia. IgG4 deposits can be marked |
+| **2** | 4 (18%) | Mild to moderate | Basal forebrain and locus coeruleus join in |
+| **3** | 11 (50%) | Heavy: the classical picture | Vagal and hypoglossal nuclei, raphe, cord |
+
+```{r}
+P("PF-iglonstage-1", "Three stages, left to right. Top row: the medulla looks normal on tau stain until stage 3 (b3). Bottom row: IgG4 runs the other way, and is seen at stage 1 (k1) but not at stage 3 (k3).")
+```
+
+- **Stage 3 went with younger onset and longer illness** (median 9 years). Stages 1 and 2 were older, with a median illness of under a year [@iglon2024].
+- **A normal tau stain does not exclude the disease.**
+
+## Inflammation
+
+In nine autopsies [@iglon2023]:
+
+- T and B cells were mild to moderate, whether or not tau was present.
+- **IgG4 was heaviest in two people with short illness and no brainstem tau,** in the tegmentum, olive and cerebellar cortex.
+- Complement (C9neo) was absent.
+- The authors conclude that the **antibody comes before the tau**.
+
+## Co-pathology
+
+- **TDP-43 in the brainstem and cord in 7 of 22,** sometimes with skein-like inclusions and Bunina bodies, as in [ALS](disease-als.html) [@iglon2024].
+- Alzheimer-type change, argyrophilic grains and Lewy bodies also occur.
+
+## Diagnostic criteria
+
+The 2024 update keeps two levels [@iglon2024]:
+
+- **Probable:** neuronal loss and gliosis with moderate or heavy tau, mainly below the cortex, in neurons and usually with both isoforms. Add a typical history **or** the HLA type, and exclude alternatives.
+- **Definite:** the same, plus the antibody. **Stage 1 brains also count,** if the antibody is present together with a typical history or HLA type.
+
+These replace the 2016 criteria [@iglon2016], which 7 of the 22 cases failed because they had too little tau.
+
+## Mimics
+
+| | What separates it |
+|---|---|
+| **[Progressive supranuclear palsy](disease-psp.html)** | Tufted astrocytes; 4-repeat only. **But one IgLON5 brain met full PSP criteria** [@iglon2023] |
+| **[Primary age-related tauopathy](disease-part.html)** | Hippocampal, without heavy tegmental tau |
+| **[Alzheimer's disease](disease-ad.html)** | Cortical tangles and plaques |
+| **[Multiple system atrophy](disease-msa.html)** | Also has stridor. Synuclein inclusions in glia |
+| **[ALS](disease-als.html)** | Upper motor neuron loss; no tegmental tau |
+
+## Clinical correlation
+
+- **Sleep:** abnormal behaviours in non-REM and REM sleep, with stridor and apnoea. This was the first series of eight people [@iglon2014].
+- **Bulbar failure, gait instability, chorea and gaze palsy** match the nuclei involved.
+- The sleep disorder was commoner in those with more tau [@iglon2024].
+
+<div class="inference">
+**Inference, not a finding.** Test for IgLON5 antibodies in anyone with a PSP-like illness **and** stridor, bulbar failure or violent sleep, even when the MRI suits PSP. The 2023 case, recognised from stored spinal fluid after death, shows how this can be missed. If antibody does come before tau, the early stage is also when treatment would have most to save. No trial has shown that.
+</div>
+
+## Gaps on this page
+
+- WashU has no case, so all images are from papers. They were taken from the papers' open PDFs, which hold sharper versions than the web pages.
+- The 2016, 2023 and 2024 pathology papers were read in full text, by targeted reading. The 2014 paper was read only as an abstract.
+- The two later series share patients, so their numbers must not be added together.
+
+## References

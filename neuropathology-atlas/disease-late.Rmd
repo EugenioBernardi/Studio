@@ -116,6 +116,7 @@ If middle frontal pathology is heavy, sample basal ganglia, medulla and cord. TD
 | **Alzheimer's disease** | Plaques and tangles. The two often coexist, so stain for both |
 | **FTLD-TDP** | Younger, neocortical, with neuron loss there. See the [comparison](compare-tdp.html) |
 | **Sclerosis from epilepsy** | No TDP-43 |
+| **Sclerosis after [autoimmune encephalitis](disease-aie.html)** | Younger, subacute onset, LGI1 or GAD65 antibodies. T cells may persist |
 | **Hypoxic-ischaemic loss of CA1** | No TDP-43 inclusions in the dentate gyrus. In one series none of the vascular dementia cases without sclerosis had them [@zarow2012] |
 
 ## Co-pathology

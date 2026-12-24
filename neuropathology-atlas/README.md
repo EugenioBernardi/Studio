@@ -54,15 +54,15 @@ Copy `disease-psp.Rmd`, pick images by `image_id`, and add the page to `_site.ym
 
 ## Image quality
 
-- Paper figures are used at the publisher's full size.
+- Paper figures are used at the publisher's full size. Where its server refuses that, the figure is taken from the paper's open PDF (`pdfimages -all`), kept in `plates/` and marked in the `changes` column.
 - WashU images are the atlas's 595-pixel previews. Its `robots.txt` closes the full-size originals to scripts.
 - To use an original you have permission for, save it as `images/originals/<image_id>.jpg`. `scripts/build_artifact.R` uses it in place of the preview.
 
 ## Status
 
-Written: two foundation pages (stains; basic reactions and artefacts), seven regions, twenty-three diseases, seven comparison pages and a quarterly page of new research. The navigation menu in `_site.yml` lists them.
+Written: two foundation pages (stains; basic reactions and artefacts), seven regions, twenty-seven diseases, eight comparison pages and a quarterly page of new research. The navigation menu in `_site.yml` lists them.
 Self-test: the questions are rows in `data/selftest.csv`; add a row to add a question. The image can be any `image_id` from the WashU catalogue or `figure_id` from `data/paper_figures.csv`. It must already be on the page named in the `page` column.
-No pages yet: autoimmune encephalitis and other non-degenerative albums, which are in the catalogue only. The spinocerebellar ataxia page uses paper figures, because WashU has no album for them.
+No pages yet: viral encephalitis, MOG antibody disease and neuromyelitis optica. The spinocerebellar ataxia page uses paper figures, because WashU has no album for them.
 
 ## Credit
 

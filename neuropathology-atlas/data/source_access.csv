@@ -12,6 +12,7 @@ alzheimer1cells2022,abstract
 amygsyn2026,full text
 andersen2025,full text
 apbdcog2022,full text
+armangue2018,abstract
 armstrong2013,abstract
 arnold2013,full text
 arseni2022,full text
@@ -27,10 +28,13 @@ baiardi2021,full text
 baiardi2023,full text
 banerjee2022,abstract
 basile2021,full text
+bauer2007,abstract
 baumer2010,abstract
 beach2009,full text
 bergmann2023,full text
+bernal2002,abstract
 bettencourt2011,full text
+bien2012,abstract
 bieniek2021,full text
 boivin2021,full text
 boon2020,full text
@@ -62,6 +66,7 @@ cerebnuclei2015,full text
 charidimou2022,full text
 chatpd2026,full text
 che2014,full text
+chefdeville2019,full text
 chen2020niid,full text
 clem2026,full text
 cortexprotocol2020,full text
@@ -69,6 +74,7 @@ corticostriatal2026,full text
 crary2014,full text
 ctebase2026,full text
 ctecjd2026,full text
+dalmau2007,abstract
 damier1999a,abstract
 damier1999b,abstract
 davidson2016c9,full text
@@ -76,6 +82,7 @@ dermalsyn2026,abstract
 deture2019,full text
 dickson2002,abstract
 ding2016,full text
+drebrin2026,full text
 drpla2012,abstract
 ds2024,full text
 dusek2017,abstract
@@ -95,12 +102,18 @@ fitzpatrick2017,full text
 forman2002,abstract
 fosmn2019,full text
 fxtasskin2021,full text
+gadsurgery2022,full text
 garman2011,abstract
 genc2017,full text
+gfap2024,full text
+gfapcd8,abstract
 glianeuron2016,full text
 goldman1983,abstract
 golga2026,full text
 gomezisla1996,abstract
+graus2016,abstract
+graus2021,abstract
+grausHu2001,abstract
 gray2005,abstract
 greco2006,abstract
 gregory2008,abstract
@@ -117,6 +130,10 @@ hogarth2013,abstract
 hoglinger2017,full text
 horton2013,full text
 hyman1984,abstract
+iglon2014,abstract
+iglon2016,full text
+iglon2023,full text
+iglon2024,full text
 imran2011,full text
 insausti1995,abstract
 irwin2016,full text
@@ -156,11 +173,14 @@ lboccupation2026,abstract
 lee2011,full text
 lee2013bibd,full text
 lee2017typee,full text
+lgi1ca3,abstract
+lgi1igg2024,full text
 li2013pkan,full text
 ling2010,abstract
 ling2020,full text
 louis2023cb,abstract
 lvmsa2023,full text
+maat2015,abstract
 mackenzie2007sod1,abstract
 mackenzie2011als,full text
 mackenzie2011fus,abstract
@@ -170,6 +190,7 @@ mackenzie2017tdp,abstract
 mackenzie2020pls,abstract
 manetto1992,abstract
 mannen1982,abstract
+martinez2011,abstract
 mckee2013,abstract
 mckee2016,full text
 mckeith2017,full text
@@ -177,6 +198,7 @@ mcneill2008,abstract
 meneses2021,full text
 mizuno2012,abstract
 mochel2012,full text
+mogad2020,abstract
 montine2012,full text
 moors2021,full text
 motorthal2018,full text
@@ -205,19 +227,26 @@ paisanruiz2012,full text
 pank2gene2001,abstract
 paolicelli2022,full text
 parchi1999,abstract
+pardo2004,abstract
 partcog2021,full text
 paudel2015,full text
+pcd2022,full text
 pentad2023,full text
 petersen2019,full text
 piao2003,abstract
 pickamygdala2026,full text
 pickgen2024,full text
+pittock2011,abstract
 plaqueregions2026,full text
 pls2024,abstract
 pls2026,full text
+pstat2025,full text
+rasmussen2005,abstract
 rbdtegmentum2026,abstract
 reiner2011,full text
 reiner2013,full text
+retcr2016,full text
+retrm2025,full text
 riku2014,full text
 ritchie2017,full text
 ritchie2025,full text
@@ -259,6 +288,7 @@ takeuchi2016,full text
 tan2013,full text
 tateishi2010,abstract
 tdpgenetics2026,abstract
+teratomaneurons2020,full text
 terry1991,abstract
 tetter2024,full text
 thal2002,abstract
@@ -268,6 +298,7 @@ thu2010,abstract
 togo2002,abstract
 toyoshima2011,title only
 trojanowski2007,abstract
+tuzun2009,abstract
 uchihara2005,abstract
 uchihara2007,full text
 uppermn2026,full text
@@ -290,3 +321,4 @@ yoshida2014,full text
 young2023tdp,full text
 zarow2012,full text
 zhang2020,full text
+zrzavy2021,abstract

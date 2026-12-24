@@ -167,7 +167,7 @@ grid(
   W("WU-80d7bfd7", "Foamy macrophages: sheets of round cells full of pale lipid. Tissue is being cleared, as in an infarct."))
 ```
 
-- **Microglial nodules** point to encephalitis, above all viral or paraneoplastic.
+- **Microglial nodules** point to encephalitis, above all viral or [paraneoplastic](disease-paraneoplastic.html).
 - **Dystrophic microglia,** with beaded, broken processes, were first described in ageing [@streit2004]. A later study linked them to Alzheimer's, Lewy body disease and LATE, and not to healthy ageing itself [@shahidehpour2021].
 - The field now advises against **"resting or activated"** and **"M1 or M2"** as opposites, because microglia are never truly at rest [@paolicelli2022]. "Resting" is used above only because the source does.
 

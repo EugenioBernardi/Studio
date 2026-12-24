@@ -1,0 +1,140 @@
+---
+title: "Autoimmune encephalitis: antibodies to surface proteins"
+bibliography: references.bib
+link-citations: true
+---
+
+```{r, include=FALSE}
+source("_setup.R")
+```
+
+**In one line:** antibodies bind receptors or synaptic proteins on the **outside** of the neuron. In the commonest form, NMDA receptor encephalitis, most neurons survive. That fits with how well many patients recover.
+
+For antibodies to proteins **inside** the neuron, see [paraneoplastic encephalitis](disease-paraneoplastic.html). For the two side by side, see [which cell does the damage](compare-encephalitis.html).
+
+## The antibodies
+
+| Antibody | What the brain shows | Tumour |
+|---|---|---|
+| **NMDA receptor** | Microglia and few lymphocytes, or perivascular T cells, B cells and plasma cells. Little neuronal loss | Ovarian teratoma in some |
+| **LGI1** (once grouped as "VGKC complex") | **Neuronal loss with complement** in the VGKC-complex cases studied [@bien2012]; hippocampal sclerosis can follow [@lgi1igg2024] | Rare |
+| **CASPR2, AMPA, GABA-B** | Few autopsies; not covered in detail here | AMPA and GABA-B often have one |
+
+## NMDA receptor encephalitis: the brain
+
+There are few autopsies, and they do not fully agree.
+
+| Study | Findings |
+|---|---|
+| Dalmau 2007 [@dalmau2007] | Widespread microglia, rare T cells, neuronal degeneration mostly in the hippocampus |
+| Tüzün 2009, 2 fatal cases [@tuzun2009] | Prominent microglia, IgG deposits, few infiltrates. Cytotoxic T cells very uncommon. No complement |
+| Martinez-Hernandez 2011, 5 brains [@martinez2011] | **Many plasma cells** around vessels and in the tissue. No complement deposits |
+| Bien 2012 [@bien2012] | Few inflammatory cells and **no clear neuronal pathology** |
+| Zrzavy 2021, 4 brains [@zrzavy2021] | In two untreated patients: CD3+, CD8-negative T cells with B and plasma cells. NMDA receptor staining fell in the hippocampus as severity rose |
+
+- **Where:** hippocampus, basal ganglia and amygdala, matching the memory, movement and behavioural signs [@zrzavy2021].
+- **Why plasma cells matter:** they make the antibody inside the brain [@martinez2011].
+- **Complement is not settled.** Older work found none [@martinez2011; @tuzun2009]. A 2025 study found the early component **C3 on synapses**, with microglia engulfing them [@pstat2025]. Both can be true: C3 can tag a synapse without the later steps that kill a cell.
+
+**No image:** WashU's NMDA receptor brain came from a person who also had anti-Hu and anti-CRMP5 antibodies, so it is on the [paraneoplastic page](disease-paraneoplastic.html).
+
+## NMDA receptor encephalitis: the teratoma
+
+The tumour contains brain tissue, and the immune system attacks it there first.
+
+### Low power
+
+```{r}
+grid(
+  W("WU-049bc9fe", "The whole specimen. Left: skin with hair follicles, and fat. Right: a solid part, purple with inflammatory cells."),
+  W("WU-2311aca7", "A pink strip of brain tissue lies on dark bands of lymphocytes. The blue layer on the left is cartilage."),
+  W("WU-32df03a4", "Lymphoid follicles inside pale neural tissue. The round purple structures are hair follicles."))
+```
+
+### The neural tissue
+
+```{r}
+grid(
+  W("WU-00fe5929", "Mostly glia in a fibrillary background. The large pink-purple cell at the lower centre is a ganglion-like neuron."),
+  W("WU-594648bf", "Synaptophysin: the brown strip marks neurons and neuropil. The solid blue patches are lymphocytes."),
+  W("WU-4d83fccc", "Closer: a few round neurons and many fine processes, with lymphocytes on both sides."))
+```
+
+### The immune response
+
+```{r}
+grid(
+  W("WU-e090c4de", "A germinal centre beside pink neuroglial tissue: a paler middle with a darker rim."),
+  W("WU-17dfd222", "CD3: dense T-cell clusters around a pale island of neural tissue, with some cells moving in."),
+  W("WU-a7f14bee", "CD20: B cells in equally large numbers."),
+  W("WU-34c4585b", "CD163: branching macrophages and microglia-like cells around the lymphocytes."))
+```
+
+```{r}
+P("PF-teratoma-5", "Each row is one tumour, and the dashed line marks the neural tissue. Compare the T cells (third column) and B cells (fourth column) in the same field. In the middle row they form a separate, organised follicle.")
+```
+
+**What separates these from ordinary teratomas** (27 with encephalitis, 40 without) [@chefdeville2019]:
+
+- **Neural tissue in 96%,** against 38% of the ordinary ones.
+- **Heavy inflammation of that tissue,** with follicles, plasma cells and IgG.
+- Three of 24 mature tumours had areas that looked like a **glioma**. Do not over-call them.
+- NMDA receptor staining itself does **not** separate the groups: 82% against 79%.
+
+A second group described odd, enlarged neurons carrying the receptor and IgG only in the encephalitis tumours [@teratomaneurons2020].
+
+## LGI1 encephalitis
+
+- **Hippocampus.** On 7T MRI, years after the illness, volume loss was confined to **CA3** on both sides [@lgi1ca3].
+- **Hippocampal sclerosis** developed in 9 of 20 patients in one centre. All six with antibody subclasses able to activate complement (IgG1, 2 or 3) were among them [@lgi1igg2024].
+- That fits the tissue: complement on dying neurons was seen in the VGKC-complex cases only [@bien2012].
+
+## After herpes simplex encephalitis
+
+- **27% (14 of 51)** developed autoimmune encephalitis, usually within two months of treatment. All 14 had neuronal antibodies, nine of them to the NMDA receptor [@armangue2018].
+- **The tissue may be different.** In one such brain there were CD8 T cells and stressed neurons, as in the paraneoplastic diseases, and no herpes virus remained [@pstat2025]. This is a single case.
+
+## Stains
+
+| Stain | What to look for |
+|---|---|
+| H&E | Often close to normal in the brain |
+| CD3, CD8 | Few or no CD8 cells touching neurons |
+| CD20, CD79a, **CD138** | Plasma cells around vessels |
+| CD68, Iba1 | Diffuse microglia |
+| NeuN | Neurons preserved, except in LGI1 disease |
+| C9neo | Positive on neurons in VGKC-complex disease |
+| Tumour: GFAP, synaptophysin | Finds the neural tissue |
+
+## Diagnostic criteria
+
+These diseases are diagnosed in life, from the syndrome, MRI, EEG, spinal fluid and antibodies [@graus2016]. No neuropathological criteria were found. **Always test spinal fluid as well as serum** for NMDA receptor antibodies.
+
+## Mimics
+
+| | What separates it |
+|---|---|
+| **Herpes simplex encephalitis** | Necrosis, haemorrhage, viral antigen |
+| **[Creutzfeldt-Jakob disease](disease-prion.html)** | Vacuoles and PrP deposits, without lymphocytes |
+| **Lymphoma** | Atypical B cells in the vessel wall |
+| **[Hippocampal sclerosis of ageing](disease-late.html)** | TDP-43 inclusions |
+
+**This matters in practice:** a Dutch prion surveillance programme did 384 autopsies. Of the 181 people without definite Creutzfeldt-Jakob disease, 22 had autoimmune encephalitis [@maat2015].
+
+## Clinical correlation
+
+- In the first series of 12 women, 8 of 9 whose tumour was treated improved. Two of the three without tumour removal died [@dalmau2007].
+- In a French series, a teratoma was found in 57 of 286 patients (20%) [@chefdeville2019].
+
+<div class="inference">
+**Inference, not a finding.** If the only antibody found is to a surface protein, but the tissue shows many CD8 T cells touching neurons and clear neuronal loss, look for a second antibody and a tumour. The WashU case with three antibodies is an example. Earlier herpes encephalitis is another possible explanation.
+</div>
+
+## Gaps on this page
+
+- No open-licence image of pure NMDA receptor or LGI1 encephalitis in the brain is shown.
+- CASPR2, AMPA and GABA-B encephalitis have too few open sources here for their own sections.
+- The two teratoma studies, the LGI1 subclass study and the 2025 comparison were read in full text, by targeted reading of results and legends. **The autopsy series were read only as abstracts.**
+- Points without a citation are standard teaching or come from the images shown.
+
+## References

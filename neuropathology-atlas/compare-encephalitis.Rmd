@@ -1,0 +1,76 @@
+---
+title: "Encephalitis: which cell does the damage?"
+bibliography: references.bib
+link-citations: true
+---
+
+```{r, include=FALSE}
+source("_setup.R")
+```
+
+**The question to ask of every case:** are CD8 T cells touching neurons, and are the neurons dying?
+
+- **Yes:** think of an antibody to a protein **inside** the cell, a virus, or Rasmussen encephalitis.
+- **No:** think of an antibody to a **surface** protein.
+
+## Side by side
+
+| | **[Inside the neuron](disease-paraneoplastic.html)** (Hu, Yo, Ma2) | **[NMDA receptor](disease-aie.html)** | **[LGI1](disease-aie.html)** | **[IgLON5](disease-iglon5.html)** | **[Rasmussen](disease-rasmussen.html)** | **[GFAP](disease-rasmussen.html)** |
+|---|---|---|---|---|---|---|
+| **Main weapon** | CD8 T cells [@bien2012] | Antibody that removes the receptor | Antibody, probably with complement [@bien2012] | IgG4 antibody, then tau [@iglon2023] | CD8 T cells [@bauer2007] | CD8 T cells [@gfap2024] |
+| **Neuronal loss** | Severe | Little | Hippocampus | Brainstem | Severe | Limited |
+| **CD8 on neurons** | Many | Rare | Few | Some | Many | On astrocytes instead |
+| **Plasma cells** | Few in tissue | **Many** in some brains [@martinez2011] | -- | Few | -- | Some |
+| **C9neo** | No | No | **On neurons** [@bien2012] | No [@iglon2023] | -- | No [@gfap2024] |
+| **Where** | Limbic, cerebellum, ganglia | Hippocampus, basal ganglia, amygdala | Hippocampus | Tegmentum, hypothalamus | One hemisphere | Meninges, vessels, cord |
+| **Tumour** | Usual | Teratoma in some | Rare | Rare | None | Some |
+
+A dash means that this atlas has no source for it, not that it is normal.
+
+## The same stains, two outcomes
+
+```{r}
+grid(
+  W("WU-1533c517", "Inside the cell. CD8 cells crowd round a neuron in a sensory ganglion (three antibodies, including anti-Hu)."),
+  W("WU-1932520c", "The same person's striatum, CD20: almost no B cells."),
+  W("WU-a7f14bee", "Surface antibody. An ovarian teratoma with NMDA receptor encephalitis, CD20: sheets of B cells."))
+```
+
+```{r}
+P("PF-pstat-1", "Panel d: antibodies to surface proteins. Panel e: antibodies to proteins inside the cell. Neurons are cyan, and red marks pSTAT1, a sign of T-cell attack. Red is common in e and rare in d. Panel g counts it.")
+```
+
+**The numbers** [@pstat2025]: 84 CD8 cells per square millimetre with antibodies to proteins inside the cell, 7 with surface antibodies, 1.5 in controls. They come from about 20 brains from several centres, so treat them as a guide.
+
+## Pairs that are easy to confuse
+
+| Pair | How to separate them |
+|---|---|
+| **Autoimmune and prion disease** | Both cause rapid dementia. Lymphocytes against vacuoles and PrP. Of 181 suspected prion cases that were not definite, 22 were autoimmune [@maat2015] |
+| **Autoimmune and herpes encephalitis** | Necrosis and virus. But one can follow the other [@armangue2018] |
+| **IgLON5 and PSP** | Tufted astrocytes suggest PSP, but are not proof [@iglon2023] |
+| **GAD65 and ordinary hippocampal sclerosis** | T cells, and loss that can spare CA1 [@gadsurgery2022] |
+| **LGI1 scar and [LATE](disease-late.html)** | TDP-43 stain |
+| **GFAP and MOG disease** | Demyelination round veins in MOG disease [@mogad2020] |
+| **Nodule of Nageotte and microglial nodule** | Satellite cells in a **ganglion**; microglia in the **brain or cord** |
+| **Lymphocyte cuff and lymphoma** | Mixed small T cells against atypical, clonal B cells |
+
+## Which blocks and stains
+
+- **Blocks:** hippocampus, amygdala, striatum, hypothalamus, midbrain, pons, medulla, cerebellum, cord **and dorsal root ganglia**.
+- **First stains:** H&E, CD3, CD8, CD20, CD138, CD68.
+- **Then, by pattern:** granzyme B, C9neo, IgG4, phosphorylated tau, PrP, aquaporin-4, myelin, viral stains.
+- **Keep serum and spinal fluid frozen.** Several of these diagnoses were made from stored samples after death.
+
+<div class="inference">
+**Inference, not a finding.** The CD8 stain is the most useful single slide in this group, because it separates disease that is mostly functional from disease that is mostly destructive. It cannot name the antibody, and this order of stains has not been tested as a protocol.
+</div>
+
+## Gaps on this page
+
+- The teratoma is a tumour, not brain, so the pictured comparison shows the type of immune response and not the brain lesion itself.
+- Most brains were examined after treatment and at different stages, which changes the number of cells.
+- Neuromyelitis optica, MOG antibody disease and viral encephalitis appear only as mimics. They have no pages yet.
+- Which papers were read in full is stated on each linked page. The prion surveillance study was read only as an abstract.
+
+## References

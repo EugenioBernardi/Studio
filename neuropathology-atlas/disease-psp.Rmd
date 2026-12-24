@@ -151,6 +151,7 @@ P("PF-roemer-1", "Blue: regions that need tangles. Green: regions that need tuft
 | [Globular glial tauopathy](disease-ggt.html) | Globular astrocytic and oligodendroglial inclusions; the astrocytic ones are mostly Gallyas-negative [@ahmed2013] |
 | [Ageing-related tau astrogliopathy](disease-artag.html) | Thorn-shaped or granular/fuzzy astrocytes, often subpial, perivascular or subependymal [@kovacs2016] |
 | Alzheimer's disease | Flame-shaped tangles [@roemer2022] and neuritic plaques |
+| [Anti-IgLON5 disease](disease-iglon5.html) | Tau heaviest in the hypothalamus and the tegmentum of pons and medulla, usually 3R and 4R. One case met full PSP criteria, so think of stridor and violent sleep, and test for the antibody [@iglon2023] |
 
 **Unsettled:** whether GGT type II and atypical PSP are separate diseases [@roemer2022].
 
