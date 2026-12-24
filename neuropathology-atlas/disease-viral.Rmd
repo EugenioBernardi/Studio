@@ -1,0 +1,208 @@
+---
+title: "Viral encephalitis"
+bibliography: references.bib
+link-citations: true
+---
+
+```{r, include=FALSE}
+source("_setup.R")
+```
+
+**In one line:** the reaction is much the same in every viral encephalitis (cuffed vessels, microglial nodules, neurons being eaten). **Where it sits, and which cell holds the inclusion,** tell you the virus.
+
+PML and HIV have [their own page](disease-pml.html). For encephalitis caused by antibodies or T cells, see [Which cell does the damage?](compare-encephalitis.html).
+
+## At a glance
+
+| Virus | Where to look first | Inclusion | Necrosis |
+|---|---|---|---|
+| **Herpes simplex 1** | Medial temporal lobe, insula, cingulate, orbital cortex | Nucleus: neurons and glia | Severe, haemorrhagic |
+| **Cytomegalovirus** | Ventricle walls | Nucleus **and** cytoplasm of a huge cell | Round the ventricles |
+| **Varicella zoster** | Large and small arteries | Often none seen | Infarcts |
+| **Poliovirus, enterovirus 71** | Anterior horns, brainstem | None | In severe anterior horn disease |
+| **West Nile** | Anterior horns, medulla; hippocampus in some | None | Uncommon |
+| **Tick-borne encephalitis** | Purkinje cells, dentate, olives, anterior horns | None | Uncommon |
+| **Rabies** | Hippocampus, Purkinje cells, brainstem | **Negri body**, in neuron cytoplasm | None |
+| **Measles (SSPE)** | Cortex and white matter | Nucleus: neurons and oligodendrocytes | Late |
+| **Borna virus** | Basal ganglia, hippocampus, brainstem | **Joest-Degen body**, in the nucleus | In some |
+
+The table joins the papers cited below with standard teaching that carries no citation here.
+
+## Herpes simplex encephalitis
+
+### Gross and distribution
+
+```{r}
+grid(
+  W("WU-918880b5", "The base of the brain. One temporal lobe is dark, ragged and haemorrhagic. The other looks nearly normal."),
+  W("WU-d8e14ae0", "Hippocampus at low power. The subiculum and entorhinal cortex are worse than Ammon's horn itself."))
+```
+
+Esiri mapped the virus in 29 autopsies [@esiri1982]:
+
+- It gathers in the **medial and inferior temporal lobes, hippocampus, amygdala, olfactory cortex, insula and cingulate gyrus**.
+- It was **always on both sides**, but heavier on one.
+- **Timing matters.** Antigen was found in every patient who died within three weeks, and in none who died later.
+- Inflammation and necrosis peak **as the virus is waning**.
+
+### Microscopy
+
+```{r}
+grid(
+  W("WU-632efd6d", "Virus is brown. One infected neuron sits inside a microglial nodule (arrow). Another is just being surrounded (arrowhead)."),
+  W("WU-3ec58f9f", "Granule cells of the dentate gyrus. The nuclei are pale, with a pink inclusion in the centre (arrow)."))
+```
+
+- The dentate granule cells can be heavily infected [@esiri1982].
+- Inclusions are easy to miss. **Immunostaining finds more.**
+- Myelin in the cortex survives, even under inflamed meninges [@junker2020].
+
+### What remains
+
+```{r}
+grid(
+  W("WU-d4fe53d4", "Old damage: both temporal poles have gone, leaving vessels behind. The ventricles are wide."))
+```
+
+**A relapse after herpes is often autoimmune.** In a prospective group, 27% developed autoimmune encephalitis, all with neuronal antibodies, most often to the NMDA receptor [@armangue2018]. See [autoimmune encephalitis](disease-aie.html).
+
+## Cytomegalovirus
+
+Mostly a disease of severe immune failure, or of the fetus.
+
+```{r}
+grid(
+  W("WU-d959eebc", "The ventricle walls are shaggy, stained and necrotic. This ventriculitis is the classic adult picture."),
+  W("WU-ed3ea0c2", "The ventricle is at the top. Its lining is broken, and huge infected cells lie beneath it."),
+  W("WU-401fcad6", "Virus is brown, in both nucleus and cytoplasm. No other cell here is as large."))
+```
+
+## Varicella zoster: a disease of arteries
+
+In arteries from three patients [@vzv2011]:
+
+- the internal elastic layer was broken, the inner wall thickened, and the muscle layer thinned;
+- virus lay in the **outer** wall early, and in the middle and inner wall later. This fits spread along nerves from the ganglia.
+
+So the brain shows **infarcts**, and an artery may be needed for the diagnosis.
+
+## Viruses of the anterior horn
+
+### Poliovirus
+
+```{r}
+grid(
+  W("WU-47453cf1", "Acute polio. The anterior horn is haemorrhagic and full of inflammatory cells. The white matter is spared."),
+  W("WU-6ea27851", "Old polio. The anterior horn (blue arrow) is shrunken and has almost no neurons."),
+  W("WU-90d85c1f", "Old polio. The anterior roots are thin threads (arrowheads). The dorsal roots are normal (arrow)."))
+```
+
+- In eight cords studied nine months to 44 years later, motor neurons were lost and gliosis was severe. There was still **mild to moderate inflammation** [@polio1988].
+- It looked the same with or without new weakness. **Corticospinal tracts were spared** [@polio1988]. In [ALS](disease-als.html) they degenerate.
+
+### West Nile, enterovirus 71 and tick-borne encephalitis
+
+```{r}
+grid(
+  W("WU-a4d033e8", "West Nile, ventral horn. Some motor neurons remain among many microglia. One nodule sits right of centre."),
+  W("WU-98f202b4", "West Nile virus in brown, filling hippocampal neurons and their dendrites."),
+  W("WU-88eb00c9", "West Nile. Lymphocytes line a small vessel. This cuff is seen in most viral encephalitis."))
+```
+
+- **West Nile:** four cords showed ventral horn loss, neuronophagia, and lymphocytes in dorsal root ganglia [@fratkin2004].
+- **Enterovirus 71:** seven autopsies showed a fixed pattern in cord grey matter, brainstem, hypothalamus, dentate and motor cortex. No viral inclusions were seen [@wong2008].
+- **Tick-borne encephalitis:** Purkinje cells, dentate, olives and anterior horns. Where inflammation was heavy, antigen was scarce, and the reverse [@gelpi2005].
+
+### St Louis encephalitis and the nigra
+
+```{r}
+grid(
+  W("WU-6ee14ab6", "Substantia nigra. Neurons have died and their pigment lies in macrophages. The cuffed vessel on the left says encephalitis, not Parkinson's disease."))
+```
+
+## Rabies: a great deal of virus, little inflammation
+
+```{r}
+grid(
+  W("WU-50b01ad6", "Purkinje cell with a Negri body (arrow): a sharp, round, pink ball in the cytoplasm. Nothing around it is reacting."),
+  W("WU-2ac82c59", "Negri bodies at the arrows. The tissue is remarkably quiet."))
+```
+
+In 20 cases, routine histology confirmed the diagnosis in 17 (85%). **Immunostaining confirmed all 20**, and showed far more virus than the histology suggested [@jogai2000]. **No Negri bodies does not mean no rabies.**
+
+## Subacute sclerosing panencephalitis (SSPE)
+
+Defective measles virus persists for years after the infection.
+
+```{r}
+grid(
+  W("WU-75d06352", "The line between grey and white matter is blurred (arrow), and the white matter is granular."),
+  W("WU-c3be8154", "Cingulate cortex. Pink inclusions fill the neurons' nuclei (arrows)."),
+  W("WU-cd0ef1b8", "Myelin is blue. The white matter under the cingulate cortex has lost most of its colour."))
+```
+
+**A tau disease as well.** This is the link to the rest of the atlas:
+
+- Tangles were absent in two cases lasting under a year. They were **numerous** in those lasting several years, often in neurons carrying measles genome, and **without amyloid** [@sspe1994].
+- They sit in the **superficial cortical layers**. Their filaments have **the same fold as in [chronic traumatic encephalopathy](disease-cte.html)** [@sspe2023].
+
+**Sources differ on myelin.** The WashU case above has marked white matter loss. Junker and colleagues found myelin preserved in the SSPE case they illustrate [@junker2020]. Stage and site may explain it.
+
+## Borna virus
+
+A rare, usually fatal infection in central Europe.
+
+```{r}
+P("PF-borna-1", "a: cuffed vessels and dense inflammation. b: the Joest-Degen body, a pink ball inside a nucleus. c: enlarged astrocytes. f: virus runs along axons. g and i: virus in peripheral nerves.")
+```
+
+- Six autopsies: inflammation of the whole brain and cord, with **more CD4 than CD8 cells** [@borna2019].
+- **Purkinje cells** were almost all lost in four of six [@borna2019].
+- Its centre varied: basal ganglia in two, hippocampus in one, upper brainstem in one [@borna2019].
+- One immunosuppressed patient first had a neuropathy resembling Guillain-Barré syndrome [@borna2019].
+
+## COVID-19
+
+```{r}
+P("PF-covid-4", "Top left: neuronophagia, a microglial nodule and CD8 cells in the medulla. Bottom: haemorrhagic lesions and an inflamed vessel.")
+```
+
+In 20 brains from critically ill patients, **acute vascular injury** was the main finding (80%). Microglial nodules with neuronophagia were seen in 30% [@covid2022]. No feature is specific to the virus.
+
+## Diagnostic approach
+
+This order is a working summary, not a published standard.
+
+1. **Is it encephalitis?** Look for cuffs, microglial nodules and neuronophagia.
+2. **Where is it worst?** Limbic, ventricular, anterior horn, or diffuse.
+3. **Which cell has an inclusion, and is it in the nucleus or cytoplasm?**
+4. **Confirm by immunostaining, in situ hybridisation or PCR** on the tissue. Match the test to the site and the time since onset.
+
+## Mimics
+
+| Looks like | But |
+|---|---|
+| **Anti-Hu or Ma2 encephalitis** | Also limbic, with nodules and CD8 cells. No virus, and rarely haemorrhagic necrosis |
+| **Rasmussen encephalitis** | One hemisphere, over months to years |
+| **Hypoxic injury** of the hippocampus | Red neurons without cuffs or nodules |
+| **Parkinson's disease** (for nigral loss) | Lewy bodies, and no cuffed vessels |
+| **ALS** (for anterior horn loss) | TDP-43 inclusions, and tract degeneration |
+
+## Clinical correlation
+
+- **Limbic signs with fever:** treat for herpes before the tests return. An early negative CSF PCR does not exclude it.
+- **Asymmetric flaccid weakness with fever:** think of the anterior horn viruses.
+- **A child or young adult with myoclonus and decline:** ask about measles.
+
+<div class="inference">
+**Inference, not a finding.** In someone who dies **more than three weeks** after herpes encephalitis, negative immunostaining for the virus should not overturn the diagnosis. In Esiri's series, no such patient had detectable antigen. PCR on the tissue is the better test, and **a site-typical scar is evidence in itself.**
+</div>
+
+## Gaps on this page
+
+- **Mostly abstracts.** The Borna, COVID-19 and cortical myelin papers were searched in full. The others were read as abstracts.
+- **No images** of varicella arteries, enterovirus 71 or tick-borne encephalitis.
+- **SSPE tangles are described, not shown.**
+- Japanese encephalitis, Nipah and equine encephalitis are not covered. Adenovirus and rubella are in the [catalogue](catalogue.html) only.
+
+## References

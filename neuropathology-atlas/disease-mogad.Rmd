@@ -1,0 +1,103 @@
+---
+title: "MOG antibody disease (MOGAD)"
+bibliography: references.bib
+link-citations: true
+---
+
+```{r, include=FALSE}
+source("_setup.R")
+```
+
+**In one line:** demyelination **round small veins**, in white matter **and cortex**, with CD4 T cells. **Aquaporin-4 is preserved.** It looks more like ADEM than multiple sclerosis.
+
+MOG is myelin oligodendrocyte glycoprotein, on the outer surface of myelin. For the diseases side by side, see [the demyelinating diseases compared](compare-demyelination.html).
+
+## Low power
+
+```{r}
+P("PF-mogad-2", "a, b: myelin loss in both hemispheres (green, and pale in b). c: many small pale areas, each round a vein, merging into larger ones. k: complement in red.")
+```
+
+## Microscopy
+
+### White matter
+
+```{r}
+P("PF-mogad-4", "a, b: a patch of myelin loss (arrows). g, h: MAG and MOG are lost to the same degree. i: AQP4 is still present inside the lesion.")
+```
+
+In 2 autopsies and 22 biopsies [@mogad2020]:
+
+- **Loss round veins and merged lesions occur together.** Half the biopsies with white matter lesions showed both.
+- **No slowly expanding plaques** with a rim of microglia, as seen in multiple sclerosis.
+- **CD4 cells outnumber CD8** (median ratio 2.9). Granulocytes were present in 77% of biopsies.
+- **AQP4 was preserved in all** 17 tested. No dystrophic astrocytes.
+- Axons are relatively spared.
+
+A second series of 11 biopsies agreed: 153 of 167 lesions were round veins, and only three were confluent plaques [@takai2020].
+
+### Cortex
+
+```{r}
+P("PF-mogad-5", "c: cortex without its myelin. d: inflamed meninges above it. p: in MOGAD most cortical lesions lie within the cortex (red). In MS more of them cross into white matter (green).")
+```
+
+Of 13 biopsies with cortex, 10 (77%) had cortical demyelination. Lesions lay **within** the cortex (69%) or under the pia (62%). Only one crossed into white matter [@mogad2020].
+
+### A cerebellar biopsy
+
+```{r}
+grid(
+  W("WU-d3b5a832", "CD4, low power. The brown band is the white matter core of the folia. The cortex beside it is much less affected."),
+  W("WU-cbed949b", "CD4, high power. The dark, packed cells sit inside and around two venules. The paler brown cells are macrophages and microglia, which also carry CD4."),
+  W("WU-2927d9d0", "CD8, same area. Far fewer cells: CD4 outnumbers CD8."),
+  W("WU-fe24c86d", "Neurofilament. Axons cross the lesion without swellings."))
+```
+
+## Where the studies disagree
+
+| Question | Höftberger 2020 [@mogad2020] | Takai 2020 [@takai2020] |
+|---|---|---|
+| Is MOG lost before other myelin proteins? | **No**, in none of 20 biopsies | **Yes**, in 60 of 167 lesions, mainly early ones |
+| How often is complement present? | In **all** active white matter lesions tested | **Occasionally**, much less than in NMO |
+
+Timing may explain part of this: Takai found MOG loss mainly in early lesions, while Höftberger's biopsies were taken a median of seven months after onset. Neither study tested that explanation.
+
+## Diagnostic criteria
+
+The 2023 criteria need three things [@banwell2023]:
+
+1. a **core attack**, such as optic neuritis, myelitis, ADEM, or cortical encephalitis with seizures;
+2. **MOG antibodies** by a cell-based assay. A low titre needs supporting features;
+3. **no better diagnosis**, including multiple sclerosis.
+
+**Histology alone cannot make the diagnosis**, because ADEM without the antibody looks the same.
+
+## Mimics
+
+| Looks like | But |
+|---|---|
+| **ADEM** | Same pattern. Test for the antibody |
+| **[Multiple sclerosis](compare-demyelination.html)** | Sharp, expanding plaques. CD8 cells lead. Long subpial ribbons |
+| **[NMO](disease-nmo.html)** | AQP4 and astrocytes lost |
+| **Acute haemorrhagic leukoencephalitis** | Same pattern, with ring haemorrhages and fibrin |
+
+## Clinical correlation
+
+- **Good recovery** fits the sparing of axons.
+- **Swollen, seizure-prone cortex** on FLAIR has a tissue basis in cortical demyelination with inflamed meninges.
+- **Oligoclonal bands are uncommon** (1 of 12 in this series) [@mogad2020].
+
+Of the 18 biopsied patients with clinical detail, 14 (78%) relapsed [@mogad2020]. People who need a brain biopsy are not typical, so don't use this as the relapse rate.
+
+<div class="inference">
+**Inference, not a finding.** If a biopsy report says "ADEM" and the patient then **relapses**, test for MOG antibodies, using stored serum if there is any. In an older series, those with both perivenous and confluent loss tended to relapse [@young2010]. That is the mixture later found in MOGAD, but those patients were never tested.
+</div>
+
+## Gaps on this page
+
+- **One main paper in full** [@mogad2020]. The others were read as abstracts.
+- **All tissue is from severe or puzzling cases.** Typical optic neuritis is never biopsied.
+- No open images of the optic nerve or cord in MOGAD were found.
+
+## References

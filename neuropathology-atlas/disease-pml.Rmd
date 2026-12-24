@@ -1,0 +1,148 @@
+---
+title: "PML and HIV"
+bibliography: references.bib
+link-citations: true
+---
+
+```{r, include=FALSE}
+source("_setup.R")
+```
+
+**In one line:** in **progressive multifocal leukoencephalopathy (PML)** the JC virus kills oligodendrocytes, so myelin goes. In **HIV encephalitis** the virus lives in microglia and macrophages, which fuse into giant cells.
+
+## PML
+
+### Cause
+
+JC virus reactivates when T cells fail: in AIDS, blood cancers, and treatment with drugs such as natalizumab [@natapml2005].
+
+### Gross and low power
+
+```{r}
+grid(
+  W("WU-4156f3ac", "Myelin is blue. Many small pale holes merge into larger ones, and some reach into the cortex. This is what 'multifocal' looks like."),
+  W("WU-1212c051", "Virus is brown. It lies in the same patches that have lost myelin."))
+```
+
+### Microscopy: the three findings
+
+The consensus criteria require **demyelination, bizarre astrocytes and enlarged oligodendrocyte nuclei**, together with proof of JC virus in the tissue [@berger2013].
+
+```{r}
+grid(
+  W("WU-c694dd96", "Oligodendrocytes with large, smooth, plum-coloured nuclei. They are the infected cells."),
+  W("WU-f282fe2d", "Bizarre astrocytes: huge irregular nuclei and glassy pink cytoplasm. They can be mistaken for a tumour."),
+  W("WU-84462037", "GFAP proves that the large strange cells are astrocytes."),
+  W("WU-25287e66", "Viral DNA in blue, in oligodendrocytes and astrocytes."))
+```
+
+### How it spreads
+
+```{r}
+P("PF-pml-2", "Read left to right: normal white matter, active infection, end stage. Row 1: the red arrow marks an infected nucleus. Row 3: myelin goes. Row 5: microglia become round macrophages.")
+P("PF-pml-11", "One moving edge. Behind it (asterisk in B) myelin has gone. In D, early infection (red) runs ahead of late infection (dark).")
+```
+
+In one brain studied in detail, virus released from dying oligodendrocytes stuck to nearby myelin and spread along the tracts [@wharton2016]. White matter that looked normal to the eye was already infected [@wharton2016].
+
+**The cortex is not spared.** Seven of ten autopsies had lesions crossing from white matter into cortex. Two of ten had small subpial patches, unlike the long ribbons of multiple sclerosis [@junker2020].
+
+### PML with immune recovery (IRIS)
+
+When immunity returns, T cells attack.
+
+```{r}
+grid(
+  W("WU-1155bb2f", "T cells in brown, flooding the lesion. Ordinary PML has very few."),
+  W("WU-5c22a56f", "Lymphocytes surround a large atypical astrocyte."))
+```
+
+| | PML | PML with IRIS |
+|---|---|---|
+| **Inflammation** | Sparse | Heavy, mostly CD8 T cells |
+| **Infected cells** | Many | Few or none |
+| **MRI** | Usually little enhancement | Band-like or speckled enhancement |
+
+In natalizumab-treated patients, four of five biopsies showed the IRIS pattern, with many plasma cells. **MRI could not tell IRIS from ongoing PML** [@metz2012]. An autopsy in AIDS showed both active PML and perivenous inflammation without virus [@vendrely2005].
+
+### The virus can infect neurons
+
+```{r}
+grid(
+  W("WU-b65bbf37", "Virus in brown, in cerebellar granule cells."),
+  W("WU-42ec87bc", "Thinned granule cells with a smudged nucleus (arrow)."))
+```
+
+**JC virus granule cell neuronopathy** causes cerebellar atrophy without white matter lesions. Purkinje cells are preserved [@koralnik2005]. See [cerebellar diseases](compare-cerebellum.html).
+
+## HIV
+
+### HIV encephalitis
+
+```{r}
+W("WU-9d9f860a", "Two giant cells beside a vessel, each with a rim of many nuclei. This cell is the hallmark.")
+P("PF-hiv-1", "a: a cluster of microglia and giant cells in white matter. b: the virus (brown) is inside them.")
+W("WU-f9f78e29", "Myelin is blue. The deep white matter is diffusely pale (arrow). The U-fibres just under the cortex are spared (arrowhead).")
+```
+
+- **Defined by tissue:** many foci with giant cells containing HIV. A diffuse white matter form is called **HIV leukoencephalopathy** [@budka1991; @lucas2023].
+- **It does not track dementia closely.** Giant cells were found in only half of demented patients, though all had a high viral burden [@wiley1994].
+- **Loss of dendrites and synapses** in the cortex followed the amount of virus [@masliah1992].
+- **Now uncommon.** With treatment, brains show mild perivascular inflammation, gliosis and neuronal atrophy instead [@lucas2023].
+
+### CD8 encephalitis
+
+```{r}
+P("PF-hiv-2", "a: a swollen brain. b: lymphocytes round a vessel and through the white matter. c: they are CD8 T cells.")
+```
+
+- An acute illness, usually in someone **on treatment and often well controlled**. There are no HIV giant cells [@lucas2023].
+- In ten treated patients, CD8 cells were everywhere and CD4 cells almost absent. Six improved with treatment [@gray2013].
+- **Steroids can reverse it** [@lucas2023]. That makes biopsy worthwhile.
+
+### Vacuolar myelopathy
+
+```{r}
+grid(
+  W("WU-dd19221f", "Myelin is blue-green. The dorsal columns are pale and full of holes. The lateral columns are less affected here."),
+  W("WU-915ce838", "Close up: round holes within the myelin."))
+```
+
+It resembles **vitamin B12 deficiency**. Similar change occurs without HIV [@lucas2023].
+
+### Opportunistic disease
+
+In 284 AIDS autopsies from Brazil, toxoplasmosis was found in 29.9% and HIV encephalitis in 2.8% [@silva2012]. Rates vary with place and era. **Look for a second disease.** For cytomegalovirus, see [viral encephalitis](disease-viral.html).
+
+## Diagnostic criteria for PML
+
+A definite diagnosis needs one of these [@berger2013]:
+
+- **tissue:** all three findings, plus JC virus;
+- **no tissue:** a typical clinical picture and MRI, plus JC virus DNA in CSF.
+
+## Mimics
+
+| Looks like | But |
+|---|---|
+| **Multiple sclerosis** | Sharp plaques, no enlarged nuclei, no virus |
+| **Glioma** (for bizarre astrocytes) | No macrophages full of myelin, no JC virus |
+| **Infarct** | Axons go with the myelin |
+| **HIV leukoencephalopathy** | Diffuse pallor and giant cells |
+
+## Clinical correlation
+
+- **PML:** deficits build over weeks. Optic nerve and cord involvement is unusual and points away from it.
+- **New deficit on natalizumab:** PML and relapse need separating at once, because one calls for stopping the drug.
+
+<div class="inference">
+**Inference, not a finding.** If a biopsy for suspected PML shows **dense CD8 inflammation and no virus**, ask whether immunity has just recovered before rejecting PML. In IRIS few or no infected cells may remain. In a person with HIV on treatment, the same picture could also be CD8 encephalitis, and **a steroid trial may help in both.**
+</div>
+
+## Gaps on this page
+
+- **Three papers in full:** the JC virus spread study, the HIV review and the cortical myelin study. The others were read as abstracts.
+- **One brain** stands behind the account of how PML spreads.
+- **Lymphoma and toxoplasmosis** have no page here.
+
+## References

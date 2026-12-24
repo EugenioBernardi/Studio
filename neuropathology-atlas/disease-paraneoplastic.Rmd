@@ -130,7 +130,7 @@ Hippocampus and amygdala, striatum, hypothalamus, midbrain, pons, medulla with o
 
 | | What separates it |
 |---|---|
-| **Viral encephalitis** | Can look identical. Needs viral stains or PCR |
+| **[Viral encephalitis](disease-viral.html)** | Can look identical. Needs viral stains or PCR |
 | **[Rasmussen encephalitis](disease-rasmussen.html)** | One hemisphere only |
 | **[Autoimmune encephalitis, surface antibody](disease-aie.html)** | Few CD8 cells on neurons |
 | **[Friedreich ataxia](disease-sca.html)** | Nodules of Nageotte, but without T cells |

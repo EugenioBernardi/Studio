@@ -50,7 +50,7 @@ The European consensus sets clinical and tissue criteria [@rasmussen2005]. I rea
 | | What separates it |
 |---|---|
 | **Focal cortical dysplasia** | Abnormal neurons and layers, few T cells. The two can coexist |
-| **Viral encephalitis** | Virus; usually both sides |
+| **[Viral encephalitis](disease-viral.html)** | Virus; usually both sides |
 | **[Paraneoplastic encephalitis](disease-paraneoplastic.html)** | Adults, both sides, a cancer |
 | **Stroke or vasculitis** | Vascular territory; vessel wall damage |
 
@@ -84,8 +84,8 @@ P("PF-gfappia-8", "a to c: inflammation in the meninges and the outer cortex. g 
 
 | | What separates it |
 |---|---|
-| **Neuromyelitis optica** | Astrocytes destroyed, wide aquaporin-4 loss, complement |
-| **MOG antibody disease** | Myelin lost round veins, aquaporin-4 **kept** [@mogad2020] |
+| **[Neuromyelitis optica](disease-nmo.html)** | Astrocytes destroyed, wide aquaporin-4 loss, complement |
+| **[MOG antibody disease](disease-mogad.html)** | Myelin lost round veins, aquaporin-4 **kept** [@mogad2020] |
 | **Sarcoidosis, tuberculosis** | Granulomas elsewhere; organisms |
 | **Lymphoma** | Atypical, clonal B cells |
 | **Primary vasculitis** | Destruction of the vessel wall |

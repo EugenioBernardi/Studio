@@ -50,6 +50,13 @@ navbar:
         - {text: Anti-IgLON5 disease, href: disease-iglon5.html}
         - {text: Rasmussen encephalitis and GFAP astrocytopathy, href: disease-rasmussen.html}
         - {text: "Which cell does the damage?", href: compare-encephalitis.html}
+    - text: "Infection & myelin"
+      menu:
+        - {text: Viral encephalitis, href: disease-viral.html}
+        - {text: PML and HIV, href: disease-pml.html}
+        - {text: Neuromyelitis optica, href: disease-nmo.html}
+        - {text: MOG antibody disease, href: disease-mogad.html}
+        - {text: "MS, NMO, MOGAD and ADEM compared", href: compare-demyelination.html}
     - text: Compare
       menu:
         - {text: The tauopathies at a glance, href: compare-tauopathies.html}

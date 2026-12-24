@@ -12,6 +12,7 @@ STAINS <- c(
   "Neurofilament" = "neurofilament|\\bNF\\b|SMI-?31", "GFAP" = "GFAP", "Synaptophysin" = "synaptophysin|(?<![-\\w])SYN IHC",
   "Microglia/macrophage" = "\\bIba-?1\\b|CD68|HLA-?DR|\\bCD163\\b", "NeuN" = "NeuN", "Iron" = "prussian|\\biron stain|perls",
   "PAS" = "(?<!LFB-)(?<!LFB/)\\bPAS\\b", "Calbindin" = "calbindin", "Tyrosine hydroxylase" = "tyrosine hydroxylase",
+  "Aquaporin-4" = "\\bAQP-?4\\b|aquaporin", "Viral antigen" = "\\b(HSV|CMV|SV-?40|JCV?|VZV|p24|adenovirus|WNV)[- ]?(1|2|I{1,2}|virus)? (IHC|immuno|ISH|antigen)",
   "Lymphocytes" = "\\bCD(3|4|8|20|45)\\b", "Trichrome" = "trichrome", "Toluidine blue" = "toluidine|plastic section",
   "Electron microscopy" = "\\bEM\\b|electron micro|ultrastruct", "MRI/CT" = "\\bMRI\\b|\\bCT scan\\b|\\bFLAIR\\b",
   "Nissl" = "nissl stain|cresyl", "Golgi / Cajal metal" = "golgi (stain|prep|impreg|silver)|gold sublimate|\\bAuCl\\b", "Gross" = "\\bgross\\b"
@@ -42,7 +43,8 @@ LESIONS <- c(
   "Amyloid angiopathy" = "amyloid angiopathy|\\bCAA\\b|congophilic", "Granulovacuolar degeneration" = "granulovacuol|\\bGVD\\b", "Hirano body" = "hirano",
   "Lewy body" = "lewy bod(y|ies)(?!-? ?like)", "Lewy neurite" = "lewy neurit", "Glial cytoplasmic inclusion" = "\\bGCIs?\\b|glial cytoplasmic inclusion|papp-lantos",
   "Bunina body" = "bunina", "Skein-like inclusion" = "skein", "Axonal spheroid" = "spheroid|axonal swelling", "Grumose degeneration" = "grumose",
-  "Marinesco body" = "marinesco", "Spongiform change" = "spongiform|spongiosis", "Kuru plaque" = "kuru", "Corpora amylacea" = "corpora amylacea|polyglucosan",
+  "Marinesco body" = "marinesco", "Spongiform change" = "spongiform|spongiosis", "Kuru plaque" = "kuru",
+  "Demyelination" = "demyelinat", "Remyelination" = "remyelinat|shadow plaque", "Viral inclusion" = "(viral|intranuclear|cowdry|owl).{0,20}inclusion|negri", "Multinucleated giant cell" = "multinucleate|giant cells?\\b", "Perivascular cuffing" = "perivascular (cuff|lymph|inflam|infiltr)", "Corpora amylacea" = "corpora amylacea|polyglucosan",
   "Neuronal loss" = "neuron(al)? (loss|depletion|dropout)|loss of (pigmented )?neurons", "Gliosis" = "gliosis|astrocytosis",
   "Central chromatolysis" = "(?<!no )chromatoly(?!sis was not)", "Hypoxic-ischaemic neuron" = "red neuron|hypoxic neuron|eosinophilic neuron|ischemic neuron|hypoxic[- ]ischemic (change|neuron)",
   "Neuronophagia" = "neuronophag", "Rosenthal fibre" = "rosenthal", "Alzheimer type II astrocyte" = "type (II|2) (astro|glio)", "Gemistocyte" = "gemistocyt",

@@ -9,6 +9,7 @@ topics <- c(
   cerebellum = '"spinocerebellar ataxia" OR "Friedreich" OR "CANVAS" OR "RFC1" OR "cerebellar degeneration" OR ataxia',
   rare = '"intranuclear inclusion disease" OR "brain iron accumulation" OR polyglucosan OR "Wilson disease"',
   autoimmune = '"autoimmune encephalitis" OR "limbic encephalitis" OR "NMDA receptor encephalitis" OR "NMDAR encephalitis" OR LGI1 OR CASPR2 OR IgLON5 OR "Rasmussen encephalitis" OR paraneoplastic OR "GFAP astrocytopathy"',
+  infection_myelin = '"viral encephalitis" OR "herpes simplex encephalitis" OR "progressive multifocal leukoencephalopathy" OR "HIV encephalitis" OR "neuromyelitis optica" OR NMOSD OR MOGAD OR "myelin oligodendrocyte glycoprotein" OR "multiple sclerosis" OR "acute disseminated encephalomyelitis"',
   anatomy = 'cytoarchitecture OR cytoarchitectonic OR "human cortex" OR "human hippocampus" OR "human brainstem" OR "human cerebellum"')
 
 paper_query <- function(topic, from, to) sprintf(paste(

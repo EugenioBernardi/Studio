@@ -1,0 +1,148 @@
+---
+title: "MS, NMO, MOGAD and ADEM compared"
+bibliography: references.bib
+link-citations: true
+---
+
+```{r, include=FALSE}
+source("_setup.R")
+```
+
+**In one line:** ask three questions. **Is AQP4 lost? Is the demyelination round veins or in a sharp plaque? Is the surface of the cortex involved?**
+
+| | Multiple sclerosis (MS) | [NMO](disease-nmo.html) | [MOGAD](disease-mogad.html) | ADEM |
+|---|---|---|---|---|
+| **Target** | Myelin and oligodendrocytes; antigen unknown | **Astrocyte**, AQP4 | Myelin, MOG | Myelin |
+| **Shape** | **Sharp plaque** | Necrosis, cavities; long in the cord | Round veins, **merging** | **Thin sleeves round veins** |
+| **AQP4** | Varies with lesion stage [@roemer2007] | **Lost** | Kept | Usually kept |
+| **T cells** | CD8 lead | Few | **CD4 lead** | Mixed |
+| **Granulocytes** | Rare | **Many, with eosinophils** | Common | In the haemorrhagic form |
+| **Cortex** | **Long subpial ribbons** | Usually no demyelination | Within the cortex and subpial | Round veins |
+| **Slowly expanding rim** | **Yes** | No | No [@mogad2020] | No |
+
+The ADEM column and parts of the MS column are general knowledge where no source is given.
+
+## Multiple sclerosis: the sharp plaque
+
+```{r}
+grid(
+  W("WU-b64a1e76", "Grey, sunken patches in the white matter beside the ventricles, the classic site."),
+  W("WU-663a1863", "Pons, myelin stain. The pale patches have crisp edges and ignore the anatomy: they cross tracts and nuclei alike."),
+  W("WU-d4649abe", "The edge of a plaque. Myelin is blue at lower left and gone at upper right, over a short distance."),
+  W("WU-fe3c16fd", "The same edge, closer."))
+```
+
+**Staging the plaque** [@kuhlmann2017]:
+
+| Type | Macrophages and microglia |
+|---|---|
+| **Active** | Throughout the lesion |
+| **Mixed active and inactive** | At the rim, with a quiet centre |
+| **Inactive** | Almost none |
+
+The first two are then split by whether macrophages **still contain myelin debris**, which means demyelination was under way.
+
+```{r}
+grid(
+  W("WU-69ae3bc5", "Pons. The arrows mark two shadow plaques: paler than normal, but still blue, because myelin has partly returned. The arrowhead marks a plaque with none."),
+  W("WU-06703a94", "The edge of a shadow plaque. The new myelin is thin, so the blue is faint and even."))
+```
+
+**The mixed lesion matters clinically.** Its microglial rim corresponds to the **paramagnetic rim** on MRI, and complement C1q drives part of the microglial response [@absinta2021].
+
+In **progressive** MS, two things dominate that a plaque count misses: diffuse injury of white matter that looks normal, and **demyelination of the cortex** [@kutzelnigg2005].
+
+**MS keeps its astrocytes.** This is the quickest way to tell it from NMO:
+
+```{r}
+grid(
+  W("WU-2c52737c", "An active MS lesion. Left: myelin is lost. Right: GFAP is dense throughout. In NMO the right side would be blank."),
+  W("WU-ef6699dc", "NMO, GFAP. The blank area is where astrocytes have died."))
+```
+
+## The cortex, the best single clue to MS
+
+```{r}
+grid(
+  W("WU-f0525d0d", "Myelin protein (MBP). The white crescent at the bottom of the sulcus is cortex without myelin. The small pale patch below it is a white matter plaque."),
+  W("WU-79b21a01", "MBP. A pale lesion runs along the surface and pushes a tongue into deeper cortex."),
+  W("WU-c0e2d18f", "To the naked eye. The arrowheads mark subpial plaques, visible only as a slight change in colour."))
+```
+
+```{r}
+P("PF-subpial-1", "Compare the surface of the cortex in each disease. A long ribbon without myelin along the pia is seen only in MS.")
+```
+
+- Cortical lesions were found in **29 of 33** people with chronic MS. **Extensive ribbons under the pia were found only in MS** [@junker2020].
+- **Disagreement:** that study found only perivenous cortical loss in ADEM. Another group states that subpial loss also occurs in ADEM and MOGAD [@mogad2020]. Both agree that long ribbons suggest MS.
+- **H&E misses these lesions.** Use an antibody to a myelin protein.
+
+## ADEM: sleeves round veins
+
+```{r}
+grid(
+  W("WU-687930dd", "Myelin stain, low power. Pale islands in blue white matter. Each has a vein in it."),
+  W("WU-9704b714", "One venule. Myelin is gone from a narrow sleeve round it and normal beyond."),
+  W("WU-9a3b589a", "Neurofilament, same type of lesion. The axons run right up to the vein."),
+  W("WU-fd4f02e8", "CD163. Macrophages packed round a vein."))
+```
+
+- **Only sleeves:** 10 patients, all but one with a single attack.
+- **Sleeves and merged lesions:** 3 patients, of whom 2 relapsed.
+- **Reduced consciousness** was the more specific clinical clue. Some of these patients had clusters of microglia in cortex that had **not** lost its myelin [@young2010].
+
+That study came before routine MOG antibody testing, so some of its ADEM would now be called MOGAD.
+
+## The haemorrhagic form
+
+**Acute haemorrhagic leukoencephalitis** is the hyperacute end of ADEM.
+
+```{r}
+grid(
+  W("WU-f2d23abb", "Bleeding confined to white matter. The cortical ribbon is spared."),
+  W("WU-1b88b6d1", "Ring haemorrhages: red cells circle a pale zone, with a venule at the centre."),
+  W("WU-6d72b2a2", "Myelin stain. Pale sleeves round many small vessels, merging in the middle."))
+```
+
+**Ring haemorrhages are not specific.** Fat embolism, malaria and other causes of small vessel injury produce them too. The demyelinated sleeve is what points to this disease.
+
+## Balo concentric sclerosis
+
+```{r}
+grid(
+  W("WU-bb2c0e1e", "A whole lesion. Bands of preserved and lost myelin alternate, like the rings of a tree."),
+  W("WU-94641499", "Closer. Darker bands keep more myelin."))
+```
+
+Usually regarded as a variant of MS. The bands can be seen on MRI.
+
+## Pairs that are easy to confuse
+
+| Pair | How to separate them |
+|---|---|
+| **MS and [PML](disease-pml.html)** | Viral inclusions and bizarre astrocytes in PML. It matters most in people treated with natalizumab |
+| **NMO type 6 lesion and MS** | Look for AQP4 loss in the tissue next to it [@misu2013] |
+| **MOGAD and ADEM** | Same tissue pattern. Test for the antibody |
+| **Tumour-like demyelination and glioma** | Many macrophages, sharp myelin loss, axons kept |
+| **Demyelination and infarct** | Axons lost as well as myelin in an infarct |
+
+## Which stains
+
+1. **Myelin:** LFB-PAS, and an antibody such as MBP or PLP for cortex.
+2. **Axons:** neurofilament. Demyelination means myelin lost **and axons relatively kept**.
+3. **Macrophages:** CD68 or CD163.
+4. **AQP4 and GFAP** in every case.
+5. **CD3, CD4, CD8, CD20**, and complement C9neo.
+6. **JC virus** or SV40 if there is any doubt.
+
+<div class="inference">
+**Inference, not a finding.** AQP4 staining belongs in the first round, not the last. It is the one stain here that would change treatment at once, because **some MS drugs can worsen NMO**, and types 4 and 5 lesions look normal on a myelin stain. This order has not been tested as a protocol.
+</div>
+
+## Gaps on this page
+
+- **MS has no page of its own yet.** This section covers only what separates it from the others.
+- Three of the studies were searched in full: cortex [@junker2020], MOGAD [@mogad2020] and NMO lesion types [@misu2013]. The rest were read as abstracts.
+- The WashU photographs are 595 pixels wide.
+
+## References

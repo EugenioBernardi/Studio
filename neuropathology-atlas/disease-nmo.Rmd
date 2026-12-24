@@ -1,0 +1,136 @@
+---
+title: "Neuromyelitis optica (NMO)"
+bibliography: references.bib
+link-citations: true
+---
+
+```{r, include=FALSE}
+source("_setup.R")
+```
+
+**In one line:** an antibody to **aquaporin-4 (AQP4)** kills **astrocytes**. Myelin and axons are lost afterwards. So the key stains are AQP4 and GFAP, not the myelin stain.
+
+The current clinical name is **neuromyelitis optica spectrum disorder (NMOSD)**. For the three diseases together, see [the demyelinating diseases compared](compare-demyelination.html).
+
+## Cause
+
+- AQP4 is a water channel. It is densest on astrocyte end-feet, **around vessels, under the pia and under the ependyma**.
+- The antibody binds there and activates complement. In lesions, IgG, IgM and complement form **rings and rosettes round thickened vessels** [@roemer2007].
+
+## Gross findings
+
+```{r}
+grid(
+  W("WU-f3a67160", "Skull base from above. The arrows mark pale, gelatinous optic nerves."),
+  W("WU-58ce052e", "Cord segments. Discoloured, softened patches at several levels."),
+  W("WU-dfba42e5", "A burnt-out thoracic cord, flattened and shrunken. The centre has gone and a rind of white matter remains."))
+```
+
+Lesions favour the **optic nerves** and the **centre of the spinal cord**, often over many segments. Old ones become cavities.
+
+## Microscopy
+
+**Start with this pair.** Both sections come from the same block.
+
+```{r}
+grid(
+  W("WU-18ddcd7a", "Myelin protein (MBP). Brown nearly everywhere: on this stain the white matter looks almost normal."),
+  W("WU-ef6699dc", "GFAP. Over the same white matter the astrocytes have vanished, with a border like a coastline."))
+```
+
+```{r}
+grid(
+  W("WU-cd77c6e4", "Aquaporin-4 in a normal cord, for comparison. Grey matter is darkest, and a line runs under the pia."),
+  W("WU-9298ca5b", "Aquaporin-4 in NMO. The large blank areas are the lesion. They match the GFAP loss."),
+  W("WU-43c19f41", "Cord, myelin stain. The lesions cross tracts and break the tissue down into holes."),
+  W("WU-aacfd4c0", "A small vessel with a thick wall and a cuff of lymphocytes. The source reports eosinophils here."))
+```
+
+Three findings together make the diagnosis:
+
+1. **AQP4 is lost over a wider area than myelin.** It was lost in 60 of 67 lesions (90%), while myelin was relatively preserved [@misu2007].
+2. **GFAP is lost too**, because the astrocytes have died. Macrophages contain GFAP debris [@misu2013].
+3. **Neutrophils and eosinophils.** They are abundant in some active lesions [@misu2013], and rare in multiple sclerosis.
+
+AQP4 loss occurs at **every stage and site** in NMO. In multiple sclerosis it depends on the stage of the lesion [@roemer2007].
+
+## Six kinds of lesion
+
+Misu and colleagues found six, often side by side in one block [@misu2013].
+
+```{r}
+P("PF-nmo-1", "a: numbers mark the lesion types in one cord. i to q: type 1, complement in red, AQP4 gone, axons swollen. r to w: type 2, cavities.")
+P("PF-nmo-2", "d to g: type 4. Everything looks normal except the AQP4 stain. l to q: dying astrocytes with beaded processes. r to u: type 6, a sharp demyelinated patch.")
+```
+
+| Type | What it is | Complement, granulocytes | Myelin |
+|---|---|---|---|
+| **1** | Active: astrocytes dying by necrosis | **Heavy** | Partly spared |
+| **2** | Cavity | Little | Lost |
+| **3** | Tract degeneration, away from the lesion | None | Lost with its axons |
+| **4** | **AQP4 lost and nothing else** | None | Normal |
+| **5** | Astrocytes shrivelling (clasmatodendrosis), by apoptosis | None | Mostly normal |
+| **6** | Sharp, complete demyelination | None | **Lost, axons kept** |
+
+**Two traps:**
+
+- **Types 4 and 5 are invisible on a myelin stain.**
+- **Type 6 looks like a multiple sclerosis plaque.** Look at the neighbouring tissue for AQP4 loss.
+
+## Beyond the usual sites
+
+### Area postrema
+
+In 6 of 15 patients (40%) there was a lesion here, with AQP4 loss but **myelin and neurons preserved**. None of five multiple sclerosis brains had one [@popescu2011]. This is the tissue behind unexplained vomiting and hiccups, and a reason why they can recover.
+
+### Pia, ependyma and choroid plexus
+
+```{r}
+P("PF-nmocsf-1", "Compare columns. Middle row, AQP4: a brown line under the pia in normal and MS tissue, missing in NMO (f). Bottom row: complement (red) in NMO only.")
+P("PF-nmocsf-2", "Top: the edge of the cord. d to i: medulla, where myelin is preserved (i) though AQP4 is gone (h). m: neutrophils and eosinophils in the meninges.")
+```
+
+In 23 autopsies, AQP4 was reduced in the **pia in 91%**, the **ependyma in 56%** and the **choroid plexus in 100%** of those examined. None of this was seen in multiple sclerosis [@nmocsf2017].
+
+### Cortex
+
+One study found no cortical demyelination and no loss of subpial astrocytes [@junker2020]. The study above found AQP4 loss under the pia in most patients. **The two disagree** on astrocytes at the surface; their stains and cases differ.
+
+## Diagnostic criteria
+
+Diagnosis is clinical [@wingerchuk2015]:
+
+- **AQP4 antibody positive:** one core syndrome, such as optic neuritis, myelitis or area postrema syndrome, with other causes excluded.
+- **AQP4 antibody negative or unknown:** stricter clinical and MRI requirements.
+
+A biopsy is rarely needed. If one is done, **ask for AQP4 and GFAP by name.**
+
+## Mimics
+
+| Looks like | But |
+|---|---|
+| **[Multiple sclerosis](compare-demyelination.html)** | Astrocytes survive. Few granulocytes. Subpial ribbons in cortex |
+| **[MOG antibody disease](disease-mogad.html)** | AQP4 preserved. Demyelination round venules |
+| **[GFAP astrocytopathy](disease-rasmussen.html)** | AQP4 can also fall. T cells and macrophages lead |
+| **Infarct of the cord** | AQP4 stays from the first hours to the chronic stage [@misu2007] |
+| **Abscess** (for neutrophils) | Organisms, and pus |
+
+## Clinical correlation
+
+- **Severe attacks and poor recovery** fit necrosis (types 1 and 2).
+- **Full recovery is possible** where only AQP4 is lost (type 4).
+- **Complement** in the lesion is the target of eculizumab and similar drugs.
+- **Drugs for multiple sclerosis can make NMO worse**, so the distinction matters early.
+
+<div class="inference">
+**Inference, not a finding.** MRI shows tissue that has swollen or broken down. It may miss type 4 lesions, where the only change is AQP4 loss. So a normal scan during **persistent hiccups or vomiting** should not delay the antibody test.
+</div>
+
+## Gaps on this page
+
+- **Two of the pathology papers were searched in full** (the six lesion types, and the CSF barriers), and one on cortex. The others were read as abstracts.
+- **Antibody-negative NMO** is not described separately. Its pathology is less clear.
+- **The WashU photographs** are 595 pixels wide, and few of their captions state the antibody result.
+- **The two plates of lesion types** exist only at about 1,000 pixels wide.
+
+## References

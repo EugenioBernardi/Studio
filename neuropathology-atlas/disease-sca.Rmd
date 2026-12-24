@@ -189,7 +189,6 @@ I found no open-licence figure, so this is text only.
 - **More than half of the papers cited here were available only as abstracts** (19 of 33). Claims from the others were checked against the full text.
 - **WashU has no album for these diseases.** The WashU images show general reactions from other conditions.
 - **No open-licence plates** were found of SCA2, SCA3 or SCA6 nuclear or cytoplasmic inclusions, the SCA7 retina, DRPLA or Friedreich ataxia.
-- The CANVAS figure exists only at 709 pixels wide.
 - More than 40 SCA types exist; this page covers those with useful autopsy data.
 - Points without a citation are standard teaching or come from the images shown.
 

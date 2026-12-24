@@ -114,7 +114,7 @@ These diseases are diagnosed in life, from the syndrome, MRI, EEG, spinal fluid 
 
 | | What separates it |
 |---|---|
-| **Herpes simplex encephalitis** | Necrosis, haemorrhage, viral antigen |
+| **[Herpes simplex encephalitis](disease-viral.html)** | Necrosis, haemorrhage, viral antigen |
 | **[Creutzfeldt-Jakob disease](disease-prion.html)** | Vacuoles and PrP deposits, without lymphocytes |
 | **Lymphoma** | Atypical B cells in the vessel wall |
 | **[Hippocampal sclerosis of ageing](disease-late.html)** | TDP-43 inclusions |

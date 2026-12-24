@@ -10,10 +10,10 @@ How each source may be used, checked on 22 December 2026. Terms change, so check
 
 | Source | What it offers | Terms as stated | How it is used here |
 |---|---|---|---|
-| [WashU atlas](https://neuropathologyatlas.wustl.edu/) (Robert E. Schmidt) | A large annotated image collection; the neurodegeneration, prion, normal, basic-processes and adult hypoxia-ischaemia albums are catalogued here | "All rights reserved", with an open invitation to use the images "in Powerpoint presentations, publications, etc." if the source is acknowledged as "Image courtesy of Robert Schmidt" | Images load from the atlas; captions are quoted with credit and a link |
+| [WashU atlas](https://neuropathologyatlas.wustl.edu/) (Robert E. Schmidt) | A large annotated image collection; the neurodegeneration, prion, normal, basic-processes, adult hypoxia-ischaemia, viral and immune-mediated myelin albums are catalogued here | "All rights reserved", with an open invitation to use the images "in Powerpoint presentations, publications, etc." if the source is acknowledged as "Image courtesy of Robert Schmidt" | Images load from the atlas; captions are quoted with credit and a link |
 | [Human Protein Atlas](https://www.proteinatlas.org/) | Antibody staining of normal human tissue at 3,000 pixels | CC BY 4.0 | Normal alpha-synuclein staining on the synuclein pages |
 | [Wikimedia Commons](https://commons.wikimedia.org/) | Individual micrographs; each has its own licence | CC BY-SA 3.0 for the image used | One plate of nigral Lewy bodies, as a 1,280-pixel copy |
-| Open-access papers | Criteria, staging schemes, micrographs and cytoarchitecture plates, with legends | Creative Commons; the licence is shown under each figure | Whole figures at full pixel size, with full legends. A few are converted from PNG or WebP to JPEG in the shared page |
+| Open-access papers | Criteria, staging schemes, micrographs and cytoarchitecture plates, with legends | Creative Commons; the licence is shown under each figure | Whole figures at the largest size found, with full legends. Many are taken from the paper's PDF, which often holds a larger copy than the website. A few are converted from PNG or WebP to JPEG in the shared page |
 
 ## Microanatomy atlases
 
@@ -53,7 +53,7 @@ This is a study and teaching resource. It is not for diagnostic use.
 
 ## Accuracy check, December 2026
 
-- **When:** before the pages on amyloid angiopathy, the cerebellar comparison and new research were written. Those were not part of it. The autoimmune encephalitis pages came later still. Of the 33 papers they cite, 13 were searched in full text and the rest read as abstracts.
+- **When:** before the pages on amyloid angiopathy, the cerebellar comparison and new research were written. Those were not part of it. The autoimmune encephalitis pages came later still. Of the 33 papers they cite, 13 were searched in full text and the rest read as abstracts. The pages on infection and myelin came last: of 36 papers added for them, 7 were searched in full text.
 - **What was compared:** all 517 cited lines in the written pages, each set against the best-matching passages of the papers it cites.
 - **How deep it went:** of 265 papers cited, 154 could be searched in full text and 110 only as abstracts. For one (`toyoshima2011`) only the title was available. The file `data/source_access.csv` lists which is which.
 - **What it cannot show:** passages were matched by software and then read by an AI model. The papers were not each read from start to finish. A detail that appears only in the body of a paper available here as an abstract could still be wrong.

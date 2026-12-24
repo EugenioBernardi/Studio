@@ -49,7 +49,7 @@ P("PF-bibd-striatum", "Panel b: the caudate head (rectangle) is shrunken and fla
 ### The range of FUS inclusions
 
 ```{r}
-P("PF-fus-types", "The small size hides the best morphology on this page. E: worm-like inclusions inside the nucleus, the most distinctive lesion. F: a ring in the nucleus. H and I: basophilic inclusions on H&E, and J on cresyl violet. K to M: the same disease stained for FUS.")
+P("PF-fus-types", "Click to enlarge. E: worm-like inclusions inside the nucleus, the most distinctive lesion. F: a ring in the nucleus. H and I: basophilic inclusions on H&E, and J on cresyl violet. K to M: the same disease stained for FUS.")
 ```
 
 ### aFTLD-U
@@ -145,7 +145,6 @@ I found no consensus scoring criteria. A working sequence:
 ## Gaps on this page
 
 - WashU has one NIFID case and no labelled aFTLD-U, BIBD or ALS-FUS.
-- The best morphology figure exists only at 600 pixels wide.
 - No image of a *FUS*-mutation spinal cord is shown.
 - Half of the papers cited here (7 of 14) were available only as abstracts.
 
