@@ -23,10 +23,11 @@ structure_index <- function(dir = "data/structures") {
   if (length(b <- setdiff(src$acronym, f$acronym))) stop("source for an unknown structure: ", b[1])
   if (length(b <- src$acronym[!grepl("^10[.][0-9]{4,9}/[^ ]+$", src$doi)])) stop("bad DOI for: ", b[1])
   if (length(b <- src$acronym[!src$fit %in% c("full", "part")])) stop("fit must be full or part for: ", b[1])
+  if (length(b <- src$acronym[!src$read %in% c("paper", "abstract")])) stop("read must be paper or abstract for: ", b[1])
   if (anyDuplicated(f$line[match(src$acronym, f$acronym)])) stop("two sources for one fact")
   up <- match(s$parent_id, s$id)
   chain <- lapply(seq_len(nrow(s)), \(i) { o <- i; while (!is.na(up[o[1]])) o <- c(up[o[1]], o); o })
   page <- vapply(chain, \(o) { for (i in rev(o)) for (r in names(page_rules)) if (grepl(r, s$name[i])) return(page_rules[[r]]); NA_character_ }, "")
   i <- match(s$acronym, f$acronym); by_line <- match(f$line, f$line[match(src$acronym, f$acronym)])
-  data.frame(a = s$acronym, n = s$name, u = up - 1L, t = f$type[i], f = f$fact[i], d = src$doi[by_line[i]], q = ifelse(src$fit[by_line[i]] == "part", 1L, NA), p = page, k = s$plates)
+  data.frame(a = s$acronym, n = s$name, u = up - 1L, t = f$type[i], f = f$fact[i], d = src$doi[by_line[i]], q = ifelse(src$fit[by_line[i]] == "part", 1L, NA), r = ifelse(src$read[by_line[i]] == "paper", 1L, NA), p = page, k = s$plates)
 }

@@ -16,13 +16,13 @@ ar|C|Damage on both sides can cause cortical deafness even when the auditory cor
 agb|A|Carries the perforant path, which degenerates when entorhinal layer II is lost in Alzheimer's disease.
 al|P|Carries the output of the internal pallidum round the internal capsule to the thalamus.
 ap|C|Damage with the inferior thalamic peduncle contributes to thalamic amnesia.
-af|C|Damage is linked with poor repetition, although the cortex around it matters as well.
+af|C|Traditionally blamed for poor repetition after a stroke, but some lesion studies point to the cortex around it instead.
 bx|P|A small bundle whose connections in people are not settled.
-cb cb-cx|A|Loses integrity on diffusion MRI early in Alzheimer's disease.
+cb cb-cx|A|Loses integrity on diffusion MRI in Alzheimer's disease.
 cb-tx|A|Joins the posterior cingulate to the medial temporal lobe, and degenerates with it.
 comb|A|Striatal fibres to the nigra pass through here and are lost in striatonigral degeneration.
 cor|C|A lacune here can cause pure motor stroke or ataxic hemiparesis.
-cor-a|C|Damage slows thought and planning, a pattern common in small vessel disease.
+cor-a|C|Damage here slows thinking in small vessel disease.
 cor-s|C|Contains motor fibres; small deep infarcts here cause weakness of face, arm and leg.
 cor-p|P|Carries sensory and visual fibres to the parietal and occipital lobes.
 cbu-sc cbu-ic cbu-m cbu-h|C|Damage on both sides causes pseudobulbar palsy, with slurred speech, difficulty swallowing and uncontrolled laughing or crying.
@@ -43,7 +43,7 @@ pic|A|The corticospinal tract can look bright here on MRI in ALS, though healthy
 relp|C|Damage can cause loss of the opposite visual field together with sensory loss.
 pthr|P|Joins the pulvinar and geniculate to the back of the brain.
 or|C|A lesion in the parietal part causes loss of the lower opposite quarter-field.
-or-rl|C|Supplied largely by the anterior choroidal artery, whose occlusion can cause hemianopia with weakness.
+or-rl|C|An infarct in the territory of the anterior choroidal artery can cause hemianopia with weakness and sensory loss.
 or-lp|C|Cut in temporal lobe surgery, causing loss of the upper opposite quarter-field.
 oco|P|Sends visual cortex signals to the superior colliculus to guide eye movement.
 lf|P|Carries pallidal output through the internal capsule to the thalamus.
@@ -131,7 +131,7 @@ PrCG|C|Its hand area forms a knob shaped like an inverted omega. A small stroke 
 SFG|P|Contains the supplementary motor area on its medial side.
 MFG|C|A block from here is standard in the diagnosis of dementia.
 IFG|C|On the left it holds Broca's area.
-ReG|C|Often removed in part to reach an anterior communicating aneurysm, usually with little deficit.
+ReG|C|Part of it is often removed to reach an anterior communicating aneurysm. In one series of 194 operations, this did not worsen the outcome.
 MOrG AOrG POrG LOrG|C|A common site of contusion when the head strikes backwards.
 PCLr PCLc|C|Damage from a parasagittal tumour or anterior cerebral infarct causes weakness or numbness of the leg, and incontinence.
 FrO|C|Damage on both sides causes Foix-Chavany-Marie syndrome: the face, tongue and throat cannot be moved at will but move in emotion.
@@ -169,7 +169,7 @@ LIG|P|Receives pain, temperature and body signals.
 SIG|P|Linked with emotion, taste and speech.
 LimL|A|Limbic encephalitis and Alzheimer's disease both begin here.
 CgG|C|Can be pushed under the falx by a mass: subfalcine herniation.
-CgGr|C|Damage on both sides causes loss of drive.
+CgGr|C|Damage on both sides can cause loss of drive.
 CgGc|A|Often keeps its metabolism in Lewy body dementia, which makes the cingulate island sign.
 IsCPH|C|Damage can cause amnesia and loss of the sense of direction.
 SCG|C|Too little metabolism here has been reported in familial depression, after allowing for its size.
@@ -185,7 +185,7 @@ OVLT|A|Aquaporin-4 antibodies can reach the brain here, as this organ has no ful
 SFO|P|Senses angiotensin and causes thirst.
 Pell|C|Absent in septo-optic dysplasia. A tear or cavity is common in people with repeated head injury.
 vip|C|A cyst here is usually harmless.
-fbv|A|Amyloid in cortical vessels is found in most brains with Alzheimer's disease.
+fbv|A|Amyloid often builds up in vessel walls in Alzheimer's disease: in 56% of affected brains in one Chinese autopsy series.
 FWM|P|About half the volume of the cerebral hemispheres in adults. Its volume peaks in middle age, later than that of the cortex.
 MWM|C|A small midbrain haemorrhage or infarct here can pair a third nerve palsy with weakness or tremor of the opposite limbs.
 HWM|A|In MSA and in central pontine myelinolysis the fibre systems of the pontine base are among the most affected.

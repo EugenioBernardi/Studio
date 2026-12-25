@@ -21,14 +21,14 @@ BL|A|Shrinks and fills with TDP-43 in LATE, where the amygdala is stage 1.
 BLD BLDl|P|Its large neurons receive dense cholinergic input from the nucleus basalis.
 BLI|P|Exchanges fibres with the orbitofrontal cortex about the value of rewards.
 BLV BLVl BLVm|P|Projects to the hippocampus and strengthens memory of emotional events.
-BM|A|The accessory basal nucleus is among the subnuclei that take up much Lewy and tau pathology.
+BM|A|In Alzheimer's disease with Lewy bodies, the accessory basal nucleus is prone to tau tangles and diffuse amyloid plaques.
 BMD BMV BMm|P|In mice, prefrontal input here calms anxious behaviour.
 PL PLglo|A|Holds immature neurons after birth; their number falls as they mature during adolescence.
 En|C|Lies deep to the piriform cortex and is a sensitive trigger zone for seizures in animals.
 INA|P|Clusters of inhibitory cells that help to extinguish learnt fear.
 IMG|P|Scattered cells between the main nuclei, without a known separate role.
 ATA|A|Transition zones are early sites of argyrophilic grains and tangles.
-AHTA|A|Argyrophilic grain disease begins in this region.
+AHTA|A|Argyrophilic grain disease begins close by, in the ambient gyrus.
 ASTA|P|Links the amygdala with the ventral putamen and so with habits.
 ACTA|P|Receives olfactory input and joins the periamygdaloid cortex.
 EXA|P|In animals it drives the distress of drug withdrawal.
@@ -207,7 +207,7 @@ LHsc|P|Accessory cells that make vasopressin and oxytocin outside the main nucle
 PalHy|P|A narrow zone crossed by pallidal fibres; no separate role is known.
 NCN|P|A cluster of very small cells of unknown role.
 ME|P|Has no full blood-brain barrier, so that releasing hormones can reach the pituitary.
-HTHma|C|Injury here from thiamine deficiency causes Korsakoff amnesia.
+HTHma|C|Injured by thiamine deficiency. The mammillary bodies shrink in Korsakoff amnesia, as do the thalamus and hippocampus.
 TM|A|Makes the brain's histamine and keeps us awake. It is heavily loaded with tangles in Alzheimer's disease.
 SUM|P|Helps to time the hippocampal theta rhythm.
 MN|A|Shrinks, with small haemorrhages in the acute stage, in Wernicke encephalopathy.

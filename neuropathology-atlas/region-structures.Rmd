@@ -28,9 +28,9 @@ src <- readr::read_csv("data/structures/sources.csv", show_col_types = FALSE)
 
 - **Names and order** follow the Allen Institute's ontology for the human brain. Its single cortical layers are left out here, and so is the simpler second list that it uses for gyri alone.
 - **The facts are this atlas's own wording:** `r length(unique(facts$line))` of them, `r n[["P"]]` on function, `r n[["C"]]` clinical and `r n[["A"]]` on pathology. Small neighbouring subdivisions share one.
-- **`r nrow(src)` facts link to a paper.** "Source" (`r sum(src$fit == "full")` facts) means that the paper's abstract supports the fact. "Related paper" (`r sum(src$fit == "part")`) means that it supports only part of the fact, or covers a wider or neighbouring region, or another species.
+- **`r nrow(src)` facts link to a paper.** "Source" (`r sum(src$fit == "full")` facts) means that the paper supports the fact. "Related paper" (`r sum(src$fit == "part")`) means that it supports only part of the fact, or covers a wider or neighbouring region, or another species.
 - **The rest, `r length(unique(facts$line)) - nrow(src)`, have no citation.** They are standard teaching for which no fitting paper was found.
-- **How it was checked:** an AI model wrote the facts first, then searched PubMed and compared each one with the best-matching sentences of the abstracts, not the full papers. Where a paper disagreed, the fact was corrected. No neurologist, anatomist or neuropathologist has reviewed them.
+- **How it was checked:** an AI model wrote the facts first, then searched PubMed and compared each one with the best-matching sentences of the abstracts. The clinical and pathology facts were then checked against the full paper wherever a free copy could be downloaded: `r sum(src$read == "paper")` of the `r sum(facts$type[match(src$acronym, facts$acronym)] != "P")` that have a source. The software picked out the passages that bear on each fact, and the model read those, not every page. Each link says whether the full paper or only the abstract was checked. Where a paper disagreed, the fact was corrected. No neurologist, anatomist or neuropathologist has reviewed them.
 - **Animal work is named as such.** For many small nuclei, little is known in people.
 - **Before quoting a fact, read the paper.** Where there is none, the PubMed link under each structure is a place to start.
 

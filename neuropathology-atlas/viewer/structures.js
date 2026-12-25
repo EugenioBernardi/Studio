@@ -14,7 +14,7 @@ function add() {
   list.append(...hits.slice(shown, shown + 60).map(r => {
     const near = r.path.slice(-3).map(i => rows[i].n), foot = el('p', { className: 'sx-s' });
     if (r.p) foot.append(link(pages[r.p][0], pages[r.p][1]), ' · ');
-    if (r.d) foot.append(link(r.q ? 'Related paper' : 'Source', doi + r.d), ' · ');
+    if (r.d) foot.append(link(r.q ? 'Related paper' : 'Source', doi + r.d), r.r ? ' (checked in the full paper) · ' : ' (abstract only) · ');
     foot.append(link('Search PubMed', 'https://pubmed.ncbi.nlm.nih.gov/?term=' + encodeURIComponent(`"${r.n.replace(/\s*\(.*?\)/g, '')}" human`)));
     return el('li', {}, el('h3', {}, r.n + ' ', el('span', {}, r.a)), ...(near.length ? [el('p', { className: 'sx-s' }, 'In: ' + near.join(' › '))] : []), el('p', {}, el('b', {}, types[r.t] + '. '), r.f), foot);
   }));

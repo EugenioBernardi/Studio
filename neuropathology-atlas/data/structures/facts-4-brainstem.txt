@@ -175,7 +175,7 @@ GiRt|P|Causes the loss of muscle tone in REM sleep, in animals.
 LPGi|P|Restrains or slows movement in mice, and helps to control blood pressure.
 LMRt LRt LRtS5|P|Passes signals about reaching from the spinal cord to the cerebellum.
 Li|P|A scattered midline group of uncertain role.
-MoRa|A|Serotonin neurons here are abnormal in many infants with sudden infant death syndrome.
+MoRa|A|The serotonin system here is abnormal in some infants who die of sudden infant death syndrome.
 RMg|P|Turns pain in the spinal cord up or down.
 ROb|P|Supports breathing and motor tone.
 RPa|P|Drives heat production and shivering in rodents.
