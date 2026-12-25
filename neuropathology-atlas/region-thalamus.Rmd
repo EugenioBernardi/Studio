@@ -47,10 +47,30 @@ The motor nuclei (ventral anterior and ventral lateral) are described on the [ba
 P("AL-lgn", "Left: curved cell layers with pale gaps between them. Right, same scale: the magnocellular cells are large, dark and clumped; the parvocellular cells are smaller and crowded.")
 ```
 
+```{r}
+P("PF-metathal-1", "The lateral geniculate (LGB, cyan) and medial geniculate (MGB, red) in place beneath the pulvinar. Roman numerals mark the visual layers.")
+```
+
 - **Two populations:** magnocellular layers lie ventrally and parvocellular layers dorsally. This is standard anatomy.
 - **Do not call the pale gaps between layers gliosis or infarction.** They are normal.
 
 More views, in myelin stain and H&E, are on the [basal ganglia page](region-forebrain.html).
+
+```{r}
+grid(W("WU-46dc0fdf", "Geniculate neurons in an older person. The pale, granular material (arrows) is lipofuscin, a normal finding with age."))
+```
+
+## Medial geniculate nucleus
+
+```{r}
+P("PF-metathal-3", "The three parts of the medial geniculate: ventral (rows of medium-sized cells), dorsal (sparse) and medial (the largest cells). The coloured overlays repeat the plain image beside them.")
+```
+
+This is the hearing relay. The borders between its parts are cell-poor strips [@metathal2022], not scars.
+
+## Habenula and centromedian nucleus
+
+The habenula sits on the medial edge of the back of the thalamus. It is shown with the centromedian nucleus on the [limbic page](region-limbic.html).
 
 ## What each disease does here
 

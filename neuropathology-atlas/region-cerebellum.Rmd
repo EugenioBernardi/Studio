@@ -37,12 +37,19 @@ P("AL-dentate", "The dentate nucleus in one healthy brain: a crumpled ribbon ope
 P("AL-cells-dentate", "Its neurons: large and well separated. In disease, look first at whether they are still there.")
 ```
 
+```{r}
+P("AL-fastigial", "The fastigial nucleus, over the roof of the fourth ventricle, with part of the dentate below it. It has no folded ribbon and no clear edge.")
+P("AL-cells-cerebellar-nuclei", "The four nuclei at one magnification. Dentate neurons line up in a dense, crowded ribbon. Fastigial neurons are large and spread out. Emboliform and globose are the sparsest here.")
+```
+
 | Nucleus | Position | Cells [@cerebnuclei2015] |
 |---|---|---|
 | **Dentate** | Most lateral; a folded band with a medial hilus | Mostly large, rounded, multipolar. The dorsal part is denser than the ventral |
 | **Emboliform** | Medial to the dentate | Less densely packed than the globose |
 | **Globose** | Between emboliform and fastigial; the smallest | Small, densely packed; often elongated rather than round |
-| **Fastigial** | Most medial | See plate |
+| **Fastigial** | Most medial, over the fourth ventricle | See plates |
+
+**Plates and paper disagree on the globose nucleus.** The paper describes it as densely packed. In the close-up above it looks sparse. One small window in one brain does not settle this.
 
 ```{r}
 grid(
@@ -68,5 +75,10 @@ grid(
 ```
 
 **Purkinje loss is not specific.** Prion disease, hypoxia, alcohol and hereditary ataxias can all cause it.
+
+## Gaps on this page
+
+- **Little disease in the smaller nuclei.** I found no open-licence images of the fastigial, globose or emboliform nuclei in disease.
+- **One brain** supplies the Allen Institute plates [@ding2016].
 
 ## References

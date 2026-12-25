@@ -1,6 +1,6 @@
-# Neuropathology atlas
+# Neurohistopathographia
 
-An R Markdown atlas of microscopic neuroanatomy and the neuropathology of neurodegenerative disease.
+An R Markdown atlas of the human brain under the microscope, in two sections: normal anatomy and pathology.
 It combines a searchable catalogue of the [WashU neuropathology atlas](https://neuropathologyatlas.wustl.edu/)
 with written, referenced pages. Study and teaching only.
 
@@ -41,8 +41,9 @@ Stain, region and lesion labels are automatic, taken from titles and captions. R
 | `scripts/harvest_wustl.R`, then `scripts/build_catalogue.R` | Rebuild the catalogue (about 20 minutes, resumable) |
 | `scripts/download_images.R` | Optional local copy of the images, by disease |
 | `scripts/check_links.R` | Checks that the images still load |
-| `scripts/build_artifact.R`, `artifact/template.html` | Bundle the rendered site as two linked pages in `_artifact/`: the disease atlas and the anatomy atlas. `R/sites.R` decides which page goes where; `artifact/sites.yml` holds their wording |
-| `scripts/pack_artifact.R` | Turn that into `_publish/pathology/` and `_publish/anatomy/`, the folders to upload. An artifact holds at most 512 files and 256 MiB, so photos are packed page by page and recompressed without loss. Needs `jpegtran` and `cwebp` |
+| `scripts/build_artifact.R`, `artifact/template.html` | Bundle the rendered site as one page in `_artifact/`. `artifact/words.yml` holds the wording of its home page |
+| `scripts/pack_artifact.R` | Turn that into `_publish/`, the folder to upload. An artifact holds at most 512 files and 256 MiB, plus 1 GiB of assets, so the large anatomy plates are assets and photos are packed page by page. All are recompressed without loss. Needs `jpegtran` and `cwebp` |
+| `data/asset_ids.csv` | The plates already uploaded as assets, with their addresses |
 | `tests/testthat.R` | Tests |
 
 Patient histories stay at the source, because this repository is public.
@@ -61,7 +62,7 @@ Copy `disease-psp.Rmd`, pick images by `image_id`, and add the page to `_site.ym
 
 ## Status
 
-Written: two foundation pages (stains; basic reactions and artefacts), ten regions, thirty-three diseases, nine comparison pages and a quarterly page of new research. The navigation menu in `_site.yml` lists them.
+Written: two foundation pages (stains; basic reactions and artefacts), thirteen regions, thirty-three diseases, nine comparison pages and a quarterly page of new research. The navigation menu in `_site.yml` lists them.
 Self-test: the questions are rows in `data/selftest.csv`; add a row to add a question. The image can be any `image_id` from the WashU catalogue or `figure_id` from `data/paper_figures.csv`. It must already be on the page named in the `page` column.
 The spinocerebellar ataxia page uses paper figures, because WashU has no album for them.
 

@@ -1,0 +1,131 @@
+---
+title: "Limbic system and basal forebrain"
+bibliography: references.bib
+link-citations: true
+---
+
+```{r, include=FALSE}
+source("_setup.R")
+```
+
+**Why it matters:** these small nuclei hold much of the anatomy of memory, motivation and arousal, and most lie outside a standard set of diagnostic blocks.
+
+## The circuit, and where to find each part
+
+| Structure | Main links (standard anatomy) | Where in this atlas |
+|---|---|---|
+| **Hippocampus** | Out through the fornix | [Hippocampus](region-hippocampus.html) |
+| **Mammillary bodies** | Fornix in; mammillothalamic tract out | This page |
+| **Anterior thalamus** | To cingulate and retrosplenial cortex | [Thalamus](region-thalamus.html) |
+| **Septum and diagonal band** | Cholinergic supply to the hippocampus | This page |
+| **Nucleus basalis** | Cholinergic supply to the cortex and amygdala | This page |
+| **Amygdala and bed nucleus** | Joined by the stria terminalis | This page |
+| **Nucleus accumbens** | Limbic input to the basal ganglia | This page |
+| **Habenula** | Forebrain to the midbrain monoamine nuclei | This page |
+| **Claustrum** | Widespread links with cortex | This page |
+
+## Septum, accumbens and diagonal band
+
+```{r}
+P("AL-septum", "The septum is the thin sheet on the left, beside the ventricle. Follow it down into the diagonal band. The accumbens fills the floor between the band and the striatum, with no sharp edge.")
+```
+
+```{r}
+P("AL-cells-diagonal", "Diagonal band: large neurons strung out in loose lines, not packed into a nucleus. The dark cuff of small cells at the top is not part of it.")
+P("AL-cells-limbic", "Six nuclei at one magnification. The large cells of the diagonal band stand out against the small, even cells of the accumbens and septum. The medial habenula is by far the most crowded.")
+```
+
+- **Four cholinergic groups.** Ch1 is the medial septum, Ch2 and Ch3 the vertical and horizontal limbs of the diagonal band, and Ch4 the nucleus basalis [@nbm2015].
+- **Large does not mean cholinergic.** Some large basal forebrain neurons are not, so "nucleus basalis" and "Ch4" are not interchangeable [@nbm2015].
+
+## Nucleus basalis, level by level
+
+```{r}
+P("PF-nbm-3", "Read each H&E section (pink) with the ChAT section below it (brown). The same brain block changes from accumbens to the mammillary level. The insets show the cholinergic neurons.")
+```
+
+- **Size:** about 13--14 mm from front to back and 16--18 mm from side to side [@nbm2015].
+- **Landmarks:** the anterior commissure and the split of the pallidum into two segments tell you the level [@nbm2015].
+- **It varies.** Maps from ten brains show how much position and extent differ between people. The Ch4 region was smaller with greater age [@bfmaps2008].
+
+The [basal ganglia page](region-forebrain.html) shows these neurons on Nissl stain.
+
+## Bed nucleus of the stria terminalis
+
+```{r}
+P("PF-bst-3", "Panel b outlines the four parts: central (red), dorsal (yellow), medial (green) and posterior (blue). Panel c shows how their cells differ.")
+P("PF-bst-5", "The same colours from front to back. It wraps the anterior commissure, then tapers along the ventricle.")
+```
+
+The dorsal part contains islands of very small, tightly packed granular neurons. The posterior part has spindle-shaped neurons lined up with the fibres [@bst2026]. **Those islands are normal**, and should not be read as an infiltrate.
+
+## Amygdala, level by level
+
+```{r}
+P("PF-amygdala-2a", "Front of the amygdala. For each level: MRI of the specimen, fibre directions in colour, and the stained section in blue.")
+P("PF-amygdala-2b", "Middle levels, where the nuclei are largest.")
+P("PF-amygdala-2c", "Further back, the temporal horn and the head of the hippocampus come into view.")
+P("PF-amygdala-2d", "The back of the amygdala, giving way to the hippocampus.")
+```
+
+- **Two exits:** the stria terminalis arches over the thalamus; the amygdalofugal pathway runs straight into the basal forebrain [@amygdti2017].
+- **Stria terminalis or fornix?** Their curves are alike, but they run on opposite banks of the temporal horn. The stria stays beside the caudate [@amygdti2017].
+
+Cell-level views of the amygdala are on the [basal ganglia page](region-forebrain.html).
+
+## Mammillary bodies
+
+```{r}
+P("AL-mammillary", "The rounded swelling at the bottom left is the medial nucleus. A thin, dark crescent on its outer side is the lateral nucleus.")
+P("AL-cells-tuberomammillary", "Beside the mammillary body: large, dark neurons in tight clusters and streams. These are tuberomammillary neurons, the brain's source of histamine. The histamine statement is standard knowledge; the stain does not show it.")
+```
+
+**In Wernicke-Korsakoff syndrome** the mammillary bodies are a classic site of damage, with small haemorrhages early and shrinkage later. This is standard teaching. It is often missed: in 131 cases found at necropsy, only 16% had shown the full clinical triad and 19% had no recorded signs. In the same region, 80% of cases had not been diagnosed in life [@harper1986].
+
+<div class="inference">
+**Inference, not a finding.** Because the clinical picture so often fails to raise the diagnosis, sample the mammillary bodies in any brain with unexplained memory loss, weight loss or prolonged vomiting, whatever the referral says.
+</div>
+
+## Habenula
+
+```{r}
+P("AL-habenula", "The habenula is the small bump at the back of the third ventricle. The fasciculus retroflexus leaves it as a pale streak.")
+P("AL-cells-habenula", "Medial habenula on the left of the cleft, dark with crowded small cells under the ventricular lining. Lateral habenula on the right, looser and mixed.")
+```
+
+**The left is normally larger**, because of the lateral habenula. The medial part shows no such difference [@habasym2017]. A small asymmetry on one coronal block is therefore not a finding.
+
+## Claustrum
+
+```{r}
+P("AL-claustrum", "A thin sheet between putamen and insula. It broadens at the bottom. The left panel shows how easily it is overlooked.")
+P("PF-claustrum-3", "Neurons stained for parvalbumin in the human claustrum, with varied shapes.")
+```
+
+Triangular, pyramid-like cell bodies were seldom seen in the human claustrum [@claustrum2014], which helps to tell it from the deep layers of the insula.
+
+## What each disease does here
+
+| Disease | Structure | What was found |
+|---|---|---|
+| **Parkinson's disease, with and without dementia** | Claustrum | Alpha-synuclein in 75% of cases without dementia and in all with dementia. The load rose from Parkinson's disease to Parkinson's disease dementia to dementia with Lewy bodies [@clau2009] |
+| **Dementia with Lewy bodies** | Claustrum | Many Lewy bodies and neurites. The load tracked that of visual association cortex, insula and transentorhinal cortex [@clau2007] |
+| **Parkinson's disease with cognitive decline** | Diagonal band to CA2 | Loss of cholinergic fibres in CA2 matched loss of Ch2 neurons, and was already present with mild impairment [@ca2lewy2019] |
+| **Tangle-predominant dementia** | Nucleus accumbens | Tau-positive neurons in all 7 cases; far fewer in most Alzheimer and aged brains [@acbtau2014] |
+| **Alzheimer's and Lewy body disease** | Nucleus basalis | Neuron loss. See [Alzheimer's disease](disease-ad.html) and [Lewy body disease](disease-lbd.html) |
+| **Alzheimer's disease** | Anterior thalamus | Early tau. See [thalamus](region-thalamus.html) |
+
+**A disagreement:** one study links claustral Lewy pathology to visual misidentification through its ties with visual cortex [@clau2007]. The other found no difference between cases with and without visual hallucinations [@clau2009]. The symptoms are related but not the same, and both series were small.
+
+```{r}
+P("PF-acbtau-2", "Tau in the accumbens in tangle-predominant dementia. Most neurons show diffuse, granular staining, not mature tangles.")
+```
+
+## Gaps on this page
+
+- **No disease images** of the mammillary bodies, habenula, septum or claustrum. I have not yet found open-licence ones of good quality.
+- **Septum slightly displaced.** On the overview, the atlas's septal outlines sit a little to one side of the tissue.
+- **One brain** supplies every cell-stain plate credited to the Allen Institute [@ding2016].
+- **Depth of reading:** the nucleus basalis, bed nucleus, amygdala, accumbens and parvalbumin claustrum papers were searched in full text. The rest, including both studies of Lewy pathology in the claustrum, were read as abstracts.
+
+## References

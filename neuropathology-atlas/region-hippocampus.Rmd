@@ -59,6 +59,12 @@ The atlas's own outlines did not line up with the tissue on this section, so the
 P("PF-pentad-5", "In C, islands of small dark cells (arrowheads) overlie the subiculum. They make the staircase border with the presubiculum.")
 ```
 
+```{r}
+P("PF-hipreceptor-7", "The same hippocampus mapped for nine receptors. Red is high, blue low. The subfields light up differently for each receptor, so their borders are chemical as well as cellular.")
+```
+
+**The mouse is a poor map for the human.** The layout differs: CA1 lies above the dentate gyrus in rodents and below it in people, because the human hippocampus has moved into the temporal lobe [@hipreceptor2025].
+
 ## Entorhinal cortex
 
 - **Six layers, eight subfields.** Layer IV is a cell-poor zone, the lamina dissecans, and is not present everywhere [@insausti1995].

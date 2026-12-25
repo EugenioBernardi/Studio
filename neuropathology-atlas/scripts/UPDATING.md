@@ -59,7 +59,7 @@ Decide on every `new` paper. Set `status` to `used` or `skipped`, and give a sho
 LC_ALL=C.UTF-8 Rscript -e 'rmarkdown::render_site(quiet=TRUE)'
 LC_ALL=C.UTF-8 Rscript scripts/build_artifact.R
 apt-get install -y libjpeg-turbo-progs webp
-LC_ALL=C.UTF-8 Rscript scripts/pack_artifact.R   # writes _publish/pathology and _publish/anatomy, the only folders to upload
+LC_ALL=C.UTF-8 Rscript scripts/pack_artifact.R   # writes _publish/, the only folder to upload
 ```
 
 ## 5. Check
@@ -72,8 +72,8 @@ LC_ALL=C.UTF-8 Rscript scripts/pack_artifact.R   # writes _publish/pathology and
 ## 6. Save and share
 
 - Commit with a message that says which papers were added, and push to the branch.
-- The shared version is **two private artifacts that link to each other**; `R/sites.R` holds their addresses and decides which page goes where:
-  - Neuropathology atlas, slug `8529eb9a-5b50-4fe4-8738-408fc5bf4307`, from `_publish/pathology/`: every page except `region-*`, and the full catalogue.
-  - Neuroanatomy atlas, slug `373c3b13-f99a-40d0-b9bc-8465ab63c7ed`, from `_publish/anatomy/`: the `region-*` pages, the "Normal anatomy" questions, and the normal albums of the catalogue.
-- For each: get its current version and file list, then send (never from `_artifact/`) only the files whose sha256 differs from the live list. If nothing differs, leave that artifact alone. In the same call remove live files that its folder no longer has. An artifact holds at most 512 files and 256 MiB (`pack_artifact.R` prints both totals and stops if one is over; then shorten the catalogue or drop the least useful paper figures, and say so), and one call takes at most 256 files, 64 MiB and 256 removals. Do not change who can see it.
+- The shared version is **one private artifact**, Neurohistopathographia, slug `8529eb9a-5b50-4fe4-8738-408fc5bf4307`, made from `_publish/`. It has a normal anatomy section (`region-*` pages) and a pathology section.
+- The large plates of the anatomy pages are **assets** of that artifact. `data/asset_ids.csv` lists them; never delete one that is listed. A new plate ships as an ordinary file, so nothing extra is needed. If `pack_artifact.R` stops because the files are over a limit, run it with `new-assets`, upload what it puts in `_assets/` with `upload_asset` (at most 25 files and 64 MiB a call), add `name,key,file,id,url` rows to `data/asset_ids.csv` (name and key are in `_assets/new.csv`), and pack again.
+- Get the artifact's current version and file list, then send (never from `_artifact/`) only the files whose sha256 differs from the live list. If nothing differs, leave it alone. In the same call remove live files that the folder no longer has. One call takes at most 256 files, 64 MiB and 256 removals. Do not change who can see it.
+- A second artifact, slug `373c3b13-f99a-40d0-b9bc-8465ab63c7ed`, only points to this one. Leave it alone.
 - Report briefly: what was added, what it changes in practice, what is uncertain. Do not ask questions that block the run.

@@ -22,11 +22,12 @@ header summary::-webkit-details-marker{display:none}header summary::after{conten
 #menu .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:0 28px;align-items:start}
 #menu h2{font:600 14px Figtree,sans-serif;color:#cfc6ee;margin:16px 0 2px}#menu a[aria-current]{text-decoration:underline;text-decoration-thickness:2px}
 .hero{background:var(--violet);color:#fff}.hero p{max-width:62ch;margin:0 0 24px;color:#e6e0f7}
-.top{display:grid;grid-template-columns:5fr 6fr;gap:24px 48px;align-items:center}.hero figure{border:0}.hero figcaption{padding:8px 0 0;font-size:13px;color:#d9d1f1}.hero figcaption a{color:inherit}@media(max-width:760px){header .wide{display:none}}a[href^="https://claude.ai/artifact/"]::after{content:"↗";margin-left:.25em;font-size:.85em}.go{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;background:#fff;color:#30265c;font-weight:600;text-decoration:none;border-radius:3px}
+.top{display:grid;grid-template-columns:5fr 6fr;gap:24px 48px;align-items:center}.hero figure{border:0}.hero figcaption{padding:8px 0 0;font-size:13px;color:#d9d1f1}.hero figcaption a{color:inherit}@media(max-width:760px){header .wide{display:none}}.go{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;background:#fff;color:#30265c;font-weight:600;text-decoration:none;border-radius:3px}
 .six{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px 12px}
-.six a{color:#fff;text-decoration:none;display:block}.six img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
-.six b{display:block;margin-top:7px;line-height:1.25}.six span{font-size:14.5px;color:#d9d1f1}
+.six a{color:inherit;text-decoration:none;display:block}.six img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.six b{display:block;margin-top:7px;line-height:1.25}.six span{font-size:14.5px;color:var(--soft)}
 .six a:hover b{text-decoration:underline}
+.half .top h2{font-size:clamp(30px,4vw,42px);margin:0 0 .4em}.half .top p{max-width:52ch}.half .go{background:var(--violet);color:#fff}.half figure{border:0;max-width:none!important}.half figcaption{padding:8px 0 0;font-size:13px;color:var(--soft)}.half h3{margin:48px 0 18px;font-size:23px}.half .lists{margin-top:52px}.tint{background:var(--field)}.half .lists{display:block;columns:260px;column-gap:40px}.half .lists h2{break-after:avoid;margin:0 0 .4em}.half .lists>div{margin-bottom:28px}.half .lists a{break-inside:avoid}.one h2{display:none}
 .lists{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px 40px}.lists h2{margin:.4em 0}
 .lists a{display:block;padding:10px 0;border-top:1px solid var(--line);font-weight:500}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px 40px}.two p{margin:.3em 0}
@@ -47,19 +48,25 @@ button{font:600 16px Figtree,sans-serif;min-height:46px;padding:0 20px;border:0;
 #n{font-weight:600;margin:20px 0 6px}#rows{list-style:none;margin:0 0 20px;padding:0}#rows li{border-top:1px solid var(--line);padding:14px 0;max-width:none}#rows p{margin:.25em 0;max-width:85ch;overflow-wrap:anywhere}#rows .m{font-size:14px;color:var(--soft)}
 footer{background:var(--field);font-size:15px}[hidden]{display:none!important}
 @media(max-width:900px){.top{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){header .in{gap:6px 14px}header a,header summary{white-space:nowrap}header .brand{font-size:16px;white-space:normal;line-height:1.2}header .in>a[href="#catalogue"]{display:none}.six{grid-template-columns:repeat(2,minmax(0,1fr))}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--soft)}.stack td:empty{display:none}}
+@media(max-width:600px){header .in{gap:6px 14px}header a,header summary{white-space:nowrap}header .brand{font-size:17px}header .in>a[href="#catalogue"],header .in>a[href="#selftest"]{display:none}.hero h1{font-size:min(7.3vw,40px)}.six{grid-template-columns:repeat(2,minmax(0,1fr))}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--soft)}.stack td:empty{display:none}}
 {{TESTCSS}}</style></head><body>
 <header><div class="in"><a class="brand" href="#home">{{TITLE}}</a>
 <details id="menu"><summary>Contents</summary><nav aria-label="Contents"><div class="in">{{MENU}}</div></nav></details>
-<a href="#selftest">Self-test</a><a href="#catalogue">Catalogue</a><a class="wide" href="{{OTHERURL}}">{{OTHERSHORT}}</a></div></header>
+<a class="wide" href="#home--anatomy">Normal anatomy</a><a class="wide" href="#home--pathology">Pathology</a><a href="#selftest">Self-test</a><a href="#catalogue">Catalogue</a></div></header>
 <main>
 <div id="home" data-page="{{TITLE}}">
-<section class="band hero"><div class="in"><div class="top"><div><h1>{{HEADING}}</h1>
-<p>{{INTRO}}</p><a class="go" href="{{GOTO}}">{{GO}}</a></div>
-<figure><img src="img/{{COVER}}.jpg" width="{{COVERW}}" height="{{COVERH}}" alt="{{COVERALT}}"><figcaption>{{COVERCAPTION}}</figcaption></figure></div></div></section>
-<section class="band hero" style="padding-top:0"><div class="in"><h2 style="margin-top:0">{{SIXTITLE}}</h2><div class="six">{{SIX}}</div><p style="margin:32px 0 0"><a class="go" href="#selftest">Test yourself on {{NQ}} images</a></p></div></section>
-<section class="band"><div class="in lists">{{LISTS}}</div></section>
-<section class="band" style="background:var(--field)"><div class="in two">
+<section class="band hero"><div class="in"><h1>Neurohistopathographia</h1>
+<p>An atlas of the human brain under the microscope: what each region looks like in health, and what disease does to it.</p></div></section>
+<section class="band half" id="home--anatomy"><div class="in"><div class="top"><div><h2>Normal anatomy</h2>
+<p>Large cell-stained plates of cortex, limbic system, basal ganglia, thalamus, brainstem, cerebellum and cord. Each page ends with what the diseases do there.</p><p><a class="go" href="#region-limbic">Open the limbic system</a></p></div>
+<figure><img src="img/cover-anatomy.jpg" width="{{ACOVERW}}" height="{{ACOVERH}}" alt="{{ACOVERALT}}"><figcaption>{{ACOVERCAPTION}}</figcaption></figure></div>
+<h3>Ten structures to know on sight</h3><div class="six">{{ANATOMYSIGHTS}}</div><div class="lists one">{{ANATOMYLISTS}}</div></div></section>
+<section class="band half tint" id="home--pathology"><div class="in"><div class="top"><div><h2>Pathology</h2>
+<p>What each lesion looks like, which stain shows it, and what it is mistaken for. Diseases follow one order, from protein to clinical correlation.</p><p><a class="go" href="#basics-tissue">Start with the basic reactions</a></p></div>
+<figure><img src="img/cover-pathology.jpg" width="{{PCOVERW}}" height="{{PCOVERH}}" alt="{{PCOVERALT}}"><figcaption>{{PCOVERCAPTION}}</figcaption></figure></div>
+<h3>Twenty lesions to know on sight</h3><div class="six">{{PATHOLOGYSIGHTS}}</div><div class="lists">{{PATHOLOGYLISTS}}</div></div></section>
+<section class="band hero"><div class="in"><h2 style="margin-top:0">Test yourself</h2><p>Name {{NQ}} images, normal and diseased, with the reason for each answer.</p><a class="go" href="#selftest">Take the self-test</a></div></section>
+<section class="band"><div class="in two">
 <div><h2 style="margin-top:0">Two kinds of commentary</h2><p><b>“Look for” and the page text</b> are this atlas’s own, written with AI help from the papers cited. Many of those papers were available only as abstracts. No neuropathologist has reviewed the text.</p><p><b>Text on a shaded ground under a figure</b> is the source’s own caption, quoted word for word.</p></div>
 <div><h2 style="margin-top:0">Search {{N}} images</h2><p>{{CATALOGUE}} Search any word, or filter by disease, stain, region or lesion. Each entry opens at its source.</p><p><a href="#catalogue">Open the image catalogue</a></p></div>
 </div></section></div>
@@ -69,7 +76,6 @@ footer{background:var(--field);font-size:15px}[hidden]{display:none!important}
 <div class="tools"><label for="q">Search titles and captions<input id="q" type="search" placeholder="tufted astrocyte" autocomplete="off"></label>
 <label for="fd">Disease<select id="fd"></select></label><label for="fs">Stain<select id="fs"></select></label><label for="fr">Region<select id="fr"></select></label><label for="fl">Lesion mentioned<select id="fl"></select></label><button id="clear" class="plain" type="button">Clear</button></div>
 <p id="n" role="status">Loading the catalogue…</p><ul id="rows"></ul><button id="more" type="button" hidden>Show 40 more</button></div></section></div>
-<div id="moved" data-page="In the companion atlas" hidden><section class="band"><div class="in"><h1>This page is in the companion atlas</h1><p>The atlas is now two linked artifacts, so that each has room for full-size pictures.</p><p><a id="movedto" href="{{OTHERURL}}">Open it in the {{OTHERNAME}}</a></p></div></section></div>
 </main>
 <dialog id="big" aria-label="Figure at full size"><p><button id="close" type="button">Close</button><button id="fit" type="button">Fit to width</button></p><div tabindex="0"><img id="bigimg" alt=""></div></dialog>
 <footer class="band"><div class="in">For study and teaching, not for diagnostic use. WashU images: courtesy of Robert Schmidt. Other credits and licences are under each figure. <a href="#sources">Sources and reuse</a></div></footer>
@@ -77,7 +83,7 @@ footer{background:var(--field);font-size:15px}[hidden]{display:none!important}
 <script>{{TESTJS}}</script>
 <script>{
 const $=i=>document.getElementById(i),pages=[...document.querySelectorAll('[data-page]')];let data=null,hits=[],shown=0;
-function route(){const h=decodeURIComponent(location.hash.slice(1)),p=h.split('--')[0],away={{OTHERIDS}}.includes(p),pg=pages.find(x=>x.id===(away?'moved':p))||pages[0];if(away)$('movedto').href='{{OTHERURL}}#'+encodeURIComponent(h);
+function route(){const h=decodeURIComponent(location.hash.slice(1)),p=h.split('--')[0],pg=pages.find(x=>x.id===p)||pages[0];
  for(const x of pages)x.hidden=x!==pg;$('menu').open=false;
  for(const a of document.querySelectorAll('#menu a'))a.getAttribute('href')==='#'+pg.id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
  const t=h.includes('--')&&$(h);t?t.scrollIntoView():scrollTo(0,0);unpack(pg,t);if(pg.id==='catalogue')load()}

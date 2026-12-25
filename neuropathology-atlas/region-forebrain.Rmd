@@ -31,6 +31,8 @@ P("AL-cells-basalis", "Nucleus basalis: large, dark neurons in loose clusters, f
 - **Nucleus basalis of Meynert:** the main cholinergic supply to the cortex, and a target in Alzheimer's and Lewy body disease. This is standard anatomy.
 - **It is not a compact ball.** On this section it is a broken band, so one small block can miss it.
 
+Its levels from front to back, with the septum, accumbens, mammillary bodies and habenula, are on the [limbic page](region-limbic.html).
+
 ### Both segments of the pallidum
 
 ```{r}
@@ -74,7 +76,17 @@ P("PF-stn-1", "Panel C is the Nissl stain. Compare the varied cell shapes, and h
 | **VA, pallidal part** | Globus pallidus | Neurons of varied size, in groups split by fibre bundles; few very small cells |
 | **VA, nigral part** | Substantia nigra | Boundary with the pallidal part is subtle on Nissl |
 
-**The surgical names overlap.** By inhibitory-terminal staining, Hassler's Vim and most of Vop both belong to the cerebellar territory [@motorthal2018]. The [colour-coded sagittal maps](https://doi.org/10.1523/ENEURO.0060-18.2018) are open access; they are linked because the available copies are small.
+**The surgical names overlap.** By inhibitory-terminal staining, Hassler's Vim and most of Vop both belong to the cerebellar territory [@motorthal2018]. 
+
+```{r}
+P("PF-motorthal-3", "Near the midline (3.25 to 6 mm). Left, Nissl; right, the same cut in colour. Yellow is the cerebellar territory (VL), blue the pallidal (VAp), dark purple the nigral (VAn).")
+P("PF-motorthal-4", "7.25 to 9 mm. The pallidal territory lies in front of the cerebellar one.")
+P("PF-motorthal-5", "10.75 to 13.5 mm. The cerebellar territory takes over.")
+P("PF-motorthal-6", "14.5 to 16.75 mm. The most lateral cuts are almost all cerebellar territory.")
+```
+
+
+**The border is ragged in the tissue.** Cells of neighbouring nuclei reach into each other, and the smooth colour edges hide this [@motorthal2018].
 
 The other thalamic nuclei have [their own page](region-thalamus.html).
 

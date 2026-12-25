@@ -10,9 +10,11 @@ source("_setup.R")
 
 **Why it matters:** several of the earliest targets of Lewy body disease lie here, as do the pontine nuclei and olive lost in multiple system atrophy.
 
+This page follows the brainstem level by level. For single nuclei close up, see [cranial nerve and tegmental nuclei](region-cranial.html).
+
 ## How to read the plates
 
-The four large plates come from one human brainstem [@brainstematlas2023]. Each pairs MRI (left) with a Nissl section (right). Click to see them at full size.
+The ten large plates, A to J, come from one human brainstem [@brainstematlas2023]. Each pairs MRI (left) with a Nissl section (right). Click to see them at full size.
 
 | Dot | Marker | Cells |
 |---|---|---|
@@ -22,6 +24,23 @@ The four large plates come from one human brainstem [@brainstematlas2023]. Each 
 | **Dark green** | Melanin without TH | Pigmented, TH-negative |
 
 **Neither pigment nor TH alone finds every catecholamine neuron.** Many medullary cells carry one without the other, so the authors counted both [@brainstematlas2023].
+
+## Midbrain
+
+```{r}
+P("PF-brainstem-A", "Level A, upper midbrain. The green band is the nigra (SN). The oculomotor nucleus (III, orange) sits near the midline with the raphe in pink.")
+P("PF-brainstem-B", "Level B, lower midbrain. Pink dorsal raphe neurons crowd below the aqueduct. The scattered orange cells further out are the pedunculopontine nucleus (PPT).")
+```
+
+More on this region is on the [midbrain page](region-midbrain.html).
+
+## Midbrain-pontine junction
+
+```{r}
+P("PF-brainstem-C", "Level C. The upper end of the locus coeruleus (LC, green) appears here, mixed with orange cholinergic cells of the laterodorsal nucleus (LDT).")
+```
+
+**Two arousal systems overlap here.** Cholinergic neurons of the laterodorsal nucleus lie among the noradrenergic neurons of the locus coeruleus [@brainstematlas2023], so position alone does not identify a cell.
 
 ## Rostral pons: locus coeruleus and raphe
 
@@ -62,6 +81,13 @@ grid(
 
 Pontine nuclei send crossing fibres through the middle cerebellar peduncle to the cerebellum. In MSA these neurons and fibres are lost.
 
+## Mid-pons
+
+```{r}
+P("PF-brainstem-E", "Level E, mid-pons, with the middle cerebellar peduncle sweeping into the cerebellum. The dense green cluster by the ventricle is the locus coeruleus.")
+P("PF-brainstem-F", "Level F, at the trigeminal motor nucleus (V, orange), with the principal sensory nucleus (PSV) beside it. The locus coeruleus is down to a few cells.")
+```
+
 ## Ponto-medullary junction
 
 ```{r}
@@ -95,6 +121,14 @@ The region names on that plate are mine, from position and cell type. The atlas'
 - **Solitary nucleus:** densely packed catecholaminergic neurons. Most of its TH-positive cells do not contain melanin [@brainstematlas2023].
 - **Area postrema:** serotonergic, just medial to them [@brainstematlas2023].
 
+## Lower medulla
+
+```{r}
+P("PF-brainstem-J", "Level J, the most caudal. The gracile and cuneate nuclei take over the dorsal surface.")
+```
+
+The same nuclei on Nissl stain are on the [cranial nerve page](region-cranial.html).
+
 ## What each disease does here
 
 | Structure | Lewy body disease | MSA | PSP | Alzheimer's disease |
@@ -117,7 +151,6 @@ grid(
 ## Gaps on this page
 
 - Only the dorsal raphe is shown close up. The median raphe and the raphe nuclei of the medulla are thinly scattered on this stain, and I could not identify them with confidence.
-- The vagal nucleus is shown only at medium power.
-- The healthy locus coeruleus comes from one adult brain [@ding2016]. The atlas's own outlines did not line up with the cells on that section, so they are left out.
+- The healthy locus coeruleus comes from one adult brain [@ding2016]. The atlas's own outlines did not line up with the cells on that section. A neighbouring section where they do is on the [cranial nerve page](region-cranial.html).
 
 ## References

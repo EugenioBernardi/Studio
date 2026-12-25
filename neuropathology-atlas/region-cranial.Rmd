@@ -1,0 +1,131 @@
+---
+title: "Cranial nerve and tegmental nuclei"
+bibliography: references.bib
+link-citations: true
+---
+
+```{r, include=FALSE}
+source("_setup.R")
+```
+
+**In one line:** motor nuclei have large, dark, angular neurons; sensory nuclei have small, pale, crowded ones. Learn that contrast and most of the brainstem becomes readable.
+
+The ten labelled levels from midbrain to lower medulla are on the [pons and medulla page](region-brainstem.html).
+
+## A map
+
+| Nucleus | Level | What it does (standard anatomy) |
+|---|---|---|
+| **III, IV** | Midbrain | Eye movements: [midbrain](region-midbrain.html) |
+| **V, motor and principal sensory** | Mid-pons | Chewing; facial touch |
+| **VI, VII** | Lower pons | Lateral gaze; facial expression |
+| **Vestibular and cochlear** | Pontomedullary junction | Balance; hearing |
+| **Ambiguus** | Medulla | Palate, pharynx and larynx |
+| **Dorsal vagal, solitary** | Medulla | Autonomic output; visceral sense and taste |
+| **XII** | Medulla | Tongue |
+| **Spinal trigeminal** | Pons to upper cord | Facial pain and temperature |
+| **Gracile, cuneate** | Lower medulla | Touch and position sense |
+
+## Motor nuclei
+
+```{r}
+P("AL-cells-motor-nuclei", "One magnification throughout. All have large, dark, angular neurons except the vagal region, where brown-black pigmented cells sit among small ones. The abducens neurons are the smallest of the motor group.")
+```
+
+### Facial and abducens nuclei
+
+```{r}
+P("AL-facial", "Find the pale arch at the top: the facial nerve looping over the abducens nucleus. Trace the pale root down and out, then find the facial nucleus, a scatter of dark dots below.")
+P("AL-cells-abducens", "The arch close up. The cell-poor band is the facial nerve; the abducens nucleus lies directly beneath it. A lesion here causes a gaze palsy together with facial weakness.")
+P("AL-cells-facial", "Facial nucleus: motor neurons gathered in clumps, with paler gaps between them. The gaps are normal and do not mean neuron loss.")
+```
+
+<div class="inference">
+**Inference, not a finding.** This single level carries its own control. Motor neuron disease usually spares the eye-movement nuclei, so loss in the facial nucleus with a full abducens nucleus on the same section is more convincing than facial loss alone.
+</div>
+
+### Trigeminal nuclei
+
+```{r}
+P("AL-trigeminal", "Two nuclei side by side: the motor nucleus with large dots medially, and the principal sensory nucleus as a small, even blue patch laterally. Fibres of the nerve pass between them.")
+P("PF-trigpli-7", "Polarised light colours fibres by their direction. On the right, the trigeminal tract (tt) divides into dorsal (dtt) and ventral (vtt) branches.")
+```
+
+**Both sides of the brain may receive each half of the face.** In three human brainstems the tract split into a dorsal and a ventral branch. The authors conclude that each half-face projects to both sides, but anatomy alone cannot show what the branches do [@trigpli2019].
+
+## Sensory nuclei
+
+```{r}
+P("AL-cells-sensory-nuclei", "Same magnification as the motor nuclei above. The principal sensory nucleus is densely packed. The lateral vestibular nucleus breaks the rule: it has large neurons, although it is not a motor nucleus.")
+```
+
+### Vestibular and cochlear nuclei
+
+```{r}
+P("AL-vestibular", "The vestibular nuclei fill the floor of the fourth ventricle. The dorsal cochlear nucleus drapes over the inferior cerebellar peduncle at the outer corner.")
+```
+
+**The vestibular nuclei lose neurons with age.** In 13 normal brainstems from people aged 40 to 93, the medial nucleus held about 151,000 neurons on average, and fewer with age [@mvn2001]. Compare with age-matched controls before calling loss.
+
+### Dorsal column nuclei, solitary and spinal trigeminal nuclei
+
+```{r}
+P("AL-cuneate", "Lower medulla. The gracile nucleus is medial and the cuneate lateral, with its neurons in separate islands. The pale, finely speckled oval further out is the spinal trigeminal nucleus.")
+P("PF-vaguspli-5", "Vagal fibres (yellow, top) cross the spinal trigeminal tract. At higher power, some turn and join it.")
+```
+
+- **A shared pathway.** In all four medullas examined, vagal fibres crossed the spinal trigeminal tract and nucleus. In three, some fibres left the vagus to join them [@vaguspli2019].
+- **Swollen axons in the gracile nucleus are common in older people.** This is standard teaching. Do not take them for neurons or for disease on their own.
+
+```{r}
+grid(
+  W("WU-2ac2555d", "Gracile nucleus: pink swellings of many shapes and sizes are dystrophic axons, not neurons."),
+  W("WU-b10d0d4e", "Hypoglossal neuron with a colloid inclusion: a pale, glassy pool in the cytoplasm. A harmless finding, typical of this nucleus."))
+```
+
+## Locus coeruleus and parabrachial nuclei
+
+```{r}
+P("AL-coeruleus", "The black dots are pigmented neurons, and the outline sits on them. The parabrachial nuclei follow the pale superior cerebellar peduncle down its inner and outer edges.")
+P("PF-lc3d-1", "The locus coeruleus cleared and imaged whole. Panels d and e show it as a rod: core (blue), subcoeruleus (green) and cerebellar part (red).")
+```
+
+**It is a column, not a spot**, so a single section samples only part of it.
+
+- **Tau comes first to the upper edge.** It was denser in the dorsal than the ventral part of the core at every Braak stage, and already present at Braak stage 0 [@lc3d2022].
+- **Neuron loss begins early.** Neurons were about 30% fewer in amnestic mild cognitive impairment than in unimpaired people, and about 50% fewer in Alzheimer's disease [@lcloss2017].
+
+```{r}
+P("PF-lc3d-4", "Stages of a tangle in three dimensions, from a lightly stained neuron with intact branches (a) to compact flame and ball shapes (h, i).")
+P("PF-lcloss-1", "Noradrenergic neurons thin out from no impairment (NCI) to mild impairment (aMCI) to Alzheimer's disease (AD).")
+```
+
+## Pedunculopontine nucleus
+
+```{r}
+P("PF-ppn-2", "Panel B: the compact part (PPNc) is a tight cluster; the dissipated part (PPNd) has no clear edge. The section is upside down compared with the other plates.")
+```
+
+- **How to find it:** use the inferior colliculus, the trochlear nucleus and the crossing of the superior cerebellar peduncles as guides [@ppn2025].
+- **Why it matters:** its cholinergic neurons are linked to posture and gait, and it has been a target of deep brain stimulation [@ppn2025].
+
+## What each disease does here
+
+| Disease | Structure | What was found |
+|---|---|---|
+| **PSP** | Pedunculopontine nucleus | 60% of compact-part neurons lost (two cases), with tangles in 40--64% of those left [@ppn1988] |
+| **Parkinson's disease** | Pedunculopontine nucleus | About half of neurons lost, with Lewy bodies in 6--39% [@ppn1988]. A 2025 count confirms cholinergic loss, mostly in the dissipated part [@ppn2025] |
+| **Alzheimer's disease** | Pedunculopontine nucleus | Disputed: one study counted 29% fewer large neurons, with tangles [@ppn1988], but notes that earlier work had found no loss |
+| **MSA** | Nucleus ambiguus | Dorsal part preserved, ventrolateral part depleted. The authors conclude that stridor cannot be explained by neuron loss here alone [@ambig2003] |
+| **SCA2 and SCA3** | Precerebellar nuclei | All affected, including the vestibular and external cuneate nuclei [@scaprecer2005] |
+| **ALS** | V, VII, XII motor nuclei | See [ALS](disease-als.html) |
+| **Lewy body disease** | Dorsal vagal nucleus | See [Lewy body disease](disease-lbd.html) |
+
+## Gaps on this page
+
+- **Raphe nuclei of the medulla and the reticular formation** are only outlined, not shown close up.
+- **The nucleus ambiguus is a guess at the edges.** Its outline is very small, and some large cells in that panel may belong to the reticular formation around it.
+- **One brain** supplies every cell-stain plate credited to the Allen Institute [@ding2016].
+- **Depth of reading:** the polarised-light, locus coeruleus and 2025 pedunculopontine papers were searched in full text. The others were read as abstracts.
+
+## References

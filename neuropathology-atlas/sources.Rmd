@@ -20,7 +20,7 @@ How each source may be used, checked on 22 December 2026. Terms change, so check
 | Source | What it offers | Terms and access |
 |---|---|---|
 | [Human Brainstem and Cerebellum Atlas](https://doi.org/10.1523/JNEUROSCI.0587-22.2022) | Ten levels, MRI beside Nissl, with transmitter maps | CC BY 4.0. Four plates are shown here |
-| [Allen Human Reference Atlas](https://atlas.brain-map.org/) | Annotated adult human sections at cellular resolution | [Non-commercial use](https://alleninstitute.org/legal/terms-of-use) with credit. Forty-one plates from one adult brain are shown here [@ding2016]. They are cropped, with scale bars, and fourteen carry the atlas's outlines |
+| [Allen Human Reference Atlas](https://atlas.brain-map.org/) | Annotated adult human sections at cellular resolution | [Non-commercial use](https://alleninstitute.org/legal/terms-of-use) with credit. Sixty plates from one adult brain are shown here [@ding2016]. They are cropped, with scale bars, and fourteen carry the atlas's outlines |
 | [BigBrain](https://bigbrainproject.org/) | One whole brain, 20 µm, cell-body stain | The website states CC BY-SA for its images; the data have a [separate licence](https://bigbrainproject.org/maps-and-models.html). Linked |
 | [Julich-Brain](https://julich-brain-atlas.de/) | Probability maps of cytoarchitectonic areas | CC BY-NC-SA 4.0. Linked |
 | [Michigan State brain collections](https://brains.anatomy.msu.edu/) | Stained whole human sections | Terms not confirmed. Linked |
@@ -53,7 +53,7 @@ This is a study and teaching resource. It is not for diagnostic use.
 
 ## Accuracy check, December 2026
 
-- **When:** before the pages on amyloid angiopathy, the cerebellar comparison and new research were written. Those were not part of it. The autoimmune encephalitis pages came later still. Of the 33 papers they cite, 13 were searched in full text and the rest read as abstracts. The pages on infection and myelin came last: of 54 papers added for them, 12 were searched in full text. The normal anatomy pages were then extended with 11 more papers, one of them searched in full text. The small vessel disease page added 20 papers, seven of them searched in full text.
+- **When:** before the pages on amyloid angiopathy, the cerebellar comparison and new research were written. Those were not part of it. The autoimmune encephalitis pages came later still. Of the 33 papers they cite, 13 were searched in full text and the rest read as abstracts. The pages on infection and myelin came last: of 54 papers added for them, 12 were searched in full text. The normal anatomy pages were then extended with 11 more papers, one of them searched in full text. The small vessel disease page added 20 papers, seven of them searched in full text. The pages on the limbic system and the cranial nerve nuclei, and the extensions made with them, added 23 papers, 13 of them searched in full text.
 - **What was compared:** all 517 cited lines in the written pages, each set against the best-matching passages of the papers it cites.
 - **How deep it went:** of 265 papers cited, 154 could be searched in full text and 110 only as abstracts. For one (`toyoshima2011`) only the title was available. The file `data/source_access.csv` lists which is which.
 - **What it cannot show:** passages were matched by software and then read by an AI model. The papers were not each read from start to finish. A detail that appears only in the body of a paper available here as an abstract could still be wrong.

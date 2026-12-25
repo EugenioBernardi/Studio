@@ -1,9 +1,12 @@
-# Turns _artifact/ into _publish/pathology/ and _publish/anatomy/, the folders that are uploaded. An artifact holds at most 512 files,
-# and 256 MiB. WashU photos that appear on one written page are therefore joined end to end in one file
-# for that page, and every image is recompressed without loss (jpegtran, cwebp -lossless): no pixel changes.
+# Turns _artifact/ into _publish/, the folder that is uploaded. An artifact holds at most 512 files and 256 MiB,
+# plus up to 1 GiB of assets. Large plates of the anatomy pages are therefore uploaded once as assets
+# (data/asset_ids.csv lists them) and linked by address; everything else ships as a file.
+# WashU photos that appear on one written page are joined end to end in one file for that page.
+# Every image is recompressed without loss (jpegtran, cwebp -lossless): no pixel changes.
 # Photos on the home page or in the self-test stay separate, so that those load at once.
+# To make more room, run with `new-assets`: it copies anatomy plates that are not assets yet to _assets/.
 stopifnot("needs jpegtran and cwebp: apt-get install libjpeg-turbo-progs webp" = all(nzchar(Sys.which(c("jpegtran", "cwebp")))))
-source("R/sites.R"); src <- "_artifact"; unlink("_publish", recursive = TRUE)
+source("R/links.R"); src <- "_artifact"; unlink("_publish", recursive = TRUE)
 tight <- file.path(tempdir(), "tight"); dir.create(tight)
 raw_file <- \(f) readBin(f, "raw", file.size(f))
 is_png <- \(f) identical(readBin(f, "raw", 4)[2:4], charToRaw("PNG"))
@@ -17,9 +20,30 @@ shrink <- function(f) {
 }
 pool <- list.files(file.path(src, "img")); invisible(parallel::mclapply(pool, shrink, mc.cores = 4)); stopifnot(file.exists(file.path(tight, pool)))
 is_webp <- \(f) identical(readBin(f, "raw", 4), charToRaw("RIFF"))
-pack <- function(site) {
-out <- file.path("_publish", site); dir.create(file.path(out, "img"), recursive = TRUE)
-h <- paste(readLines(file.path(src, paste0(site, ".html")), encoding = "UTF-8"), collapse = "\n")
+out <- "_publish"; dir.create(file.path(out, "img"), recursive = TRUE)
+h <- paste(readLines(file.path(src, "index.html"), encoding = "UTF-8"), collapse = "\n")
+# A plate is known by its source: the checksum of a file kept in plates/, or the address of a remote one.
+from <- readr::read_csv(file.path(src, "sources.csv"), show_col_types = FALSE)
+from$key <- ifelse(file.exists(from$source), unname(tools::md5sum(from$source)), from$source)
+assets <- readr::read_csv("data/asset_ids.csv", show_col_types = FALSE, col_types = "ccccc")
+stem <- sub("\\.[a-z]+$", "", pool)
+url <- assets$url[match(paste(stem, from$key[match(stem, from$name)]), paste(assets$name, assets$key))]
+if ("new-assets" %in% commandArgs(TRUE)) {
+  region <- regmatches(h, gregexpr('(?s)<div id="region-[a-z]+" data-page.*?</article></div>', h, perl = TRUE))[[1]]
+  new <- which(is.na(url) & grepl("^(AL|PF)-", stem) & vapply(pool, \(f) any(grepl(paste0("img/", f), region, fixed = TRUE)), NA))
+  unlink("_assets", recursive = TRUE); dir.create("_assets")
+  web <- vapply(file.path(tight, pool[new]), is_webp, NA)
+  to <- ifelse(web, sub("png$", "webp", pool[new]), pool[new])
+  file.copy(file.path(tight, pool[new]), file.path("_assets", to))
+  readr::write_csv(data.frame(name = stem[new], key = from$key[match(stem[new], from$name)], file = to), "_assets/new.csv")
+  cat(length(new), "plates to upload as assets,", round(sum(file.size(file.path("_assets", to))) / 2^20), "MiB, in _assets/\n")
+}
+# Figures on the written pages carry their size, so that a page keeps its layout while large plates load.
+body <- regexpr('<div id="[a-z0-9-]+" data-page="[^"]*" class="band" hidden>', h); home_part <- substr(h, 1, body - 1); h <- substr(h, body, nchar(h))
+dims <- do.call(rbind, strsplit(system2("identify", c("-format", shQuote("%f %w %h\n"), file.path(src, "img", pool)), stdout = TRUE), " "))
+for (k in seq_len(nrow(dims))) if (!startsWith(dims[k, 1], "WU-")) h <- gsub(sprintf('src="img/%s"', dims[k, 1]), sprintf('src="img/%s" width="%s" height="%s"', dims[k, 1], dims[k, 2], dims[k, 3]), h, fixed = TRUE)
+h <- paste0(home_part, h)
+for (k in which(!is.na(url))) h <- gsub(paste0("img/", pool[k]), url[k], h, fixed = TRUE)
 files <- pool[vapply(pool, \(f) grepl(paste0("img/", f), h, fixed = TRUE), NA)]
 wu <- grep("^WU-", files, value = TRUE)
 cut_at <- regexpr('<div id="[a-z0-9-]+" data-page="[^"]*" class="band" hidden>', h)
@@ -49,10 +73,9 @@ keep <- setdiff(files, home); final <- keep
 for (k in which(grepl("\\.png$", keep))) if (is_webp(file.path(tight, keep[k]))) {
   final[k] <- sub("png$", "webp", keep[k]); h <- gsub(paste0("img/", keep[k]), paste0("img/", final[k]), h, fixed = TRUE)
 }
+stopifnot("page cut short" = grepl("</html>\\s*$", h))
 writeLines(h, file.path(out, "index.html"), useBytes = TRUE)
-stopifnot(file.copy(file.path(tight, keep), file.path(out, "img", final)), file.copy(file.path(src, paste0("catalogue-", site, ".json")), file.path(out, "catalogue.json")))
+stopifnot(file.copy(file.path(tight, keep), file.path(out, "img", final)), file.copy(file.path(src, "catalogue.json"), file.path(out, "catalogue.json")))
 all_files <- list.files(out, recursive = TRUE, full.names = TRUE); n <- length(all_files); mib <- sum(file.size(all_files)) / 2^20
-cat(site, ":", length(home), "photos packed,", n, "files to upload,", round(mib), "of 256 MiB\n")
+cat(sum(!is.na(url)), "plates as assets,", length(home), "photos packed,", n, "files to upload,", round(mib), "of 256 MiB\n")
 stopifnot("over the 512-file limit" = n <= 512, "over the 256 MiB limit" = mib < 256)
-}
-for (site in names(site_url)) pack(site)

@@ -70,7 +70,13 @@ grid(
 - **Parvocellular part:** rostral, with small to medium neurons projecting to the inferior olive [@basile2021].
 - **Neighbours:** the superior cerebellar peduncle surrounds and crosses it, and oculomotor nerve fibres run along its surface. It contains iron [@basile2021].
 
-Good open images: [Basile et al. 2021, Figure 3](https://doi.org/10.1007/s00429-020-02171-x), a myelin-stained section with a labelled diagram. It is linked, not shown, because one panel is adapted from an older book.
+```{r}
+P("PF-rednuc-3", "Blue outlines the parvocellular part and red the tiny magnocellular part. Panels B and D show the few giant neurons that make up the magnocellular part.")
+```
+
+**The human pattern is unusual.** Across 20 primate species, the parvocellular part grew in step with brain size. The magnocellular part was far smaller than expected in humans and other apes [@rednuc2024]. Finding very few giant neurons in a human red nucleus is therefore normal.
+
+More: [Basile et al. 2021, Figure 3](https://doi.org/10.1007/s00429-020-02171-x), a myelin-stained section with a labelled diagram. It is linked, not shown, because one panel is adapted from an older book.
 
 ## Oculomotor complex
 

@@ -1,6 +1,6 @@
 """Builds plates/AL-*.jpg from the Allen Human Reference Atlas (Nissl, adult human brain).
 Pairs show the untouched section beside a copy carrying the atlas's own outlines.
-Usage: python3 scripts/allen_plates.py CACHE_DIR   (needs Pillow; the service is often briefly unavailable, so rerun if a fetch fails)"""
+Usage: python3 scripts/allen_plates.py CACHE_DIR [PLATE ...]   (all plates if none is named; needs Pillow; the service is often briefly unavailable, so rerun if a fetch fails)"""
 import io, json, os, re, sys, time, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from PIL import Image, ImageDraw, ImageFont
@@ -20,17 +20,32 @@ def get(path, name):
     return open(f, "rb").read()
 
 # id: section image, left, top, width, height (full-resolution pixels), downsample, {structure regex: (label, colour)}
-C = ["#c2185b", "#00695c", "#e65100", "#4527a0", "#1565c0", "#558b2f", "#6d4c41"]
+C = ["#c2185b", "#00695c", "#e65100", "#4527a0", "#1565c0", "#558b2f", "#6d4c41", "#00838f", "#ad1457", "#33691e"]
 PAIRS = {
  "AL-forebrain": (112282675, 8000, 56000, 21000, 22000, 3, {"^external segment of globus pallidus$": "External pallidum", "^internal segment of globus pallidus$": "Internal pallidum", "^basal nucleus of Meynert$": "Nucleus basalis", "putamen$": "Putamen", "^anterior commissure": "Anterior commissure"}),
  "AL-amygdala": (112282783, 14000, 64000, 25000, 20000, 3, {"division of lateral nucleus$": "Lateral", "(division|subdivision) of basolateral nucleus$": "Basolateral", "division of basomedial nucleus$": "Basomedial", "subdivision of central nucleus$": "Central", "subdivision of medial nucleus$": "Medial"}),
  "AL-hypothalamus": (112282687, 1500, 57000, 14000, 22000, 3, {"^paraventricular nucleus of hypothalamus$": "Paraventricular", "^supraoptic nucleus$": "Supraoptic", "^basal nucleus of Meynert$": "Nucleus basalis"}),
  "AL-midbrain": (112360861, 2500, 60000, 19000, 19000, 3, {"nigra, compact part$": "Nigra, compact", "nigra, reticular part$": "Nigra, reticular", "^red nucleus$": "Red nucleus"}),
+ "AL-septum": (112282595, 2000, 46000, 20000, 28500, 3, {"^core of nucleus accumbens$": "Accumbens, core", "^shell of nucleus accumbens$": "Accumbens, shell", "^dorsal division of lateral septal|^intermediate division of lateral septal|^ventral division of lateral septal": "Lateral septum", "^medial septal nucleus$": "Medial septum", "^diagonal band$|subdivision of nucleus of diagonal band$": "Diagonal band", "^bed nucleus of stria terminalis$": "Bed nucleus", "^Ventral pallidus$": "Ventral pallidum", "^olfactory tubercle$": "Olfactory tubercle"}),
+ "AL-mammillary": (112282791, 2500, 65500, 13000, 11500, 2, {"^medial part of medial mammillary": "Medial, medial part", "^lateral part of medial mammillary": "Medial, lateral part", "^basal division of medial mammillary": "Medial, basal part", "^lateral mammillary nucleus$": "Lateral mammillary", "^tuberomammillary nucleus$": "Tuberomammillary", "^supramammillary nucleus$": "Supramammillary"}),
+ "AL-habenula": (112360861, 3000, 51500, 12000, 9000, 2, {"^medial habenular": "Medial habenula", "^lateral habenular": "Lateral habenula", "^fasciculus retroflexus": "Fasciculus retroflexus", "division of centromedian": "Centromedian"}),
+ "AL-claustrum": (112282595, 21000, 43000, 20000, 25000, 3, {"putamen$": "Putamen", "^external capsule$": "External capsule", "^Dorsal claustrum$": "Dorsal claustrum", "^ventral claustrum$": "Ventral claustrum", "^extreme capsule$": "Extreme capsule"}),
+ "AL-facial": (112363110, 2000, 75000, 12000, 16500, 2, {"^facial nucleus$": "Facial nucleus", "^abducens nucleus$": "Abducens", "^genu of the facial nerve$": "Facial genu", "^root of facial nerve$": "Facial root", "^superior vestibular nucleus$": "Superior vestibular", "^spinal trigeminal nucleus$": "Spinal trigeminal", "^raphe magnus nucleus$": "Raphe magnus"}),
+ "AL-trigeminal": (112363146, 2000, 66500, 14500, 13500, 2, {"^motor nucleus of trigeminal": "Motor V", "^principal sensory nucleus": "Principal sensory V", "^mesencephalic trigeminal nucleus$": "Mesencephalic V", "^medial parabrachial": "Medial parabrachial", "^nucleus coeruleus$|^locus coeruleus$": "Locus coeruleus", "^lateral superior olivary": "Lateral superior olive"}),
+ "AL-vestibular": (112363004, 1500, 80000, 14000, 13500, 2, {"^medial vestibular": "Medial vestibular", "^spinal .inferior. vestibular": "Inferior vestibular", "^dorsal cochlear": "Dorsal cochlear", "^granular cell layer of cochlear": "Cochlear granule layer", "^hypoglossal nucleus$": "Hypoglossal", "^solitary nucleus$": "Solitary", "^spinal trigeminal nucleus": "Spinal trigeminal", "^ambiguus": "Ambiguus"}),
+ "AL-cuneate": (112364404, 3500, 80500, 12500, 12500, 2, {"^gracile nucleus$": "Gracile", "^cuneate nucleus$": "Cuneate", "^external .accessory/lateral. cuneate": "External cuneate", "^solitary nucleus$": "Solitary", "^hypoglossal nucleus$": "Hypoglossal", "vagus|vagal": "Dorsal vagal", "^spinal trigeminal nucleus": "Spinal trigeminal"}),
+ "AL-fastigial": (112363004, 1500, 64500, 14000, 17000, 2, {"^fastigial": "Fastigial", "^dentate .lateral. nucleus$": "Dentate"}),
+ "AL-coeruleus": (112363174, 3000, 66500, 13500, 12500, 2, {"^nucleus coeruleus$|^locus coeruleus$": "Locus coeruleus", "^motor nucleus of trigeminal": "Motor V", "^medial parabrachial": "Medial parabrachial", "^lateral parabrachial": "Lateral parabrachial"}),
 }
 # Labels that would cover one another are shifted by this fraction of the panel.
-SHIFT = {"Nigra, compact": (-0.16, 0.02), "Nigra, reticular": (0.16, 0.06)}
+SHIFT = {"Nigra, compact": (-0.16, 0.02), "Nigra, reticular": (0.16, 0.06), "Cochlear granule layer": (0, 0.06), "Lateral parabrachial": (0, 0.05), "Medial, lateral part": (0.03, 0.04)}
 # The atlas's outlines for the pons (112363186) sit about 4 mm from the pigmented cells, so it is shown without them.
 CELLS = {
+ "AL-cells-facial": (112363110, 7000, 83400, 3200, 2400, 0),
+ "AL-cells-habenula": (112360861, 3300, 53900, 3400, 2600, 0),
+ "AL-cells-diagonal": (112282595, 4700, 64900, 3000, 2250, 0),
+ "AL-cells-abducens": (112363110, 2600, 76400, 4400, 3300, 0),
+ "AL-cells-tuberomammillary": (112282791, 7700, 71200, 3400, 2550, 0),
  "AL-pons": (112363186, 3000, 63500, 9000, 7600, 2),
  "AL-cells-basalis": (112282675, 12200, 72300, 2600, 1950, 0), "AL-cells-amygdala": (112282783, 22000, 73000, 2600, 1950, 0),
  "AL-cells-supraoptic": (112282687, 6100, 73200, 2600, 1950, 0), "AL-cells-nigra": (112360861, 8900, 69300, 2600, 1950, 0),
@@ -90,14 +105,30 @@ def pair(name):
     return out
 
 def bar(im, um, px_um):
-    dr = ImageDraw.Draw(im); n = um / px_um; x1, y1 = im.width - 60, im.height - 60
-    dr.rectangle([x1 - n - 20, y1 - 62, x1 + 20, y1 + 24], fill="white"); dr.rectangle([x1 - n, y1, x1, y1 + 9], fill="black")
-    dr.text((x1 - n / 2, y1 - 12), f"{um} µm" if um < 1000 else f"{um // 1000} mm", font=ImageFont.truetype("DejaVuSans-Bold.ttf", 34), fill="black", anchor="ms"); return im
+    dr = ImageDraw.Draw(im); n = um / px_um; k = max(1, im.width / 3200); x1, y1 = im.width - 60 * k, im.height - 60 * k
+    dr.rectangle([x1 - n - 20 * k, y1 - 62 * k, x1 + 20 * k, y1 + 24 * k], fill="white"); dr.rectangle([x1 - n, y1, x1, y1 + 9 * k], fill="black")
+    dr.text((x1 - n / 2, y1 - 12 * k), f"{um} µm" if um < 1000 else f"{um // 1000} mm", font=ImageFont.truetype("DejaVuSans-Bold.ttf", round(34 * k)), fill="black", anchor="ms"); return im
+
+# Cell-level panels at full resolution, 1400 x 1050 pixels each: (label, section image, left, top)
+PANELS = {
+ "AL-cells-limbic": [("Nucleus accumbens", 112282595, 12820, 66363), ("Lateral septum", 112282595, 5324, 57643), ("Diagonal band", 112282595, 5340, 65467), ("Medial mammillary", 112282791, 5012, 73467), ("Medial habenula", 112360861, 4364, 55067), ("Lateral habenula", 112360861, 5612, 55011)],
+ "AL-cells-motor-nuclei": [("Trigeminal motor (V)", 112363146, 8996, 72459), ("Abducens (VI)", 112363110, 4532, 78187), ("Facial (VII)", 112363110, 8084, 84515), ("Ambiguus (IX, X)", 112363048, 8204, 84291), ("Dorsal vagal region (X)", 112364404, 4972, 86147), ("Hypoglossal (XII)", 112363004, 2636, 87115)],
+ "AL-cells-sensory-nuclei": [("Principal sensory V", 112363146, 12132, 73827), ("Spinal trigeminal", 112364404, 10124, 87563), ("Solitary", 112364404, 4876, 84419), ("Cuneate", 112364404, 7996, 85235), ("Medial vestibular", 112363004, 5276, 83907), ("Lateral vestibular", 112363080, 9972, 75043)],
+ "AL-cells-cerebellar-nuclei": [("Dentate", 112363004, 12204, 74979), ("Emboliform", 112364388, 9964, 66787), ("Globose", 112364388, 8044, 68387), ("Fastigial", 112363004, 4148, 70355)],
+}
+def panels(name):
+    w, h, g = 1400, 1050, 16; P = PANELS[name]; cols = 3 if len(P) > 4 else 2; rows = -(-len(P) // cols)
+    out = Image.new("RGB", (cols * w + (cols - 1) * g, rows * h + (rows - 1) * g), "white"); dr = ImageDraw.Draw(out); f = ImageFont.truetype("DejaVuSans-Bold.ttf", 46)
+    for k, (lab, i, x, y) in enumerate(P):
+        a, b = k % cols * (w + g), k // cols * (h + g); out.paste(crop(i, x, y, w, h, 0), (a, b))
+        box = dr.textbbox((a + 26, b + 22), lab, font=f); dr.rectangle([box[0] - 14, box[1] - 12, box[2] + 14, box[3] + 12], fill="white"); dr.text((a + 26, b + 22), lab, font=f, fill="black")
+    return out
 
 NAMES = {r["id"]: r["name"] for r in json.loads(get("data/query.json?criteria=model::Structure,rma::criteria,[graph_id$eq16],rma::options[num_rows$eqall][only$eq'id,name']", "names.json"))["msg"]}
 RES = 0.97  # micrometres per full-resolution pixel, as given by the atlas
 def make(name):
     if name in PAIRS: im = bar(pair(name), 2000, RES * 2 ** PAIRS[name][5])
+    elif name in PANELS: im = bar(panels(name), 200, RES)
     else: im = bar(crop(*CELLS[name]), 1000 if CELLS[name][5] else 200, RES * 2 ** CELLS[name][5])
     im.save(f"plates/{name}.jpg", quality=84, subsampling=0, optimize=True)
-list(ThreadPoolExecutor(4).map(make, [*PAIRS, *CELLS]))
+if __name__ == "__main__": list(ThreadPoolExecutor(4).map(make, sys.argv[2:] or [*PAIRS, *CELLS, *PANELS]))

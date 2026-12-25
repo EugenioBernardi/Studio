@@ -1,5 +1,5 @@
 ---
-title: "Atlas of microscopic neuroanatomy and neurodegenerative disease"
+title: "Neurohistopathographia"
 output:
   html_document:
     toc: false
@@ -18,7 +18,7 @@ An annotated guide to microscopic neuroanatomy and the pathology of neurodegener
 Written pages cover the main brain regions, the common neurodegenerative diseases, the hereditary ataxias, four rarer diseases and the autoimmune encephalitides. The searchable catalogue goes further: it also holds many more basic tissue reactions and adult hypoxia-ischaemia.
 
 - **Foundations:** [stains](basics-stains.html), [basic reactions, ageing changes and artefacts](basics-tissue.html)
-- **Microanatomy:** [cerebral cortex](region-cortex.html), [cortical areas compared](region-areas.html), [hippocampus and entorhinal cortex](region-hippocampus.html), [basal ganglia, basal forebrain and thalamus](region-forebrain.html), [thalamus](region-thalamus.html), [midbrain](region-midbrain.html), [pons and medulla](region-brainstem.html), [cerebellum](region-cerebellum.html), [motor cortex, corticospinal tract and spinal cord](region-motor.html), [white matter and the major tracts](region-whitematter.html), [ventricles, choroid plexus and meninges](region-barriers.html)
+- **Normal anatomy:** [cerebral cortex](region-cortex.html), [cortical areas compared](region-areas.html), [hippocampus and entorhinal cortex](region-hippocampus.html), [basal ganglia, basal forebrain and thalamus](region-forebrain.html), [thalamus](region-thalamus.html), [limbic system and basal forebrain](region-limbic.html), [midbrain](region-midbrain.html), [pons and medulla](region-brainstem.html), [cranial nerve and tegmental nuclei](region-cranial.html), [cerebellum](region-cerebellum.html), [motor cortex, corticospinal tract and spinal cord](region-motor.html), [white matter and the major tracts](region-whitematter.html), [ventricles, choroid plexus and meninges](region-barriers.html)
 - **Synucleinopathies:** [Lewy body disease](disease-lbd.html), [multiple system atrophy](disease-msa.html), [telling synuclein lesions apart](compare-synuclein.html)
 - **TDP-43 diseases:** [amyotrophic lateral sclerosis](disease-als.html), [frontotemporal lobar degeneration](disease-ftld-tdp.html), [LATE and hippocampal sclerosis](disease-late.html), [telling TDP-43 lesions apart](compare-tdp.html)
 - **FUS diseases:** [FTLD-FUS and ALS-FUS](disease-fus.html)
