@@ -56,6 +56,47 @@ P("AL-cells-betz", "Healthy Betz cells in area 4: very large, very dark, and sit
 **Inference, not a finding.** Because Betz cells are few, clustered and graded in size, one motor cortex section without them is weak evidence of motor neuron disease. Compare several sections from a known position, and look for the other signs on the [ALS page](disease-als.html).
 </div>
 
+## Primary somatosensory cortex
+
+```{r}
+P("AL-central-sulcus", "Motor and sensory cortex face each other across the central sulcus. On the motor side, follow the row of large dark dots: Betz cells. On the sensory side, look for a dense dark band and a thinner cortex. Motor cortex appears twice because the sulcus bends out of the plane.")
+P("AL-strips-central", "The two banks at one magnification. Motor cortex is thicker and has Betz cells but no layer IV band. Sensory cortex packs small cells densely in its upper half and stops much sooner.")
+```
+
+- **Three areas lie in a row.** Area 3a is in the floor of the central sulcus, 3b in the front wall of the postcentral gyrus, and 1 on its crown [@geyer1999]. The sensory strip above comes from that front wall, so it is probably 3b; the atlas labels it only as primary somatosensory cortex.
+- **The folds are a guide, not a border.** The edges between these areas did not match landmarks on the gyrus, and their position varied considerably among ten brains [@geyer1999].
+
+<div class="inference">
+**Inference, not a finding.** A block cut squarely across the central sulcus carries its own control. In suspected motor neuron disease, compare the two banks: thinning or gliosis confined to the motor side is more convincing than the same change on both.
+</div>
+
+## Insula
+
+```{r}
+P("AL-insula", "The insula, hidden behind the lateral sulcus. The thin sheet of grey matter running parallel to it, deep to a strip of white matter, is the claustrum. The tears are from tissue handling.")
+P("AL-strips-insula", "From back to front. A dense middle band, layer IV, is easy to see in the granular strip, still present in the dysgranular one, and gone in the agranular one, where the layers are hard to tell apart.")
+```
+
+| Division | Where | Layers II and IV |
+|---|---|---|
+| **Granular** | Back and top | Distinct and dense |
+| **Dysgranular** | In between | Present but less dense |
+| **Agranular** | Front and bottom | Absent; von Economo neurons cluster in deep layer V |
+
+The scheme is from a study that classified the insula on Nissl stain [@fathy2019]. It is a simplification: another study separated three distinct areas in the back of the insula alone, in ten brains [@kurth2010].
+
+**In disease:**
+
+- **Lewy body disease follows this gradient.** Alpha-synuclein was heaviest in the agranular insula, less in the dysgranular and least in the granular part, in 24 donors that included controls [@fathy2019]. Lewy bodies sat mainly in layers V and VI, with neurites in every layer.
+- **Few von Economo neurons held inclusions,** and astrocytes were prominently affected in the dementia cases [@fathy2019].
+- Von Economo neurons in frontotemporal dementia are on the [cortex page](region-cortex.html).
+
+```{r}
+P("PF-insula-3", "Read across each row: brown alpha-synuclein thins out from the agranular to the granular insula. Read down the columns: the burden rises from incidental disease to dementia with Lewy bodies. Each row is one donor. The two PDD rows are labelled in the opposite order in the original caption.")
+```
+
+**Practical point:** "insula" on a block label is not enough. Front and back differ in both structure and disease burden, so record which end was sampled.
+
 ## Entorhinal cortex
 
 The islands of layer II are shown at higher power on the [hippocampus page](region-hippocampus.html).
@@ -79,7 +120,8 @@ In a three-dimensional map of the layers in one whole brain, total thickness inc
 
 - **One brain.** All plates come from a single adult donor [@ding2016]. Areas vary between people.
 - **Layers are not marked.** I did not draw layer borders, because the atlas does not supply them at this scale.
-- **No insula or somatosensory strip.** The insular sample did not show the expected pattern clearly enough to use.
-- Of the papers cited here for the first time, all were read as abstracts only.
+- **Sensory areas 3a, 3b, 1 and 2 are not separated,** because the atlas outlines them as one.
+- **No von Economo neurons are picked out in the agranular insula.** I could not identify them with confidence at this magnification.
+- Of the papers cited here for the first time, only the insula study [@fathy2019] was searched in full text; the rest were read as abstracts.
 
 ## References

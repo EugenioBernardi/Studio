@@ -42,6 +42,19 @@ grid(
   W("WU-e8df7b7a", "The same kind of column close up: a small triangular group of autonomic neurons at the lateral horn."))
 ```
 
+### The cord on a cell stain
+
+```{r}
+P("AL-cord", "Half of the uppermost cervical cord, back at the top. Grey matter is the denser blue: a dorsal horn slanting up and outwards, the central canal near the midline, and one compact group of motor neurons in front. The holes are vessels and tissue gaps. The dark blue tissue at the top is cerebellum.")
+P("AL-cells-cord", "Left, dorsal horn: crowded small neurons, with no large ones. Right, anterior horn: motor neurons, several times larger and very dark, in a loose cluster.")
+```
+
+- **Rexed's laminae** are the usual way to describe the grey matter, from the tip of the dorsal horn to the motor neurons of lamina IX; a recent open-access review covers them with the tracts and transmitters, level by level [@tan2023].
+- **This level is not typical.** At the top of the cord the dorsal horn merges with the spinal trigeminal nucleus, and there is no enlargement, so expect far more motor neurons at C5 to T1. This is standard anatomy.
+- **The labels are mine.** The atlas's outlines sat several millimetres away from the tissue on this section, so they are left out, and I have not marked individual laminae.
+
+### What to check at each level
+
 | Structure | Where | Why check it |
 |---|---|---|
 | **Lamina IX motor neurons** | Anterior horn; largest at the cervical and lumbosacral enlargements | Lost in ALS |
@@ -122,8 +135,8 @@ This list is a working summary, not a published protocol.
 
 ## Gaps on this page
 
-- **No open-licence cell-stain atlas of the normal human cord was found.** The normal cord images are three H&E views; the cervical and lumbosacral enlargements are not shown.
-- Rexed's laminae are not illustrated, and the levels given for the cell columns are standard anatomy without a citation.
+- **The cell-stained cord is one section from the very top.** The Allen brain ends there. I found no open-licence cell-stain plates of the enlargements, thoracic or sacral cord.
+- Rexed's laminae are described but not outlined, and the levels given for the cell columns are standard anatomy without a citation.
 - Onuf's nucleus is not shown.
 
 ## References

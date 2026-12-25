@@ -87,6 +87,19 @@ P("PF-che-8", "Follow one muscle through the four levels. The levator nucleus (c
 P("AL-cells-midbrain", "Left, oculomotor nucleus: large, dark motor neurons in a tight group. Right, red nucleus: far fewer cells, widely spaced among fibres. Both are healthy.")
 ```
 
+## Tectum
+
+```{r}
+P("AL-tectum-superior", "Rostral midbrain. The superior colliculus forms the roof, the periaqueductal grey surrounds the aqueduct, and the dorsal raphe is the cluster of darker cells below it.")
+P("AL-tectum-inferior", "Caudal midbrain. The inferior colliculus has a round, evenly packed central nucleus inside a looser shell. The black dots further down are pigmented neurons, probably the upper end of the locus coeruleus.")
+P("AL-cells-tectum", "Both healthy. Left, the surface of the superior colliculus: a cell-poor rim, then many small neurons. Right, the central nucleus of the inferior colliculus: small to medium neurons spread evenly, without layers.")
+```
+
+- **Superior colliculus:** layered, and part of the circuit for gaze. **Inferior colliculus:** a relay for hearing. This is standard anatomy.
+- **Tau picks a different colliculus in each disease.** In 26 Alzheimer, 37 PSP and 11 control brains, tau burden was greater in the superior colliculus in PSP and in the inferior colliculus in Alzheimer's disease [@dugger2011].
+
+**Use this as the normal comparison** for the PSP tectum shown below, where almost no neurons are left.
+
 ## What each disease does here
 
 ### PSP: tau everywhere except the peduncles
@@ -143,7 +156,7 @@ Neuron loss in the nigra is part of the minimal criteria [@dickson2002], so nigr
 
 ## Gaps on this page
 
-- No high-power view of the healthy tectum is shown.
+- The layers of the superior colliculus are not marked; the atlas does not outline them here.
 - The healthy nigra comes from one adult brain [@ding2016], and pigment increases with age.
 - Annotated whole slides that would fill the gap are in the [Munich collection](sources.html), after free registration.
 
