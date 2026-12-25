@@ -169,7 +169,7 @@ grid(
   W("WU-d6eb0607", "Myelin stain. The white matter is nearly gone, and the U-fibres with it."),
   W("WU-68f46b67", "Optic nerve, myelin stain. Round holes split tissue that still stains blue."),
   W("WU-951b6f53", "Optic nerve, silver stain. Black axons run between the holes: the axons are kept."),
-  W("WU-3daa9b27", "Cortex. Large, pale, empty-looking astrocyte nuclei (arrowheads): Alzheimer type II cells, as in [liver failure](basics-tissue.html)."))
+  W("WU-3daa9b27", "Cortex. Large, pale, empty-looking astrocyte nuclei (arrowheads): Alzheimer type II cells, as in liver failure."))
 ```
 
 **The U-fibres are hit early.** That is the opposite of most leukodystrophies, and useful.
