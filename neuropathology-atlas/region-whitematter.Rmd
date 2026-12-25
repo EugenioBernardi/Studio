@@ -1,0 +1,198 @@
+---
+title: "White matter and the major tracts"
+bibliography: references.bib
+link-citations: true
+---
+
+```{r, include=FALSE}
+source("_setup.R")
+```
+
+**In one line:** normal white matter is packed myelinated axons with rows of small round oligodendrocyte nuclei between them, and most tracts cannot be told apart on a stained section, so you have to know where they run.
+
+## What normal white matter looks like
+
+```{r}
+grid(
+  W("WU-b51a330a", "An even pink field of fibres, with small round nuclei scattered evenly and no neurons in view. The fibres run in one direction."),
+  W("WU-33a017f6", "Myelin stained blue. In this block the colour is even from edge to edge; look for pale patches in any section you are given."),
+  W("WU-62deab70", "Myelin basic protein. The label lies between the nuclei, in the sheaths, and leaves the nuclei blue."),
+  W("WU-170dc4ab", "Frozen tissue. The oligodendrocyte nuclei (arrowheads) have no clear halo. The arrow marks a reactive astrocyte, with pink cytoplasm beside its nucleus.")
+)
+```
+
+- **Oligodendrocytes** are the commonest cell: 45–75% of the glia in human white matter, against 19–40% astrocytes and about 10% microglia [@wmin2021].
+- **The clear halo is an artefact.** It appears in paraffin sections and is missing from frozen ones. See the [cortex page](region-cortex.html) for examples.
+- **Rows of nuclei follow the axons.** Their direction tells you which way the tract runs, even without a myelin stain.
+
+### Rows of nuclei in four tracts
+
+```{r}
+P("AL-cells-tracts", "All four panels are at the same scale. In the genu and optic tract the nuclei form parallel rows, because the fibres run in the plane of the section. In the corona radiata the rows are faint, and in the optic radiation the nuclei sit in short clumps. In this brain the genu is much the most crowded.")
+```
+
+Cell density differs from tract to tract, so compare a block with the same tract in a control, not with white matter in general.
+
+### Normal, not a tumour
+
+```{r}
+grid(
+  W("WU-d7257bcd", "White matter that looks too cellular at low power."),
+  W("WU-cab3e3e8", "The same case, closer. The extra nuclei are oligodendrocytes in single file along the fibres (arrows). They are small, round and alike.")
+)
+```
+
+The source points to two reassuring signs: the cells keep their rows, and they do not crowd around neurons in the nearby cortex.
+
+## Axon and sheath
+
+```{r}
+grid(
+  W("WU-149983f8", "Plastic section of human pons. Each dark ring is a myelin sheath cut across; the pale centre is the axon. At upper right the fibres run lengthwise. The arrowheads mark oligodendrocytes, one group in a short row."),
+  W("WU-02800562", "One oligodendrocyte nucleus among sheaths of very different thickness. The sheath is the black ring and the axon is the grey centre."),
+  W("WU-b067dcc9", "Mouse optic nerve. At the node of Ranvier (arrow) the axon is bare. The myelin ends beside it in small loops (arrowhead)."),
+  W("WU-af7a4592", "Mouse optic nerve, closer. Follow one dark sheath along its axon to where it stops.")
+)
+```
+
+Most human axons are thin:
+
+- **Diameter:** myelinated axons in three human brains ranged from 0.16 to 9 µm, but the average was below 1 µm in most samples. A few much thicker axons were present throughout [@liewald2014].
+- **Little difference between tracts:** the range was similar in the superior longitudinal, uncinate and inferior fronto-occipital bundles and in the callosum [@liewald2014].
+- **The callosum varies from front to back.** Thin fibres are densest in the genu and least dense in the posterior midbody, where the thickest fibres peak [@aboitiz1992].
+
+```{r}
+P("PF-wm-axons", "Top row, superior longitudinal fascicle; bottom row, uncinate and inferior fronto-occipital fascicles. In every panel most axons are thin, with a few several times wider.")
+```
+
+## Where the tracts run
+
+There are three families:
+
+- **Projection fibres** join cortex to thalamus, striatum, brainstem and cord.
+- **Commissural fibres** cross the midline.
+- **Association fibres** join areas of one hemisphere. The long ones can only pass above the insula, through the corona radiata, or below it, through the external and extreme capsules [@mandonnet2018].
+
+On a cell stain the deep white matter is one pale field. The three plates below show the atlas's tract names on whole hemisphere sections from one adult brain [@ding2016]. **Red outlines** are the atlas's own borders for compact tracts. **Red dots** mark where the atlas places a name, and have no border.
+
+```{r}
+P("AL-tracts-front", "Frontal lobe, with the head of the caudate. Fine streaks fan out from the corona radiata into the gyri. Compare the three thin sheets beside the striatum: internal, external and extreme capsules.")
+P("AL-tracts-middle", "Level of the optic tract. The outlined tracts (anterior commissure, optic tract, fornix) can be recognised by eye. The uncinate, fronto-occipital and inferior longitudinal fascicles cannot.")
+P("AL-tracts-back", "Level of the splenium and pons. The optic radiation runs lateral to the ventricle, with the tapetum between them. The arcuate and superior longitudinal names sit above, in the same pale field.")
+```
+
+*SLF, superior longitudinal fascicle; ILF, inferior longitudinal fascicle; IFOF, inferior fronto-occipital fascicle.*
+
+| Tract | Family | Where to find it | What it links |
+|---|---|---|---|
+| Corticospinal and corticobulbar | Projection | Corona radiata, internal capsule, middle of the peduncle, base of the pons, pyramid | Motor cortex to brainstem and cord. [Followed step by step here](region-motor.html) |
+| Optic radiation | Projection | Lateral wall of the temporal and occipital horns | Lateral geniculate to primary visual cortex |
+| Fornix | Projection | Under the callosum, then down through the hypothalamus | Hippocampus to mammillary body and septum |
+| Corpus callosum | Commissural | Floor of the interhemispheric fissure | Matching areas of the two hemispheres |
+| Anterior commissure | Commissural | In front of the fornix columns, then under the lentiform nucleus | Mainly the two temporal lobes |
+| Superior longitudinal and arcuate | Association | Above the insula, lateral to the corona radiata | Frontal with parietal and temporal cortex |
+| Uncinate | Association | Curves over the stem of the lateral fissure | Orbitofrontal with anterior temporal cortex |
+| Inferior fronto-occipital | Association | Through the extreme and external capsules, above the uncinate | Frontal with occipital and temporal cortex |
+| Inferior longitudinal | Association | Lateral to the optic radiation | Occipital with temporal cortex |
+| Cingulum | Association | White core of the cingulate gyrus, then of the parahippocampal gyrus | Medial frontal, parietal and temporal cortex |
+
+The table is standard anatomy. **The names are not settled:** papers use the same name for different bundles, and different names for the same one [@mandonnet2018].
+
+### What dissection adds
+
+```{r}
+P("PF-wm-vof", "Panels B and D: with the cortex peeled away, the arcuate arches around the insula (red dots). Behind it, the vertical occipital fascicle runs up and down (blue). Panel C is tractography, not tissue.")
+```
+
+The vertical occipital fascicle joins dorsal visual areas to the back of the fusiform gyrus, and lies lateral to the inferior longitudinal fascicle [@vof2020]. The cingulum has been divided into five parts by the same mixture of dissection and tractography [@cingulum2016].
+
+### The wall of the ventricle: the sagittal stratum
+
+```{r}
+P("PF-wm-stratum-1", "Panel B: three layers beside the ventricle, from inside out. Tapetum (Tp), sagittal stratum (SSt), inferior longitudinal fascicle (ILF). The stratum is the darker band, visible to the naked eye.")
+P("PF-wm-stratum-7", "Human tissue in polarised light, where colour shows fibre direction. The dark stratum has an inner (SSti) and an outer (SSte) layer. Follow the fine fibres that leave the tapetum and cross both (dotted arrows).")
+```
+
+The outer layer is mostly optic radiation. The inner layer carries other fibres, probably leaving the cortex [@caspers2022]. Most of that work was done in vervet monkeys, with one human hemisphere as a comparison.
+
+## Just under the cortex: U-fibres
+
+```{r}
+P("PF-wm-swm", "Panel e: the boxes show where the short fibres were sampled, just under the cortex. Compare panel c (callosum) with panel f (superficial white matter), at the same scale: most sheaths in f are thinner.")
+```
+
+- **These are most of the brain's connections.** Long deep bundles carry only about 2% of the fibres joining areas of one hemisphere [@liewald2014].
+- **Thinner and slower:** callosal axons and their myelin are about 25% thicker. Estimated median conduction speed is 3.4 m/s in the callosum and 2.7 m/s here [@swm2025].
+- **Rich in iron:** a band about 0.5 mm wide holds iron, mainly in oligodendrocytes. On iron-sensitive MRI it shows up because of the iron, not extra myelin [@swmiron2020].
+- **A trap for tractography:** in macaques, dense sheets of superficial fibres kept long tracts from being traced to about half the cortical surface [@reveley2015].
+
+**Check the U-fibres in any white matter disease.** They were relatively spared in a family with adult-onset leukodystrophy with spheroids [@marotti2004]. [PML](disease-pml.html) often involves them.
+
+## Neurons in white matter are normal
+
+```{r}
+P("PF-wm-neurons", "Dark cell bodies among the fibres. Single arrows mark spindle-shaped cells, double arrows pyramidal cells, one asterisk multipolar cells, and two asterisks an upside-down pyramidal cell.")
+```
+
+Scattered neurons make up at least 3% of cortical neurons, by one estimate 600 million to 1.1 billion cells. They are densest under the crown of a gyrus, sparsest under the floor of a sulcus, and fewer with depth [@wmin2021]. Some studies find more of them in epilepsy, but there is no direct proof that they are neurons whose migration stopped early [@wmin2021]. Compare the same position in a control before calling an excess.
+
+## Myelin arrives late
+
+```{r}
+grid(
+  W("WU-ed03bd6b", "Pons at two months of age. The descending fibres in the base are pale because their myelin is incomplete, not lost."),
+  W("WU-a7633486", "Adult pons, silver stain for axons. The dark band at the bottom is fibres cut lengthwise. The arrow marks descending fibres cut across, which look like dots.")
+)
+```
+
+- **In the first two years,** 62 sites studied in 162 infants matured in eight different patterns. Starting early did not always mean finishing early [@kinney1988].
+- **U-fibres are the last to myelinate,** as late as the fourth or fifth decade by some accounts [@swmiron2020].
+- **So a pale tract in an infant needs an age-matched control** before it is called disease.
+
+## Ageing: what a bright MRI signal means
+
+```{r}
+P("PF-wm-wmh", "FLAIR on the left, myelin stain on the right, where normal white matter is green. Row A: the two agree. Row B: MRI shows more than the tissue beside the ventricle (arrowhead). Row C: MRI shows less than the tissue in the deep white matter (arrow). Row D: both errors in one brain.")
+```
+
+| Pattern on MRI | What was found in tissue |
+|---|---|
+| Smooth caps and thin halo beside the ventricles | Not ischaemic: some myelin loss, with gliosis under a broken ependymal lining [@fazekas1993] |
+| Irregular or confluent patches | Ischaemic damage with arteriolosclerosis [@fazekas1993] |
+| Patches around widened perivascular spaces | No matching myelin loss in 12 of 14 brains [@wmh2013] |
+
+- **How well MRI finds myelin loss:** in 59 older people without dementia, sensitivity and specificity were 83% and 47% beside the ventricles, but 44% and 88% in deep white matter. The scans were on average more than five years before death, which may explain part of the mismatch [@wmh2013].
+- **Look at the veins too.** Collagen thickens the walls of periventricular veins with age. The more veins narrowed, the more white matter change on MRI [@moody1995; @keith2017].
+- **In Alzheimer's disease, the cause may be the cortex.** Parietal lesions showed axonal loss as well as myelin loss, and markers of axon degeneration that rose with cortical tau and amyloid, not with small vessel disease. In controls the lesions looked ischaemic [@mcaleese2017].
+
+<div class="inference">
+**Inference, not a finding.** In someone with suspected Alzheimer's disease, bright parietal white matter should not by itself add a diagnosis of vascular dementia. Part of it may be axons dying behind diseased cortex [@mcaleese2017], and signal beside the ventricles overstates myelin loss [@wmh2013]. Lacunes, strategic infarcts and irregular confluent lesions are better evidence. No study read here tested this as a rule.
+</div>
+
+## Is this white matter abnormal?
+
+| What you see | Normal explanation | What would make it disease |
+|---|---|---|
+| Pale blue myelin stain | Infant brain, thick or uneven staining | Sharp edge, macrophages, or [loss with axons kept](compare-demyelination.html) |
+| Too many nuclei | Rows of oligodendrocytes; a naturally crowded tract | Loss of rows, varied nuclei, crowding around neurons |
+| Neurons among the fibres | Interstitial neurons | A clear excess over the same site in a control |
+| Holes around vessels | Widened perivascular spaces | Pale myelin and gliosis around them |
+| One pale tract, sharp borders | Rarely normal in an adult | [Degeneration from a distant lesion](basics-tissue.html); in the corticospinal tract, [ALS](disease-als.html) |
+| Inclusions in oligodendrocytes | None | Synuclein: [multiple system atrophy](disease-msa.html). Tau: [globular glial tauopathy](disease-ggt.html), [corticobasal degeneration](disease-cbd.html), [PSP](disease-psp.html) |
+
+## Blocks to take
+
+- **Frontal and parietal white matter with overlying cortex,** so the U-fibres are in the block.
+- **The angle of the lateral ventricle,** for caps, veins and MS plaques.
+- **Corpus callosum** near the midline, and the **internal capsule**.
+- **One myelin stain and one axon stain on neighbouring sections.** Myelin loss alone and axon loss with its myelin look the same on the first.
+
+## Gaps on this page
+
+- Not reviewed by a neuropathologist. Of the 18 papers cited, ten were searched in full text and eight were read only as abstracts.
+- The hemisphere and cell-level plates come from one adult brain. The tract dots are the atlas's name positions, not borders.
+- The tract table, the "abnormal or not" table and the list of blocks are standard knowledge without individual citations.
+- There is no whole hemisphere on a myelin stain: no open-licence plate of high quality was found. The images of the node of Ranvier are from a mouse.
+- The leukodystrophies and small vessel disease are touched on only here. Neither has its own page yet.
+
+## References

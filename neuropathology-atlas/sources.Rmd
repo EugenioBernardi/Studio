@@ -20,7 +20,7 @@ How each source may be used, checked on 22 December 2026. Terms change, so check
 | Source | What it offers | Terms and access |
 |---|---|---|
 | [Human Brainstem and Cerebellum Atlas](https://doi.org/10.1523/JNEUROSCI.0587-22.2022) | Ten levels, MRI beside Nissl, with transmitter maps | CC BY 4.0. Four plates are shown here |
-| [Allen Human Reference Atlas](https://atlas.brain-map.org/) | Annotated adult human sections at cellular resolution | [Non-commercial use](https://alleninstitute.org/legal/terms-of-use) with credit. Thirty-seven plates from one adult brain are shown here [@ding2016]. They are cropped, with scale bars, and eleven carry the atlas's outlines |
+| [Allen Human Reference Atlas](https://atlas.brain-map.org/) | Annotated adult human sections at cellular resolution | [Non-commercial use](https://alleninstitute.org/legal/terms-of-use) with credit. Forty-one plates from one adult brain are shown here [@ding2016]. They are cropped, with scale bars, and fourteen carry the atlas's outlines |
 | [BigBrain](https://bigbrainproject.org/) | One whole brain, 20 µm, cell-body stain | The website states CC BY-SA for its images; the data have a [separate licence](https://bigbrainproject.org/maps-and-models.html). Linked |
 | [Julich-Brain](https://julich-brain-atlas.de/) | Probability maps of cytoarchitectonic areas | CC BY-NC-SA 4.0. Linked |
 | [Michigan State brain collections](https://brains.anatomy.msu.edu/) | Stained whole human sections | Terms not confirmed. Linked |

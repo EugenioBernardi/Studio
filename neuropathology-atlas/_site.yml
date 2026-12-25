@@ -20,6 +20,7 @@ navbar:
         - {text: Pons and medulla, href: region-brainstem.html}
         - {text: Cerebellum and its nuclei, href: region-cerebellum.html}
         - {text: "Motor cortex, corticospinal tract and spinal cord", href: region-motor.html}
+        - {text: "White matter and the major tracts", href: region-whitematter.html}
         - {text: "Ventricles, choroid plexus and meninges", href: region-barriers.html}
     - text: Diseases
       menu:
