@@ -20,12 +20,18 @@ Every structure outlined on the Allen Institute's adult human brain atlas, `r fo
 cat("<style>", readLines("viewer/viewer.css"), "</style>", json_block(sx, "structure-data"), "<script>", readLines("viewer/structures.js"), "</script>", sep = "\n")
 ```
 
+```{r}
+src <- readr::read_csv("data/structures/sources.csv", show_col_types = FALSE)
+```
+
 ## About the index
 
 - **Names and order** follow the Allen Institute's ontology for the human brain. Its single cortical layers are left out here, and so is the simpler second list that it uses for gyri alone.
 - **The facts are this atlas's own wording:** `r length(unique(facts$line))` of them, `r n[["P"]]` on function, `r n[["C"]]` clinical and `r n[["A"]]` on pathology. Small neighbouring subdivisions share one.
-- **Most have no citation.** They are standard teaching, written by an AI model and not reviewed by a neurologist, an anatomist or a neuropathologist. The `r nrow(readr::read_csv("data/structures/sources.csv", show_col_types = FALSE))` facts with a "Source" link were compared with that paper's abstract.
+- **`r nrow(src)` facts link to a paper.** "Source" (`r sum(src$fit == "full")` facts) means that the paper's abstract supports the fact. "Related paper" (`r sum(src$fit == "part")`) means that it supports only part of the fact, or covers a wider or neighbouring region, or another species.
+- **The rest, `r length(unique(facts$line)) - nrow(src)`, have no citation.** They are standard teaching for which no fitting paper was found.
+- **How it was checked:** an AI model wrote the facts first, then searched PubMed and compared each one with the best-matching sentences of the abstracts, not the full papers. Where a paper disagreed, the fact was corrected. No neurologist, anatomist or neuropathologist has reviewed them.
 - **Animal work is named as such.** For many small nuclei, little is known in people.
-- **Before quoting a fact, check it.** The PubMed link under each structure is a place to start.
+- **Before quoting a fact, read the paper.** Where there is none, the PubMed link under each structure is a place to start.
 
 *Names and hierarchy: Allen Institute, [Allen Human Brain Reference Atlas](https://atlas.brain-map.org/), for non-commercial use.*

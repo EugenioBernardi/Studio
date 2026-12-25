@@ -40,7 +40,7 @@ OFCm|P|Signals how rewarding something is, including food when hungry.
 A14r|P|Active when people compare the value of unlike rewards.
 A14c|P|Has strong links with the hypothalamus and so with the body's internal state.
 OFCi|P|Receives smell, taste, touch and sight, and combines them into flavour.
-A11|C|Bilateral damage can leave a person who knows the social rules but does not follow them.
+A11|C|In one study, damage to the ventromedial frontal lobe, which includes this area, impaired the reading of other people's expressions.
 A11m|P|Tracks changes in the value of a reward.
 A11l|P|Responds to more abstract rewards, such as money.
 A13|P|In monkeys, neurons here stop responding to a food once the animal has eaten its fill.
@@ -61,7 +61,7 @@ PoPC|A|Early loss of metabolism here on FDG-PET is typical of Alzheimer's diseas
 SPC|C|Bilateral damage causes optic ataxia: misreaching for objects that are clearly seen.
 A5|P|Combines joint position and touch into a sense of where the limb is.
 A5ci|P|Its cingulate part links body sensation with the motor control of the leg.
-A5l|P|Helps to guide reaching with body-centred signals.
+A5l|P|Helps to guide reaching. In monkeys, cells here code where the target is relative to the hand.
 A5m|P|Represents the leg and trunk near the midline.
 A7|C|Damage causes difficulty in locating objects and shifting attention in space.
 A7r|P|Active in planning hand and arm movement.
@@ -89,7 +89,7 @@ A1C|C|Damage on both sides can cause cortical deafness.
 A41|P|Arranged by pitch, from low to high.
 A1Cr|P|Has its own pitch map, a mirror image of the one beside it.
 A42|P|Prefers complex sounds to pure tones.
-SLTC|C|Loss on both sides can cause pure word deafness: speech is heard but not understood.
+SLTC|C|Damage on the language side alone, or less often on both sides, can cause pure word deafness: speech is heard but not understood.
 ASTC|P|Active in understanding speech and in recognising voices.
 ISTC|P|Encodes the sound features that make up speech.
 STC|C|Part of Wernicke's area. Damage causes fluent speech with poor understanding.
@@ -154,7 +154,7 @@ A23|P|A hub of the network that is active at rest.
 A31|P|Links the resting network with visual and attention areas.
 PACx|A|Where the first cortical tau tangles of Alzheimer's disease appear.
 PArCx|A|Bears the brunt of Braak stages I and II.
-A35|A|Its transentorhinal part is the first cortical site of tau tangles.
+A35|A|An early site of tau tangles. Braak's scheme puts its transentorhinal part first, but a 2018 series found the entorhinal cortex first in most brains.
 A35r|C|Damage impairs recognition of objects as familiar.
 A35c|P|Passes object information towards the hippocampus.
 EC|A|Layer II neurons are lost early: in one study, about 60% were gone in very mild Alzheimer's disease.
@@ -201,7 +201,7 @@ CA2Usr CA2Rsr CA2Csr|P|In mice, CA3 inputs here do not strengthen readily with u
 CA3Usl CA3Rsl CA3Csl|P|Giant mossy-fibre terminals from granule cells end here; one can make a CA3 cell fire.
 CA1Usp CA1Rsp CA1Csp|A|Shows tangles, Hirano bodies, granulovacuolar degeneration and red neurons, often in the same section.
 CA2Usp CA2Rsp CA2Csp|P|Narrow and densely packed; in the mouse its cells carry the vasopressin 1b receptor.
-CA3Usp CA3Rsp CA3Csp|P|In rodents its place cells change their pattern abruptly when the surroundings change.
+CA3Usp CA3Rsp CA3Csp|P|In rodents its place cells tolerate small changes in the surroundings but take up a new pattern in a clearly different place.
 CA1Uso CA1Rso CA1Cso|A|Alveus and oriens hold interneurons that are lost early in models of epilepsy.
 CA2Uso CA2Rso CA2Cso|A|Lewy neurites in CA2 and CA3 are a feature of Lewy body disease.
 CA3Uso CA3Rso CA3Cso|P|Return fibres linking CA3 cells to each other run here.

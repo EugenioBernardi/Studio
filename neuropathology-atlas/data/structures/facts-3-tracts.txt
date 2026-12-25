@@ -92,7 +92,7 @@ PriS|P|The first folds to form, before birth; they vary least between people.
 cas cas-r cas-c cas-cs cas-ci|P|Its upper bank sees the lower half of the opposite field, its lower bank the upper half.
 cals|C|Blood here points to rupture of a pericallosal aneurysm.
 cs|C|Bleeding confined to it in an older person is typical of amyloid angiopathy.
-cis|C|Its narrow back half beside a wide front half is a clue to PSP or normal pressure hydrocephalus.
+cis|C|A narrow back half beside a wide front half points to normal pressure hydrocephalus. In one small study every patient with it had this sign and none with PSP did.
 csr csr-u csr-l|C|The insular ribbon beside it loses definition within hours of a middle cerebral artery stroke.
 cols cols-r cols-c|A|The transentorhinal cortex, where tangles begin, lies on its inner bank.
 hf|C|Small cysts in its remnant are common on MRI and harmless.

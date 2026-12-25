@@ -13,7 +13,7 @@ PAGV|P|In animals it produces freezing, and contains cells that promote REM and 
 Dk|P|Takes part in eye movement, though its exact role is unknown.
 PC3|P|A small cell group beside the main nucleus, linked with pupil and lens control.
 MRa|A|Among the earliest subcortical sites of tau in Alzheimer's disease.
-DR|A|Takes up tau very early in life in some brains, before the cortex.
+DR|A|Contained tau tangles in more than a fifth of brains that had none in the cortex.
 Lin CLiZ RLin|P|Contains both serotonin and dopamine neurons, which reach the forebrain.
 MnR|P|Its serotonin fibres to the hippocampus reduce theta rhythm in animals.
 isRt|P|A narrow zone between midbrain and pons linked with arousal and gaze.
@@ -28,7 +28,7 @@ SNR|A|Rusty with iron in pantothenate kinase-associated neurodegeneration.
 VTR|A|Less severely affected than the nigra in Parkinson's disease.
 VTA|P|Its dopamine neurons signal a reward that is better than expected.
 IF|P|A midline part of the dopamine area that reaches the accumbens.
-PBP|A|Relatively spared in Parkinson's disease compared with the ventral nigra.
+PBP|A|Not spared in Parkinson's disease: one count found 40 to 50% fewer neurons here.
 PaN|A|Among the dopamine cells least affected in Parkinson's disease.
 IP|P|Receives the habenula and is central to nicotine withdrawal in mice.
 XMTg|P|Small groups that coordinate eye, head and arousal signals.
@@ -61,7 +61,7 @@ poc|C|Damage causes loss of upward gaze.
 scp|A|Thins in PSP, and is part of the MR parkinsonism index.
 cbth|C|The pathway for tremor: surgeons aim at it with stimulation or focused ultrasound.
 MV Aq|C|Narrowing causes hydrocephalus. The commonest congenital form gives large lateral and third ventricles with a small fourth.
-MSS|A|A concave upper profile on a midline cut supports PSP.
+MSS|A|A concave upper profile on a midline cut suggests PSP, but it was also seen in normal pressure hydrocephalus and Alzheimer's disease.
 ipf|C|Blood limited to this area can follow a non-aneurysmal bleed, which has a good outlook.
 r3|C|A posterior communicating aneurysm compresses it, usually with a large pupil.
 r4|C|The only cranial nerve to leave from the back of the brainstem; easily injured by a blow to the head.

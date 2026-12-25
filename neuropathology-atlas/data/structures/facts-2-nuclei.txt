@@ -162,11 +162,11 @@ MHN|P|Very rich in nicotinic receptors. In mice it limits nicotine intake and dr
 PaV|P|In rodents, signals stress and wakefulness to the accumbens and amygdala.
 Pin|C|Makes melatonin at night. A pineal tumour can cause Parinaud syndrome.
 VTH|P|Surrounds and restrains the dorsal thalamus.
-FF|C|Lesions in Forel's field were an early surgical treatment for tremor.
+FF|C|Lesions in Forel's field were proposed for Parkinson's disease in 1963 and have been studied again recently.
 ZI|C|Its rear part is used as a target for stimulation in tremor.
 PSTh|P|In mice it can reduce feeding.
 R Rmc Rpc|P|Makes the spindles of light sleep.
-SubTH|C|A small stroke here classically causes hemiballism on the opposite side.
+SubTH|C|A lesion here classically causes hemiballism on the opposite side, but in most patients in published series the lesion lay elsewhere.
 STH|C|The main target for stimulation in Parkinson's disease. In PSP it shrinks and fills with tangles.
 STHm|C|Its limbic part: current that reaches it can cause elation or impulsivity.
 STHld|C|The motor part, where the best response in Parkinson's disease is found.

@@ -17,3 +17,10 @@ test_that("a missing or unknown structure stops the build", {
   writeLines(c(l, "ZZZ|P|Something about nothing."), f); expect_error(structure_index(d), "unknown structure: ZZZ")
   writeLines(c(l, "NP|X|Something about nothing."), f); expect_error(structure_index(d), "bad fact line")
 })
+test_that("each source has a DOI and a stated fit, and is the only one for its fact", {
+  d <- copy(); f <- file.path(d, "sources.csv"); l <- readLines(f)
+  writeLines(c(l[1], sub(",(full|part)$", ",maybe", l[2])), f); expect_error(structure_index(d), "fit must be")
+  writeLines(c(l[1], "EC,not-a-doi,1,full"), f); expect_error(structure_index(d), "bad DOI for: EC")
+  writeLines(c(l, l[2]), f); expect_error(structure_index(d), "two sources")
+  x <- structure_index(dir); q <- setNames(x$q, x$a); expect_equal(unname(q[c("EC", "GPe")]), c(NA, 1L))
+})
