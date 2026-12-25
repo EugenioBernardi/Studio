@@ -20,7 +20,8 @@ cat("<style>", readLines("viewer/viewer.css"), "</style>", json_block(pairs, "vi
 
 ## How to read a pair
 
-- **The two brains are different people.** The healthy image is not the same person before the disease.
+- **The two brains are different people**, except where the line above the pair says otherwise. The healthy image is not the same person before the disease.
+- **"Control" nearly always means a healthy brain.** The one exception is the nerve roots, where the control is the spared dorsal root of a person with ALS.
 - **Stain and magnification often differ.** The line above each pair says so. Compare what the line names, and do not count cells across the two unless it says that you can.
 - **A missing disease means a missing image.** It does not mean that the region is spared.
 - **Most healthy brainstem and forebrain plates come from one adult donor** of the Allen Institute. Open one to see it at full size.

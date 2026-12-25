@@ -29,7 +29,7 @@ function diseases(keep) {
 function show() {
   const i = all.findIndex(p => p.region === region.value && p.disease === disease.value), p = all[i], mine = ++turn;
   said.replaceChildren(el('b', {}, 'Compare: '), p.compare);
-  out.replaceChildren(pane(p.a, `Healthy: ${p.region.toLowerCase()}`, mine), pane(p.b, p.disease, mine));
+  out.replaceChildren(pane(p.a, `Control: ${p.region.replace(/^[A-Z](?!larke)/, c => c.toLowerCase())}`, mine), pane(p.b, p.disease, mine));
   only.textContent = `Pair ${i + 1} of ${all.length}`;
 }
 function step(n) { const i = all.findIndex(p => p.region === region.value && p.disease === disease.value), p = all[(i + n + all.length) % all.length]; region.value = p.region; diseases(p.disease); show() }
