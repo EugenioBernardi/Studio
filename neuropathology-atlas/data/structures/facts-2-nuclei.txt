@@ -6,7 +6,7 @@ CEm|P|Its fibres to the brainstem raise heart rate and cause freezing in animals
 CEl|P|Holds opposed groups of inhibitory neurons that turn fear responses up or down in mice.
 CMN|A|Among the first temporal regions to take up alpha-synuclein in Lewy body disease.
 Co|P|Receives direct olfactory input.
-CoA CoAd CoAv|P|In mice, odours that attract or repel without learning act through this pathway.
+CoA CoAd CoAv|P|In mice a neighbouring part, the posterolateral cortical amygdala, drives inborn attraction to some odours and avoidance of others.
 CoP CoPd CoPv|P|Processes social odours in animals.
 Me|P|In rodents it guides mating and parental behaviour through scent.
 MeR|P|In rodents it receives input from the accessory olfactory system, which is vestigial in adult humans.
@@ -36,7 +36,7 @@ BNST|P|Sustains anxiety over long periods, while the amygdala reacts to sudden t
 BNSTm|P|In animals it takes part in sexual and parental behaviour.
 BSTmr BSTmc BSTmv|P|Contains many receptors for sex hormones; some of its parts differ in size between men and women.
 BNSTl|P|Rich in the stress peptide CRF.
-BSTld BSTlv|P|Receives one of the densest noradrenaline supplies in the brain, mostly from the medulla.
+BSTld BSTlv|P|The ventral part of the bed nucleus receives one of the densest noradrenaline supplies in the brain.
 BSTlcn BSTlcn-s|A|The central part has been reported to be smaller in women than in men.
 BSTlc BSTlcm BSTlcd BSTlcv|P|Links the amygdala with the brainstem centres for breathing and heart rate in animals.
 BNSTsc BNSTin|P|Scattered cells along the stria terminalis, a continuation of the main nucleus.
@@ -48,7 +48,7 @@ Ca|A|Flattened in Huntington disease, so that the frontal horns widen.
 CaH|C|An infarct here is more likely to cause apathy or disinhibition than weakness.
 CaB|P|Serves eye movements and visual habits.
 CaT|A|One of the first sites of neuronal loss in Huntington disease.
-Eca|P|Contains the largest reserve of neural stem cells in the infant brain; it falls quiet in early childhood.
+Eca|P|In infants it holds many newly formed, migrating neurons. This activity falls sharply after about 18 months.
 Pu|C|The commonest site of haemorrhage from hypertension.
 PuPV|A|Loses dopamine first in Parkinson's disease and is most severely shrunken in MSA with parkinsonism.
 NAC|C|A target for deep brain stimulation in obsessive-compulsive disorder.
@@ -68,18 +68,18 @@ SEP|P|Paces the theta rhythm of the hippocampus.
 MSN|P|Its cholinergic and inhibitory neurons drive hippocampal theta waves in animals.
 LSN|P|In animals, damage causes septal rage: exaggerated defensive aggression.
 LSNd LSNi LSNv|P|Receives hippocampal output and passes it to the hypothalamus.
-CSN|P|Links the hippocampus with the habenula.
+CSN|P|In mice it links the hippocampus with the medial habenula.
 SFi TSN|P|Sends fibres to the medial habenula through the stria medullaris in animals.
 SHi|P|A thin strip of hippocampal remnant without a known separate role.
 Ld|P|A minor cell zone at the edge of the septum; no separate role is established.
 SHy|P|A transition between septum and hypothalamus, linked with fluid balance in animals.
 BNM|A|Loses cholinergic neurons in Alzheimer's disease, and often more in Lewy body dementia. This is the reason for cholinesterase inhibitors.
 NDB|P|Supplies acetylcholine to the hippocampus and olfactory bulb.
-NDBv|P|The main source of acetylcholine for the hippocampus.
+NDBv|P|A major source of acetylcholine for the hippocampus.
 NDBh|P|Supplies the olfactory bulb.
-NSP|P|A cholinergic group so far described mainly in primates, thought to supply the frontal opercular cortex.
+NSP|P|A cholinergic group within the nucleus basalis, studied for its possible role in language.
 IsCj IsCjs|P|Dense clusters of tiny neurons, rich in the dopamine D3 receptor.
-IsCjm|P|In mice its D3 cells control grooming.
+IsCjm|P|In mice, D3 cells of the islands of Calleja control grooming.
 SI|C|Sits on the path of the ansa peduncularis and basal nucleus; thinning on MRI is reported in Lewy body dementia.
 SI-pc SI-nc|A|Islands of small cells are normal here and should not be read as inflammation.
 Die|C|Small strokes here can cause coma, amnesia or gaze palsy.
@@ -178,13 +178,13 @@ DPe|P|A thin cell sheet along the ventricle that is not known to have a separate
 AVPe|P|In female rodents its kisspeptin cells trigger ovulation.
 AMPO|P|Takes part in temperature control in rodents.
 MPA|P|In rodents it drives parental and male sexual behaviour.
-MPN|P|In mice it is much larger in males.
+MPN|P|In rats, a cell group in this region is larger in males.
 LPA|P|Its inhibitory cells promote sleep in rodents.
 IMH|A|Holds the intermediate nucleus, probably the human sleep-promoting centre. In Alzheimer's disease, fewer cells went with more broken sleep.
 MnPO|P|Senses thirst and salt, and also promotes sleep.
 HTHso|C|Surgery or a tumour near here often causes diabetes insipidus.
 PeVso|P|Makes somatostatin, which restrains growth hormone.
-AHN|P|Active in defence and in losing heat, in animals.
+AHN|P|In mice, its inhibitory cells control defensive attack.
 PV|P|Starts the stress response by releasing CRH; also makes vasopressin and oxytocin.
 UnN|P|A small group described mainly in primates; its role is unknown.
 SCN|A|The body clock. It loses vasopressin cells in Alzheimer's disease.
@@ -194,7 +194,7 @@ SuV|P|In the infundibular region its kisspeptin and neurokinin B cells take part
 SPZ|P|Passes the clock signal on to the rhythms of sleep and temperature.
 HTHtub|C|Tumours here cause weight gain and pituitary failure.
 PeVtub|P|Some of its cells make TRH, which drives the thyroid.
-JPLH|P|In mice, some cells here inhibit feeding circuits.
+JPLH|P|In rats, some cells here respond to leptin, a signal of satiety.
 DHA|P|Raises heat production through brown fat in rodents.
 DMH|P|Links the clock with waking, feeding and body temperature.
 VMH VMHd VMHv VMHc|C|Damage causes overeating and obesity.

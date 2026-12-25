@@ -28,7 +28,7 @@ A46d|P|Strongly linked with the posterior parietal cortex for spatial working me
 A46v|P|Linked with the ventral visual stream for remembering objects.
 VFC|P|On the right it helps to stop an action already under way; on the left it serves language.
 A44|C|Part of Broca's area. A lesion limited to Broca's area usually causes brief mutism; lasting aphasia needs a larger lesion.
-A44d|P|Active when processing the order of words in a sentence.
+A44d|P|Active when words are merged into a phrase by the rules of grammar.
 A44v|P|Linked to the sound structure of words and to planning speech.
 A44op|C|The opercular part is a core site of atrophy in the nonfluent variant of primary progressive aphasia.
 A45|P|The other part of Broca's area, more engaged by meaning than by speech sounds.
@@ -209,7 +209,7 @@ Sub|P|The main way out of the hippocampus, towards the cortex, thalamus and mamm
 S|A|Often relatively preserved beside a devastated CA1 in ischaemia and hippocampal sclerosis.
 S-U S-R S-C|P|Its burst-firing neurons can start seizure-like discharges in tissue from people with temporal lobe epilepsy.
 ProS|A|Dense tangles and granulovacuolar change occur here together with CA1 in Alzheimer's disease.
-ProU ProR ProC|P|Receives a strong input from the amygdala, linking emotion with memory.
+ProU ProR ProC|P|Sends fibres to the amygdala in monkeys, linking memory with emotion.
 SuS|P|A thin remnant of hippocampus above the callosum, with no known clinical role of its own.
 IG|P|A vestige of the hippocampus on top of the callosum. In rats it receives entorhinal input.
 TT|P|Continues the indusium griseum towards the septum and receives olfactory input.

@@ -57,7 +57,7 @@ This is a study and teaching resource. It is not for diagnostic use.
 - **What was compared:** all 517 cited lines in the written pages, each set against the best-matching passages of the papers it cites.
 - **How deep it went:** of 265 papers cited, 154 could be searched in full text and 110 only as abstracts. For one (`toyoshima2011`) only the title was available. The file `data/source_access.csv` lists which is which.
 - **What it cannot show:** passages were matched by software and then read by an AI model. The papers were not each read from start to finish. A detail that appears only in the body of a paper available here as an abstract could still be wrong.
-- **The structure index** was written later. Of its 905 facts, 724 link to a paper. For 117 of the clinical and pathology facts, passages of the full paper were checked; the other 607 were compared by abstract only. The page says which, and whether the paper supports the fact in full or in part. The other 181 are standard teaching without a source.
+- **The structure index** was written later. Of its 905 facts, 724 link to a paper. For 230 facts, passages of the full paper were checked; the other 494 were compared by abstract only. The page says which, and whether the paper supports the fact in full or in part. The other 181 are standard teaching without a source.
 - **Uncited statements,** tables and self-test answers were read through for errors against general knowledge, not against a source.
 - **No neuropathologist has reviewed the atlas.**
 

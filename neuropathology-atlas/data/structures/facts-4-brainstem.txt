@@ -23,7 +23,7 @@ PTg|A|Loses cholinergic neurons in Parkinson's disease and PSP, which goes with 
 RN|C|Damage near it causes Holmes tremor. In Claude syndrome it goes with an oculomotor palsy.
 SN|A|Pallor visible to the eye means that many pigmented neurons have been lost.
 SNC|A|In Parkinson's disease its ventrolateral cells go first. In normal ageing the dorsal cells are more affected.
-SNL|P|Projects to the tail of the striatum and amygdala in animals.
+SNL|P|Projects to the tail of the striatum in mice, where it takes part in responses to threat.
 SNR|A|Rusty with iron in pantothenate kinase-associated neurodegeneration.
 VTR|A|Less severely affected than the nigra in Parkinson's disease.
 VTA|P|Its dopamine neurons signal a reward that is better than expected.
@@ -39,7 +39,7 @@ PaC|P|Receives sound and pain signals in animals.
 PP|P|Lies beside the peduncle and receives sound in animals.
 PDTg|P|Linked with head direction in rats.
 PrC|P|A small group beside the posterior commissure, of uncertain role.
-PrEW|P|The likely true source of the fibres that constrict the human pupil.
+PrEW|P|The fibres that constrict the pupil start from cells near here. In humans these cells are scattered, not a compact nucleus.
 RIs SubB|P|Small groups beside the auditory pathway, of unknown role.
 MTc|C|Pressure on it causes Parinaud syndrome: upgaze palsy, pupils that react poorly to light, and lid retraction.
 SC|A|Takes heavy tau in PSP, which fits with slow vertical saccades.
@@ -135,7 +135,7 @@ I5|P|In animals it takes part in the diving reflex and apnoea.
 KF|P|Switches breathing from inspiration to expiration in animals.
 LDTg|P|Its cholinergic cells drive REM sleep and dopamine release.
 PCuN MPCu PF7|P|A small group near the facial nucleus, of unknown role.
-VLTg|P|Contains noradrenaline cells that act on pain and breathing in rodents.
+VLTg|P|Contains noradrenaline cells that project to the spinal cord and respond to pain, in rats.
 SGe|P|Linked with head-direction signals in rats.
 Mo|C|Compression by the cerebellar tonsils can stop breathing.
 MoPy|C|An infarct causes weakness of the opposite limbs that spares the face.

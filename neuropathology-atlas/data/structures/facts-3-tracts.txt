@@ -8,7 +8,7 @@ ccs|C|A small bright spot on diffusion MRI can appear and clear after seizures, 
 ccs-ma|C|With damage to the left visual cortex, a lesion here causes pure alexia: writing is kept but reading is lost.
 ccs-in|P|Carries fibres between the lower temporal and occipital regions.
 tap|P|Lines the lateral ventricle and joins the two temporal lobes.
-hac|P|Joins the habenulae; calcification here is common and harmless.
+hac|P|Joins the habenulae. Calcification of the habenula is a common incidental finding: 13% of children on CT in one study.
 hic|P|Small in humans. It joins the parahippocampal regions of the two sides.
 FIFT|A|Many of these pathways follow the pattern of tau or TDP-43 spread in degenerative disease.
 alv|P|Carries the axons of CA1 and subiculum towards the fimbria.
@@ -70,7 +70,7 @@ sprs|P|Carries fibres from the presubiculum region; its role in people is unknow
 slf|C|Damage on the right contributes to spatial neglect.
 slf-m|P|Joins the superior parietal lobe with the premotor cortex.
 slf-i|P|Joins the angular gyrus with the prefrontal cortex; linked with attention.
-slf-l|P|Joins the supramarginal gyrus with the lower frontal lobe; linked with speech and gesture.
+slf-l|P|Its third branch joins the supramarginal gyrus with the lower frontal lobe and is linked with language.
 sox|P|Fibres crossing beside the optic chiasm that do not come from the retina.
 thf|C|Passes above the subthalamic nucleus. Cutting cerebellar fibres here relieves tremor.
 unf|C|Cut in some temporal lobe operations, which can add to difficulty in naming people.
