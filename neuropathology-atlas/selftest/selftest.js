@@ -18,7 +18,7 @@ function start() {
   const [set, l1] = choose('Topic', [['', `Everything mixed (${all.length})`], ...sets.map(s => [s, `${s} (${all.filter(q => q.set === s).length})`])]);
   const [n, l2] = choose('Length', [['10', '10 images'], ['20', '20 images'], ['999', 'All images']]);
   const [how, l3] = choose('Answer by', [['', 'Choosing from four'], ['recall', 'Naming it myself']]);
-  show(el('div', { className: 'st-form' }, l1, l2, l3), button('Start the test', () => {
+  show(el('div', { className: 'st-form' }, ...(sets.length > 1 ? [l1] : []), l2, l3), button('Start the test', () => {
     recall = how.value === 'recall';
     begin(shuffle(all.filter(q => !set.value || q.set === set.value)).slice(0, +n.value));
   }));

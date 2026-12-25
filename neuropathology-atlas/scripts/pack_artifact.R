@@ -1,10 +1,9 @@
-# Turns _artifact/ into _publish/, the folder that is uploaded. An artifact holds at most 512 files,
+# Turns _artifact/ into _publish/pathology/ and _publish/anatomy/, the folders that are uploaded. An artifact holds at most 512 files,
 # and 256 MiB. WashU photos that appear on one written page are therefore joined end to end in one file
 # for that page, and every image is recompressed without loss (jpegtran, cwebp -lossless): no pixel changes.
 # Photos on the home page or in the self-test stay separate, so that those load at once.
 stopifnot("needs jpegtran and cwebp: apt-get install libjpeg-turbo-progs webp" = all(nzchar(Sys.which(c("jpegtran", "cwebp")))))
-src <- "_artifact"; out <- "_publish"; unlink(out, recursive = TRUE); dir.create(file.path(out, "img"), recursive = TRUE)
-h <- paste(readLines(file.path(src, "index.html"), encoding = "UTF-8"), collapse = "\n")
+source("R/sites.R"); src <- "_artifact"; unlink("_publish", recursive = TRUE)
 tight <- file.path(tempdir(), "tight"); dir.create(tight)
 raw_file <- \(f) readBin(f, "raw", file.size(f))
 is_png <- \(f) identical(readBin(f, "raw", 4)[2:4], charToRaw("PNG"))
@@ -16,8 +15,12 @@ shrink <- function(f) {
   if (bad || !file.exists(b) || file.size(b) >= file.size(a)) file.copy(a, b, overwrite = TRUE)
   invisible()
 }
-files <- list.files(file.path(src, "img")); invisible(parallel::mclapply(files, shrink, mc.cores = 4)); stopifnot(file.exists(file.path(tight, files)))
+pool <- list.files(file.path(src, "img")); invisible(parallel::mclapply(pool, shrink, mc.cores = 4)); stopifnot(file.exists(file.path(tight, pool)))
 is_webp <- \(f) identical(readBin(f, "raw", 4), charToRaw("RIFF"))
+pack <- function(site) {
+out <- file.path("_publish", site); dir.create(file.path(out, "img"), recursive = TRUE)
+h <- paste(readLines(file.path(src, paste0(site, ".html")), encoding = "UTF-8"), collapse = "\n")
+files <- pool[vapply(pool, \(f) grepl(paste0("img/", f), h, fixed = TRUE), NA)]
 wu <- grep("^WU-", files, value = TRUE)
 cut_at <- regexpr('<div id="[a-z0-9-]+" data-page="[^"]*" class="band" hidden>', h)
 starts <- gregexpr('<div id="[a-z0-9-]+" data-page="[^"]*" class="band" hidden>', h)[[1]]
@@ -47,7 +50,9 @@ for (k in which(grepl("\\.png$", keep))) if (is_webp(file.path(tight, keep[k])))
   final[k] <- sub("png$", "webp", keep[k]); h <- gsub(paste0("img/", keep[k]), paste0("img/", final[k]), h, fixed = TRUE)
 }
 writeLines(h, file.path(out, "index.html"), useBytes = TRUE)
-stopifnot(file.copy(file.path(tight, keep), file.path(out, "img", final)), file.copy(file.path(src, "catalogue.json"), out))
+stopifnot(file.copy(file.path(tight, keep), file.path(out, "img", final)), file.copy(file.path(src, paste0("catalogue-", site, ".json")), file.path(out, "catalogue.json")))
 all_files <- list.files(out, recursive = TRUE, full.names = TRUE); n <- length(all_files); mib <- sum(file.size(all_files)) / 2^20
-cat(length(home), "photos packed,", n, "files to upload,", round(mib), "of 256 MiB\n")
+cat(site, ":", length(home), "photos packed,", n, "files to upload,", round(mib), "of 256 MiB\n")
 stopifnot("over the 512-file limit" = n <= 512, "over the 256 MiB limit" = mib < 256)
+}
+for (site in names(site_url)) pack(site)
