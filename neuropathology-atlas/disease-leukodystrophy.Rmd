@@ -1,0 +1,302 @@
+---
+title: "Leukodystrophies"
+bibliography: references.bib
+link-citations: true
+---
+
+```{r, include=FALSE}
+source("_setup.R")
+```
+
+**In one line:** inherited diseases in which white matter fails to form, is lost or fills with fluid. The gene may act in the oligodendrocyte, but just as often in the astrocyte, the microglia, the axon or the vessel wall.
+
+They are usually taught as diseases of childhood. **Several first appear in adults,** and those are easily taken for multiple sclerosis, small vessel disease or frontotemporal dementia.
+
+## Start with the cell at fault
+
+The older groups were "no myelin", "lost myelin", "abnormal myelin" and "vacuoles". A 2017 classification asks instead which cell drives the damage [@leukoclass2017].
+
+| Group | Main diseases | The clue on the slide |
+|---|---|---|
+| **Myelin lost** | Adrenoleukodystrophy, metachromatic, Krabbe | Macrophages, each with its own contents |
+| **Myelin never formed** | Pelizaeus-Merzbacher | Pale white matter, few macrophages, islands of myelin round vessels |
+| **Myelin split by fluid** | Canavan disease | Holes, with axons kept |
+| **Astrocyte** | Alexander, vanishing white matter, megalencephalic leukoencephalopathy with cysts | Rosenthal fibres; or cavities with strangely little gliosis; or vacuoles |
+| **Microglia** | *CSF1R* disease (ALSP), Nasu-Hakola | Axonal spheroids and pigmented cells |
+| **Axon or neuron** | *TUBB4A* disease (H-ABC), GM1 and GM2 gangliosidosis | Neuronal loss or storage as well as pale white matter |
+| **Vessel** | [CADASIL](disease-svd.html), CARASIL, CARASAL | Thick small vessels, lacunes |
+
+**Four questions for the first slide:** Are there macrophages, and what is in them? Are the axons still there? Are the U-fibres spared? Are the astrocytes too many, too few or the wrong shape?
+
+## X-linked adrenoleukodystrophy
+
+**Gene:** *ABCD1*, on the X chromosome. Peroxisomes cannot take in very long-chain fatty acids, which build up in the brain, adrenal and testis [@ald2010]. **It is the inflammatory one.**
+
+```{r}
+grid(
+  W("WU-b243fcf9", "Three neighbouring sections of one block, first H&E. The centre of the white matter is pale. The cortex looks normal."),
+  W("WU-5b03b8bc", "Myelin stain. Blue remains only as a thin rim under the cortex: these are the U-fibres."),
+  W("WU-7eb25e98", "Silver stain for axons. The pale centre shows that axons have gone too, not just myelin."),
+  W("WU-1b9ce40d", "The edge of a lesion. Blue myelin fades out, and dark cuffs of cells surround the vessels just there."))
+```
+
+```{r}
+grid(
+  W("WU-f544869f", "A thick cuff of lymphocytes round a vessel. The pink cells around it are swollen reactive astrocytes."),
+  W("WU-ebfadd03", "Lymphocytes and macrophages together. Blue threads are the last myelinated fibres."),
+  W("WU-71bf80a1", "Little myelin is left (blue threads). Compare the next image, from the same place."),
+  W("WU-937c4e21", "Silver stain. Many black axons still run through the area: loss of myelin comes first."),
+  W("WU-ab3edbc7", "A burnt-out lesion. The cuff is thin and almost without lymphocytes."),
+  W("WU-91b58f3b", "Adrenal cortex. Some cells are ballooned and pale, beside a patch of lymphocytes."))
+```
+
+- **Who is at the edge:** macrophages and astrocytes lead. T cells are nearly as many, but stay near vessels. B cells are few [@aldcells1992].
+- **Microglia go first.** Just outside the lesion, where myelin still looks intact, they lose their normal markers and thin out [@leumicroglia2019].
+- **The blood--brain barrier may be weak from the start:** lack of ABCD1 changes endothelial cells [@aldbbb2015].
+
+**Adrenomyeloneuropathy** is the slow form of adult men, and of many carrier women. Axons die back in the long tracts of the cord, with little inflammation [@ald2010]. Dorsal root ganglion neurons shrink but do not die [@amndrg2001].
+
+```{r}
+grid(
+  W("WU-5a049e13", "Medulla. One pyramid is grey (arrow). In this case the cause was a lesion mostly in one hemisphere."),
+  W("WU-be3377c9", "Cord from the same case. The crossed corticospinal tract (arrow) and the uncrossed one (arrowhead) are both grey."))
+```
+
+## Metachromatic leukodystrophy
+
+**Gene:** *ARSA*. Without arylsulfatase A, sulfatide builds up in the brain, peripheral nerve and gallbladder [@leukoclass2017].
+
+```{r}
+P("PF-leu-mld", "Panel a: stripes of normal signal inside the abnormal white matter (arrows). They match myelin kept round vessels. Panel e: myelin gone from the depth, with a thin rim kept under the cortex. Panel g: macrophages full of pink granules. Panel l: thin myelin sheaths in a peripheral nerve.")
+grid(
+  W("WU-671772f9", "Cortex at the top, a blue band of spared U-fibres, then white matter full of purple cells."),
+  W("WU-57b10e5e", "Round purple macrophages packed with granules. Very few blue myelin fibres remain."),
+  W("WU-44555a44", "Two different cells: a macrophage (arrowhead) is round, a storage-laden astrocyte (arrow) is ragged and bluer."),
+  W("WU-f60fb0e0", "Acid cresyl violet. Sulfatide turns brown instead of violet: this is metachromasia. It is heaviest round the vessels and under the cortex."))
+```
+
+```{r}
+grid(
+  W("WU-98c3a009", "Sural nerve, plastic section. Dark material lies in Schwann cells (arrows), and some large axons have very thin myelin."),
+  W("WU-d93d2d0f", "Sural nerve, acid cresyl violet. Brown cells hold sulfatide (arrows). This needs a frozen section."),
+  W("WU-b99cb5eb", "Electron micrograph. The stripes and honeycomb inside the dark body are stacked sulfatide."),
+  W("WU-dec6e998", "Another inclusion, with fine parallel layers (arrow)."))
+```
+
+- **Freeze a piece.** Metachromasia shows on frozen sections with toluidine blue or acid cresyl violet [@leukoclass2017]. Paraffin processing removes the lipid.
+- **Neurons store it too:** in the thalamus, pallidum, dentate nucleus, cranial nerve nuclei and anterior horn. The cerebral cortex is hardly involved [@leukoclass2017].
+- **In adults the white matter may look normal to the naked eye** [@leukoclass2017].
+- **It can present as psychosis.** Of the published case reports with onset in adolescence or early adult life, 53% described psychosis [@mldpsychosis1992].
+
+## Krabbe disease (globoid cell leukodystrophy)
+
+**Gene:** *GALC*. Undigested galactosylceramide fills macrophages, which become **globoid cells**. A by-product, psychosine, kills the cells that make myelin [@krabbetx2022].
+
+```{r}
+grid(
+  W("WU-801a391e", "Myelin stain. The white matter is empty. A blue rim survives under each strip of cortex."),
+  W("WU-eec4962f", "Silver stain of the same place. Late in the disease the axons have gone as well."),
+  W("WU-bd9fb229", "Globoid cells beside a vessel: large, with several nuclei crowded together."),
+  W("WU-0590c876", "PAS turns the globoid cells pink-purple (arrow). Blue dots and threads are broken myelin."),
+  W("WU-bcf93d82", "Peripheral nerve. One axon has lost its myelin (arrow). Thin rings of Schwann cells surround others (arrowheads)."),
+  W("WU-7d05b4b5", "Electron micrograph of a macrophage. Straight, needle-like clefts (arrows) are the stored lipid."))
+```
+
+**What a transplant can and cannot do.** Two brains with the same disease, one untreated and one from a person given cord blood as an infant:
+
+```{r}
+P("PF-krabbe-4", "Top: untreated. White matter is grey and shrunken, with a thin pale line left under the cortex (white arrows). Bottom: transplanted. White matter is white and full. Only the back of the callosum is thin.")
+P("PF-krabbe-5", "Compare panel C with L: almost no blue myelin, then nearly normal. Compare panels I and R, the cord: after transplantation the corticospinal tracts (arrows) are still pale, while the posterior columns (arrowheads) are blue.")
+```
+
+After transplantation there were no globoid cells and no active loss of myelin. But the corticospinal tracts were badly affected, and the peripheral neuropathy still progressed [@krabbetx2022].
+
+- **In adults,** MRI showed abnormal corticospinal tracts in 94% and optic radiations in 89%. Only 59% had a neuropathy [@krabbeadult2013]. A slow spastic paraparesis may be all there is.
+- **A link to Parkinson's disease:** some neurons hold aggregated alpha-synuclein [@krabbesyn2014].
+
+## Alexander disease
+
+**Gene:** *GFAP*, a dominant gain of function, usually new in the child. **The hallmark is the Rosenthal fibre,** a bright pink rod or droplet inside an astrocyte [@leukoclass2017].
+
+```{r}
+P("PF-leu-alexander", "Panel a: the frontal white matter is worst. Panel e: Rosenthal fibres gather round a vessel. Panel f: and under the ependyma. Panel h: swollen Purkinje cell dendrites.")
+grid(
+  W("WU-97008e79", "A dense red band just under the pia: Rosenthal fibres in astrocyte endfeet."),
+  W("WU-df9e57f9", "Spinal cord. Red fibres line each vessel and the surface."),
+  W("WU-5e0322a8", "Early change. The astrocytes hold small pink granules, not yet rods, and so do their feet round the vessel."),
+  W("WU-15ef6c27", "GFAP. The processes are brown, but the inclusions are not: they show as pale dots in the cell body (arrow)."))
+```
+
+```{r}
+grid(
+  W("WU-1acbb6d0", "Plastic section. Dark blue droplets sit in astrocytes (arrowhead) and in their endfeet (arrow)."),
+  W("WU-ca61cfac", "Electron micrograph. A black, structureless mass set in a sheaf of fine filaments."),
+  W("WU-c52614fa", "Root entry zone. Rosenthal fibres stop exactly where the nervous system changes from central (left) to peripheral (right)."),
+  W("WU-defa476b", "Adult case, medulla. Both pyramids are pale and full of holes."))
+```
+
+- **Where they sit:** round vessels, under the pia, under the ependyma and through the white matter [@leukoclass2017].
+- **They contain more than GFAP:** alpha-B-crystallin, Hsp27, ubiquitin and p62 [@leukoclass2017].
+- **Infants:** large head, frontal white matter, seizures.
+- **Adults: think of the medulla.** In 112 late-onset cases the pattern was bulbar signs, ataxia and spasticity, with a thin medulla and upper cord [@alexadult2010]. Cerebral white matter may be normal on MRI.
+- **Rosenthal fibres alone are not Alexander disease.** They also form in [old gliosis](basics-tissue.html) and beside slow tumours. There they are local, not along every surface and vessel.
+
+## Vanishing white matter
+
+**Genes:** *EIF2B1* to *EIF2B5*, recessive. They control how protein-making starts, above all under stress. That fits the clinical story: **sudden decline after a fever or a minor head injury** [@leukoclass2017].
+
+```{r}
+P("PF-leu-vwm", "Panel b: dark areas inside bright white matter are fluid, not tissue (arrows). Panel e: the centre of the hemisphere has dissolved while the cortex is intact. Panel h: astrocytes with short, blunt arms. Compare panel i, normal ones in the cortex. Panel l: many immature oligodendrocytes.")
+grid(
+  W("WU-22cd0103", "Thin strands cross a cavity where white matter should be. The cortex above is intact."),
+  W("WU-9bf8dc82", "Cortex above, dissolving white matter below (arrows). There is almost no scar."),
+  W("WU-85b9eca2", "Rows and clusters of oligodendrocytes, far too many, one with foamy pigmented cytoplasm (arrow)."),
+  W("WU-5b66941f", "GFAP. The astrocyte is large, with thick and clumsy processes."))
+```
+
+- **Two paradoxes make the diagnosis.** A cavity with **hardly any gliosis**, and little myelin in spite of **more oligodendrocytes** [@vwmgfap2011].
+- **Why:** both cell types stay immature. Hyaluronan builds up in the matrix, most where damage is worst [@vwmhyal2013].
+- **Foamy oligodendrocytes help but are not always there** [@leukoclass2017].
+- **In women,** early ovarian failure may come before the neurology [@leukoclass2017].
+- **It is the commonest cause of cavities in adults.** In 13 of 17 adults with a cavitating leukoencephalopathy, the cause was an *EIF2B* gene [@adultcav2015].
+
+## Vacuoles: Canavan disease and MLC
+
+**Canavan disease** (*ASPA*, recessive): *N*-acetylaspartate cannot be broken down [@canavan1995].
+
+```{r}
+grid(
+  W("WU-d6eb0607", "Myelin stain. The white matter is nearly gone, and the U-fibres with it."),
+  W("WU-68f46b67", "Optic nerve, myelin stain. Round holes split tissue that still stains blue."),
+  W("WU-951b6f53", "Optic nerve, silver stain. Black axons run between the holes: the axons are kept."),
+  W("WU-3daa9b27", "Cortex. Large, pale, empty-looking astrocyte nuclei (arrowheads): Alzheimer type II cells, as in [liver failure](basics-tissue.html)."))
+```
+
+**The U-fibres are hit early.** That is the opposite of most leukodystrophies, and useful.
+
+**Megalencephalic leukoencephalopathy with subcortical cysts** (MLC; *MLC1* or *GLIALCAM*): a large head with a mild course.
+
+```{r}
+P("PF-leu-mlc", "Panel b: a cyst at the tip of the temporal lobe (arrow). Panel c: countless small vacuoles. Panel d: yet the amount of myelin is normal.")
+```
+
+Fluid splits the outer layers of the sheath. The fault is in astrocytes, which cannot control water and ions. One form recovers, so the swelling can be reversed [@leukoclass2017]. Very few brains have been studied.
+
+## Pelizaeus-Merzbacher and other hypomyelination
+
+**Gene:** *PLP1*, on the X chromosome, most often duplicated.
+
+```{r}
+grid(
+  W("WU-94f6dd09", "The white matter is grey-brown, almost the colour of cortex. A small white patch remains (arrow)."),
+  W("WU-aff34fe4", "Myelin stain. A few small blue islands are all the myelin there is."),
+  W("WU-5ed8d265", "One island close up. Blue sheaths are kept beside vessels."),
+  W("WU-bffee071", "H&E. Bundles of preserved fibres spread out from a more solid pink area (arrowheads)."))
+```
+
+- **"Tigroid" means islands round vessels.** The same stripes on MRI also occur in metachromatic and Krabbe disease, where myelin has been lost [@leukoclass2017; @krabbetx2022]. So the pattern alone does not say "never formed".
+- **Peripheral nerves look normal,** in contrast with the thin grey optic nerves [@leukoclass2017].
+- **Neurons die too,** and which ones depends on the mutation. All eight brains in one series had lost cerebellar neurons [@pmdneuron2009].
+
+**H-ABC** (*TUBB4A*) adds loss of the putamen and cerebellum:
+
+```{r}
+P("PF-leu-habc", "Panel a: the putamen has almost vanished (arrow). Panels c and d: a thin, empty granule cell layer. Panel h: hardly any blue myelin.")
+```
+
+## ALSP: the adult one to remember
+
+**Adult-onset leukoencephalopathy with axonal spheroids and pigmented glia.** Gene: *CSF1R*, dominant. The receptor keeps microglia alive. Two older names, HDLS and POLD, are now one disease [@leukoclass2017].
+
+```{r}
+P("PF-leu-hdls", "Panel c: patchy pale centre, with a blue rim of U-fibres. Panel d: round pink spheroids. Panel e: a spheroid and a pigmented cell (arrow).")
+grid(
+  W("WU-1512d601", "Myelin stain. The deep white matter is almost bare. The deep blue U-fibres stop it sharply (arrow)."),
+  W("WU-aaf5be6e", "Large pink axonal swellings. The arrows mark cells with fine brown pigment."),
+  W("WU-a3677703", "Neurofilament. Brown balls lie among thin, sparse axons."),
+  W("WU-b4c7a971", "Ziehl-Neelsen stain. The pigment in these cells is bright purple (arrows)."))
+```
+
+```{r}
+P("PF-hdlsbx-3", "Biopsy. Panels C and D: myelin and axons look normal. Panel E: spheroids are already frequent. Panels M and N: a trick for finding faint pigment. Invert the colours of an unstained section, and the yellow-brown pigment turns blue.")
+P("PF-alspmg-1", "Panels b and c: brown cells are microglia with normal markers. Read across from control to late disease: they thin out. Panel g: the CD163-positive cells are macrophages.")
+```
+
+- **Spheroids come before myelin loss.** They can lie in white matter that still looks normal [@alspbiopsy2016; @leukoclass2017].
+- **Staging:** four stages follow the loss of axons. Microglia change from stage to stage, and increase before axons are lost [@alspstage2017].
+- **The microglia are fewer, smaller and patchy,** with thin, knotted arms [@alspmicro2016; @alspmg2022].
+- **In life:** change of personality, dementia, gait disorder, parkinsonism, usually in the third to fifth decade [@leukoclass2017]. On MRI, lesions can stay bright on diffusion imaging, which has led to a diagnosis of vasculitis [@alspbiopsy2016]. Tiny calcifications on CT are a clue [@alspct2014].
+- ***CSF1R* negative? Test *AARS2*.** It explained five such cases, with onset between 15 and 44 [@aars2016]. Ask about ovarian failure in women.
+
+## Two more adult forms
+
+| | Gene | Picture |
+|---|---|---|
+| **Autosomal dominant leukodystrophy** | *LMNB1*, duplicated | Bladder, bowel and blood pressure symptoms in the fifth or sixth decade, then ataxia and spasticity. MRI is abnormal more than ten years earlier [@lmnb1mri2015] |
+| **Nasu-Hakola disease** | *TYROBP* or *TREM2* | Bone cysts and fractures, then early frontal dementia. Spheroids and pigmented glia, as in ALSP |
+
+## Stains
+
+| Question | Stain |
+|---|---|
+| Is myelin gone, and are the U-fibres kept? | Luxol fast blue with PAS, on a large block with cortex |
+| Are the axons kept? | Neurofilament or silver, on the next section |
+| What is in the macrophages? | PAS. Frozen section with toluidine blue or acid cresyl violet for sulfatide |
+| Are there spheroids? | Neurofilament, amyloid precursor protein |
+| What are the astrocytes doing? | GFAP. Alpha-B-crystallin or p62 for Rosenthal fibres |
+| Is there pigment? | PAS, Ziehl-Neelsen, or an unstained section |
+
+**The gene test or the enzyme test makes the diagnosis,** not the biopsy. Pathology now matters most when genetics gives no answer or an unclear variant.
+
+## The U-fibres as a guide
+
+| Usually spared, at least early | Usually hit |
+|---|---|
+| Adrenoleukodystrophy, metachromatic, Krabbe, ALSP. Relatively spared in vanishing white matter | Canavan disease. Also [PML](disease-pml.html), which is acquired |
+
+**Late disease blurs this.** Spared fibres can go in the end, as the two scans in the metachromatic plate show.
+
+## Mimics
+
+| | What separates it |
+|---|---|
+| [**Multiple sclerosis**](disease-ms.html) | Many separate, sharp-edged plaques. Leukodystrophy is confluent and symmetrical |
+| [**Small vessel disease, CADASIL**](disease-svd.html) | Thick vessel walls and lacunes |
+| [**PML**](disease-pml.html) | Large oligodendrocyte nuclei with virus, bizarre astrocytes |
+| **Tumour,** in Alexander disease | Rosenthal fibres and crowded astrocytes can suggest a pilocytic astrocytoma, but there is no mass of one cell type |
+| **Primary CNS vasculitis,** in ALSP | No inflammation within vessel walls |
+| [**Hypoxic or toxic injury**](basics-tissue.html) | The history, and necrosis or swelling in one phase |
+
+## With other diseases
+
+- **TDP-43, tau and amyloid:** not a regular feature. A spheroid in ALSP can stain for amyloid-β, but that is not a plaque [@alspbiopsy2016].
+- **Alpha-synuclein** in Krabbe disease, as above.
+
+## Clinical correlation in adults
+
+| Presentation | Think of |
+|---|---|
+| Slow spastic paraparesis | Adrenomyeloneuropathy, Krabbe disease |
+| Bulbar signs, ataxia, thin medulla | Alexander disease |
+| Early change of personality or dementia | ALSP, metachromatic leukodystrophy |
+| Psychosis in a young person | Metachromatic leukodystrophy |
+| Autonomic failure, then ataxia | *LMNB1* |
+| Decline after fever or injury; ovarian failure | Vanishing white matter; *AARS2* for ovarian failure |
+| Neuropathy as well as white matter disease | Metachromatic, Krabbe, adrenomyeloneuropathy |
+
+**A man with adrenomyeloneuropathy still needs brain MRI.** Over about ten years, 13 of 68 (19%) went on to cerebral demyelination [@amnfollow2001].
+
+<div class="inference">
+**Inference, not a finding.** Adrenal failure in a boy or man should prompt a test for very long-chain fatty acids, and a man with slow spastic paraparesis should have the same test even when adrenal function is normal. The gland can fail before the nervous system does, or after it. The early lesion, where microglia go before myelin [@leumicroglia2019], suggests that the time to treat is before a large lesion shows on MRI. The papers read for this page did not test that approach.
+</div>
+
+## Gaps on this page
+
+- **Not reviewed by a neuropathologist.** Of the 24 papers cited, five were searched in full text. The other 19 were read only as abstracts.
+- **Old cases:** most WashU captions do not give a gene result. One WashU Krabbe case is a dog and is not shown here.
+- **Some plates come from single patients,** including the two Krabbe brains.
+- **The WashU ALSP images** come from cases filed as neuroaxonal leukodystrophy. Their captions give no *CSF1R* result.
+- **No images** of *LMNB1* disease, *AARS2* disease, Nasu-Hakola disease or adrenomyeloneuropathy without brain lesions.
+- **Uncited points are standard teaching:** the four questions, the stains, the mimics, the U-fibre table and most of the table of presentations.
+
+## References

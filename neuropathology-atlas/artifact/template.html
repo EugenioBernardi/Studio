@@ -49,7 +49,7 @@ button{font:600 16px Figtree,sans-serif;min-height:46px;padding:0 20px;border:0;
 footer{background:var(--field);font-size:15px}[hidden]{display:none!important}
 @media(max-width:900px){.top{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){header .in{gap:6px 14px}header a,header summary{white-space:nowrap}header .brand{font-size:17px}header .in>a[href="#catalogue"],header .in>a[href="#selftest"]{display:none}.hero h1{font-size:min(7.3vw,40px)}.six{grid-template-columns:repeat(2,minmax(0,1fr))}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--soft)}.stack td:empty{display:none}}
-{{TESTCSS}}</style></head><body>
+{{TESTCSS}}{{VIEWCSS}}</style></head><body>
 <header><div class="in"><a class="brand" href="#home">{{TITLE}}</a>
 <details id="menu"><summary>Contents</summary><nav aria-label="Contents"><div class="in">{{MENU}}</div></nav></details>
 <a class="wide" href="#home--anatomy">Normal anatomy</a><a class="wide" href="#home--pathology">Pathology</a><a href="#selftest">Self-test</a><a href="#catalogue">Catalogue</a></div></header>
@@ -65,6 +65,7 @@ footer{background:var(--field);font-size:15px}[hidden]{display:none!important}
 <p>What each lesion looks like, which stain shows it, and what it is mistaken for. Diseases follow one order, from protein to clinical correlation.</p><p><a class="go" href="#basics-tissue">Start with the basic reactions</a></p></div>
 <figure><img src="img/cover-pathology.jpg" width="{{PCOVERW}}" height="{{PCOVERH}}" alt="{{PCOVERALT}}"><figcaption>{{PCOVERCAPTION}}</figcaption></figure></div>
 <h3>Twenty lesions to know on sight</h3><div class="six">{{PATHOLOGYSIGHTS}}</div><div class="lists">{{PATHOLOGYLISTS}}</div></div></section>
+<section class="band"><div class="in two"><div><h2 style="margin-top:0">Healthy and diseased, side by side</h2><p>Choose a region and a disease, and see the two together. There are {{NP}} pairs.</p><p><a class="go" style="background:var(--violet);color:#fff" href="#compare-viewer">Open the viewer</a></p></div><div><h2 style="margin-top:0">A fact for every structure</h2><p>{{NS}} structures of the human brain and upper cord, by name, acronym or disease.</p><p><a class="go" style="background:var(--violet);color:#fff" href="#region-structures">Open the index</a></p></div></div></section>
 <section class="band hero"><div class="in"><h2 style="margin-top:0">Test yourself</h2><p>Name {{NQ}} images, normal and diseased, with the reason for each answer.</p><a class="go" href="#selftest">Take the self-test</a></div></section>
 <section class="band"><div class="in two">
 <div><h2 style="margin-top:0">Two kinds of commentary</h2><p><b>“Look for” and the page text</b> are this atlas’s own, written with AI help from the papers cited. Many of those papers were available only as abstracts. No neuropathologist has reviewed the text.</p><p><b>Text on a shaded ground under a figure</b> is the source’s own caption, quoted word for word.</p></div>
@@ -79,6 +80,10 @@ footer{background:var(--field);font-size:15px}[hidden]{display:none!important}
 </main>
 <dialog id="big" aria-label="Figure at full size"><p><button id="close" type="button">Close</button><button id="fit" type="button">Fit to width</button></p><div tabindex="0"><img id="bigimg" alt=""></div></dialog>
 <footer class="band"><div class="in">For study and teaching, not for diagnostic use. WashU images: courtesy of Robert Schmidt. Other credits and licences are under each figure. <a href="#sources">Sources and reuse</a></div></footer>
+{{VIEWDATA}}
+<script>{{VIEWJS}}</script>
+{{SXDATA}}
+<script>{{SXJS}}</script>
 {{TESTDATA}}
 <script>{{TESTJS}}</script>
 <script>{
@@ -93,7 +98,7 @@ const packs={},pack=n=>packs[n]??=fetch('img/pack-'+n+'.jpg').then(r=>{if(!r.ok)
 async function unpack(pg,t){const im=[...pg.querySelectorAll('img[data-pack]:not([src])')];if(!im.length)return;const y=scrollY;
  await Promise.all([...new Set(im.map(i=>i.dataset.pack))].map(async n=>{const d=await pack(n);for(const i of im)if(i.dataset.pack===n){if(d){const[a,z]=i.dataset.at.split('-').map(Number);const f=new FileReader();f.onload=()=>i.src=f.result;f.readAsDataURL(new Blob([d.slice(a,z)],{type:i.dataset.type}))}else i.alt='This image did not load. Open the page again to retry.'}}));
  if(t&&!pg.hidden&&Math.abs(scrollY-y)<4)t.scrollIntoView()}
-addEventListener('hashchange',route);
+window.atlasUnpack=unpack;addEventListener('hashchange',route);
 document.addEventListener('click',e=>{if(!$('menu').contains(e.target)||e.target.closest('#menu a'))$('menu').open=false;
  const a=e.target.closest('a[href^="#"]');if(a&&a.getAttribute('href')===location.hash){e.preventDefault();route()}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('menu').open=false});

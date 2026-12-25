@@ -126,7 +126,7 @@ P("PF-wm-swm", "Panel e: the boxes show where the short fibres were sampled, jus
 - **Rich in iron:** a band about 0.5 mm wide holds iron, mainly in oligodendrocytes. On iron-sensitive MRI it shows up because of the iron, not extra myelin [@swmiron2020].
 - **A trap for tractography:** in macaques, dense sheets of superficial fibres kept long tracts from being traced to about half the cortical surface [@reveley2015].
 
-**Check the U-fibres in any white matter disease.** They were relatively spared in a family with adult-onset leukodystrophy with spheroids [@marotti2004]. [PML](disease-pml.html) often involves them.
+**Check the U-fibres in any white matter disease.** They were relatively spared in a family with adult-onset leukodystrophy with spheroids [@marotti2004]. The [leukodystrophies page](disease-leukodystrophy.html) says which diseases spare them. [PML](disease-pml.html) often involves them.
 
 ## Neurons in white matter are normal
 
@@ -193,6 +193,6 @@ P("PF-wm-wmh", "FLAIR on the left, myelin stain on the right, where normal white
 - The hemisphere and cell-level plates come from one adult brain. The tract dots are the atlas's name positions, not borders.
 - The tract table, the "abnormal or not" table and the list of blocks are standard knowledge without individual citations.
 - There is no whole hemisphere on a myelin stain: no open-licence plate of high quality was found. The images of the node of Ranvier are from a mouse.
-- The leukodystrophies are touched on only here and have no page yet. Small vessel disease has [its own page](disease-svd.html).
+- The inherited diseases of white matter are on the [leukodystrophies page](disease-leukodystrophy.html), and small vessel disease has [its own](disease-svd.html).
 
 ## References

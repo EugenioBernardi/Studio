@@ -1,6 +1,6 @@
 # Bundles the rendered site into _artifact/: one page, one catalogue (JSON) and the images.
 # Run after rmarkdown::render_site(). Needs xml2, jsonlite, httr2 and ImageMagick's `convert`.
-suppressPackageStartupMessages({library(xml2); library(httr2)}); source("R/render.R"); source("R/selftest.R"); source("R/links.R")
+suppressPackageStartupMessages({library(xml2); library(httr2)}); source("R/render.R"); source("R/selftest.R"); source("R/links.R"); source("R/viewer.R"); source("R/structures.R")
 out <- "_artifact"; dir.create(file.path(out, "img"), recursive = TRUE, showWarnings = FALSE)
 nav <- yaml::read_yaml("_site.yml")$navbar$left
 groups <- Filter(\(g) !is.null(g$menu), nav)
@@ -78,10 +78,16 @@ sights <- \(section) paste(vapply(know[[section]], \(s) sprintf('<a href="%s"><i
 pages <- paste(vapply(c(ids, "selftest", "sources"), page, ""), collapse = "\n")
 quiz <- selftest_questions(quiz_images(), img = \(id) paste0("img/", id, ".jpg"), link = page_link)
 stopifnot("self-test image not on a page" = all(sub("img/", "", quiz$img) %in% names(jobs)))
+heading <- \(p) vapply(p, \(x) rmarkdown::yaml_front_matter(paste0(x, ".Rmd"))$title, "")
+# The viewer takes each picture from the figure on its own page, so its data carries no image address.
+pairs <- viewer_pairs(quiz_images(), page_notes(), img = \(id, url) NA_character_, link = page_link, title = heading)
+stopifnot("viewer image not on a page" = all(vapply(c(pairs$a$more, pairs$b$more), \(m) grepl(sprintf('id="%s"', substring(m, 2)), pages, fixed = TRUE), NA)))
+ix <- structure_index(); at_page <- unique(na.omit(ix$p))
+sx <- list(rows = ix, types = as.list(fact_types), doi = "https://doi.org/", pages = sapply(at_page, \(p) list(heading(p)[[1]], page_link(p)), simplify = FALSE))
 h <- txt("artifact/template.html"); n <- format(nrow(x), big.mark = ",")
 fill <- c(words, list(MENU = paste0(lists("anatomy"), lists("pathology"), block("Practice and reference", '<a href="#selftest">Self-test</a><a href="#catalogue">Image catalogue</a><a href="#sources">Sources and reuse</a>')),
   ANATOMYLISTS = lists("anatomy"), PATHOLOGYLISTS = lists("pathology"), ANATOMYSIGHTS = sights("anatomy"), PATHOLOGYSIGHTS = sights("pathology"),
-  PAGES = pages, NQ = nrow(quiz), TESTCSS = txt("selftest/selftest.css"), TESTJS = txt("selftest/selftest.js"), TESTDATA = selftest_data(quiz), N = n))
+  PAGES = pages, NP = nrow(pairs), NS = format(nrow(ix), big.mark = ","), VIEWCSS = txt("viewer/viewer.css"), VIEWJS = txt("viewer/viewer.js"), VIEWDATA = json_block(pairs, "viewer-data"), SXJS = txt("viewer/structures.js"), SXDATA = json_block(sx, "structure-data"), NQ = nrow(quiz), TESTCSS = txt("selftest/selftest.css"), TESTJS = txt("selftest/selftest.js"), TESTDATA = selftest_data(quiz), N = n))
 for (k in names(fill)) h <- gsub(paste0("{{", k, "}}"), fill[[k]], h, fixed = TRUE)
 z <- function(v) ifelse(is.na(v), "", v)
 d <- data.frame(id = x$image_id, title = z(x$title), disease = z(x$disease), stain = z(x$stain), region = z(x$region), lesion = z(x$lesion_mentioned), caption = z(x$caption), url = x$page_url)

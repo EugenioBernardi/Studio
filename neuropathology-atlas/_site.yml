@@ -1,6 +1,6 @@
 name: neuropathology-atlas
 output_dir: _site
-exclude: ["artifact", "selftest", "data", "scripts", "tests", "R", "images", "README.md"]
+exclude: ["artifact", "selftest", "viewer", "data", "scripts", "tests", "R", "images", "README.md"]
 navbar:
   title: Neurohistopathographia
   left:
@@ -24,6 +24,7 @@ navbar:
         - {text: "Motor cortex, corticospinal tract and spinal cord", href: region-motor.html}
         - {text: "White matter and the major tracts", href: region-whitematter.html}
         - {text: "Ventricles, choroid plexus and meninges", href: region-barriers.html}
+        - {text: "Index of structures, with a fact for each", href: region-structures.html}
     - text: Diseases
       menu:
         - {text: Alzheimer's disease, href: disease-ad.html}
@@ -64,9 +65,11 @@ navbar:
         - {text: Multiple sclerosis, href: disease-ms.html}
         - {text: Neuromyelitis optica, href: disease-nmo.html}
         - {text: MOG antibody disease, href: disease-mogad.html}
+        - {text: Leukodystrophies, href: disease-leukodystrophy.html}
         - {text: "MS, NMO, MOGAD and ADEM compared", href: compare-demyelination.html}
     - text: Compare
       menu:
+        - {text: "Healthy and diseased, side by side", href: compare-viewer.html}
         - {text: The tauopathies at a glance, href: compare-tauopathies.html}
         - {text: Astrocytic tau lesions, href: compare-astrocytic-tau.html}
         - {text: Synuclein lesions, href: compare-synuclein.html}

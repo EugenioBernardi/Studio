@@ -1,0 +1,31 @@
+---
+title: "Index of brain structures, with a fact for each"
+---
+
+```{r, include=FALSE}
+source("_setup.R"); source("R/viewer.R"); source("R/structures.R")
+ix <- structure_index(); facts <- read_facts()
+n <- table(facts$type[!duplicated(facts$line)])
+sx <- list(rows = ix, types = as.list(fact_types), doi = "https://doi.org/",
+           pages = sapply(unique(na.omit(ix$p)), \(p) list(rmarkdown::yaml_front_matter(paste0(p, ".Rmd"))$title, paste0(p, ".html")), simplify = FALSE))
+```
+
+Every structure outlined on the Allen Institute's adult human brain atlas, `r format(nrow(ix), big.mark = ",")` in all, with at least one fact about its function, its pathology or its place in the clinic.
+
+```{=html}
+<div class="sxw" data-structures><p>The index needs JavaScript.</p></div>
+```
+
+```{r, results='asis'}
+cat("<style>", readLines("viewer/viewer.css"), "</style>", json_block(sx, "structure-data"), "<script>", readLines("viewer/structures.js"), "</script>", sep = "\n")
+```
+
+## About the index
+
+- **Names and order** follow the Allen Institute's ontology for the human brain. Its single cortical layers are left out here, and so is the simpler second list that it uses for gyri alone.
+- **The facts are this atlas's own wording:** `r length(unique(facts$line))` of them, `r n[["P"]]` on function, `r n[["C"]]` clinical and `r n[["A"]]` on pathology. Small neighbouring subdivisions share one.
+- **Most have no citation.** They are standard teaching, written by an AI model and not reviewed by a neurologist, an anatomist or a neuropathologist. The `r nrow(readr::read_csv("data/structures/sources.csv", show_col_types = FALSE))` facts with a "Source" link were compared with that paper's abstract.
+- **Animal work is named as such.** For many small nuclei, little is known in people.
+- **Before quoting a fact, check it.** The PubMed link under each structure is a place to start.
+
+*Names and hierarchy: Allen Institute, [Allen Human Brain Reference Atlas](https://atlas.brain-map.org/), for non-commercial use.*

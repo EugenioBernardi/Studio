@@ -1,0 +1,218 @@
+CN|C|Damage on both sides commonly follows carbon monoxide poisoning, hypoxia or methanol.
+AMY|C|Calcified on both sides in Urbach-Wiethe disease, with loss of the recognition of fear.
+AAA|P|A transition zone that receives olfactory input in animals.
+CEN|P|The main way out of the amygdala: it drives the bodily signs of fear.
+CEm|P|Its fibres to the brainstem raise heart rate and cause freezing in animals.
+CEl|P|Holds opposed groups of inhibitory neurons that turn fear responses up or down in mice.
+CMN|A|Among the first temporal regions to take up alpha-synuclein in Lewy body disease.
+Co|P|Receives direct olfactory input.
+CoA CoAd CoAv|P|In mice, odours that attract or repel without learning act through this pathway.
+CoP CoPd CoPv|P|Processes social odours in animals.
+Me|P|In rodents it guides mating and parental behaviour through scent.
+MeR|P|In rodents it receives input from the accessory olfactory system, which is vestigial in adult humans.
+MeC|P|Rich in receptors for sex hormones.
+AHA|P|Links the amygdala with the hippocampus and hypothalamus.
+BLN|P|Receives processed sight and sound from the cortex and learns what they predict.
+La|P|Where a neutral sound becomes linked to a threat in fear conditioning.
+LaD|P|Receives fast auditory input from the thalamus in rodents.
+LaI|P|Receives visual input from the temporal cortex in primates.
+LaV LaVglo|P|In primates it receives input from higher-order sensory cortex.
+BL|A|Shrinks and fills with TDP-43 in LATE, where the amygdala is stage 1.
+BLD BLDl|P|Its large neurons receive dense cholinergic input from the nucleus basalis.
+BLI|P|Exchanges fibres with the orbitofrontal cortex about the value of rewards.
+BLV BLVl BLVm|P|Projects to the hippocampus and strengthens memory of emotional events.
+BM|A|The accessory basal nucleus is among the subnuclei that take up much Lewy and tau pathology.
+BMD BMV BMm|P|In mice, prefrontal input here calms anxious behaviour.
+PL PLglo|A|Holds immature neurons after birth; their number falls as they mature during adolescence.
+En|C|Lies deep to the piriform cortex and is a sensitive trigger zone for seizures in animals.
+INA|P|Clusters of inhibitory cells that help to extinguish learnt fear.
+IMG|P|Scattered cells between the main nuclei, without a known separate role.
+ATA|A|Transition zones are early sites of argyrophilic grains and tangles.
+AHTA|A|Argyrophilic grain disease begins in this region.
+ASTA|P|Links the amygdala with the ventral putamen and so with habits.
+ACTA|P|Receives olfactory input and joins the periamygdaloid cortex.
+EXA|P|In animals it drives the distress of drug withdrawal.
+BNST|P|Sustains anxiety over long periods, while the amygdala reacts to sudden threat.
+BNSTm|P|In animals it takes part in sexual and parental behaviour.
+BSTmr BSTmc BSTmv|P|Contains many receptors for sex hormones; some of its parts differ in size between men and women.
+BNSTl|P|Rich in the stress peptide CRF.
+BSTld BSTlv|P|Receives one of the densest noradrenaline supplies in the brain, mostly from the medulla.
+BSTlcn BSTlcn-s|A|The central part has been reported to be smaller in women than in men.
+BSTlc BSTlcm BSTlcd BSTlcv|P|Links the amygdala with the brainstem centres for breathing and heart rate in animals.
+BNSTsc BNSTin|P|Scattered cells along the stria terminalis, a continuation of the main nucleus.
+SLEA|P|Joins the central amygdala to the bed nucleus beneath the pallidum.
+IPAC|P|In animals it links the taste of food with the drive to eat.
+BN|C|Chorea, dystonia and parkinsonism can all follow a focal lesion in this system.
+STR|A|Loses its medium spiny neurons in Huntington disease.
+Ca|A|Flattened in Huntington disease, so that the frontal horns widen.
+CaH|C|An infarct here is more likely to cause apathy or disinhibition than weakness.
+CaB|P|Serves eye movements and visual habits.
+CaT|A|One of the first sites of neuronal loss in Huntington disease.
+Eca|P|Contains the largest reserve of neural stem cells in the infant brain; it falls quiet in early childhood.
+Pu|C|The commonest site of haemorrhage from hypertension.
+PuPV|A|Loses dopamine first in Parkinson's disease and is most severely shrunken in MSA with parkinsonism.
+NAC|C|A target for deep brain stimulation in obsessive-compulsive disorder.
+NACc|P|Turns the wish for a reward into action.
+NACs|P|Dopamine here rises with most addictive drugs.
+GP|C|Damage on both sides from carbon monoxide typically shows on MRI as two bright spots.
+GPe|P|Slows movement through the indirect pathway. Its activity falls when dopamine is lost.
+GPi|C|Stimulating it treats dystonia and the dyskinesia of Parkinson's disease.
+EnPN|P|Cells scattered in the internal capsule that act as part of the internal pallidum.
+VeP|P|Passes reward signals from the accumbens to the thalamus.
+Cla|C|Both claustra may light up on MRI in autoimmune encephalitis after new-onset status epilepticus.
+CLd|P|Has two-way links with almost the whole cortex. Its purpose is still debated.
+CLv|A|Shows heavy Lewy pathology in dementia with Lewy bodies.
+CLt|P|Linked with the temporal cortex and amygdala.
+BF|C|Rupture of an anterior communicating aneurysm can damage it and leave amnesia with confabulation.
+SEP|P|Paces the theta rhythm of the hippocampus.
+MSN|P|Its cholinergic and inhibitory neurons drive hippocampal theta waves in animals.
+LSN|P|In animals, damage causes septal rage: exaggerated defensive aggression.
+LSNd LSNi LSNv|P|Receives hippocampal output and passes it to the hypothalamus.
+CSN|P|Links the hippocampus with the habenula.
+SFi TSN|P|Sends fibres to the medial habenula through the stria medullaris in animals.
+SHi|P|A thin strip of hippocampal remnant without a known separate role.
+Ld|P|A minor cell zone at the edge of the septum; no separate role is established.
+SHy|P|A transition between septum and hypothalamus, linked with fluid balance in animals.
+BNM|A|Loses cholinergic neurons in Alzheimer's disease, and often more in Lewy body dementia. This is the reason for cholinesterase inhibitors.
+NDB|P|Supplies acetylcholine to the hippocampus and olfactory bulb.
+NDBv|P|The main source of acetylcholine for the hippocampus.
+NDBh|P|Supplies the olfactory bulb.
+NSP|P|A cholinergic group so far described mainly in primates, thought to supply the frontal opercular cortex.
+IsCj IsCjs|P|Dense clusters of tiny neurons, rich in the dopamine D3 receptor.
+IsCjm|P|In mice its D3 cells control grooming.
+SI|C|Sits on the path of the ansa peduncularis and basal nucleus; thinning on MRI is reported in Lewy body dementia.
+SI-pc SI-nc|A|Islands of small cells are normal here and should not be read as inflammation.
+Die|C|Small strokes here can cause coma, amnesia or gaze palsy.
+THM|A|Loses neurons in fatal familial insomnia.
+DTH|C|A lesion can cause loss of all sensation on one side, followed by central pain.
+ANC|C|A target for deep brain stimulation in focal epilepsy.
+AD|A|Takes up tau tangles in the earliest stages of Alzheimer's disease.
+AM|P|Links the mammillary bodies with the anterior cingulate cortex.
+AV|C|Damage to it or its input from the mammillary bodies causes amnesia.
+LD|P|Contains head-direction cells in rodents and links with the retrosplenial cortex.
+MNC|C|An infarct in the paramedian artery territory can cause sleepiness, vertical gaze palsy and amnesia.
+MD|C|Damaged in Wernicke-Korsakoff syndrome.
+MDd|P|Linked with the frontal eye field.
+MDm MDmc|P|Linked with the orbitofrontal cortex and amygdala.
+MDam|P|A small group of large cells whose role in people is unknown.
+MDl|P|Linked with the premotor and cingulate cortex.
+MDc|P|Linked with the dorsolateral prefrontal cortex and working memory.
+Re|P|Joins the prefrontal cortex and hippocampus in animals.
+Pt|P|In rodents it links with the accumbens and prefrontal cortex; little is known in people.
+LNC|C|Its arteries come from the posterior cerebral circulation, so a stroke here can come with a visual field defect.
+DLN|P|Works with parietal cortex on attention to space.
+LP|P|Linked with the superior parietal cortex.
+Pul|A|Bright on MRI in variant Creutzfeldt-Jakob disease: the pulvinar sign.
+Pulr|P|Linked with somatosensory association cortex.
+Pulm|C|Its links with temporal cortex make it a possible target for stimulation in temporal lobe epilepsy.
+Pull|P|Helps visual areas to work in step when attention is directed.
+Puli|P|Receives retinal and collicular input, a possible route for vision without awareness after damage to area V1.
+VLN|C|An infarct here can cause ataxia on the opposite side.
+VA VApr|P|Receives inhibition from the internal pallidum.
+VAmc|P|Receives inhibition from the reticular nigra.
+VL|C|A lesion can cause thalamic astasia: the person cannot stand, although strength is normal.
+VLR|P|The pallidal part: it carries basal ganglia output to motor cortex.
+VLC VLCd VLCv|C|Includes the surgeon's Vim, the target for treating tremor with stimulation or focused ultrasound.
+VLCx|P|Receives cerebellar input and links with area 6.
+VPT|C|A small infarct here causes pure sensory stroke.
+VPL|P|Carries touch, position and pain from the body.
+VPLr|P|Receives deep sensation from muscles and joints.
+VPLc|P|Receives touch from the skin.
+VPM|C|With the VPL it explains cheiro-oral syndrome: numbness of the mouth corner and hand on one side.
+VPMpc|P|Relays taste from the brainstem to the insula and frontal operculum.
+VPI|P|Responds to vibration and pain, and has been linked with vestibular input.
+VMb|P|Receives pain, temperature and visceral signals. Its exact limits are disputed.
+VM|P|In rodents, a relay from the basal ganglia that acts on wide areas of cortex and on arousal.
+PoN|P|Carries sound, sight and body sense in parallel to the main relays.
+LG|C|A lesion causes loss of the opposite visual field, often uneven between the two eyes.
+DLG|A|Its layers shrink after long-standing loss of one eye.
+DLGmc|P|Detects movement and coarse contrast. Reported to be smaller in dyslexia in a small autopsy series.
+DLGpc|P|Carries fine detail and red-green colour.
+DLGs|P|Small cells beneath the magnocellular layers, close in type to koniocellular neurons.
+DLGk|P|Carries blue-yellow signals.
+PG|P|Receives retinal input that serves reflexes and daily rhythm.
+MG|C|Hearing loss after a unilateral lesion is slight, because each ear reaches both sides.
+DMG|P|Responds to complex sounds and links with auditory association cortex.
+VMG|P|The main auditory relay, arranged by pitch.
+MMG|P|Responds to both sound and touch. In rodents it carries sound straight to the amygdala.
+LiMG|P|A border zone of the geniculate with no separate role known.
+Po|P|Receives pain and temperature input; its human limits are disputed.
+LSG|P|Links the superior colliculus with association cortex.
+Lim|P|In monkeys it receives input from pain pathways and from the superior colliculus.
+SGN|P|Responds to more than one sense in animals.
+ILN|C|Stimulating it has been tried in people in a minimally conscious state.
+AILN|P|Active in arousal. Damage on both sides causes stupor.
+CL CLm CLl CLs CLc|C|A target in trials of stimulation to restore awareness; in monkeys, stimulating it can reverse anaesthesia.
+CeM|P|Linked with arousal: in rats, small injections here can restore wakefulness under anaesthesia.
+PC|P|Links with the caudate and prefrontal cortex.
+CD|P|A small intralaminar group with links to cingulate cortex.
+PILN|A|Loses neurons in progressive supranuclear palsy and Parkinson's disease.
+CM CMl CMm|C|A target for stimulation in generalised epilepsy and Tourette syndrome.
+Pf|A|Loses neurons in Parkinson's disease with the centromedian nucleus.
+SPf|P|In animals it takes part in pain and sexual behaviour.
+Fa|P|A small group of cells of uncertain role.
+MiN|P|Helps to keep the cortex awake and links with the hippocampus.
+Rh|P|With reuniens, it links prefrontal cortex and hippocampus in rats.
+PeVA|A|Damaged in Wernicke encephalopathy, along with the tissue around the third ventricle.
+IMD|P|In animals it receives input from the brainstem arousal systems.
+ETH|C|Pineal tumours press on it and on the tectum below.
+HN|P|Its activity rises when an expected reward does not come.
+LHN|C|Tried as a target for stimulation in severe depression.
+MHN|P|Very rich in nicotinic receptors. In mice it limits nicotine intake and drives withdrawal.
+PaV|P|In rodents, signals stress and wakefulness to the accumbens and amygdala.
+Pin|C|Makes melatonin at night. A pineal tumour can cause Parinaud syndrome.
+VTH|P|Surrounds and restrains the dorsal thalamus.
+FF|C|Lesions in Forel's field were an early surgical treatment for tremor.
+ZI|C|Its rear part is used as a target for stimulation in tremor.
+PSTh|P|In mice it can reduce feeding.
+R Rmc Rpc|P|Makes the spindles of light sleep.
+SubTH|C|A small stroke here classically causes hemiballism on the opposite side.
+STH|C|The main target for stimulation in Parkinson's disease. In PSP it shrinks and fills with tangles.
+STHm|C|Its limbic part: current that reaches it can cause elation or impulsivity.
+STHld|C|The motor part, where the best response in Parkinson's disease is found.
+STHlv|P|Linked with association areas in the usual three-part model, which is itself debated.
+HTH|C|Hamartomas here can cause laughing seizures and early puberty.
+HTHpo|P|Sets body temperature and starts the response of fever.
+PeVpo|P|In animals it helps to release the hormones of ovulation.
+DPe|P|A thin cell sheet along the ventricle that is not known to have a separate role in people.
+AVPe|P|In female rodents its kisspeptin cells trigger ovulation.
+AMPO|P|Takes part in temperature control in rodents.
+MPA|P|In rodents it drives parental and male sexual behaviour.
+MPN|P|In mice it is much larger in males.
+LPA|P|Its inhibitory cells promote sleep in rodents.
+IMH|A|Holds the intermediate nucleus, probably the human sleep-promoting centre. In Alzheimer's disease, fewer cells went with more broken sleep.
+MnPO|P|Senses thirst and salt, and also promotes sleep.
+HTHso|C|Surgery or a tumour near here often causes diabetes insipidus.
+PeVso|P|Makes somatostatin, which restrains growth hormone.
+AHN|P|Active in defence and in losing heat, in animals.
+PV|P|Starts the stress response by releasing CRH; also makes vasopressin and oxytocin.
+UnN|P|A small group described mainly in primates; its role is unknown.
+SCN|A|The body clock. It loses vasopressin cells in Alzheimer's disease.
+RCN|P|Has dopamine and other cells that link the clock with metabolism in rodents.
+SO|C|Makes vasopressin. Its loss causes diabetes insipidus.
+SuV|P|In the infundibular region its kisspeptin and neurokinin B cells take part in hot flushes after the menopause.
+SPZ|P|Passes the clock signal on to the rhythms of sleep and temperature.
+HTHtub|C|Tumours here cause weight gain and pituitary failure.
+PeVtub|P|Some of its cells make TRH, which drives the thyroid.
+JPLH|P|In mice, some cells here inhibit feeding circuits.
+DHA|P|Raises heat production through brown fat in rodents.
+DMH|P|Links the clock with waking, feeding and body temperature.
+VMH VMHd VMHv VMHc|C|Damage causes overeating and obesity.
+PMH|P|A small area whose role in people is not known.
+Arc|C|Senses leptin. Drugs that act on GLP-1 receptors reach it to lower appetite.
+LT|A|Loses neurons in Huntington disease and takes up argyrophilic grains; this may contribute to weight loss.
+LHAtub|A|Loses its orexin neurons in narcolepsy with cataplexy.
+LHmc|P|In animals, neurons that make melanin-concentrating hormone and promote dreaming sleep lie in this region.
+LHsc|P|Accessory cells that make vasopressin and oxytocin outside the main nuclei.
+PalHy|P|A narrow zone crossed by pallidal fibres; no separate role is known.
+NCN|P|A cluster of very small cells of unknown role.
+ME|P|Has no full blood-brain barrier, so that releasing hormones can reach the pituitary.
+HTHma|C|Injury here from thiamine deficiency causes Korsakoff amnesia.
+TM|A|Makes the brain's histamine and keeps us awake. It is heavily loaded with tangles in Alzheimer's disease.
+SUM|P|Helps to time the hippocampal theta rhythm.
+MN|A|Shrinks, with small haemorrhages in the acute stage, in Wernicke encephalopathy.
+MM MMl MMm MMb|P|Relays hippocampal signals to the anterior thalamus for memory.
+LM|P|In rats it helps to generate the head-direction signal.
+PHN|C|A target for stimulation in chronic cluster headache.
+LHAp|P|Contains orexin neurons that stabilise waking.
+RMA|P|A border zone whose cells project to the hippocampus in rodents.

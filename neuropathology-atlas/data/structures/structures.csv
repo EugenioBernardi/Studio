@@ -1,0 +1,1097 @@
+id,acronym,name,depth,plates,colour,parent_id
+10153,NP,neural plate,0,0,D7D8D8,
+10154,NT,neural tube,1,0,D0D0D1,10153
+10155,Br,brain,2,0,E0E0E0,10154
+10156,F,forebrain (prosencephalon),3,0,EBD6D0,10155
+10157,FGM,gray matter of forebrain,4,0,EBD6D0,10156
+10158,Tel,telencephalon,5,0,EBD6D0,10157
+10159,Cx,cerebral cortex,6,0,E9CCC2,10158
+10160,NCx,neocortex (isocortex),7,0,E9CCC2,10159
+10161,FCx,frontal neocortex,8,0,F2E5BB,10160
+10172,PFC,prefrontal cortex,9,0,EEE0A8,10161
+10190,A10,frontal polar cortex (area 10),10,0,DEBD3E,10172
+10191,A10m,medial subdivision of area 10,11,4,DEBD3E,10190
+10192,A10l,lateral subdivision of area 10,11,4,DEBD3E,10190
+10193,A10o,orbital subdivision of area 10,11,4,DEBD3E,10190
+10173,DFC,dorsolateral prefrontal cortex,10,1,D4B235,10172
+10174,A8,caudal portion of DFC (area 8),11,0,D4B235,10173
+10175,A8ld,laterodorsal subdivision of area 8,12,6,D4B235,10174
+10176,A8lv,lateroventral subdivision of area 8,12,12,D4B235,10174
+10177,A8m,medial subdivision of area 8,12,6,D4B235,10174
+10178,A9,rostrodorsal portion of DFC (area 9),11,0,D4B235,10173
+10179,A9l,lateral subdivision of area 9,12,12,D4B235,10178
+10180,A9m,medial subdivision of area 9,12,12,D4B235,10178
+10181,A9/46,intermediate portion of DFC (area 9/46),11,0,D4B235,10173
+10182,A9/46d,dorsal subdivision of A9/46,12,12,D4B235,10181
+10183,A9/46v,ventral subdivision of A9/46,12,14,D4B235,10181
+10184,A46,rostroventral portion of DFC (area 46),11,0,D4B235,10173
+10863,A46d,dorsal subdivision of area 46,12,10,D4B235,10184
+10870,A46v,ventral subdivision of area 46,12,10,D4B235,10184
+10185,VFC,ventrolateral prefrontal cortex,10,1,C2A335,10172
+10186,A44,caudal portion of VFC (area 44),11,1,C2A335,10185
+266441105,A44d,dorsal subdivision of area 44,12,2,C2A335,10186
+266441133,A44v,ventral subdivision of area 44,12,2,C2A335,10186
+266441161,A44op,opercular subdivision of area 44,12,2,C2A335,10186
+10187,A45,rostral portion of VFC (area 45),11,1,C2A335,10185
+10188,A45r,rostral subdivision of A45,12,9,C2A335,10187
+10189,A45c,caudal subdivision of A45,12,6,C2A335,10187
+266441189,A45op,opercular subdivision of A45,12,1,C2A335,10187
+10194,OFC,orbital frontal cortex,9,1,E2D4A7,10161
+10195,OFCm,medial orbital frontal cortex (area 14),10,0,B8A26D,10194
+10196,A14r,rostral subdivision of area 14,11,10,B8A26D,10195
+10197,A14c,caudal subdivision of area 14,11,6,B8A26D,10195
+10198,OFCi,intermediate orbital frontal cortex,10,0,CAB781,10194
+10199,A11,rostral division of OFCi (area 11),11,0,CAB781,10198
+10200,A11m,medial subdivision of area 11,12,12,CAB781,10199
+10201,A11l,lateral subdivision of area 11,12,8,CAB781,10199
+10202,A13,caudal division of OFCi (area 13),11,6,CAB781,10198
+10203,A13m,medial subdivision of area 13,12,7,CAB781,10202
+10204,A13l,lateral subdivision of area 13,12,2,CAB781,10202
+10205,OFCl,lateral orbital frontal cortex (area 12/47),10,14,AB9158,10194
+10162,PoFC,posterior frontal cortex (motor cortex),9,0,FCE691,10161
+10163,M1C,"primary motor cortex (area M1, area 4)",10,21,EDCF37,10162
+10168,PMC,premotor cortex (area 6),10,0,FDD92E,10162
+10169,A6ld,laterodorsal subdivision of area 6,11,24,FDD92E,10168
+10170,A6lv,lateroventral subdivision of area 6,11,17,FDD92E,10168
+10171,A6m,medial subdivision of area 6 (area MII),11,29,FDD92E,10168
+266441217,A6/32,area 6/32,10,7,FDD92E,10162
+10208,PCx,parietal neocortex,8,0,F0DABE,10160
+10209,S1C,"primary somatosensory cortex (area S1, areas 3,1,2)",9,37,EC813B,10208
+13010,ScC,"subcentral cortex (gustatory cortex, area 43)",9,30,EDC38D,10208
+10214,PoPC,posterior parietal cortex,9,0,F0D0A6,10208
+10215,SPC,posterodorsal (superior) parietal cortex,10,0,E49C33,10214
+10216,A5,rostral division of SPC (area 5),11,0,E49C33,10215
+10217,A5ci,cingulate subdivision of area 5,12,20,E49C33,10216
+10218,A5l,lateral subdivision of area 5,12,8,E49C33,10216
+10219,A5m,medial subdivision of area 5,12,10,E49C33,10216
+10220,A7,caudal division of SPC (area 7),11,0,E49C33,10215
+10221,A7r,rostral subdivision of area 7,12,15,E49C33,10220
+10222,A7m,medial subdivision of area 7,12,15,E49C33,10220
+10223,A7c,caudal subdivision of area 7,12,7,E49C33,10220
+10224,A7pc,postcentral subdivision of area 7,12,8,E49C33,10220
+267498979,A7ip,intraparietal subdivision of area 7 (A7ip),12,0,E49C33,10220
+267498983,A7ipr,"area 7ip, rostral part (A7ipr)",13,8,E49C33,267498979
+267499011,A7ipc,"area 7ip, caudal part (A7ipc)",13,15,E49C33,267498979
+10225,IPC,posteroventral (inferior) parietal cortex,10,1,D38E32,10214
+10226,A40,rostral division of IPC (area 40),11,0,D38E32,10225
+10227,A40rd,rostrodorsal subdivision of area 40,12,13,D38E32,10226
+10228,A40rv,rostroventral subdivision of area 40,12,15,D38E32,10226
+10231,A40in,inferior subdivision of area 40,12,12,D38E32,10226
+146034630,A40/39,intermediate division of IPC (area 40/39),11,0,D38E32,10225
+146034634,A40/39r,rostral subdivision of area 40/39,12,10,D38E32,146034630
+146034662,A40/39c,caudal subdivision of area 40/39,12,12,D38E32,146034630
+10232,A39,caudal division of IPC (area 39),11,0,D38E32,10225
+10233,A39r,rostral subdivision of area 39,12,13,D38E32,10232
+10234,A39c,caudal subdivision of area 39,12,14,D38E32,10232
+13323,RI,retroinsular cortex,11,14,D38E32,10225
+10235,TCx,temporal neocortex,8,0,EBBFD0,10160
+13322,DLTC,dorsolateral temporal neocortex,9,0,D670A0,10235
+10236,A1C,primary auditory cortex (core),10,1,D670A0,13322
+10237,A41,"main portion of A1C (area TC, area 41)",11,16,D670A0,10236
+10238,A1Cr,rostral portion of A1C,11,11,D670A0,10236
+10239,A42,"secondary auditory cortex (belt, area 42)",10,42,D670A0,13322
+10240,SLTC,superolateral temporal cortex,10,0,D670A0,13322
+10241,ASTC,anterior (rostral) superior temporal cortex (area 22r),11,24,D670A0,10240
+10242,ISTC,intermediate superior temporal cortex (area 22i),11,13,D670A0,10240
+10243,STC,posterior (caudal) superior temporal cortex (area 22c),11,27,D670A0,10240
+10244,PSTC,polysensory temporal cortex (area 22p),10,0,DA80A8,13322
+10245,A22pr,rostral division of 22p (area 22pr),11,15,DA80A8,10244
+10246,A22pi,intermediate division of 22p (area 22pi),11,12,DA80A8,10244
+10247,A22pc,caudal division of 22p (area 22pc),11,23,DA80A8,10244
+10267,PI,parainsular cortex,10,36,E196B7,13322
+13324,VLTC,ventrolateral temporal neocortex,9,0,D670A0,10235
+10248,MTC,"midlateral temporal  cortex (area TEd, area 21)",10,0,D55C92,13324
+10249,A21r,rostral subdivision of area 21,11,23,D55C92,10248
+10250,A21i,intermediate subdivision of area 21,11,13,D55C92,10248
+10251,A21c,caudal subdivision of area 21,11,22,D55C92,10248
+10252,ITC,"inferolateral temporal cortex (area TEv, area 20)",10,1,D55C92,13324
+10253,A20r,rostral subdivision of area 20,11,23,D55C92,10252
+10254,A20i,intermediate subdivision of area 20,11,13,D55C92,10252
+10255,A20c,caudal subdivision of area 20,11,23,D55C92,10252
+10256,MITC,midinferior (fusiform) temporal cortex,10,0,D55C92,13324
+10257,A36,rostral division of MITC (area 36),11,0,D55C92,10256
+10258,A36r,rostral subdivision of area 36,12,28,D55C92,10257
+10259,A36c,caudal subdivision of area 36,12,18,D55C92,10257
+10260,TF,caudal division of MITC (area TF),11,9,D55C92,10256
+10263,PPHC,posterior parahippocampal cortex,9,0,C15184,10235
+10264,TH,medial division of PPHC (area TH),10,8,C15184,10263
+10265,TL,lateral division of PPHC (area TL),10,13,C15184,10263
+10261,TFO,medial temporal-occipital cortex (area TFO),9,23,C15184,10235
+10262,A37,lateral temporal-occipital cortex (area 37),9,25,D55C92,10235
+10266,A38,"temporal polar cortex (area TG, area 38)",9,6,C8538B,10235
+267499039,V5/MT,area V5 (middle temporal area),9,13,D55C92,10235
+267499067,LO,lateral occipito-temporal area ,9,10,C8538B,10235
+10268,Ocx,occipital neocortex,8,0,E7ACA1,10160
+13011,Pro,area prostriata,9,20,D14D46,10268
+10269,V1C,"primary visual cortex (striate cortex, area V1/17)",9,23,C13331,10268
+10270,ESOC,extrastriate occipital cortex,9,0,D14D46,10268
+10271,V2,"parastriate cortex (area V2, area 18)",10,33,D14D46,10270
+10272,PSC,peristriate cortex (area 19),10,0,D14D46,10270
+10273,V3,area V3 of peristriate cortex,11,18,D14D46,10272
+10274,VP,area VP of peristriate cortex,11,28,D14D46,10272
+10275,V3A,area V3A of peristriate cortex,11,8,D14D46,10272
+10276,V4,area V4 of peristriate cortex,11,7,D14D46,10272
+267499095,V3B,area V3B of peristriate cortex ,11,7,D14D46,10272
+267499123,V6,area V6 of peristriate cortex ,11,10,D14D46,10272
+267499151,V6A/PO,area V6 of peristriate cortex (parieto-occipital area),11,13,D14D46,10272
+267499179,V7,area V7 of peristriate cortex ,11,6,D14D46,10272
+10288,ICx,insular neocortex,8,0,E5AB9A,10160
+10289,Idg,dysgranular insular cortex,9,0,D16146,10288
+15513,RIdg,rostral dysgranular insular cortex,10,24,D16146,10289
+15514,CIdg,caudal dysgranular insular cortex,10,16,D16146,10289
+10290,Ig,granular insular cortex,9,0,C45539,10288
+15521,RIg,rostral granular insular cortex,10,8,C45539,10290
+15522,CIg,caudal granular insular cortex,10,16,C45539,10290
+10277,CCx,cingulate neocortex,8,0,EFB9BE,10160
+10278,MFC,anterior (rostral) cingulate (medial prefrontal) cortex,9,1,E26880,10277
+10279,A24,ventral division of MFC (area 24),10,13,E26880,10278
+10280,A32,dorsorostral division of MFC (area 32),10,14,E26880,10278
+10281,A25,subgenual (subcallosal) division of MFC (area 25),10,6,E26880,10278
+10282,MCC,midcingulate cortex,9,0,E47E8C,10277
+10283,A24mc,ventral division of MCC (area 24mc),10,26,E47E8C,10282
+10284,A32mc,dorsal division of MCC (area 32mc),10,26,E47E8C,10282
+10285,PCC,posterior (caudal) cingulate cortex,9,0,DF4F72,10277
+10286,A23,ventral division of PCC (area 23),10,41,DF4F72,10285
+10287,A31,dorsal division of PCC (area 31),10,42,DF4F72,10285
+10313,PACx,periallocortex,7,0,DCD0C6,10159
+10314,PArCx,periarchicortex,8,0,D2BFB2,10313
+10320,A35,perirhinal cortex (area 35),9,0,C4AD9A,10314
+10321,A35r,rostral subdivision of area 35,10,25,D2BFB2,10320
+10322,A35c,caudal subdivision of area 35,10,17,D2BFB2,10320
+10317,EC,entorhinal cortex,9,0,D2BFB2,10314
+10318,LEC,lateral (anterior) entorhinal cortex,10,21,CBB7A8,10317
+10319,MEC,medial (posterior) entorhinal cortex,10,20,CBB7A8,10317
+10316,PaS,parasubicular cortex (parasubiculum),9,0,C4AD9A,10314
+11359,PaSb,proximal parasubiculum,10,34,C4AD9A,10316
+11365,PaSa,distal parasubiculum,10,24,C4AD9A,10316
+10315,PrS,presubicular cortex (presubiculum),9,0,C1A68F,10314
+11341,PrSr,rostral presubiculum,10,22,C1A68F,10315
+11350,PrSc,caudal presubiculum (postsubiculum),10,12,C1A68F,10315
+10324,RSC,retrosplenial cortex,9,0,C4AD9A,10314
+10325,A29,area 29 of retrosplenial cortex,10,34,CBB7A8,10324
+10326,A30,area 30 of retrosplenial cortex,10,34,CBB7A8,10324
+10327,PPCx,peripaleocortex,8,0,CBB7A8,10313
+10328,Iag,agranular insular cortex (area Iag),9,23,C4AD9A,10327
+10329,FI,frontal agranular insular cortex (area FI),9,8,C1A68F,10327
+10330,TI,temporal agranular insular cortex (area TI),9,7,B5967F,10327
+10292,ACx,allocortex,7,0,D1CEE2,10159
+10293,ArCx,archicortex,8,0,D1CEE2,10292
+10294,HIP,hippocampus (hippocampal formation),9,1,BFB5D5,10293
+10295,DG,dentate area (dentate gyrus),10,0,8A7AB1,10294
+266441247,DGU,uncal dentate gyrus,11,0,8A7AB1,10295
+266441251,DGUmo,molecular layer of uncal dentate gyrus,12,7,E6E6EC,266441247
+266441255,DGUgr,granular layer of uncal dentate gyrus,12,7,543E74,266441247
+266441259,DGUsg,subgranular zone of uncal dentate gyrus,12,7,725398,266441247
+266441263,DGUpf,polyform layer of uncal dentate gyrus,12,7,AA9DC6,266441247
+11265,DGR,rostral dentate gyrus,11,1,8A7AB1,10295
+11266,DGRmo,molecular layer of rostral dentate gyrus,12,19,E6E6EC,11265
+11267,DGRgr,granular layer of rostral dentate gyrus,12,19,543E74,11265
+11268,DGRsg,subgranular zone of rostral dentate gyrus,12,19,725398,11265
+11269,DGRpf,polyform layer of rostral dentate gyrus,12,19,AA9DC6,11265
+11270,DGC,caudal dentate gyrus,11,2,8A7AB1,10295
+11271,DGCmo,molecular layer of caudal dentate gyrus,12,7,E6E6EC,11270
+11272,DGCgr,granular layer of caudal dentate gyrus,12,7,543E74,11270
+11273,DGCsg,subgranular zone of caudal dentate gyrus,12,7,725398,11270
+11274,DGCpf,polyform layer of caudal dentate gyrus,12,7,AA9DC6,11270
+10296,Hipp,hippocampal proper,10,0,AA9DC6,10294
+10297,CA1,CA1 region of Hipp,11,0,AA9DC6,10296
+266441267,CA1U,uncal CA1,12,0,AA9DC6,10297
+266441271,CA1Uslm,stratum lacunosum-moleculare of uncal CA1,13,5,D1CEE2,266441267
+266441283,CA1Usr,stratum radiatum of uncal CA1,13,5,E6E6EC,266441267
+266441287,CA1Usp,stratum pyramidale of uncal CA1,13,5,694F8C,266441267
+266441291,CA1Uso,stratum oriens of uncal CA1,13,5,8A7AB1,266441267
+11275,CA1R,rostral CA1,12,0,AA9DC6,10297
+11276,CA1Rslm,stratum lacunosum-moleculare of rostral CA1,13,23,D1CEE2,11275
+11277,CA1Rsr,stratum radiatum of rostral CA1,13,23,E6E6EC,11275
+11278,CA1Rsp,stratum pyramidale of rostral CA1,13,23,694F8C,11275
+11279,CA1Rso,stratum oriens of rostral CA1,13,23,8A7AB1,11275
+11280,CA1C,caudal CA1,12,0,AA9DC6,10297
+11281,CA1Cslm,stratum lacunosum-moleculare of caudal CA1,13,8,D1CEE2,11280
+11282,CA1Csr,stratum radiatum of caudal CA1,13,9,E6E6EC,11280
+11283,CA1Csp,stratum pyramidale of caudal CA1,13,9,694F8C,11280
+11284,CA1Cso,stratum oriens of caudal CA1,13,9,8A7AB1,11280
+10298,CA2,CA2 region of Hipp,11,0,9988BB,10296
+266441311,CA2U,uncal CA2,12,0,9988BB,10298
+266441315,CA2Uslm,stratum lacunosum-moleculare of uncal CA2,13,6,D1CEE2,266441311
+266441327,CA2Usr,stratum radiatum of uncal CA2,13,6,E6E6EC,266441311
+266441331,CA2Usp,stratum pyramidale of uncal CA2,13,7,5D457F,266441311
+266441335,CA2Uso,stratum oriens of uncal CA2,13,7,8A7AB1,266441311
+11285,CA2R,rostral CA2,12,0,9988BB,10298
+11286,CA2Rslm,stratum lacunosum-moleculare of rostral CA2,13,19,D1CEE2,11285
+11287,CA2Rsr,stratum radiatum of rostral CA2,13,19,E6E6EC,11285
+11288,CA2Rsp,stratum pyramidale of rostral CA2,13,19,5D457F,11285
+11289,CA2Rso,stratum oriens of rostral CA2,13,19,8A7AB1,11285
+11290,CA2C,caudal CA2,12,0,9988BB,10298
+11291,CA2Cslm,stratum lacunosum-moleculare of caudal CA2,13,7,D1CEE2,11290
+11292,CA2Csr,stratum radiatum of caudal CA2,13,7,E6E6EC,11290
+11293,CA2Csp,stratum pyramidale of caudal CA2,13,7,614884,11290
+11294,CA2Cso,stratum oriens of caudal CA2,13,7,8A7AB1,11290
+10299,CA3,CA3 region of Hipp,11,0,9988BB,10296
+266441355,CA3U,uncal CA3,12,0,9988BB,10299
+266441359,CA3Uslm,stratum lacunosum-moleculare of uncal CA3,13,8,D1CEE2,266441355
+266441375,CA3Usl,stratum lucidum  of uncal CA3,13,9,E6E6EC,266441355
+266441379,CA3Usp,stratum pyramidale of uncal CA3,13,9,614884,266441355
+266441383,CA3Uso,stratum oriens of uncal CA3,13,9,8A7AB1,266441355
+11295,CA3R,rostral CA3,12,0,9988BB,10299
+11296,CA3Rslm,stratum lacunosum-moleculare of rostral CA3,13,18,D1CEE2,11295
+11298,CA3Rsl,stratum lucidum  of rostral CA3,13,18,E6E6EC,11295
+11299,CA3Rsp,stratum pyramidale of rostral CA3,13,18,614884,11295
+11300,CA3Rso,stratum oriens of rostral CA3,13,18,8A7AB1,11295
+11301,CA3C,caudal CA3,12,1,8A7AB1,10299
+11302,CA3Cslm,stratum lacunosum-moleculare of caudal CA3,13,7,D1CEE2,11301
+11304,CA3Csl,stratum lucidum  of caudal CA3,13,7,E6E6EC,11301
+11305,CA3Csp,stratum pyramidale of caudal CA3,13,7,5D457F,11301
+11306,CA3Cso,stratum oriens of caudal CA3,13,7,8A7AB1,11301
+10300,CA4,CA4 region of Hipp,11,0,AA9DC6,10296
+266441403,CA4Upy,pyramidal cells of uncal CA4,12,3,725398,10300
+11307,CA4Rpy,pyramidal cells of rostral CA4,12,16,725398,10300
+11308,CA4Cpy,pyramidal cells of caudal CA4,12,5,725398,10300
+10301,Sub,subicular cortex,10,0,9988BB,10294
+10302,S,subiculum,11,0,9988BB,10301
+266441407,S-U,uncal subiculum,12,4,9988BB,10302
+11309,S-R,rostral subiculum,12,23,9988BB,10302
+11313,S-C,caudal subiculum,12,7,9988BB,10302
+10303,ProS,prosubiculum,11,0,AA9DC6,10301
+266441423,ProU,uncal prosubiculum,12,4,AA9DC6,10303
+11317,ProR,rostral prosubiculum,12,23,AA9DC6,10303
+11321,ProC,caudal prosubiculum,12,7,AA9DC6,10303
+11325,SuS,supracallosal subiculum,11,2,7557A1,10301
+10304,IG,indusium griseum,9,59,806BAA,10293
+10305,TT,taenia tectum,9,2,7557A1,10293
+10306,PalCx,paleocortex (semicortex),8,0,BFB5D5,10292
+10308,AON,anterior olfactory nucleus,9,5,AA9DC6,10306
+10309,NLOT,nucleus of lateral olfactory tract,9,2,9988BB,10306
+10310,OT,olfactory tubercle,9,3,9988BB,10306
+146034694,LOA,lateral olfactory area,9,7,8A7AB1,10306
+10311,Pir,piriform cortex,9,0,AA9DC6,10306
+10312,PEA,piriform-entorhinal-amygdaloid area,9,0,8A7AB1,10306
+10331,CN,cerebral nuclei,6,0,D7E9C3,10158
+10361,AMY,amygdaloid complex,7,16,C9E2B1,10331
+10362,AAA,anterior amygdaloid area,8,7,C0DD9D,10361
+10363,CEN,central nuclear group,8,6,AFD58A,10361
+10364,CEm,medial subdivision of central nucleus,9,11,AFD58A,10363
+10365,CEl,lateral subdivision of central nucleus,9,11,AFD58A,10363
+10372,CMN,corticomedial nuclear group,8,0,A6D17A,10361
+10373,Co,cortical amygdaloid nuclei,9,0,9CCC66,10372
+10374,CoA,anterior cortical nucleus,10,0,89BA46,10373
+11528,CoAd,dorsal subdivision of CoA,11,6,92C851,10374
+11529,CoAv,ventral subdivision of CoA,11,7,89BA46,10374
+10375,CoP,posterior cortical nucleus,10,0,92C851,10373
+146034718,CoPd,dorsal subdivision of CoP,11,8,9CCC66,10375
+146034722,CoPv,venrtral subdivision of CoP,11,8,92C851,10375
+10376,Me,medial nucleus,9,0,9CCC66,10372
+11530,MeR,rostral subdivision of medial nucleus,10,6,9CCC66,10376
+11531,MeC,caudal subdivision of medial nucleus,10,11,9CCC66,10376
+10377,AHA,amygdalohippocampal area,9,8,89BA46,10372
+10366,BLN,basolateral nuclear group,8,0,A6D17A,10361
+10367,La,lateral nucleus,9,2,A6D17A,10366
+11507,LaD,dorsal division of lateral nucleus,10,14,92C851,10367
+11512,LaI,intermediate division of lateral nucleus,10,13,A6D17A,10367
+11513,LaV,ventral division of lateral nucleus,10,13,89BA46,10367
+146034734,LaVglo,glomerular subdivision of lateral nucleus,11,8,82B146,11513
+10368,BL,basolateral nucleus (basal nucleus),9,1,89BA46,10366
+11516,BLD,dorsal (magnocellular) division of basolateral nucleus,10,13,779E3F,10368
+11517,BLDl,dorsal lateral subdivision of basolateral nucleus,11,5,779E3F,11516
+11518,BLI,intermediate division of basolateral nucleus,10,15,7EA541,10368
+11519,BLV,ventral (parvicellular) division of basolateral nucleus,10,1,82B146,10368
+11520,BLVl,ventral lateral subdivision of basolateral nucleus,11,13,82B146,11519
+11521,BLVm,ventral medial subdivision of basolateral nucleus,11,13,82B146,11519
+10369,BM,basomedial nucleus (accessory basal nucleus),9,0,9CCC66,10366
+11522,BMD,dorsal division of basomedial nucleus,10,11,7EA541,10369
+11525,BMV,ventral division of basomedial nucleus,10,16,89BA46,10369
+266441447,BMm,medial division of basomedial nucleus,10,4,82B146,10369
+10370,PL,paralaminar nucleus,9,15,92C851,10366
+146034738,PLglo,glomerular part of paralaminar nucleus,10,7,89BA46,10370
+10371,En,endopiriform nucleus,8,9,9CCC66,10361
+10378,INA,Intercalated nucleus of amygdala,8,10,72983F,10361
+266441457,IMG,intramedullary gray of the amygdala,8,4,89BA46,10361
+10379,ATA,amygdaloid transition areas,7,0,EBBE97,10331
+10380,AHTA,amygdalohippocampal transition area,8,5,E7B080,10379
+10381,ASTA,amygdalostriatal transition area,8,19,E3A675,10379
+10382,ACTA,amygdalocortical (corticoamygdaloid) transition area,8,10,E39E67,10379
+10383,EXA,extended amygdala,7,0,C7E4CA,10331
+10384,BNST,bed nucleus of stria terminalis,8,18,A9D7AE,10383
+10385,BNSTm,medial subdivision of BNST,9,0,8FCC94,10384
+11555,BSTmr,rostral subdivision of BNSTm,10,2,8FCC94,10385
+11556,BSTmc,caudal subdivision of BNSTm,10,3,8FCC94,10385
+266441461,BSTmv,ventral subdivision of BNSTm,10,2,80C689,10385
+10386,BNSTl,lateral subdivision of BNST,9,0,80C689,10384
+11562,BSTld,dorsal subdivision of BNSTl,10,1,80C689,10386
+11563,BSTlv,ventral subdivision of BNSTl,10,2,80C689,10386
+266441465,BSTlcn,central subdivision of BNSTl,10,2,8FCC94,10386
+266441469,BSTlcn-s,shell of central subdivision of BNSTl,11,1,8FCC94,266441465
+11564,BSTlc,caudal subdivision of BNSTl,10,0,80C689,10386
+266441473,BSTlcm,medial subdivision of BNSTlc,11,2,8FCC94,11564
+266441477,BSTlcd,dorsal subdivision of BNSTlc,11,3,8FCC94,11564
+266441481,BSTlcv,ventral subdivision of BNSTlc,11,3,8FCC94,11564
+11565,BNSTsc,supracapsular division of BNST,9,31,78B480,10384
+11568,BNSTin,intercalated nuclei of BNST,9,3,65956A,10384
+10387,SLEA,sublenticular extended amygdala,8,2,9AD0A0,10383
+10388,IPAC,interstitial nucleus of posterior limb of anterior commissure,8,3,B8DDBB,10383
+10332,BN,basal nuclei (basal ganglia),7,0,E2EACA,10331
+10333,STR,striatum,8,1,C1CEA7,10332
+10334,Ca,caudate nucleus,9,0,99A677,10333
+10335,CaH,head of caudate,10,5,91A06E,10334
+10336,CaB,body of caudate,10,47,99A677,10334
+10337,CaT,tail of caudate,10,25,91A06E,10334
+146034742,Eca,peri-caudate ependymal and subependymal zone,10,54,99A677,10334
+10338,Pu,putamen,9,44,A8B485,10333
+146034754,PuPV,posteroventral putamen,10,5,A8B485,10338
+10339,NAC,nucleus accumbens,9,0,91A06E,10333
+10340,NACc,core of nucleus accumbens,10,3,91A06E,10339
+10341,NACs,shell of nucleus accumbens,10,4,899662,10339
+10342,GP,globus pallidus,8,0,D7E0BF,10332
+10343,GPe,external segment of globus pallidus,9,31,D7E0BF,10342
+10344,GPi,internal segment of globus pallidus,9,23,D0D9B2,10342
+146034758,EnPN,entopeduncular nucleus,9,5,A8B485,10342
+10345,VeP,Ventral pallidus,9,5,C1CEA7,10342
+10346,Cla,claustrum,7,1,AADBCE,10331
+10347,CLd,Dorsal claustrum,8,42,84CDBC,10346
+10348,CLv,ventral claustrum,8,42,75C8B3,10346
+146034762,CLt,temporal claustrum,8,16,66C4AF,10346
+10349,BF,basal forebrain,7,0,DDDDAF,10331
+10350,SEP,septal nuclei,8,0,CACA92,10349
+10351,MSN,medial septal nucleus,9,3,C3C286,10350
+10352,LSN,lateral septal nucleus,9,0,BCBA80,10350
+11550,LSNd,dorsal division of lateral septal nucleus,10,24,B3B374,10352
+11551,LSNi,intermediate division of lateral septal nucleus,10,6,BCBA80,10352
+11552,LSNv,ventral division of lateral septal nucleus,10,6,B3B374,10352
+266441485,CSN,caudal septal nucleus,9,0,A9A868,10350
+13032,SFi,septofimbrial nucleus,10,8,CACA92,266441485
+266441491,TSN,triangular septal nucleus,10,2,A9A868,266441485
+13029,SHi,septohipocampal nucleus,9,24,C3C286,10350
+13030,Ld,lambdoid septal zone,9,2,BCBA80,10350
+13033,SHy,septohypothalamic nucleus,9,1,B3B374,10350
+10353,BNM,basal nucleus of Meynert,8,20,8F8E42,10349
+10354,NDB,nucleus of diagonal band,8,3,B3B374,10349
+10355,NDBv,vertical subdivision of nucleus of diagonal band,9,2,A8A767,10354
+10356,NDBh,horizontal subdivision of nucleus of diagonal band,9,2,9E9E5D,10354
+10357,NSP,nucleus subputaminalis,8,7,BCBA80,10349
+10358,IsCj,islands of Calleja,8,0,858536,10349
+10359,IsCjm,major island of Calleja,9,3,858536,10358
+10360,IsCjs,scattered islands of Calleja,9,1,858536,10358
+13034,SI,substantia innominata,8,25,CACA92,10349
+266441495,SI-pc,lightly-stained parvocellular islands of SI,9,5,C4C288,13034
+266441499,SI-nc,darkly-stained nanocellular islands of SI,9,6,989750,13034
+10389,Die,diencephalon,5,0,E4CCE3,10157
+10390,THM,thalamus,6,27,E4CCE3,10389
+10391,DTH,dorsal thalamus,7,0,CC9FC9,10390
+10392,ANC,anterior nuclear complex of thalamus,8,0,BF89BC,10391
+10393,AD,anterodorsal nucleus of thalamus,9,16,B67BB4,10392
+10394,AM,anteromedial nucleus of thalamus,9,5,B67BB4,10392
+10395,AV,anteroventral nucleus of thalamus,9,16,B067A9,10392
+10396,LD,lateral dorsal nucleus of thalamus,9,15,B67BB4,10392
+10397,MNC,medial nuclear complex of thalamus,8,0,B67BB4,10391
+10398,MD,mediodorsal nucleus of thalamus,9,0,B067A9,10397
+10399,MDd,densocelllular (paralamellar) division of MD,10,9,B067A9,10398
+10400,MDm,magnocellular (medial) division of MD,10,21,A554A0,10398
+266441503,MDmc,central part of medial division of MD,11,11,9F4D95,10400
+266441507,MDam,anteromedial large-celled island of MD ,10,3,A554A0,10398
+10401,MDl,multiform (lateral) division of MD,10,14,B067A9,10398
+10402,MDc,parvocellular (central) division of MD,10,21,B067A9,10398
+10403,Re,reuniens nucleus (medioventral nucleus) of thalamus,9,15,95498A,10397
+10404,Pt,parataenial nucleus of thalamus,9,11,B67BB4,10397
+10406,LNC,lateral nuclear complex of thalamus,8,0,B67BB4,10391
+10407,DLN,dorsal group of lateral nucleus,9,0,B67BB4,10406
+10408,LP,lateral posterior nucleus of thalamus,10,15,B067A9,10407
+10409,Pul,pulvinar of thalamus,10,2,B067A9,10407
+10410,Pulr,anterior nucleus of pulvinar,11,8,B067A9,10409
+10411,Pulm,medial nucleus of pulvinar,11,8,B067A9,10409
+10412,Pull,lateral nucleus of pulvinar,11,7,B067A9,10409
+10413,Puli,inferior nucleus of pulvinar,11,5,B067A9,10409
+10416,VLN,ventral group of lateral nucleus,9,0,A554A0,10406
+10417,VA,ventral anterior nucleus of thalamus,10,0,A554A0,10416
+10418,VApr,parvocellular division of VA,11,21,A554A0,10417
+10419,VAmc,magnocellular division of VA,11,11,9E4C94,10417
+10420,VL,ventral lateral nucleus of thalamus,10,0,B067A9,10416
+10421,VLR,rostral division of VL,11,8,B067A9,10420
+10422,VLC,caudal division of VL,11,0,B067A9,10420
+13037,VLCd,dorsal subdivision of VLC,12,15,B067A9,10422
+13038,VLCv,ventral subdivision of VLC,12,6,B67BB4,10422
+13039,VLCx,medial subdivision of VLC (area x),12,4,BF89BC,10422
+10423,VPT,ventral posterior nucleus of thalamus,10,0,9E4C94,10416
+10424,VPL,ventral posterior lateral nucleus,11,0,9E4C94,10423
+266441511,VPLr,rostral division of ventral posterior lateral nucleus,12,7,9E4C94,10424
+266441515,VPLc,caudal division of ventral posterior lateral nucleus,12,7,9E4C94,10424
+10425,VPM,ventral posterior medial nucleus,11,8,9E4C94,10423
+146034766,VPMpc,parvocellular division of VPM,12,9,8C4685,10425
+10426,VPI,ventral posterior inferior nucleus,11,8,9E4C94,10423
+13040,VMb,basal ventral medial nucleus,11,5,9E4C94,10423
+10427,VM,ventral medial nucleus of thalamus,10,15,9E4C94,10416
+10428,PoN,posterior nuclear complex of thalamus,8,0,BF89BC,10391
+10429,LG,lateral geniculate nucleus,9,0,8C4685,10428
+10430,DLG,dorsal lateral geniculate nucleus,10,1,8C4685,10429
+10431,DLGmc,magnocellular layer of DLG,11,1,773671,10430
+10432,DLGpc,parvicellular layer of DLG,11,3,8C4685,10430
+13041,DLGs,S layer of DLG,11,7,D4B3D4,10430
+266441519,DLGk,koniocellular layer of DLG,11,8,E4CDE4,10430
+13042,PG,pregeniculate nucleus,10,2,A554A0,10429
+10434,MG,medial geniculate nuclei,9,0,B67BB4,10428
+10435,DMG,dorsal medial geniculate nucleus,10,6,B67BB4,10434
+10438,VMG,ventral medial geniculate nucleus,10,5,BF89BC,10434
+10439,MMG,magnocellular (medial) nucleus,10,4,B067A9,10434
+266441523,LiMG,limitans part of medial geniculate nucleus,10,2,B067A9,10434
+10440,Po,posterior nucleus of thalamus,9,5,B67BB4,10428
+10441,LSG,limitans/suprageniculate nucleus,9,0,95498A,10428
+13043,Lim,limitans nucleus,10,4,95498A,10441
+13044,SGN,suprageniculate nucleus of thalamus,10,2,95498A,10441
+10442,ILN,intralaminar nuclear complex,8,0,BF89BC,10391
+10443,AILN,anterior group of intralaminar nuclei,9,0,B67BB4,10442
+10444,CL,central lateral nucleus of the thalamus,10,0,B67BB4,10443
+266441527,CLm,medial division of central lateral nucleus ,11,5,B67BB4,10444
+266441531,CLl,lateral division of central lateral nucleus,11,12,B67BB4,10444
+266441535,CLs,dorsal division of central lateral nucleus,11,4,B67BB4,10444
+266441539,CLc,caudal division of central lateral nucleus,11,7,B67BB4,10444
+10445,CeM,central medial nucleus of thalamus,10,12,B67BB4,10443
+10446,PC,paracentral nucleus of thalamus,10,14,B67BB4,10443
+13331,CD,central dorsal nucleus of thalamus,10,14,B67BB4,10443
+10448,PILN,posterior group of intralaminar nuclei,9,0,B67BB4,10442
+10449,CM,centromedian nucleus of thalamus,10,2,B67BB4,10448
+13050,CMl,lateral division of centromedian nucleus of thalamus,11,9,B67BB4,10449
+13051,CMm,medial division of centromedian nucleus of thalamus,11,9,BF89BC,10449
+10450,Pf,parafascicular nucleus of thalamus,10,10,B067A9,10448
+13054,SPf,subparafascicular nucleus of thalamus,10,3,BF89BC,10448
+13047,Fa,fasciculosus nucleus of thalamus,9,5,B67BB4,10442
+13045,MiN,midline nuclear complex,8,0,A554A0,10391
+10447,Rh,rhomboid (central) nucleus of thalamus,9,5,B67BB4,13045
+13046,PeVA,periventricular area of thalamus,9,8,B067A9,13045
+13049,IMD,intermediodorsal  nucleus of thalamus,9,12,B067A9,13045
+10451,ETH,epithalamus,7,0,CC9FC9,10390
+10452,HN,habenular nuclei,8,0,B67BB4,10451
+10453,LHN,lateral habenular nucleus,9,8,B67BB4,10452
+10456,MHN,medial habenular nucleus,9,4,9E4C94,10452
+10457,PaV,paraventricular nucleus,8,21,B067A9,10451
+10460,Pin,pineal body,8,1,773671,10451
+10461,VTH,ventral thalamus,7,0,BF89BC,10390
+10462,FF,nucleus of the field of Forel,8,3,B67BB4,10461
+10463,ZI,zona incerta,8,28,B067A9,10461
+13058,PSTh,parasubthalamic nucleus,8,1,BF89BC,10461
+10464,R,reticular nucleus of thalamus,7,37,A554A0,10390
+13059,Rmc,magnocellular division of reticular nucleus,8,4,B067A9,10464
+13060,Rpc,parvocellular division of reticular nucleus (perireticular nucleus),8,4,BF89BC,10464
+10465,SubTH,subthalamus,6,0,DDD2E6,10389
+10466,STH,subthalamic nucleus,7,0,B799C4,10465
+13332,STHm,medial portion of STH,8,12,A78DB4,10466
+13333,STHld,laterodorsal portion of STH,8,12,9881A5,10466
+13334,STHlv,lateroventral portion of STH,8,12,8A7595,10466
+10467,HTH,hypothalamus,6,11,E4C9D9,10389
+10468,HTHpo,preoptic region of HTH,7,2,DBABC8,10467
+10469,PeVpo,"periventricular nucleus, preoptic portion",8,0,DBABC8,10468
+266441543,DPe,dorsal periventricular nucleus,9,1,C178A2,10469
+13061,AVPe,anteroventral periventricular nucleus,9,1,CF97B9,10469
+13062,AMPO,anteromedial preoptic nucleus,9,1,C484A9,10469
+266441547,MPA,medial preoptic area,8,5,DFB6CE,10468
+10470,MPN,medial preoptic nucleus,8,2,CF97B9,10468
+10471,LPA,lateral preoptic area,8,5,DBABC8,10468
+10472,IMH,intermediate (sexually dimorphic) hypothalamic nuclei,8,1,B57197,10468
+13063,MnPO,median preoptic nucleus,8,2,C178A2,10468
+10473,HTHso,supraoptic region of HTH,7,3,CF97B9,10467
+10474,PeVso,"periventricular nucleus, supraoptic portion",8,1,DBABC8,10473
+10475,AHN,anterior hypothalamic nucleus,8,2,CF97B9,10473
+10476,PV,paraventricular nucleus of hypothalamus,8,7,A66B8E,10473
+15535,UnN,uncinate nucleus,8,1,DBABC8,10473
+10480,SCN,suprachiasmatic nucleus,8,3,CF97B9,10473
+15536,RCN,retrochiasmatic nucleus,8,3,DBABC8,10473
+10481,SO,supraoptic nucleus,8,7,7D526F,10473
+13069,SuV,subventricular nucleus,8,3,DBABC8,10473
+266441555,SPZ,subparaventricular zone,8,2,DBABC8,10473
+10483,HTHtub,tuberal region of HTH,7,0,DBABC8,10467
+10484,PeVtub,"periventricular nucleus, tuberal portion",8,5,DDB5CE,10483
+266441559,JPLH,juxtaparaventricular lateral hypothalamic area,8,5,CF97B9,10483
+13335,DHA,dorsal hypothalamic area,8,3,C484A9,10483
+10485,DMH,dorsomedial hypothalamic nucleus,8,5,CF97B9,10483
+10488,VMH,ventromedial hypothalamic nucleus,8,0,C178A2,10483
+10489,VMHd,dorsal part of ventromedial hypothalamic nucleus,9,5,C178A2,10488
+10490,VMHv,ventral part of ventromedial hypothalamic nucleus,9,4,A66B8E,10488
+10491,VMHc,central part of ventromedial hypothalamic nucleus,9,4,B57197,10488
+15537,PMH,posteromedial hypothalamic nucleus,8,1,C484A9,10483
+10492,Arc,arcuate nucleus of hypothalamus,8,7,C484A9,10483
+10493,LT,lateral tuberal nuclei,8,9,915E7E,10483
+10494,LHAtub,"lateral hypothalamic area, tuberal part",8,7,DBABC8,10483
+13070,LHmc,magnocellular nucleus of lateral hypothalamic area,9,1,C178A2,10494
+13337,LHsc,accessory secretory cells of lateral hypothalamus,9,2,C178A2,10494
+266441563,PalHy,pallidohypothalamic area,9,8,CF97B9,10494
+13071,NCN,nanocellular hypothalamic nucleus,8,4,C484A9,10483
+13338,ME,median eminence,8,6,87281A,10483
+10495,HTHma,mammillary region of HTH,7,0,C484A9,10467
+10496,TM,tuberomammillary nucleus,8,11,B57197,10495
+10497,SUM,supramammillary nucleus,8,6,A66B8E,10495
+10498,MN,mammillary nucleus,8,0,B57197,10495
+10499,MM,medial mammillary nucleus,9,1,B57197,10498
+10500,MMl,lateral part of medial mammillary nucleus,10,5,B57197,10499
+10501,MMm,medial part of medial mammillary nucleus,10,5,B57197,10499
+11577,MMb,basal division of medial mammillary nucleus,10,5,B57197,10499
+10502,LM,lateral mammillary nucleus,9,3,9D6585,10498
+10503,PHN,posterior hypothalamic nucleus,8,12,C484A9,10495
+10504,LHAp,"lateral  hypothalamic area, posterior part",8,9,C484A9,10495
+13073,RMA,retromammillary area,8,2,C178A2,10495
+10557,FWM,white matter of forebrain,4,0,F2F1F0,10156
+10558,FCFT,forebrain commissural fiber tracts,5,0,F2F1F0,10557
+10559,ac,anterior commissure,6,22,F2F1F0,10558
+10561,cc,corpus callosum,6,0,F2F1F0,10558
+10562,ccr,rostrum of corpus callosum,7,3,F2F1F0,10561
+10563,ccg,genu of corpus callosum,7,6,F2F1F0,10561
+12024,ccg-mi,forceps minor (frontalis),8,2,F2F1F0,10563
+10564,ccb,body of corpus callosum,7,0,F2F1F0,10561
+266441567,ccbr,"body of cc, rostral portion",8,11,F2F1F0,10564
+266441571,ccbi,"body of cc, intermediate portion",8,18,F2F1F0,10564
+266441575,ccbc,"body of cc, caudal portion ",8,4,F2F1F0,10564
+10565,ccs,splenium of corpus callosum,7,24,F2F1F0,10561
+12025,ccs-ma,forceps major (occipitalis),8,35,F2F1F0,10565
+266441579,ccs-in,forceps inferior,8,15,F2F1F0,10565
+12027,tap,tapetum of corpus callosum,7,52,F2F1F0,10561
+10566,hac,habenular commissure,6,2,F2F1F0,10558
+10560,hic,hippocampal commissure,6,6,F2F1F0,10558
+10568,FIFT,forebrain ipsilateral fiber tracts,5,0,F2F1F0,10557
+10570,alv,alveus,6,32,F2F1F0,10568
+266441583,ar,acoustic radiation,6,20,F2F1F0,10568
+266441587,agb,angular bundle,6,30,F2F1F0,10568
+10571,al,ansa lenticularis,6,14,F2F1F0,10568
+266441591,ap,ansa peduncularis,6,2,F2F1F0,10568
+10569,af,arcuate fasciculus,6,41,F2F1F0,10568
+15538,bx,bundle X,6,3,F2F1F0,10568
+10572,cb,cingulum bundle,6,0,F2F1F0,10568
+15539,cb-cx,cingulum bundle in cingulate cortex,7,71,F2F1F0,10572
+15540,cb-tx,cingulum bundle in temporal cortex,7,13,F2F1F0,10572
+13215,comb,comb fibers,6,15,F2F1F0,10568
+12030,cor,corona radiata,6,0,F2F1F0,10568
+15541,cor-a,anterior portion of corona radiata,7,25,F2F1F0,12030
+15542,cor-s,superior portion of corona radiata,7,36,F2F1F0,12030
+15543,cor-p,posterior portion of corona radiata,7,5,F2F1F0,12030
+266441595,cbu-sc,"corticobulbar tract, supracapsular part",6,17,F2F1F0,10568
+12034,dib,diagonal band,6,12,F2F1F0,10568
+10573,extC,external capsule,6,39,F2F1F0,10568
+12037,emlgp,external medullary lamina of globus pallidus,6,31,F2F1F0,10568
+10574,extrC,extreme capsule,6,39,F2F1F0,10568
+10575,fim,fimbria,6,15,F2F1F0,10568
+10576,fx,fornix,6,14,F2F1F0,10568
+10577,fx-co,column of the fornix,7,8,F2F1F0,10576
+10578,fx-b,body of the fornix,7,29,F2F1F0,10576
+10579,fx-cr,crus of the fornix,7,12,F2F1F0,10576
+10580,ilf,inferior longitudinal fasciculus,6,77,F2F1F0,10568
+12059,ithp,inferior thalamic peduncle,6,4,F2F1F0,10568
+10581,ic,internal capsule,6,1,F2F1F0,10568
+10582,aic,anterior limb of internal capsule,7,9,F2F1F0,10581
+10583,gic,genu of internal capsule,7,4,F2F1F0,10581
+12044,cbu-ic,corticobulbar fibers,8,12,F2F1F0,10583
+10584,pic,posterior limb of internal capsule,7,25,F2F1F0,10581
+12052,relp,retrolenticular portion,8,9,F2F1F0,10584
+12053,pthr,posterior thalamic radiation,9,0,F2F1F0,12052
+12054,or-rl,optic radiation (geniculocalcarine tract),10,19,F2F1F0,12053
+12057,oco,occipitocollicular fibers,9,1,F2F1F0,12052
+12062,imlgp,internal medullary lamina of globus pallidus,6,23,F2F1F0,10568
+10585,lf,lenticular fasciculus,6,8,F2F1F0,10568
+266441609,mp,mammillary peduncle,6,7,F2F1F0,10568
+12065,mtg,mammillotegmental tract,6,3,F2F1F0,10568
+10586,mtt,mammillothalamic tract,6,12,F2F1F0,10568
+266441613,mcht,medial corticohypothalamic tract,6,1,F2F1F0,10568
+10587,mfb,medial forebrain bundle,6,20,F2F1F0,10568
+266441617,or-lp,Meyer's loop of optic radiation ,6,6,F2F1F0,10568
+12067,milf,middle longitudinal fasciculus,6,40,F2F1F0,10568
+10588,off,occipitofrontal fasciculus,6,0,F2F1F0,10568
+12070,offi,inferior occipitofrontal fasciculus,7,81,F2F1F0,10588
+12071,offs,superior occipitofrontal fasciculus,7,24,F2F1F0,10588
+12074,ost,olfactory striae,6,0,F2F1F0,10568
+12075,lost,lateral olfactory stria,7,5,F2F1F0,12074
+10644,ox,optic chiasm,6,3,F2F1F0,10568
+15544,on,optic nerve,6,4,F2F1F0,10568
+266441621,or,optic radiation,6,37,F2F1F0,10568
+10589,ot,optic tract,6,29,F2F1F0,10568
+266441625,opt,orbito-polar tract,6,11,F2F1F0,10568
+266441633,rthp,rostral thalamic peduncle,6,2,F2F1F0,10568
+12082,sst,sagittal stratum,6,0,F2F1F0,10568
+12083,sste,external sagittal stratum,7,54,F2F1F0,12082
+12084,ssti,internal sagittal stratum,7,53,F2F1F0,12082
+12085,szt,stratum zonale of thalamus,6,17,F2F1F0,10568
+10590,smt,stria medullaris of thalamus,6,28,F2F1F0,10568
+10591,st,stria terminalis,6,43,F2F1F0,10568
+12072,scf,subcallosal fasciculus,6,40,F2F1F0,10568
+266441637,sprs,superficial presubicular path,6,15,F2F1F0,10568
+10592,slf,superior longitudinal fasciculus,6,0,F2F1F0,10568
+266441641,slf-m,"superior longitudinal fasciculus, medial portion",7,78,F2F1F0,10592
+266441645,slf-i,"superior longitudinal fasciculus, intermediate portion",7,71,F2F1F0,10592
+266441649,slf-l,"superior longitudinal fasciculus, lateral portion",7,72,F2F1F0,10592
+13216,sox,supraoptic dicussation,6,4,F2F1F0,10568
+10593,thf,thalamic fasciculus,6,5,F2F1F0,10568
+10594,unf,uncinate fasciculus,6,39,F2F1F0,10568
+10595,FV,ventricles of forebrain,4,0,231F20,10156
+10596,LV,lateral ventricles,5,0,231F20,10595
+10597,aLV,anterior horn of lateral ventricle,6,28,231F20,10596
+10598,bLV,body of lateral ventricle,6,26,231F20,10596
+266441657,xLV,atrium of lateral ventricle,6,6,231F20,10596
+10599,pLV,posterior horn of lateral ventricle,6,26,231F20,10596
+10600,iLV,inferior horn of lateral ventricle,6,30,231F20,10596
+10602,3V,third ventricle,5,31,231F20,10595
+10604,por3V,preoptic recess of 3V,6,1,231F20,10602
+266441661,pir3V,pineal recess of 3V,6,1,231F20,10602
+10605,spr3V,suprapineal recess of 3V,6,1,231F20,10602
+10608,IVF,interventricular foramen,5,2,231F20,10595
+10609,FSS,surface structures of forebrain,4,0,C8C9CA,10156
+10610,CeS,cerebral sulci,5,0,6D6E70,10609
+10611,PriS,primary sulci,6,0,6D6E70,10610
+10612,cas,calcarine fissure,7,0,6D6E70,10611
+13217,cas-r,rostral (common) portion of calcarine fissure,8,15,6D6E70,10612
+13218,cas-c,caudal portion of calcarine fissure,8,20,6D6E70,10612
+13219,cas-cs,superior ramus of caudal calcarine fissure,9,1,6D6E70,13218
+13220,cas-ci,inferior ramus of caudal calcarine fissure,9,1,6D6E70,13218
+10613,cals,callosal sulcus,7,61,6D6E70,10611
+10614,cs,central sulcus,7,31,6D6E70,10611
+10615,cis,cingulate sulcus,7,74,6D6E70,10611
+10617,csr,circular sulcus of Reil,7,0,6D6E70,10611
+13341,csr-u,upper limiting sulcus,8,35,6D6E70,10617
+13342,csr-l,lower limiting sulcus,8,20,6D6E70,10617
+10618,cols,collateral sulcus,7,0,6D6E70,10611
+146034772,cols-r,"collateral sulcus, rostral segment",8,39,6D6E70,10618
+146034776,cols-c,"collateral sulcus, caudal segment",8,45,6D6E70,10618
+10619,hf,hippocampal fissure,7,10,6D6E70,10611
+10620,ips,intraparietal sulcus,7,39,6D6E70,10611
+10621,las,lateral (sylvian) fissure,7,51,6D6E70,10611
+10623,ots,occipitotemporal sulcus,7,78,6D6E70,10611
+10624,ols,olfactory sulcus,7,15,6D6E70,10611
+10625,ors,orbital sulcus,7,0,6D6E70,10611
+13221,ors-m,medial orbital sulcus,8,13,6D6E70,10625
+13222,ors-l,lateral orbital sulcus,8,11,6D6E70,10625
+13223,ors-t,transverse orbital sulcus,8,3,6D6E70,10625
+10626,pos,parietooccipital fissure,7,10,6D6E70,10611
+146034780,pos-le,"parietooccipital fissure, lateral extension",8,5,6D6E70,10626
+10627,pocs,postcentral sulcus,7,13,6D6E70,10611
+10628,prcs,precentral sulcus,7,23,6D6E70,10611
+10629,sts,superior temporal sulcus,7,59,6D6E70,10611
+10630,SecS,secondary sulci,6,0,6D6E70,10610
+13227,csin,central sulcus of insula,7,10,6D6E70,10630
+146034792,fms,frontomarginal sulcus,7,2,6D6E70,10630
+10631,ifs,inferior frontal sulcus,7,13,6D6E70,10630
+10632,its,inferior temporal sulcus,7,70,6D6E70,10630
+146034796,imfs,intermediate frontal sulcus,7,13,6D6E70,10630
+146034800,ios,inferior occipital sulcus,7,5,6D6E70,10630
+266441665,mffs,mid-fusiform sulcus,7,26,6D6E70,10630
+146034804,mos,middle (lateral) occipital sulcus,7,14,6D6E70,10630
+146034808,mligs,mid-lingual sulcus,7,8,6D6E70,10630
+146034816,mfs,medial frontal sulcus,7,9,6D6E70,10630
+10634,pacis,paracingulate sulcus,7,7,6D6E70,10630
+146034820,phligs,parahippocampo-ligual sulcus,7,8,6D6E70,10630
+146034836,ros,rostral sulcus,7,5,6D6E70,10630
+10637,ss,semiannular sulcus,7,5,6D6E70,10630
+10639,sfs,superior frontal sulcus,7,27,6D6E70,10630
+10640,tps,temporopolar sulcus,7,0,6D6E70,10630
+13224,tps-m,medial temporopolar sulcus,8,4,6D6E70,10640
+13225,tps-l,lateral temporopolar sulcus,8,3,6D6E70,10640
+146034852,tts,transverse temporal sulcus,7,0,6D6E70,10630
+146034856,atts,anterior transverse temporal sulcus,8,24,6D6E70,146034852
+146034860,ptts,posterior transverse temporal sulcus,8,15,6D6E70,146034852
+13228,tros,transverse occipital sulcus,7,9,6D6E70,10630
+10641,us,uncal sulcus,7,13,6D6E70,10630
+12112,CeG,cerebral gyri and lobules,5,0,DFCECE,10609
+12113,FroL,frontal lobe,6,0,F2E5BB,12112
+12114,PrCG,precentral gyrus,7,40,EDCF37,12113
+12115,SFG,superior frontal gyrus,7,39,D4B235,12113
+12116,MFG,middle frontal gyrus,7,31,D4B235,12113
+12117,IFG,inferior frontal gyrus,7,10,C2A335,12113
+12121,ReG,gyrus rectus (straight gyrus),7,17,B8A26D,12113
+12122,MOrG,medial orbital gyrus,7,19,CAB781,12113
+12123,AOrG,anterior intermediate orbital gyrus,7,10,CAB781,12113
+12124,POrG,posterior intermediate orbital gyrus,7,8,CAB781,12113
+12125,LOrG,lateral orbital gyrus,7,13,AB9158,12113
+12126,PCLr,"paracentral lobule, rostral part",7,17,EDCF37,12113
+12127,FrO,frontal operculum,7,18,C2A335,12113
+146034876,RoG,rostral gyrus,7,5,B8A26D,12113
+13229,LOG,lateral olfactory gyrus,7,7,AA9DC6,12113
+146034884,FMG,frontomarginal gyrus,7,4,EECF38,12113
+146034888,FP,frontal pole,7,1,EAD180,12113
+12131,ParL,parietal lobe,6,0,F0DABE,12112
+12132,PoCG,postcentral gyrus,7,37,EC813B,12131
+12133,SPL,supraparietal lobule,7,30,E49C33,12131
+12134,IPL,inferior parietal lobule,7,0,D38E32,12131
+12135,SMG,supramarginal gyrus,8,30,D38E32,12134
+12136,AnG,angular gyrus,8,20,D38E32,12134
+12137,PrCun,precuneus,7,28,E49C33,12131
+12138,PCLc,"paracentral lobule, caudal part",7,7,E49C33,12131
+13230,PaO,parietal operculum,7,33,E8AF66,12131
+12139,TemL,temporal lobe,6,0,EBBFD0,12112
+12140,STG,superior temporal gyrus,7,59,D670A0,12139
+12141,MTG,middle temporal gyrus,7,77,D55C92,12139
+12142,ITG,inferior temporal gyrus,7,80,D55C92,12139
+12143,FuGt,"occipitotemporal (fusiform) gyrus, temporal part",7,47,D55C92,12139
+146034892,PRG,perirhinal gyrus ( rostral part of FuGt),8,44,D55C92,12143
+12144,TTG,transverse temporal gyrus (Heschl's gyrus),7,36,D670A0,12139
+12145,PLT,planum temporale,7,21,D670A0,12139
+12146,TP,temporal pole,7,13,C8538B,12139
+12147,PLP,planum polare,7,33,D670A0,12139
+12148,OccL,occipital lobe,6,0,E7ACA1,12112
+12149,OP,occipital pole,7,3,C13331,12148
+146034900,OPR,occipitoparietal transition region,7,6,EE9056,12148
+146034904,OTR,occipitotemporal transition region,7,8,E297B8,12148
+12150,Cun,cuneus,7,23,C13331,12148
+12151,LiG,lingual gyrus,7,35,C13331,12148
+12152,FuGo,"occipitotemporal (fusiform) gyrus, occipital part",7,5,D14D46,12148
+12153,IOG,inferior occipital gyrus,7,6,D14D46,12148
+12154,SOG,superior occipital gyrus,7,10,D14D46,12148
+12176,InL,insular lobe,6,0,E5AB9A,12112
+12177,LIG,long insular gyri,7,33,C45539,12176
+12178,SIG,short insular gyri,7,31,D16146,12176
+12155,LimL,limbic lobe,6,0,D1CEE2,12112
+12156,CgG,cingulate gyrus,7,0,EFB9BE,12155
+12157,CgGr,"cingulate gyrus, rostral (anterior) part",8,38,E26880,12156
+12158,CgGc,"cingulate gyrus, caudal (posterior) part",8,39,DF4F72,12156
+12159,IsCPH,cingulo-parahippocampal isthmus,7,5,C4AD9A,12155
+12160,SCG,subcallosal gyrus (parolfactory gyrus),7,5,E26880,12155
+12162,PHG,parahippocampal gyrus,7,0,D2BFB2,12155
+12163,APH,anterior parahippocampal gyrus,8,39,D2BFB2,12162
+12164,PPH,posterior parahippocampal gyrus,8,15,C15184,12162
+12170,HiF,hippocampal gyrus (formation),7,59,AA9DC6,12155
+266441677,PrPir,prepiriform region,7,5,9988BB,12155
+146034908,ASFV,adjoining structures of forebrain ventricles,5,0,6D6E70,10609
+10601,ChoLV,choroid plexus of lateral ventricle,6,30,872601,146034908
+10607,hyths,hypothalamic sulcus,6,7,6D6E70,146034908
+12102,InTh,interthalamic adhesion (massa intermedia),6,14,6D6E70,146034908
+12106,OVLT,organum vasculosum laminae terminalis,6,1,87281A,146034908
+12104,SFO,subfornical organ,6,12,87281A,146034908
+12098,Pell,septum pellucidum,6,3,6D6E70,146034908
+266441681,vip,velum interpositum,6,27,6D6E70,146034908
+266441685,fbv,blood vessels of forebrain,4,50,5A1A21,10156
+10648,M,midbrain (mesencephalon),3,20,AFD0DD,10155
+10649,MGM,gray matter of midbrain,4,0,A0C7D5,10648
+12181,PTR,pretectal region,5,6,A0C7D5,10649
+12195,MTg,midbrain tegmentum,5,0,5298AE,10649
+12196,MEN,efferent nuclei of the cranial nerves in the midbrain,6,0,7EB3C9,12195
+12197,EW,Edinger-Westphal nucleus (accessory oculomotor nucleus),7,3,56A1BB,12196
+12198,3N,oculomotor nucleus,7,6,478599,12196
+12206,4N,trochlear nucleus,7,2,478599,12196
+12207,MAN,afferent nuclei of the cranial nerves in midbrain,6,0,56A1BB,12195
+12208,Me5,mesencephalic trigeminal nucleus,7,4,4D8DA3,12207
+12209,PAG,periaqueductal gray substance,6,15,8EBDCD,12195
+12216,PAGV,"periaqueductal gray substance, ventral portion",7,0,6CA9BF,12209
+12218,Dk,nucleus of Darkschewitsch,8,1,5298AE,12216
+12219,PC3,parvicellular oculomotor nucleus,8,3,5298AE,12216
+12222,MRa,midbrain raphe nuclei,6,0,7EB3C9,12195
+12223,DR,dorsal raphe nucleus,7,13,6CA9BF,12222
+12230,Lin,linear nucleus of the midbrain,7,0,56A1BB,12222
+12231,CLiZ,caudal linear nucleus of the raphe,8,11,5298AE,12230
+12234,RLin,rostral linear nucleus of the raphe,8,1,5298AE,12230
+12235,MnR,median raphe nucleus,7,9,56A1BB,12222
+15547,isRt,isthmic reticular formation,6,1,6CA9BF,12195
+12239,MRF,midbrain reticular formation,6,0,56A1BB,12195
+12240,CnF,cuneiform nucleus,7,6,56A1BB,12239
+12243,PTg,pedunculo(pontine) tegmental  nucleus,7,5,5298AE,12239
+12247,RN,red nucleus,6,11,6CA9BF,12195
+12251,SN,substantia nigra,6,0,6CA9BF,12195
+12252,SNC,"substantia nigra, compact part",7,17,43808F,12251
+12257,SNL,"substantia nigra, lateral part",7,4,478599,12251
+12259,SNR,"substantia nigra, reticular part",7,23,6CA9BF,12251
+146034938,VTR,ventral tegmental region of midbrain,6,0,8EBDCD,12195
+12261,VTA,ventral tegmental area,7,9,7EB3C9,146034938
+12262,IF,interfascicular nucleus,7,3,56A1BB,146034938
+12263,PBP,parabrachial pigmented nucleus,7,14,56A1BB,146034938
+12265,PaN,paranigral nucleus,7,10,5298AE,146034938
+12270,IP,interpeduncular nucleus,6,10,8EBDCD,12195
+12277,XMTg,other nuclei in midbrain tegmentum,6,0,7EB3C9,12195
+12203,I3,interoculomotor nucleus,7,6,478599,12277
+12278,InC,interstitial nucleus of Cajal,7,5,5298AE,12277
+12281,MiTg,microcellular tegmental nucleus,7,2,6CA9BF,12277
+12282,PaC,paracollicular tegmentum,7,3,6CA9BF,12277
+12285,PP,peripeduncular nucleus,7,4,56A1BB,12277
+12286,PDTg,posterodorsal tegmental nucleus,7,1,5298AE,12277
+12287,PrC,precommissural nucleus,7,2,5298AE,12277
+12288,PrEW,pre-Edinger-Westphal nucleus,7,1,56A1BB,12277
+15553,RIs,retroisthmic nucleus,7,1,5298AE,12277
+12290,SubB,subbrachial nucleus,7,2,5298AE,12277
+12291,MTc,midbrain tectum,5,0,8EBDCD,10649
+12292,SC,superior colliculus,6,11,7EB3C9,12291
+12305,IC,inferior colliculus,6,0,7EB3C9,12291
+12306,CxIC,cortex of inferior colliculus,7,6,6CA9BF,12305
+12309,CIC,central nucleus of inferior colliculus,7,6,5298AE,12305
+12194,INPC,interstitial nucleus of posterior commissure,6,3,56A1BB,12291
+12311,BrIC,nucleus of the brachium of inferior colliculus,6,5,56A1BB,12291
+12312,PBG,parabigeminal nucleus,6,2,5298AE,12291
+12313,Sag,sagulum nucleus,6,5,56A1BB,12291
+12101,SCO,subcommissural organ,6,4,87281A,12291
+10650,MWM,white matter of midbrain,4,0,F2F1F0,10648
+12327,bic,brachium of inferior colliculus,5,5,F2F1F0,10650
+12328,bsc,brachium of superior colliculus,5,6,F2F1F0,10650
+12330,cpd,cerebral peduncle (crus cerebri),5,22,F2F1F0,10650
+266441701,cbu-m,"corticobulbar tract, midbrain portion",6,12,F2F1F0,12330
+12333,cmic,commissure of inferior colliculus,5,2,F2F1F0,10650
+12337,xscp,decussation of superior cerebellar peduncle,5,9,F2F1F0,10650
+12342,fr,fasciculus retroflexus (habenuno-interpeduncular tract),5,9,F2F1F0,10650
+10567,poc,posterior commissure,5,4,F2F1F0,10650
+12354,scp,superior cerebellar peduncle (brachium conjunctivum),5,20,F2F1F0,10650
+12356,cbth,cerebellothalamic tract,6,10,F2F1F0,12354
+10651,MV,ventricle of midbrain,4,0,231F20,10648
+12369,Aq,cerebral aqueduct,5,16,231F20,10651
+10652,MSS,surface structures of midbrain,4,0,C8C9CA,10648
+12371,ipf,interpeduncular fossa,5,9,D0D0D1,10652
+12376,r3,root of oculomotor nerve,5,11,D0D0D1,10652
+12377,r4,root of trochlear nerve,5,7,D0D0D1,10652
+10653,H,hindbrain (rhombencephalon),3,0,CAD7EE,10155
+10654,HGM,gray matter of the hindbrain,4,0,CAD7EE,10653
+10655,Met,metencephalon,5,0,B3C8E7,10654
+10656,CB,cerebellum,6,0,9EBAE1,10655
+10657,CBC,cerebellar cortex,7,0,89ADDB,10656
+10658,CBV,cerebellar vermis,8,0,76A2D5,10657
+12379,VeA,"vermis, anterior lobe portion",9,0,3E80BA,10658
+13237,VeAm,molecular layer of VeA,10,30,E1E8F6,12379
+13238,VeAp,Purkinje cell layer of VeA,10,30,4A8ECC,12379
+13239,VeAg,granular cell layer of VeA,10,30,115A95,12379
+12380,VePo,"vermis, posterior lobe portion",9,0,3272AE,10658
+12381,VePs,"vermis, posterior lobe portion, superior part",10,0,3272AE,12380
+13240,VePsm,molecular layer of VePs,11,6,E1E8F6,12381
+13241,VePsp,Purkinje cell layer of VePs,11,6,3E80BA,12381
+13242,VePsg,granular cell layer of VePs,11,6,064F88,12381
+12382,VePi,"vermis, posterior lobe portion, inferior part",10,0,3272AE,12380
+13243,VePim,molecular layer of VePi,11,18,E1E8F6,12382
+13244,VePip,Purkinje cell layer of VePi,11,18,3E80BA,12382
+13245,VePig,granular cell layer of VePi,11,18,064F88,12382
+12383,VeF,"vermis, flocculonodular lobe portion (nodulus)",9,0,4A8ECC,10658
+13246,VeFm,molecular layer of VeF,10,4,E1E8F6,12383
+13247,VeFp,Purkinje cell layer of VeF,10,4,6197D0,12383
+13248,VeFg,granular cell layer of VeF,10,4,2366A1,12383
+10659,CBH,cerebellar hemisphere,8,0,6197D0,10657
+12384,CBPV,paravermis of cerebellum,9,0,4A8ECC,10659
+12385,PVA,"paravermis, anterior lobe portion",10,0,3272AE,12384
+13249,PVAm,molecular layer of PVA,11,30,E1E8F6,12385
+13250,PVAp,Purkinje cell layer of PVA,11,30,3E80BA,12385
+13251,PVAg,granular cell layer of PVA,11,30,064F88,12385
+12386,PVP,"paravermis, posterior lobe portion",10,0,3272AE,12384
+12387,PVPs,"paravermis, posterior lobe portion, superior part",11,0,3272AE,12386
+13252,PVPsm,molecular layer of PVPs,12,9,E1E8F6,12387
+13253,PVPsp,Purkinje cell layer of PVPs,12,10,3E80BA,12387
+13254,PVPsg,granular cell layer of PVPs,12,9,064F88,12387
+12388,PVPi,"paravermis, posterior lobe portion, inferior part",11,0,3272AE,12386
+13255,PVPim,molecular layer of PVPi,12,23,E1E8F6,12388
+13256,PVPip,Purkinje cell layer of PVPi,12,23,3E80BA,12388
+13257,PVPig,granular cell layer of PVPi,12,23,064F88,12388
+12390,CBL,lateral hemisphere of cerebellum,9,0,4A8ECC,10659
+12391,CBLA,"lateral hemisphere, anterior lobe portion",10,0,3E80BA,12390
+13261,CBLAm,molecular layer of CBLA,11,6,E1E8F6,12391
+13262,CBLAp,Purkinje cell layer of CBLA,11,6,4A8ECC,12391
+13263,CBLAg,granular cell layer of CBLA,11,6,115A95,12391
+12392,CBLP,"lateral hemisphere, posterior lobe portion",10,0,2366A1,12390
+12393,CBLPs,"lateral hemisphere, posterior lobe portion, superior part",11,0,2366A1,12392
+13264,CBLPsm,molecular layer of CBLPs,12,34,E1E8F6,12393
+13265,CBLPsp,Purkinje cell layer of CBLPs,12,34,3272AE,12393
+13266,CBLPsg,granular cell layer of CBLPs,12,34,19457E,12393
+12394,CBLPi,"lateral hemisphere, posterior lobe portion, inferior part",11,0,2366A1,12392
+13267,CBLPim,molecular layer of CBLPi,12,23,E1E8F6,12394
+13268,CBLPip,Purkinje cell layer of CBLPi,12,23,3272AE,12394
+13269,CBLPig,granular cell layer of CBLPi,12,23,19457E,12394
+12395,CBLF,"lateral hemisphere, flocculonodular lobe portion",10,0,3272AE,12390
+13270,CBLFm,molecular layer of CBLF,11,11,E1E8F6,12395
+13271,CBLFp,Purkinje cell layer of CBLF,11,11,4A8ECC,12395
+13272,CBLFg,granular cell layer of CBLF,11,11,064F88,12395
+10660,CbDN,cerebellar deep nuclei,7,0,3E80BA,10656
+12396,DT,dentate (lateral) nucleus,8,21,19457E,10660
+12399,InP,interpositus (intermediate) nucleus,8,3,115A95,10660
+12400,InPM,medial interpositus (globose) nucleus,9,10,115A95,12399
+12401,InPL,lateral interpositus (emboliform) nucleus,9,14,115A95,12399
+12402,Fas,fastigial (medial) nucleus,8,10,3272AE,10660
+267499207,BIcb,basal interstitial nucleus of cerebellum,8,5,19457E,10660
+10661,Pn,pons,6,8,AFC3DB,10655
+12405,PnBa,basilar part of pons,7,0,7893C7,10661
+12406,PN,pontine nucleus,8,28,6586BF,12405
+12416,PnTg,pontine tegmentum,7,0,6586BF,10661
+12417,PnEN,efferent nuclei of cranial nerves in pons,8,0,4C72A8,12416
+12418,6N,abducens nucleus,9,3,476A9A,12417
+12420,7N,facial nucleus,9,3,476A9A,12417
+12429,Mo5,motor nucleus of trigeminal nerve,9,4,476A9A,12417
+12436,PnAN,afferent nuclei of cranial nerves in pons,8,0,517DBE,12416
+12437,8Co,cochlear nuclei,9,2,4C72A8,12436
+12438,DCo,dorsal cochlear nucleus,10,1,476A9A,12437
+12442,GrCo,granular cell layer of cochlear nuclei,10,1,406290,12437
+12439,VCo,ventral cochlear nucleus,10,5,476A9A,12437
+12444,Pr5,principal sensory nucleus of trigeminal nerve,9,2,406290,12436
+12448,8Ve-p,vestibular nuclei in pons,9,0,4C72A8,12436
+12449,LVe,lateral vestibular nucleus,10,3,476A9A,12448
+12452,SuVe,superior vestibular nucleus,10,4,4C72A8,12448
+12266,VTg,ventral tegmental nucleus,8,7,517DBE,12416
+12453,PnAR,auditory relay nuclei in pons,8,0,6586BF,12416
+12454,LLN,nuclei of lateral lemniscus,9,0,4E78B0,12453
+12455,DLL,dorsal nucleus of lateral lemniscus,10,1,4C72A8,12454
+12456,ILL,intermediate nucleus of lateral lemniscus,10,1,4C72A8,12454
+12457,VLL,ventral nucleus of lateral lemniscus,10,3,4C72A8,12454
+12458,TrZ,nucleus of trapezoid body,9,1,4E78B0,12453
+12462,SOC,superior olivary complex,9,0,4E78B0,12453
+12464,POI,periolivary nuclei,10,2,476A9A,12462
+12468,SOI,superior olivary nucleus,10,0,476A9A,12462
+12469,LSO,lateral superior olivary nucleus,11,1,476A9A,12468
+12470,MSO,medial superior olive,11,2,476A9A,12468
+12463,SPO,superior paraolivary nucleus,10,1,4C72A8,12462
+12471,PnRa,raphe pontis nucleus,8,3,6586BF,12416
+12474,PMnRt,"paramedian raphe nucleus, reticular part",9,3,4E78B0,12471
+12480,PnRF,Pontine reticular formation,8,19,7893C7,12416
+12481,PB,parabrachial nuclei,9,0,517DBE,12480
+12482,LPB,lateral parabrachial nucleus,10,9,4E78B0,12481
+12487,MPB,medial parabrachial nucleus,10,10,517DBE,12481
+12492,PnRt,reticular nuclei of pons,9,0,7893C7,12480
+12497,RtTg,reticulotegmental nucleus,10,12,517DBE,12492
+15555,RtTgD,"reticulotegmental nucleus, dorsal part",10,6,517DBE,12492
+12498,PnNA,group of noradrenergic neurons in pons,8,0,4E78B0,12416
+12499,NC,nucleus coeruleus,9,8,3A5680,12498
+12500,SubC,subcoeruleus nucleus,9,4,3D5C87,12498
+12503,XPnTg,other nuclei in pontine tegmentum,8,0,7893C7,12416
+12506,Bar,Barrington's nucleus,9,3,517DBE,12503
+146034964,PnCG,central gray of pons,9,8,517DBE,12503
+12507,CAT,central nucleus of acoustic tract,9,2,6586BF,12503
+12508,DTg,dorsal tegmental nucleus,9,7,517DBE,12503
+15557,DMTg,dorsomedial tegmental area,9,2,517DBE,12503
+146034968,PnE,ependyma and subependymal layers of pons,9,2,517DBE,12503
+12512,EpC,epicoeruleus nucleus,9,2,517DBE,12503
+12513,PnG,pontine gamma nucleus,9,6,3D5C87,12503
+12516,I5,intertrigeminal nucleus,9,1,517DBE,12503
+12518,KF,Koelliker-Fuse nucleus,9,2,4E78B0,12503
+12519,LDTg,laterodorsal tegmental nucleus,9,7,4E78B0,12503
+12525,PCuN,pericuneate nuclei,9,0,517DBE,12503
+12527,MPCu,medial pericuneate nucleus,10,2,4E78B0,12525
+12425,PF7,perifacial zone,9,2,D1D7E8,12503
+12534,VLTg,ventrolateral tegmental nucleus,9,1,4E78B0,12503
+12662,SGe,supragenual nucleus,9,2,727CB6,12503
+10662,Mo,myelencephalon (medulla oblongata),5,5,D1D7E8,10654
+12535,MoPy,pyramidal part of medulla oblongata,6,0,979ECB,10662
+12536,Ar,arcuate nucleus of medulla oblongata,7,17,727CB6,12535
+12537,Ct,conterminal nucleus,7,11,727CB6,12535
+12538,MoTg,tegmentum of medulla oblongata,6,0,838BC1,10662
+12539,MoEN,efferent nuclei of cranial nerves in the medulla oblongata,7,0,5D6CB2,12538
+12540,Amb,ambiguus nucleus,8,10,475CA9,12539
+12545,12N,hypoglossal nucleus,8,8,415492,12539
+12550,10N,dorsal motor nucleus of the vagus (vagal nucleus),8,6,45599D,12539
+12555,10F,"dorsal motor nucleus of vagus, medial fringe",9,1,838BC1,12550
+12556,MoAN,afferent nuclei of cranial nerves in medulla oblongata,7,0,5D6CB2,12538
+12557,Sol,solitary nucleus,8,7,475CA9,12556
+12572,Sp5,spinal trigeminal nucleus,8,8,475CA9,12556
+12573,Sp5C,"spinal trigeminal nucleus, caudal part",9,19,727CB6,12572
+12579,8Ve,vestibular nuclei in medulla,8,0,475CA9,12556
+12580,I8,interstial nucleus of the vestibulocochlear nerve,9,3,475CA9,12579
+12581,MVe,medial vestibular nucleus,9,7,475CA9,12579
+12584,EVe,nucleus of origin of vestibular efferents of vestibular nerve,9,1,475CA9,12579
+12585,SpVe,spinal (inferior) vestibular nucleus,9,5,475CA9,12579
+12587,MoSR,sensory relay nuclei in medulla oblongata,7,0,5D6CB2,12538
+12588,ECu,external (accessory/lateral) cuneate nucleus,8,8,838BC1,12587
+12589,Cu,cuneate nucleus,8,10,5D6CB2,12587
+12592,Gr,gracile nucleus,8,16,475CA9,12587
+12595,PrCbN,precerebellar nuclei,7,0,727CB6,12538
+12596,Crb,cribriform nucleus,8,2,5D6CB2,12595
+12597,DPMn,dorsal paramedian nucleus,8,0,5D6CB2,12595
+12598,CDPMn,caudal dorsal paramedian nucleus,9,3,5D6CB2,12597
+12600,IO,inferior olive,8,0,3E4D89,12595
+12602,IOBe,"inferior olive, beta nucleus",9,4,3E4D89,12600
+12603,IOD,"inferior olive, dorsal nucleus",9,6,3E4D89,12600
+12605,IOM,"inferior olive, medial nucleus",9,12,3E4D89,12600
+12606,IOK,Cap of Kooy of medial nucleus,10,4,3E4D89,12605
+12610,IOPr,"inferior olive, principal nucleus",9,14,3E4D89,12600
+12612,InM,intercalated nucleus of medulla,8,5,5D6CB2,12595
+12613,IPo,interpositus nucleus,8,4,5D6CB2,12595
+12614,PnbN,pontobulbar nucleus,8,8,5D6CB2,12595
+12615,PrH,prepositus hypoglossal nucleus,8,4,5D6CB2,12595
+12616,MoRF,medullary reticular formation,7,19,979ECB,12538
+12625,GiRt,gigantocellular reticular nuclei,8,2,727CB6,12616
+12629,LPGi,lateral paragigantocellular nucleus,9,2,475CA9,12625
+12632,LMRt,lateral reticular nuclei,8,0,5D6CB2,12616
+12634,LRt,lateral reticular nucleus (principal part),9,12,5D6CB2,12632
+12637,LRtS5,"lateral reticular nucleus, subtrigeminal part",10,1,5D6CB2,12634
+266441717,Li,linear nucleus of hindbrain,8,3,5D6CB2,12616
+12641,MoRa,raphe nuclei in medulla oblongata,7,0,838BC1,12538
+12642,RMg,raphe magnus nucleus,8,4,727CB6,12641
+12643,ROb,raphe obscurus nucleus,8,6,727CB6,12641
+12644,RPa,raphe pallidus nucleus,8,3,727CB6,12641
+146034978,NPRa,nucleus pararaphales,8,3,727CB6,12641
+12645,XMoTg,other nuclei in medullary tegmentum,7,0,979ECB,12538
+146034986,MoCG,central gray of medulla oblongata,8,7,5D6CB2,12645
+146034990,MoE,ependyma and subependymal layers of the medulla,8,8,727CB6,12645
+12648,EL,endolemniscal nucleus,8,11,727CB6,12645
+12649,EF,epifascicular nucleus,8,2,727CB6,12645
+12654,Ro,nucleus of Roller,8,2,5D6CB2,12645
+12656,Pa5,paratrigeminal nucleus,8,9,727CB6,12645
+12658,Pe5,peritrigeminal nucleus,8,7,727CB6,12645
+12659,PrBo,pre-Botzinger complex,8,4,727CB6,12645
+12660,RAmb,retroambiguous nucleus,8,5,727CB6,12645
+12661,SSp,spinal accessory (supraspinal) nucleus,8,5,5D6CB2,12645
+10668,HWM,white matter of hindbrain,4,0,F2F1F0,10653
+12728,ami,amiculum of the olive,5,14,F2F1F0,10668
+12730,ctg,central tegmental tract,5,16,F2F1F0,10668
+266441721,cpn,"cortico-pontine fibers, pontine part",5,22,F2F1F0,10668
+12731,cuf,cuneate fasciculus,5,16,F2F1F0,10668
+12732,xml,decussation of medial lemniscus,5,1,F2F1F0,10668
+12738,g7,genu of the facial nerve,5,4,F2F1F0,10668
+12739,gr,gracile fasciculus,5,16,F2F1F0,10668
+15562,hio,hilus of the inferior olive,5,10,F2F1F0,10668
+12741,icp,inferior cerebellar peduncle,5,8,F2F1F0,10668
+12756,iaf,internal arcuate fibers,5,3,F2F1F0,10668
+12760,ll,lateral lemniscus,5,17,F2F1F0,10668
+12762,lfpn,longitudinal fasciculus of the pons,5,1,F2F1F0,10668
+12763,ml,medial lemniscus,5,32,F2F1F0,10668
+12764,mlf,medial longitudinal fasciculus,5,24,F2F1F0,10668
+12767,me5,mesencephalic trigeminal tract,5,9,F2F1F0,10668
+12768,mcp,middle cerebellar peduncle,5,18,F2F1F0,10668
+12769,pncb,pontocerebellar tract,6,26,F2F1F0,12768
+12772,xpy,pyramidal decussation,5,8,F2F1F0,10668
+12773,py,pyramidal tract,5,32,F2F1F0,10668
+12774,cbu-h,corticobulbar tract,6,9,F2F1F0,12773
+12776,csp-h,corticospinal tract,6,8,F2F1F0,12773
+12783,sol,solitary tract,5,11,F2F1F0,10668
+12784,slh,spinal lemniscus in hindbrain,5,5,F2F1F0,10668
+12792,sp5,spinal trigeminal tract,5,27,F2F1F0,10668
+12794,tsp,tectospinal tract,5,4,F2F1F0,10668
+12796,tz,trapezoid body,5,2,F2F1F0,10668
+12804,veme,vestibulomesencephalic tract,5,5,F2F1F0,10668
+10669,HV,ventricles of hindbrain,4,0,231F20,10653
+12805,4V,fourth ventricle,5,18,231F20,10669
+12826,cec,central canal of medulla oblongata,5,13,231F20,10669
+10670,HSS,surface structures of hindbrain,4,0,C8C9CA,10653
+12827,CbSS,surface structures of cerebellum,5,0,C8C9CA,10670
+12828,cbf,cerebellar fissures,6,0,6D6E70,12827
+12830,pocf,postcentral (preculminate) fissure,7,13,6D6E70,12828
+12831,prif,primary (anterior superior) fissure,7,24,6D6E70,12828
+12832,psf,posterior superior (postclival) fissure,7,27,6D6E70,12828
+12833,hof,horizontal (intercrural) fissure,7,27,6D6E70,12828
+12834,prpy,prepyramidal (prebiventral) fissure,7,22,6D6E70,12828
+12835,popy,secondary (post pyramidal) fissure,7,20,6D6E70,12828
+12837,CBLL,cerebellar lobes and lobules,6,0,6197D0,12827
+12838,ACb,anterior lobe,7,0,4A8ECC,12837
+12839,CbI,lobule I (lingula),8,13,4A8ECC,12838
+12840,CbII,"lobule II (central lobule and wing, anterior part)",8,13,4A8ECC,12838
+12841,CbIII,"lobule III (central lobule and wing, posterior part)",8,16,4A8ECC,12838
+12842,CbIV,"lobule IV (culmen and quadrangular lobule, anterior part)",8,20,4A8ECC,12838
+12843,CbV,"lobule V (culmen and quadrangular lobule, posterior part)",8,27,4A8ECC,12838
+12844,PCb,posterior lobe,7,0,3E80BA,12837
+12845,CbVI,lobule VI (declive and simplex lobule),8,31,3E80BA,12844
+12846,CbVIIa1,lobule VIIAf/crus I (folium and superior semilunar lobule),8,32,3E80BA,12844
+12847,CbVIIa2,lobule VIIAt/crus II (tuber and inferior semilunar lobule),8,26,3E80BA,12844
+12848,CbVIIb,lobule VIIB (gracile lobule),8,23,3E80BA,12844
+12849,CbVIIIa,"lobule VIIIA (pyramis and biventral lobule, anterior part)",8,22,3E80BA,12844
+12850,CbVIIIb,"lobule VIIIB (pyramis and biventral lobule, posterior part)",8,20,3E80BA,12844
+12851,CbIX,lobule IX (uvula and tosil),8,20,3E80BA,12844
+12852,FNCb,flocculonodular lobe,7,0,3272AE,12837
+12853,CbX,lobule X (nodulus and flocculus),8,15,3272AE,12852
+12856,PnSS,surface structures of pons,5,0,C8C9CA,10670
+12861,r6,root of abducens nerve,6,8,D0D0D1,12856
+12862,r7,root of facial nerve,6,7,D0D0D1,12856
+12865,r5,root of trigeminal nerve,6,0,D0D0D1,12856
+12866,r5m,motor root of trigeminal nerve,7,10,D0D0D1,12865
+12867,r5s,sensory root of trigeminal nerve,7,10,D0D0D1,12865
+12868,r8,root of vestibulocochlear nerve,6,8,D0D0D1,12856
+12871,rmv,rostral (anterior) medullary velum,6,8,D0D0D1,12856
+146035012,AS4V,adjoining structures of fourth ventricle,6,0,D0D0D1,12856
+12807,AP,area postrema,7,1,87281A,146035012
+12872,MOSS,surface structures of medulla,5,0,C8C9CA,10670
+12873,alms,anterolateral medullary sulcus,6,0,6D6E70,12872
+12874,pros,preolivary sulcus,7,1,6D6E70,12873
+12886,r12,root of hypoglossal nerve,6,3,D0D0D1,12872
+12887,r9,root of glossopharyngeal nerve,6,1,D0D0D1,12872
+12888,r10,root of vagus nerve,6,1,D0D0D1,12872
+12889,vmms,ventral (anterior) median medullary sulcus,6,22,D0D0D1,12872
+12890,SpC,spinal cord,2,0,C0C1C2,10154
+146035048,SGM,gray matter of spinal cord,3,0,C0C1C2,12890
+146035064,SpV-VI,laminar V and VI of spinal cord,4,7,B8B9BA,146035048
+146035068,SpVII,laminar VII of spinal cord,4,8,C0C1C2,146035048
+146035072,CeCv,central cervical nucleus of spinal cord,5,8,C0C1C2,146035068
+146035076,SpVIII,laminar VIII of spinal cord,4,9,919294,146035048
+146035080,SpIX,laminar IX of spinal cord,4,9,B8B9BA,146035048
+146035084,SpX,laminar X of spinal cord,4,8,A4A4A6,146035048
+146035088,SWM,white matter of spinal cord,3,0,F2F1F0,12890
+146035092,dfs,dorsal fasciculus of spinal cord,4,2,F2F1F0,146035088
+146035096,lfs,lateral fasciculus of spinal cord,4,9,F2F1F0,146035088
+146035104,vfs,ventral fasciculus of spinal cord,4,9,F2F1F0,146035088
+146035108,SV,ventricle of spinal cord,3,0,231F20,12890
+146035112,cces,central canal and ependyma of spinal cord,4,3,231F20,146035108
+146035116,SSS,surface structures of spinal cord,3,0,C8C9C9,12890
+146035120,rsn,roots of spinal nerves,4,3,C8C9C9,146035116
+146035124,vmss,ventral (anterior) median spinal sulcus,4,3,C8C9C9,146035116

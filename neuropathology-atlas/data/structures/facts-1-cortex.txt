@@ -1,0 +1,222 @@
+NP|C|Folic acid before conception and in early pregnancy lowers the risk that the plate fails to fold and close.
+NT|C|Failure to close at the head end causes anencephaly; failure at the tail end causes spina bifida.
+Br|P|About 2% of body weight, yet it uses about a fifth of the body's oxygen at rest.
+F|C|Failure of the forebrain to divide into two hemispheres is holoprosencephaly.
+FGM|A|In prolonged cardiac arrest, laminar necrosis picks out the grey matter and can leave a bright cortical ribbon on MRI.
+Tel|P|Its cortex and deep nuclei form loops with the thalamus, so a small deep lesion can mimic a cortical one.
+Cx|A|Cortical ribboning on diffusion MRI is a leading sign of Creutzfeldt-Jakob disease.
+NCx|A|Tau tangles spreading widely here mark Braak stages V and VI of Alzheimer's disease.
+FCx|A|Atrophy of the frontal and anterior temporal lobes is the hallmark of frontotemporal lobar degeneration.
+PFC|C|Damage impairs planning and judgement, often with normal scores on simple bedside tests.
+A10|P|Active when one goal must be held in mind while another is pursued.
+A10m|P|Part of the network active at rest and when thinking about oneself.
+A10l|P|Linked to keeping track of a postponed intention, or prospective memory.
+A10o|C|The orbital surface near the pole is bruised easily in head injury, because it slides over rough bone.
+DFC|C|The usual target for magnetic stimulation in depression that has not responded to drugs.
+A8|C|Holds the frontal eye field. In a destructive lesion the eyes look towards the side of the lesion; in a seizure they are driven away from it.
+A8ld|P|Takes part in choosing between learnt responses to a cue.
+A8lv|P|The human frontal eye field lies near this level, where the superior frontal and precentral sulci meet.
+A8m|P|Active when a decision has to be made under uncertainty.
+A9|P|Engaged when information in working memory has to be checked, not only stored.
+A9l|A|Often the standard midfrontal block in brain banks, together with area 46.
+A9m|P|Active when judging what other people think or intend.
+A9/46|P|Neurons in the matching monkey region keep firing while a location is remembered.
+A9/46d|P|Linked to monitoring the order of items in working memory.
+A9/46v|C|Damage near here disturbs the ability to switch between task rules.
+A46|A|Studied closely in schizophrenia, where reduced markers of inhibitory interneurons are a repeated finding.
+A46d|P|Strongly linked with the posterior parietal cortex for spatial working memory.
+A46v|P|Linked with the ventral visual stream for remembering objects.
+VFC|P|On the right it helps to stop an action already under way; on the left it serves language.
+A44|C|Part of Broca's area. A lesion limited to Broca's area usually causes brief mutism; lasting aphasia needs a larger lesion.
+A44d|P|Active when processing the order of words in a sentence.
+A44v|P|Linked to the sound structure of words and to planning speech.
+A44op|C|The opercular part is a core site of atrophy in the nonfluent variant of primary progressive aphasia.
+A45|P|The other part of Broca's area, more engaged by meaning than by speech sounds.
+A45r|P|Active when choosing between competing meanings of a word.
+A45c|P|Works with area 44 during word retrieval.
+A45op|C|Direct electrical stimulation near here in awake surgery can arrest speech.
+OFC|C|Damage causes disinhibition and poor social judgement with normal strength and memory.
+OFCm|P|Signals how rewarding something is, including food when hungry.
+A14r|P|Active when people compare the value of unlike rewards.
+A14c|P|Has strong links with the hypothalamus and so with the body's internal state.
+OFCi|P|Receives smell, taste, touch and sight, and combines them into flavour.
+A11|C|Bilateral damage can leave a person who knows the social rules but does not follow them.
+A11m|P|Tracks changes in the value of a reward.
+A11l|P|Responds to more abstract rewards, such as money.
+A13|P|In monkeys, neurons here stop responding to a food once the animal has eaten its fill.
+A13m|P|Encodes the value a chooser places on an offer.
+A13l|P|Receives direct input from taste and olfactory cortex.
+OFCl|P|Helps to change a choice after it has been punished or has stopped paying.
+PoFC|C|Lesions here give weakness of the opposite side, most of all in fine finger movement.
+M1C|A|Loses Betz cells in amyotrophic lateral sclerosis.
+PMC|C|Damage can cause limb-kinetic apraxia: clumsy fine movement without matching weakness.
+A6ld|P|Prepares movement in response to a visual or auditory cue.
+A6lv|P|In monkeys it contains mirror neurons, which fire both when acting and when watching the act.
+A6m|C|The supplementary motor area. Its removal can cause mutism and immobility that usually recover within weeks.
+A6/32|P|A transition between motor and cingulate cortex, active in the wish to act.
+PCx|C|Right-sided damage commonly causes neglect of the left side of space.
+S1C|C|A lesion spares pain more than position sense, shape recognition and two-point discrimination.
+ScC|P|Active during taste and swallowing, although the primary taste cortex lies in the insula and operculum.
+PoPC|A|Early loss of metabolism here on FDG-PET is typical of Alzheimer's disease.
+SPC|C|Bilateral damage causes optic ataxia: misreaching for objects that are clearly seen.
+A5|P|Combines joint position and touch into a sense of where the limb is.
+A5ci|P|Its cingulate part links body sensation with the motor control of the leg.
+A5l|P|Helps to guide reaching with body-centred signals.
+A5m|P|Represents the leg and trunk near the midline.
+A7|C|Damage causes difficulty in locating objects and shifting attention in space.
+A7r|P|Active in planning hand and arm movement.
+A7m|A|The precuneus. Amyloid builds up here early in Alzheimer's disease.
+A7c|P|Processes the position and movement of what is seen.
+A7pc|P|Its neurons respond to touch and to objects near the body.
+A7ip|P|Directs attention and eye movements towards a place of interest.
+A7ipr|P|Active in shaping the hand to grasp an object.
+A7ipc|P|Its activity rises with the number of items held in visual memory.
+IPC|C|On the left, damage causes ideomotor apraxia.
+A40|C|Left-sided damage is linked with conduction aphasia: fluent speech with poor repetition.
+A40rd|P|Holds plans for tool use.
+A40rv|P|Holds the sounds of words for a few seconds.
+A40in|P|Lies beside auditory cortex and links hearing with speech.
+A40/39|P|The temporoparietal junction, active when judging what others believe.
+A40/39r|C|Disturbance of the right side near here can cause an out-of-body experience.
+A40/39c|P|Draws attention to an unexpected event.
+A39|C|A left-sided lesion can cause Gerstmann syndrome: agraphia, acalculia, finger agnosia and left-right confusion.
+A39r|P|Active in reading and in combining the meanings of words.
+A39c|A|Thins early in posterior cortical atrophy and in typical Alzheimer's disease.
+RI|P|Responds to vestibular stimulation; part of the human vestibular cortex.
+TCx|A|The commonest source of drug-resistant focal epilepsy in adults, usually from its medial part.
+DLTC|P|Turns sound into speech and meaning.
+A1C|C|Damage on both sides can cause cortical deafness.
+A41|P|Arranged by pitch, from low to high.
+A1Cr|P|Has its own pitch map, a mirror image of the one beside it.
+A42|P|Prefers complex sounds to pure tones.
+SLTC|C|Loss on both sides can cause pure word deafness: speech is heard but not understood.
+ASTC|P|Active in understanding speech and in recognising voices.
+ISTC|P|Encodes the sound features that make up speech.
+STC|C|Part of Wernicke's area. Damage causes fluent speech with poor understanding.
+PSTC|P|Combines sight and sound, as in lip reading.
+A22pr|P|Responds to voices more than to other sounds.
+A22pi|P|Combines what a face shows with what a voice says.
+A22pc|P|Responds to the movement of eyes, mouth and body.
+PI|P|Receives sound from the auditory thalamus and lies beside the insula.
+VLTC|P|The ventral visual stream: it recognises what an object is.
+MTC|C|Loss of the left side impairs naming and word meaning.
+A21r|A|Atrophies in the semantic variant of primary progressive aphasia.
+A21i|P|Links the sound of a word to its meaning.
+A21c|C|Damage near here can cause a lasting loss of word comprehension.
+ITC|A|Tau reaches this cortex as Alzheimer's disease moves beyond the medial temporal lobe, so tau-PET scoring often includes it.
+A20r|A|Shrinks early in semantic dementia, usually more on the left.
+A20i|P|Stores what objects look like and what they are.
+A20c|P|Responds to complex shapes.
+MITC|C|Damage on both sides, or only on the right, can cause prosopagnosia: loss of face recognition.
+A36|P|Gives a sense that an object is familiar.
+A36r|A|Close to the first cortical site of tangles, so it is involved early in Alzheimer's disease.
+A36c|P|Passes object information on to the entorhinal cortex.
+TF|P|Responds to scenes and places.
+PPHC|C|Damage causes difficulty in learning new routes.
+TH|P|Links place information with the hippocampus.
+TL|P|Sends visual scene information to the entorhinal cortex.
+TFO|P|A border zone between memory and visual cortex, active when viewing scenes.
+A37|C|Left-sided damage can cause pure alexia with agraphia or difficulty naming objects.
+A38|A|Severe atrophy of the temporal pole suggests frontotemporal lobar degeneration with TDP-43 type C.
+V5/MT|C|Damage on both sides causes akinetopsia: movement is not seen.
+LO|C|Damage causes visual form agnosia: objects are seen but their shape is not recognised.
+Ocx|A|Loses metabolism on FDG-PET in dementia with Lewy bodies more often than in Alzheimer's disease.
+Pro|P|Responds to fast movement at the far edge of vision.
+V1C|C|A lesion causes loss of the opposite half-field, often sparing central vision.
+ESOC|A|The main site of atrophy in posterior cortical atrophy, usually due to Alzheimer's disease.
+V2|P|Responds to edges and to illusory contours that are not physically there.
+PSC|P|A group of areas that separately handle form, colour, depth and movement.
+V3|P|Responds to the global movement of a pattern.
+VP|P|Maps the upper half of the visual field.
+V3A|P|Responds to movement and depth. Spreading changes in the visual cortex during migraine aura were traced from here in one imaging study.
+V4|C|Damage near here causes achromatopsia: the world is seen in grey.
+V3B|P|Responds to borders defined by movement.
+V6|P|Responds to the flow of the scene as one moves forward.
+V6A/PO|C|Damage near here can cause misreaching, as in optic ataxia.
+V7|P|Activity follows where attention is directed.
+ICx|C|Strokes here can cause autonomic disturbance, including changes in heart rhythm.
+Idg|P|Combines signals from the body with emotion and thought.
+RIdg|P|The primary taste cortex lies at its edge with the frontal operculum.
+CIdg|P|Combines touch, temperature and body state.
+Ig|P|Receives pain and temperature signals from the thalamus.
+RIg|P|Electrical stimulation can cause a feeling of warmth or pain.
+CIg|C|Small lesions near here can cause loss of pain and temperature sense, or central pain, on the opposite side.
+CCx|C|Damage to the front causes apathy; the rear is part of the memory network.
+MFC|C|Damage on both sides can cause akinetic mutism.
+A24|A|Holds von Economo neurons, which are lost early in behavioural-variant frontotemporal dementia.
+A32|P|Active when responses conflict or an error has been made.
+A25|C|Overactive in some people with depression; tried as a target for deep brain stimulation.
+MCC|P|Responds to pain and helps to choose the action that follows.
+A24mc|C|Seizures from here can cause complex movements, often during sleep.
+A32mc|P|Contains a cingulate motor area with direct fibres to the spinal cord.
+PCC|A|Loss of metabolism here is one of the earliest FDG-PET changes in Alzheimer's disease.
+A23|P|A hub of the network that is active at rest.
+A31|P|Links the resting network with visual and attention areas.
+PACx|A|Where the first cortical tau tangles of Alzheimer's disease appear.
+PArCx|A|Bears the brunt of Braak stages I and II.
+A35|A|Its transentorhinal part is the first cortical site of tau tangles.
+A35r|C|Damage impairs recognition of objects as familiar.
+A35c|P|Passes object information towards the hippocampus.
+EC|A|Layer II neurons are lost early: in one study, about 60% were gone in very mild Alzheimer's disease.
+LEC|P|Carries information about objects and events.
+MEC|P|In rodents it holds grid cells, which map space in a regular pattern; similar cells are reported in people.
+PaS PaSb PaSa|P|In rodents its cells signal head direction, borders and position, and feed the entorhinal cortex.
+PrS|A|In Alzheimer's disease it can fill with diffuse, "lake-like" amyloid while tangles stay few.
+PrSr|P|Contains cells that signal the direction of the head in rodents.
+PrSc|P|The postsubiculum. Head-direction cells were first described here in rats.
+RSC|C|Damage causes loss of direction: landmarks are recognised but do not say which way to go.
+A29|P|Receives direct input from the anterior thalamus and the subiculum.
+A30|P|Links places seen with places remembered.
+PPCx|A|A site of early alpha-synuclein in the cortex in Lewy body disease.
+Iag|A|Bears more Lewy pathology than the granular insula behind it.
+FI|A|Holds many von Economo neurons and is an early site of loss in behavioural-variant frontotemporal dementia.
+TI|P|Joins the insula to the temporal pole and to olfactory cortex.
+ACx|A|Its simple layering goes with high vulnerability: Alzheimer's, LATE and epilepsy all strike here.
+ArCx|C|Loss on both sides causes lasting inability to form new memories.
+HIP HiF|C|Shrinkage on MRI supports Alzheimer's disease, but hippocampal sclerosis and LATE cause it too.
+DG|P|Separates similar experiences so that they are stored as different memories.
+DGU|A|Granule cells carry TDP-43 inclusions in stage 2 of LATE and beyond.
+DGR|A|Granule cells may spread apart in mesial temporal sclerosis, known as granule cell dispersion.
+DGC|A|Round Pick bodies in granule cells are typical of Pick disease.
+DGUmo DGRmo DGCmo|A|In temporal lobe epilepsy mossy fibres sprout into this layer. In Alzheimer's disease plaques line up in its outer part.
+DGUgr DGRgr DGCgr|A|The best place to look for Pick bodies, TDP-43 inclusions and granule cell dispersion.
+DGUsg DGRsg DGCsg|P|Makes new neurons throughout life in rodents. Whether it does so in adult humans is disputed.
+DGUpf DGRpf DGCpf|P|Its mossy cells and interneurons restrain the granule cells.
+Hipp|P|In sleep, short bursts called ripples replay recent experience.
+CA1|A|Its pyramidal cells die first after cardiac arrest, after a delay of days.
+CA1U|A|Can be spared in hippocampal sclerosis that affects the body, so note the level of the block.
+CA1R|A|Tangles build up here from Braak stage II onwards.
+CA1C|A|The usual level for judging hippocampal sclerosis is further forward, at the lateral geniculate.
+CA2|A|Resists ischaemia and epilepsy, but takes up tau early in primary age-related tauopathy and synuclein in Lewy body disease.
+CA2U CA2R CA2C|P|In mice, silencing CA2 removes memory for other individuals.
+CA3|P|Its neurons excite one another, which may let a part of a memory recall the whole.
+CA3U CA3R CA3C|C|Dense mutual excitation makes this field a ready source of seizure discharges.
+CA4|A|Loses neurons in mesial temporal sclerosis along with CA1, while CA2 is relatively spared.
+CA4Upy CA4Rpy CA4Cpy|A|Loss confined to these cells is a recognised form of hippocampal sclerosis in epilepsy (ILAE type 3).
+CA1Uslm CA1Rslm CA1Cslm|P|Receives the direct input from the entorhinal cortex.
+CA2Uslm CA2Rslm CA2Cslm|P|Entorhinal input here drives CA2 neurons more strongly than it drives CA1, in mice.
+CA3Uslm CA3Rslm CA3Cslm|P|Entorhinal fibres end here on the far tips of CA3 dendrites.
+CA1Usr CA1Rsr CA1Csr|P|Schaffer collaterals from CA3 end here: the classic site for studying long-term potentiation.
+CA2Usr CA2Rsr CA2Csr|P|In mice, CA3 inputs here do not strengthen readily with use, unlike those in CA1.
+CA3Usl CA3Rsl CA3Csl|P|Giant mossy-fibre terminals from granule cells end here; one can make a CA3 cell fire.
+CA1Usp CA1Rsp CA1Csp|A|Shows tangles, Hirano bodies, granulovacuolar degeneration and red neurons, often in the same section.
+CA2Usp CA2Rsp CA2Csp|P|Narrow and densely packed; in the mouse its cells carry the vasopressin 1b receptor.
+CA3Usp CA3Rsp CA3Csp|P|In rodents its place cells change their pattern abruptly when the surroundings change.
+CA1Uso CA1Rso CA1Cso|A|Alveus and oriens hold interneurons that are lost early in models of epilepsy.
+CA2Uso CA2Rso CA2Cso|A|Lewy neurites in CA2 and CA3 are a feature of Lewy body disease.
+CA3Uso CA3Rso CA3Cso|P|Return fibres linking CA3 cells to each other run here.
+Sub|P|The main way out of the hippocampus, towards the cortex, thalamus and mammillary bodies.
+S|A|Often relatively preserved beside a devastated CA1 in ischaemia and hippocampal sclerosis.
+S-U S-R S-C|P|Its burst-firing neurons can start seizure-like discharges in tissue from people with temporal lobe epilepsy.
+ProS|A|Dense tangles and granulovacuolar change occur here together with CA1 in Alzheimer's disease.
+ProU ProR ProC|P|Receives a strong input from the amygdala, linking emotion with memory.
+SuS|P|A thin remnant of hippocampus above the callosum, with no known clinical role of its own.
+IG|P|A vestige of the hippocampus on top of the callosum. In rats it receives entorhinal input.
+TT|P|Continues the indusium griseum towards the septum and receives olfactory input.
+PalCx|P|Smell reaches this cortex without first passing through the thalamus.
+AON|A|Lewy pathology and tau appear here early, in keeping with early loss of smell.
+NLOT|P|Receives olfactory input in animals; small and poorly understood in people.
+OT|P|In rodents it links smells with reward.
+LOA|C|Seizures starting near here can begin with an unpleasant smell.
+Pir|P|The largest target of the olfactory bulb. In animals it is highly prone to seizures.
+PEA|A|One of the first temporal sites to show argyrophilic grains.

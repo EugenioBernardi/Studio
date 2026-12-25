@@ -27,7 +27,7 @@ fetch <- function(urls) {
 contents <- fetch(paste0(WUSTL_BASE, "/index.php?p=contents"))
 href <- xml2::xml_attr(xml2::xml_find_all(xml2::read_html(contents), "//a[contains(@href,'album=')]"), "href")
 albums <- unique(sub(".*album=", "", href))
-albums <- albums[grepl("^((NEURODEGENERATION|NORMAL|PRION%20DISEASES|BASIC%20PROCESSES)/|VASCULAR/Hypoxia-Ischemia(,|%2C)(%20|\\+)adult)|^VASCULAR/(Small(%20|\\+)Vessel(%20|\\+)Disease|Subcortical(%20|\\+)Arteriosclerotic|Infarct(%20|\\+)-(%20|\\+)Lacunar|Hemorrhage(,|%2C)(%20|\\+)hypertensive)|^MYELIN(%20|\\+)(\\(|%28)NON-IMMUNE(%20|\\+)MEDIATED(\\)|%29)/(Binswangers|CADASIL)|INFECTION/Viruses/|MYELIN%20\\(IMMUNE-MEDIATED\\)/|MYELIN%20%28IMMUNE-MEDIATED%29/", albums) & !grepl("Canine", albums)]
+albums <- albums[grepl("^((NEURODEGENERATION|NORMAL|PRION%20DISEASES|BASIC%20PROCESSES)/|VASCULAR/Hypoxia-Ischemia(,|%2C)(%20|\\+)adult)|^VASCULAR/(Small(%20|\\+)Vessel(%20|\\+)Disease|Subcortical(%20|\\+)Arteriosclerotic|Infarct(%20|\\+)-(%20|\\+)Lacunar|Hemorrhage(,|%2C)(%20|\\+)hypertensive)|^MYELIN(%20|\\+)(\\(|%28)NON-IMMUNE(%20|\\+)MEDIATED(\\)|%29)/(Binswangers|CADASIL|Adrenoleuk|Alexander|Canavan|Krabbe|Metachromatic|Neuroaxonal|Pelizaeus|Vanishing)|^PERIPHERAL(%20|\\+)NEUROPATHY/18-HEREDITARY-DISORDERS/Krabbe|INFECTION/Viruses/|MYELIN%20\\(IMMUNE-MEDIATED\\)/|MYELIN%20%28IMMUNE-MEDIATED%29/", albums) & !grepl("Canine", albums)]
 stopifnot(length(albums) > 50)
 
 for (al in albums) {

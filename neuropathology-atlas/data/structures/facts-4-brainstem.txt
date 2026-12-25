@@ -1,0 +1,273 @@
+M|A|Shrinks in PSP, giving the hummingbird outline on MRI.
+MGM|A|Haemorrhage in the midline after herniation is called a Duret haemorrhage.
+PTR|C|Relays the light reflex. Damage gives pupils that react to near vision but not to light.
+MTg|A|Its loss of area, compared with the pons, supports a diagnosis of PSP.
+MEN|C|Damage causes double vision, usually with weakness of the opposite limbs.
+EW|P|Drives constriction of the pupil. In humans most cells called by this name make the peptide urocortin instead.
+3N|C|One nucleus supplies both upper lids, so a nuclear lesion causes drooping on both sides.
+4N|C|Its fibres cross, so a nuclear lesion weakens the superior oblique of the opposite eye.
+MAN|P|Unusual in holding sensory cell bodies inside the brain instead of in a ganglion.
+Me5|P|Senses stretch of the jaw muscles for the jaw jerk.
+PAG|P|Releases the body's own opioid pain control. Stimulating it relieves pain.
+PAGV|P|In animals it produces freezing, and contains cells that promote REM and non-REM sleep.
+Dk|P|Takes part in eye movement, though its exact role is unknown.
+PC3|P|A small cell group beside the main nucleus, linked with pupil and lens control.
+MRa|A|Among the earliest subcortical sites of tau in Alzheimer's disease.
+DR|A|Takes up tau very early in life in some brains, before the cortex.
+Lin CLiZ RLin|P|Contains both serotonin and dopamine neurons, which reach the forebrain.
+MnR|P|Its serotonin fibres to the hippocampus reduce theta rhythm in animals.
+isRt|P|A narrow zone between midbrain and pons linked with arousal and gaze.
+MRF|C|Damage on both sides causes coma.
+CnF|P|In animals, stimulating it starts locomotion. It has been tried as a target for gait freezing.
+PTg|A|Loses cholinergic neurons in Parkinson's disease and PSP, which goes with falls.
+RN|C|Damage near it causes Holmes tremor. In Claude syndrome it goes with an oculomotor palsy.
+SN|A|Pallor visible to the eye means that many pigmented neurons have been lost.
+SNC|A|In Parkinson's disease its ventrolateral cells go first. In normal ageing the dorsal cells are more affected.
+SNL|P|Projects to the tail of the striatum and amygdala in animals.
+SNR|A|Rusty with iron in pantothenate kinase-associated neurodegeneration.
+VTR|A|Less severely affected than the nigra in Parkinson's disease.
+VTA|P|Its dopamine neurons signal a reward that is better than expected.
+IF|P|A midline part of the dopamine area that reaches the accumbens.
+PBP|A|Relatively spared in Parkinson's disease compared with the ventral nigra.
+PaN|A|Among the dopamine cells least affected in Parkinson's disease.
+IP|P|Receives the habenula and is central to nicotine withdrawal in mice.
+XMTg|P|Small groups that coordinate eye, head and arousal signals.
+I3|P|Contains cells that help pause or shape eye movement.
+InC|C|Holds vertical gaze. Damage causes head tilt and skew deviation.
+MiTg|P|A group of small cells of unknown role.
+PaC|P|Receives sound and pain signals in animals.
+PP|P|Lies beside the peduncle and receives sound in animals.
+PDTg|P|Linked with head direction in rats.
+PrC|P|A small group beside the posterior commissure, of uncertain role.
+PrEW|P|The likely true source of the fibres that constrict the human pupil.
+RIs SubB|P|Small groups beside the auditory pathway, of unknown role.
+MTc|C|Pressure on it causes Parinaud syndrome: upgaze palsy, pupils that react poorly to light, and lid retraction.
+SC|A|Takes heavy tau in PSP, which fits with slow vertical saccades.
+IC|P|All ascending sound pathways stop here.
+CxIC|P|Combines sound with touch.
+CIC|P|Arranged in sheets by pitch. A target tried for a midbrain hearing implant.
+INPC|C|Damage causes upgaze palsy and lid retraction, known as Collier's sign.
+BrIC|P|Encodes where a sound comes from in monkeys.
+PBG|P|A small cholinergic group that works with the superior colliculus to detect movement.
+Sag|P|Part of the auditory side pathway in animals.
+SCO|P|Secretes the material of Reissner's fibre. It is vestigial in adult humans.
+bic|P|Carries sound signals to the medial geniculate.
+bsc|P|Carries retinal fibres for the pupil and gaze.
+cpd|C|Compression against the tentorium causes weakness on the same side as the mass: Kernohan's notch.
+cmic|P|Joins the two inferior colliculi.
+xscp|C|Damage can cause severe ataxia on both sides. In Wernekink syndrome it comes with palatal tremor later.
+fr|P|Carries habenular output that restrains dopamine and serotonin cells.
+poc|C|Damage causes loss of upward gaze.
+scp|A|Thins in PSP, and is part of the MR parkinsonism index.
+cbth|C|The pathway for tremor: surgeons aim at it with stimulation or focused ultrasound.
+MV Aq|C|Narrowing causes hydrocephalus. The commonest congenital form gives large lateral and third ventricles with a small fourth.
+MSS|A|A concave upper profile on a midline cut supports PSP.
+ipf|C|Blood limited to this area can follow a non-aneurysmal bleed, which has a good outlook.
+r3|C|A posterior communicating aneurysm compresses it, usually with a large pupil.
+r4|C|The only cranial nerve to leave from the back of the brainstem; easily injured by a blow to the head.
+H HGM|C|Overcrowding at the foramen magnum in Chiari malformation causes headache on coughing.
+Met|A|Pons and cerebellum shrink together in MSA with ataxia.
+CB|A|Diffuse amyloid here marks Thal phase 5.
+CBC|A|Takes the diffuse-plaque form of prion protein, amyloid or synaptic deposits in different prion diseases.
+CBV|C|Damage causes unsteadiness of the trunk, often with little limb ataxia.
+VeA|A|Shrinks in chronic alcohol use, with loss of Purkinje cells.
+VePo VePs|P|Contains the oculomotor vermis, which keeps saccades accurate.
+VePi|C|Medulloblastoma in children often arises near it, in the roof of the fourth ventricle.
+VeF|C|Damage causes positional downbeat nystagmus and periodic alternating nystagmus.
+CBH|C|A lesion causes ataxia of the limbs on the same side.
+CBPV PVA|P|Corrects limb movement as it happens, through the interposed nuclei.
+PVP PVPs PVPi|P|Contains a second map of the body in its lower part.
+CBL CBLA|P|The anterior part serves movement.
+CBLP CBLPs CBLPi|C|Damage can impair planning, language and emotion: the cerebellar cognitive affective syndrome.
+CBLF|C|The flocculus holds gaze steady. Damage causes downbeat nystagmus.
+VeAm VePsm VePim VeFm PVAm PVPsm PVPim CBLAm CBLPsm CBLPim CBLFm|A|Holds the Purkinje dendrites. Fusiform swellings along them, called cactus formations, appear in several degenerative diseases.
+VeAp VePsp VePip VeFp PVAp PVPsp PVPip CBLAp CBLPsp CBLPip CBLFp|A|Purkinje cells die early in hypoxia. In their place Bergmann glia multiply and empty baskets remain.
+VeAg VePsg VePig VeFg PVAg PVPsg PVPig CBLAg CBLPsg CBLPig CBLFg|A|Torpedoes, which are swollen Purkinje axons, lie here. Its loss with Purkinje cells spared is typical of methylmercury poisoning.
+CbDN|C|Damage in children after surgery at the midline can cause mutism.
+DT|A|Shows grumose degeneration in PSP. It loses neurons in Friedreich ataxia.
+InP InPM InPL|P|In rabbits, learning to blink to a tone depends on it.
+Fas|C|Damage causes saccades that overshoot, and trunk ataxia.
+BIcb|P|A scattered cell group linked with the flocculus and eye movement.
+Pn|C|Rapid correction of low sodium can destroy myelin in its centre.
+PnBa|C|An infarct on both sides causes locked-in syndrome.
+PN|A|Lost in MSA with ataxia, where they carry many glial and some neuronal inclusions.
+PnTg|C|A lesion can cause loss of horizontal gaze towards the same side.
+PnEN|C|Damage gives a facial or lateral gaze palsy on one side and limb weakness on the other.
+6N|C|A nuclear lesion abolishes gaze to that side with both eyes, not only abduction of one.
+7N|C|A lesion here weakens the whole half of the face, including the forehead.
+Mo5|C|Damage makes the jaw deviate towards the weak side.
+PnAN|C|Damage can cause numbness of the face, deafness or vertigo.
+8Co|C|A lesion causes deafness in one ear. More central lesions rarely do.
+DCo|P|Overactivity here has been linked with tinnitus in animals.
+GrCo|P|Combines sound with signals from the body.
+VCo|C|The site for an auditory brainstem implant when both hearing nerves are lost.
+Pr5|P|Carries fine touch from the face.
+8Ve-p|C|Damage causes vertigo with other brainstem signs.
+LVe|P|Sends the lateral vestibulospinal tract, which stiffens the legs against gravity.
+SuVe|P|Drives vertical and torsional eye movement in response to head turns.
+VTg|P|Part of the circuit for memory between the mammillary bodies and tegmentum in rats.
+PnAR|P|Produces wave III of the brainstem auditory response, in part.
+LLN DLL ILL VLL|P|Helps to time sounds and to suppress echoes in animals.
+TrZ|P|In animals, its giant synapses give fast inhibition. Its presence in humans has been debated.
+SOC SOI|P|The first place where sound from both ears meets.
+POI|P|Sends fibres back to the ear that turn down the cochlea.
+LSO|P|Compares loudness between the ears.
+MSO|P|Compares the time of arrival at each ear, down to millionths of a second.
+SPO|P|Signals the end of a sound in rodents.
+PnRa PMnRt|C|Near it lie the omnipause cells. Damage here disturbs saccades.
+PnRF|C|Damage to its paramedian part abolishes gaze towards that side.
+PB LPB|P|Passes signals of pain, itch and lack of air to the forebrain. Some cells wake the sleeper when carbon dioxide rises, in mice.
+MPB|P|Relays taste in rodents and helps to maintain wakefulness.
+PnRt RtTg RtTgD|A|Takes up tangles early in Alzheimer's disease. It relays eye-movement signals to the cerebellum.
+PnNA|A|Lost in both Parkinson's and Alzheimer's disease.
+NC|A|Among the first places in the brain to show tau, sometimes in young people.
+SubC|C|Damage is linked with REM sleep behaviour disorder, which can come years before Parkinson's disease.
+XPnTg|P|Small groups that control breathing, bladder and arousal.
+Bar|P|The pontine centre that starts emptying of the bladder.
+PnCG|P|Lines the fourth ventricle and links with the periaqueductal grey.
+CAT|P|A small auditory group with little known about it in people.
+DTg|P|Generates head-direction signals in rats.
+DMTg|P|Linked with vestibular and eye signals in animals.
+PnE|C|Tumours can arise from the lining and cause vomiting and hydrocephalus.
+EpC|P|Lies above the coeruleus; its role in people is unknown.
+PnG|P|A scattered group of uncertain role.
+I5|P|In animals it takes part in the diving reflex and apnoea.
+KF|P|Switches breathing from inspiration to expiration in animals.
+LDTg|P|Its cholinergic cells drive REM sleep and dopamine release.
+PCuN MPCu PF7|P|A small group near the facial nucleus, of unknown role.
+VLTg|P|Contains noradrenaline cells that act on pain and breathing in rodents.
+SGe|P|Linked with head-direction signals in rats.
+Mo|C|Compression by the cerebellar tonsils can stop breathing.
+MoPy|C|An infarct causes weakness of the opposite limbs that spares the face.
+Ar|C|Reported to be small or poorly developed in some infants who died suddenly.
+Ct|P|Displaced precerebellar cells on the surface of the olive, of no known separate role.
+MoTg|C|A lateral infarct causes Wallenberg syndrome.
+MoEN|A|Lost in the bulbar form of ALS.
+Amb|C|Damage causes hoarseness and difficulty swallowing.
+12N|A|Loses neurons in ALS. The tongue is thin and fasciculates.
+10N|A|One of the first brainstem sites of alpha-synuclein in Braak's scheme.
+10F|P|Receives signals from the gut close to the solitary nucleus.
+MoAN|C|Damage causes loss of facial pain, vertigo or loss of taste, depending on level.
+Sol|A|Inflamed in neuromyelitis optica together with the area postrema.
+Sp5 Sp5C|C|Damage causes loss of pain and temperature on the same side of the face.
+8Ve|C|Damage causes vertigo that can mimic an inner ear disorder. A normal head impulse test then suggests a stroke.
+I8|P|Cells within the vestibular nerve root, linked with gaze holding in animals.
+MVe|C|A target of Wernicke encephalopathy; damage leaves gaze that drifts.
+EVe|P|Sends fibres back to the inner ear to adjust its sensitivity.
+SpVe|P|Combines signals from the otoliths and the cerebellum.
+MoSR|A|Swollen axon terminals collect here with age.
+ECu|P|Carries muscle signals from the arm to the cerebellum.
+Cu|C|Damage causes loss of position sense in the arm.
+Gr|A|Neuroaxonal dystrophy is common here in old age, and heavier in vitamin E deficiency.
+PrCbN|A|Degenerate with the pons in olivopontocerebellar atrophy.
+Crb|P|A small group of uncertain role.
+DPMn CDPMn|P|Links with the cerebellum and eye movement in animals.
+IO IOPr|A|Swells after a lesion of the dentate or central tegmental tract, with palatal tremor.
+IOBe|P|Receives vestibular signals.
+IOD IOM|P|Receives touch signals from the cord and passes them to the vermis and paravermis.
+IOK|P|Receives visual motion signals and drives the flocculus.
+InM|P|A small group between the vagal and hypoglossal nuclei, linked with neck input in rodents.
+IPo|P|A small vestibular group of uncertain role.
+PnbN|P|A strand of displaced pontine cells.
+PrH|P|Holds the eyes to the side after a horizontal saccade.
+MoRF|P|Controls blood pressure, breathing and muscle tone.
+GiRt|P|Causes the loss of muscle tone in REM sleep, in animals.
+LPGi|P|Restrains or slows movement in mice, and helps to control blood pressure.
+LMRt LRt LRtS5|P|Passes signals about reaching from the spinal cord to the cerebellum.
+Li|P|A scattered midline group of uncertain role.
+MoRa|A|Serotonin neurons here are abnormal in many infants with sudden infant death syndrome.
+RMg|P|Turns pain in the spinal cord up or down.
+ROb|P|Supports breathing and motor tone.
+RPa|P|Drives heat production and shivering in rodents.
+NPRa|P|Links with eye movement and the flocculus in monkeys.
+XMoTg|P|Small groups for breathing and swallowing.
+MoCG|C|Close to the area postrema, where lesions cause persistent hiccups.
+MoE|A|Subependymoma, a slow tumour of older adults, often arises here.
+EL|P|Cells within the medial lemniscus, of unknown role.
+EF|P|A thin group beside a fibre bundle, of unknown role.
+Ro|P|Beside the hypoglossal nucleus; linked with eye movement in animals.
+Pa5|P|Receives pain signals from the face and throat.
+Pe5|P|A small group round the trigeminal nucleus, of unknown role.
+PrBo|A|Generates the breathing rhythm. In MSA, neurons of this region are severely depleted.
+RAmb|P|Drives breathing out, coughing and voice.
+SSp|P|Supplies the uppermost neck muscles.
+ami|A|Gliosis of this capsule accompanies loss of its fibres in MSA.
+ctg|C|Damage leads to olivary swelling and palatal tremor months later.
+cpn|A|Relatively spared in MSA with ataxia, while the crossing fibres beside them are lost.
+cuf|C|Damage causes loss of vibration and position sense in the arms.
+xml iaf|C|Demyelination here can cause clumsy, numb hands.
+g7|C|A lesion here causes facial palsy with a gaze palsy to the same side.
+gr|A|Degenerates in vitamin B12 deficiency, tabes and adrenomyeloneuropathy.
+hio|P|The mouth of the olive, where its fibres leave to cross the midline.
+icp|C|Damage in Wallenberg syndrome contributes to ataxia on the same side.
+ll|C|A lesion on both sides can cause deafness.
+lfpn|A|The descending fibres of the base of the pons, shrunken after a stroke above.
+ml|C|A lesion causes loss of position and vibration sense on the opposite side.
+mlf|C|A lesion causes internuclear ophthalmoplegia. In a young adult think of multiple sclerosis.
+me5|P|Carries stretch signals from the jaw.
+mcp|C|Bright on MRI in fragile X-associated tremor/ataxia syndrome and in MSA.
+pncb|A|Their loss gives the hot cross bun sign of MSA.
+xpy|C|A small lesion here can cause cruciate paralysis: weak arms with stronger legs.
+py|A|Pale on a myelin stain in ALS and after a stroke above it.
+csp-h|C|Damage causes weakness, brisk reflexes and an extensor plantar response.
+sol|P|Carries taste and signals from the heart, lungs and gut.
+slh|C|Damage causes loss of pain and temperature on the opposite side of the body.
+sp5|C|Damage causes loss of facial pain on the same side. Touch is often spared.
+tsp|P|Turns the head towards a sight or sound.
+tz|P|Carries sound across the midline.
+veme|P|Carries the signal that keeps the eyes steady as the head moves.
+HV 4V|C|A tumour here in a child causes morning vomiting.
+cec|C|Continues into the cord, where a cavity called a syrinx may form near it.
+HSS|A|Iron coats these surfaces in superficial siderosis from repeated bleeding, causing deafness and ataxia.
+CbSS|A|Wide fissures mean atrophy.
+cbf|A|Widen early in degenerative ataxia.
+pocf|P|Separates two lobules of the anterior lobe.
+prif|P|Separates the anterior from the posterior lobe, close to the change from motor to non-motor function.
+psf|P|Separates lobule VI from crus I.
+hof|P|The deepest fissure; it divides crus I from crus II.
+prpy|P|Marks the upper edge of the second motor map.
+popy|P|Separates the pyramis from the uvula.
+CBLL|P|Ten lobules. Movement lies in I to VI and VIII, thought mainly in VI and VII.
+ACb|C|Damage from alcohol causes a wide-based gait with heel-to-shin ataxia.
+CbI CbII CbIII|P|Represents the leg.
+CbIV CbV|P|Represents the arm and hand.
+PCb|C|Damage may cause no ataxia of the limbs, only difficulty in thinking.
+CbVI|P|Active in hand movement, speech and eye movement.
+CbVIIa1 CbVIIa2|P|Linked with the prefrontal cortex and with language and planning.
+CbVIIb|P|Linked with attention and working memory.
+CbVIIIa CbVIIIb|P|Holds the second map of the body.
+CbIX|C|The tonsil. It passes through the foramen magnum in herniation and in Chiari I malformation.
+FNCb|C|Damage causes nystagmus and unsteadiness even when sitting.
+CbX|P|Adjusts reflex eye movement to the head.
+PnSS|C|Cranial nerves V to VIII leave here, and a mass at the angle can involve them all.
+r6|C|Raised intracranial pressure can stretch it: a false localising sign.
+r7|C|Swelling in its bony canal causes Bell's palsy.
+r5|C|A vessel pressing on it at the pons causes trigeminal neuralgia.
+r5m|C|Spared by most treatments for trigeminal neuralgia, so that chewing stays normal.
+r5s|A|The compressed part loses its myelin in trigeminal neuralgia.
+r8|A|The usual site of vestibular schwannoma; tumours on both sides mean NF2-related schwannomatosis.
+rmv|C|Medulloblastoma can grow from here; some operations pass through it to reach the fourth ventricle.
+AS4V|C|Lesions of its floor cause hiccups, vomiting or eye movement disorders.
+AP|C|Its inflammation causes persistent vomiting or hiccups in neuromyelitis optica.
+MOSS|A|Flattened pyramids on the surface point to long-standing loss of the corticospinal tract.
+alms|C|The hypoglossal rootlets leave here.
+pros|P|Marks the front edge of the olive, where the hypoglossal rootlets emerge.
+r12|C|Damage makes the tongue deviate towards the weak side.
+r9|C|Compression causes glossopharyngeal neuralgia, which can bring on fainting.
+r10|C|Stimulating the vagus nerve is used in drug-resistant epilepsy.
+vmms|A|Interrupted by the pyramidal decussation. It widens as the pyramids shrink.
+SpC|C|Sudden cord compression with loss of bladder control is an emergency.
+SGM|A|Poliovirus and West Nile virus destroy its anterior horns.
+SpV-VI|P|Lamina V cells receive both skin and organ pain, one explanation for referred pain.
+SpVII|A|Holds the intermediolateral column, lost in MSA with failure of blood pressure control, and Clarke's column, lost in Friedreich ataxia.
+CeCv|P|Sends signals from the neck muscles to the cerebellum.
+SpVIII|P|Its crossing cells coordinate the two sides during walking.
+SpIX|A|Loses motor neurons in ALS and spinal muscular atrophy. Onuf's nucleus in the sacral cord is spared in ALS and lost in MSA.
+SpX|C|Crossing pain fibres are cut near here by a syrinx, causing a cape-like loss of pain and temperature.
+dfs|C|Damage causes sensory ataxia, worse with the eyes closed.
+lfs|A|Pale in ALS and in the dying-back paraplegias.
+vfs|C|Lost with the anterior horns in an anterior spinal artery infarct, which spares the dorsal columns.
+SV cces|A|Usually closed in adults. A tumour of its lining, the ependymoma, is the commonest cord tumour within the substance in adults.
+SSS|C|Leptomeningeal cancer coats this surface and causes pain with patchy nerve root signs.
+rsn|A|Ventral roots are thin and grey in ALS. Dorsal roots are normal.
+vmss|C|The anterior spinal artery runs along it.

@@ -1,0 +1,27 @@
+---
+title: "Healthy and diseased, side by side"
+---
+
+```{r, include=FALSE}
+source("_setup.R"); source("R/selftest.R"); source("R/viewer.R")
+pairs <- viewer_pairs(quiz_images(), page_notes(), img = \(id, url) url, link = \(page, id) paste0(page, ".html#", id),
+                      title = \(p) vapply(p, \(x) rmarkdown::yaml_front_matter(paste0(x, ".Rmd"))$title, ""))
+```
+
+Choose a region, then a disease. The healthy region is on the left and the same region in that disease on the right. On a phone, read "left" as the upper image and "right" as the lower one. The atlas has `r nrow(pairs)` pairs in `r length(unique(pairs$region))` regions.
+
+```{=html}
+<div class="vw" data-viewer><p>The viewer needs JavaScript.</p></div>
+```
+
+```{r, results='asis'}
+cat("<style>", readLines("viewer/viewer.css"), "</style>", json_block(pairs, "viewer-data"), "<script>", readLines("viewer/viewer.js"), "</script>", sep = "\n")
+```
+
+## How to read a pair
+
+- **The two brains are different people.** The healthy image is not the same person before the disease.
+- **Stain and magnification often differ.** The line above each pair says so. Compare what the line names, and do not count cells across the two unless it says that you can.
+- **A missing disease means a missing image.** It does not mean that the region is spared.
+- **Most healthy brainstem and forebrain plates come from one adult donor** of the Allen Institute. Open one to see it at full size.
+- **The comparisons are this atlas's own.** They were checked against the images by an AI model, not by a neuropathologist.

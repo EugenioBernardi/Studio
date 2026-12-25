@@ -1,0 +1,192 @@
+FCFT|C|Failure to form causes agenesis of the corpus callosum, which can be silent.
+ac|P|Joins the temporal lobes and olfactory regions. It is often larger than usual when the callosum is absent.
+cc|C|A callosal lesion can disconnect the left hand from language: it cannot carry out a spoken command.
+ccr|P|Joins the orbital frontal cortex of the two sides.
+ccg ccg-mi|A|The fibres crossing here are thin and myelinate late, and they thin early with age.
+ccb ccbr ccbi ccbc|C|Lesions of its lower surface, at the septum, suggest multiple sclerosis. Lesions of its central fibres suggest Susac syndrome.
+ccs|C|A small bright spot on diffusion MRI can appear and clear after seizures, infection or drug withdrawal.
+ccs-ma|C|With damage to the left visual cortex, a lesion here causes pure alexia: writing is kept but reading is lost.
+ccs-in|P|Carries fibres between the lower temporal and occipital regions.
+tap|P|Lines the lateral ventricle and joins the two temporal lobes.
+hac|P|Joins the habenulae; calcification here is common and harmless.
+hic|P|Small in humans. It joins the parahippocampal regions of the two sides.
+FIFT|A|Many of these pathways follow the pattern of tau or TDP-43 spread in degenerative disease.
+alv|P|Carries the axons of CA1 and subiculum towards the fimbria.
+ar|C|Damage on both sides can cause cortical deafness even when the auditory cortex is intact.
+agb|A|Carries the perforant path, which degenerates when entorhinal layer II is lost in Alzheimer's disease.
+al|P|Carries the output of the internal pallidum round the internal capsule to the thalamus.
+ap|C|Damage with the inferior thalamic peduncle contributes to thalamic amnesia.
+af|C|Damage is linked with poor repetition, although the cortex around it matters as well.
+bx|P|A small bundle whose connections in people are not settled.
+cb cb-cx|A|Loses integrity on diffusion MRI early in Alzheimer's disease.
+cb-tx|A|Joins the posterior cingulate to the medial temporal lobe, and degenerates with it.
+comb|A|Striatal fibres to the nigra pass through here and are lost in striatonigral degeneration.
+cor|C|A lacune here can cause pure motor stroke or ataxic hemiparesis.
+cor-a|C|Damage slows thought and planning, a pattern common in small vessel disease.
+cor-s|C|Contains motor fibres; small deep infarcts here cause weakness of face, arm and leg.
+cor-p|P|Carries sensory and visual fibres to the parietal and occipital lobes.
+cbu-sc cbu-ic cbu-m cbu-h|C|Damage on both sides causes pseudobulbar palsy, with slurred speech, difficulty swallowing and uncontrolled laughing or crying.
+dib|P|Carries cholinergic fibres from the basal forebrain to the hippocampus.
+extC|C|White matter change here and in the anterior temporal pole suggests CADASIL.
+emlgp imlgp|P|Thin sheets of fibres with large cholinergic neurons of the nucleus basalis along them. Surgeons use them to see where the pallidum ends.
+extrC|P|Carries long language pathways between the frontal and temporal lobes.
+fim|P|Collects hippocampal output before it becomes the fornix.
+fx|C|Damage on both sides causes amnesia. Stimulation near it has been tried in Alzheimer's disease.
+fx-co|C|A colloid cyst can press on the columns, and its removal can injure them.
+fx-b fx-cr|P|Carries hippocampal output, and cholinergic fibres in the other direction.
+ilf|C|Damage on the left can impair reading and object naming.
+ithp|P|Joins the mediodorsal thalamus with the orbitofrontal cortex and amygdala.
+ic|C|A lacune here causes pure motor stroke.
+aic|C|A target for stimulation in obsessive-compulsive disorder.
+gic|C|An infarct here can cause sudden confusion and loss of drive, because it cuts thalamofrontal fibres.
+pic|A|The corticospinal tract can look bright here on MRI in ALS, though healthy people may show it too.
+relp|C|Damage can cause loss of the opposite visual field together with sensory loss.
+pthr|P|Joins the pulvinar and geniculate to the back of the brain.
+or|C|A lesion in the parietal part causes loss of the lower opposite quarter-field.
+or-rl|C|Supplied largely by the anterior choroidal artery, whose occlusion can cause hemianopia with weakness.
+or-lp|C|Cut in temporal lobe surgery, causing loss of the upper opposite quarter-field.
+oco|P|Sends visual cortex signals to the superior colliculus to guide eye movement.
+lf|P|Carries pallidal output through the internal capsule to the thalamus.
+mp|P|Joins the midbrain tegmentum with the mammillary bodies.
+mtg|P|Links the mammillary body with the tegmental nuclei, a circuit for head direction in rats.
+mtt|C|Its interruption by a thalamic infarct is a strong predictor of amnesia.
+mcht|P|Joins the hippocampal formation with the hypothalamus in animals.
+mfb|C|Carries the dopamine fibres of reward. Tried as a target for stimulation in depression.
+milf|P|Joins the superior temporal gyrus with the parietal and occipital lobes. Its removal causes little obvious deficit.
+off offi|C|Stimulating the inferior tract in awake surgery causes errors of word meaning.
+offs|P|Its existence as a frontal-occipital tract in adult humans is disputed.
+ost lost|C|Damage can cause loss of smell.
+ox|C|Compression by a pituitary tumour causes loss of both temporal half-fields.
+on|A|Swells and loses myelin in optic neuritis. It is a central tract, so Schwann cells do not repair it.
+ot|C|A lesion causes uneven loss of the opposite half-field and a characteristic pattern of optic atrophy.
+opt|P|Joins the orbital cortex with the frontal pole.
+rthp|P|Joins the anterior and mediodorsal thalamus with the frontal lobe.
+sst sste ssti|C|Damage here can cause visual loss, difficulty in reading, or neglect, depending on side.
+szt|P|A thin fibre sheet covering the thalamus.
+smt|P|Carries septal and hypothalamic fibres to the habenula.
+st|P|The long arched route from the amygdala to the bed nucleus and hypothalamus.
+scf|P|Carries fibres from the frontal cortex to the caudate. Damage has been linked with loss of spontaneous speech.
+sprs|P|Carries fibres from the presubiculum region; its role in people is unknown.
+slf|C|Damage on the right contributes to spatial neglect.
+slf-m|P|Joins the superior parietal lobe with the premotor cortex.
+slf-i|P|Joins the angular gyrus with the prefrontal cortex; linked with attention.
+slf-l|P|Joins the supramarginal gyrus with the lower frontal lobe; linked with speech and gesture.
+sox|P|Fibres crossing beside the optic chiasm that do not come from the retina.
+thf|C|Passes above the subthalamic nucleus. Cutting cerebellar fibres here relieves tremor.
+unf|C|Cut in some temporal lobe operations, which can add to difficulty in naming people.
+FV|C|Wide ventricles out of proportion to the sulci suggest normal pressure hydrocephalus.
+LV|C|Their volume grows with age and grows faster in Alzheimer's disease.
+aLV|C|Widening with a flat caudate suggests Huntington disease.
+bLV|C|The callosal angle, measured above it, is narrow in normal pressure hydrocephalus.
+xLV|C|A common place for choroid plexus cysts, usually harmless.
+pLV|C|Its size normally differs between sides. A disproportionately wide one in infants is called colpocephaly.
+iLV|C|Widening of its tip is an early sign of hydrocephalus and of hippocampal shrinkage.
+3V|C|Its width on ultrasound or MRI rises with brain atrophy in multiple sclerosis.
+por3V|C|Suprasellar tumours can block or fill it.
+pir3V|C|Widened early in obstruction of the aqueduct.
+spr3V|C|Can balloon backwards in long-standing hydrocephalus.
+IVF|C|A colloid cyst here can cause sudden hydrocephalus and even sudden death.
+FSS|A|Superficial siderosis over these surfaces in an older person points to amyloid angiopathy.
+CeS|A|Tau in CTE is concentrated at the depths of the sulci.
+PriS|P|The first folds to form, before birth; they vary least between people.
+cas cas-r cas-c cas-cs cas-ci|P|Its upper bank sees the lower half of the opposite field, its lower bank the upper half.
+cals|C|Blood here points to rupture of a pericallosal aneurysm.
+cs|C|Bleeding confined to it in an older person is typical of amyloid angiopathy.
+cis|C|Its narrow back half beside a wide front half is a clue to PSP or normal pressure hydrocephalus.
+csr csr-u csr-l|C|The insular ribbon beside it loses definition within hours of a middle cerebral artery stroke.
+cols cols-r cols-c|A|The transentorhinal cortex, where tangles begin, lies on its inner bank.
+hf|C|Small cysts in its remnant are common on MRI and harmless.
+ips|A|Widens in posterior cortical atrophy.
+las|C|Often widened in Alzheimer's disease and disproportionately in normal pressure hydrocephalus.
+ots|P|Holds a region of the left hemisphere that responds to written words.
+ols|C|Shallow or absent in Kallmann syndrome, in which smell and puberty fail.
+ors ors-m ors-l ors-t|P|Their pattern varies between people and has been reported to differ in schizophrenia.
+pos pos-le|C|Widened in posterior cortical atrophy, and scored on MRI for it.
+pocs|P|The hand area of sensory association cortex lies along it.
+prcs|P|The frontal eye field lies where it meets the superior frontal sulcus.
+sts|P|Its cortex responds to voices and to other people's movements.
+SecS|P|Form after the primary sulci and vary more between people.
+csin|P|Separates the short gyri of the insula from the long gyri.
+fms|P|Marks the lower edge of the frontal pole.
+ifs|P|Its junction with the precentral sulcus is active in switching between tasks.
+its|A|The inferior temporal cortex along it takes up tau at an intermediate stage of Alzheimer's disease.
+imfs|P|Present only in some primates, including humans; its depth varies between people.
+ios|P|The occipital face area lies close to it.
+mffs|P|Separates two parts of the fusiform cortex, and marks the edge of the face region.
+mos|P|Runs over the area that recognises the shape of objects.
+mligs|P|Lies close to area V4.
+mfs|P|A minor fold that varies between people.
+pacis|P|Present in only some hemispheres, more often on the left. In schizophrenia, a shorter left sulcus went with hallucinations.
+phligs|P|Lies close to scene-responsive cortex.
+ros|P|Marks the lower limit of the medial prefrontal cortex.
+ss|P|Marks the border between the amygdala and entorhinal cortex on the uncus.
+sfs|P|The hand region of premotor cortex lies near its back end.
+tps tps-m tps-l|A|Widen as the temporal pole shrinks in semantic dementia.
+tts atts ptts|P|Border Heschl's gyrus and are used to find the primary auditory cortex.
+tros|P|Visual maps V3A and V3B lie near it.
+us|C|The uncus beside it presses on the oculomotor nerve in tentorial herniation.
+CeG|A|Narrow gyri with wide sulci mean atrophy. Broad flat gyri mean swelling.
+FroL|C|Damage can bring back grasping and other primitive reflexes.
+PrCG|C|Its hand area forms a knob shaped like an inverted omega. A small stroke there can mimic a nerve palsy.
+SFG|P|Contains the supplementary motor area on its medial side.
+MFG|C|A block from here is standard in the diagnosis of dementia.
+IFG|C|On the left it holds Broca's area.
+ReG|C|Often removed in part to reach an anterior communicating aneurysm, usually with little deficit.
+MOrG AOrG POrG LOrG|C|A common site of contusion when the head strikes backwards.
+PCLr PCLc|C|Damage from a parasagittal tumour or anterior cerebral infarct causes weakness or numbness of the leg, and incontinence.
+FrO|C|Damage on both sides causes Foix-Chavany-Marie syndrome: the face, tongue and throat cannot be moved at will but move in emotion.
+RoG|P|Part of the medial network for value and emotion.
+LOG|P|Receives fibres from the olfactory bulb.
+FMG|P|Covers the lower edge of the frontal pole.
+FP|C|A common site of contusion after a fall on the back of the head.
+ParL|C|Atrophy more marked than in the hippocampus is typical of early-onset Alzheimer's disease.
+PoCG|C|Focal seizures here cause tingling that marches along the limb.
+SPL|C|Damage disturbs reaching and constructional tasks.
+IPL|C|Damage on the right is a common cause of left neglect.
+SMG|C|Damage on the left can impair repetition and skilled gesture.
+AnG|C|Damage on the left can impair reading, writing and arithmetic together.
+PrCun|A|A site of early amyloid and of early loss of metabolism in Alzheimer's disease.
+PaO|P|Contains the second somatosensory area, which responds to touch on both sides.
+TemL|A|Haemorrhagic necrosis here is the mark of herpes simplex encephalitis.
+STG|C|Damage at the back of the left side causes Wernicke's aphasia.
+MTG|C|Damage at the back of the left side impairs understanding of words.
+ITG|A|A standard block for judging the spread of tau.
+FuGt FuGo|C|Damage can cause difficulty in recognising faces or colours.
+PRG|A|Tangles reach it at the very start of Alzheimer's disease.
+TTG|C|More than one gyrus per side is a common normal variant.
+PLT|P|Usually larger on the left, an asymmetry linked with language.
+TP|A|Shrinks in semantic dementia and in Pick disease.
+PLP|P|Responds to changes in melody.
+OccL|C|Reversible swelling here with high blood pressure is typical of posterior reversible encephalopathy.
+OP|C|Often lies on the border between two arterial supplies, so that central vision can be lost or spared in a stroke.
+OPR OTR|P|Border zones where the visual streams for place and for form separate.
+Cun|C|Damage causes loss of the lower opposite quarter-field.
+LiG|C|Damage causes loss of the upper opposite quarter-field, sometimes with loss of colour.
+IOG|P|Contains an area that responds to faces.
+SOG|P|Part of the dorsal stream for location.
+InL|C|Seizures here can cause throat tightness, tingling and sweating.
+LIG|P|Receives pain, temperature and body signals.
+SIG|P|Linked with emotion, taste and speech.
+LimL|A|Limbic encephalitis and Alzheimer's disease both begin here.
+CgG|C|Can be pushed under the falx by a mass: subfalcine herniation.
+CgGr|C|Damage on both sides causes loss of drive.
+CgGc|A|Often keeps its metabolism in Lewy body dementia, which makes the cingulate island sign.
+IsCPH|C|Damage can cause amnesia and loss of the sense of direction.
+SCG|C|Too little metabolism here has been reported in familial depression, after allowing for its size.
+PHG|C|Its uncus can herniate and press on the midbrain.
+APH|A|Contains the entorhinal cortex, where shrinkage is an early sign of Alzheimer's disease.
+PPH|C|Damage can leave a person lost in new surroundings.
+PrPir|P|Part of the primary olfactory cortex.
+ASFV|C|The circumventricular organs here lack a blood-brain barrier.
+ChoLV|P|Makes most of the cerebrospinal fluid.
+hyths|P|Marks the border between the thalamus and hypothalamus.
+InTh|P|Absent in a proportion of healthy people.
+OVLT|A|Aquaporin-4 antibodies can reach the brain here, as this organ has no full barrier.
+SFO|P|Senses angiotensin and causes thirst.
+Pell|C|Absent in septo-optic dysplasia. A tear or cavity is common in people with repeated head injury.
+vip|C|A cyst here is usually harmless.
+fbv|A|Amyloid in cortical vessels is found in most brains with Alzheimer's disease.
+FWM|P|About half the volume of the cerebral hemispheres in adults. Its volume peaks in middle age, later than that of the cortex.
+MWM|C|A small midbrain haemorrhage or infarct here can pair a third nerve palsy with weakness or tremor of the opposite limbs.
+HWM|A|In MSA and in central pontine myelinolysis the fibre systems of the pontine base are among the most affected.
+SWM|C|Loss confined to certain columns gives the bedside diagnosis: dorsal columns in tabes and B12 deficiency, lateral ones in B12 deficiency and ALS.
