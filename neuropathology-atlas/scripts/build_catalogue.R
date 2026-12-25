@@ -6,10 +6,12 @@ source("R/classify.R")
 x <- bind_rows(lapply(list.files("data/cache", full.names = TRUE), readRDS))
 stopifnot(!anyNA(x$image_url), !anyDuplicated(x$page_url))
 
-history <- "\\bhistory ?-{2,}|the patient (was|is) an? |\\bthis patient (\\(case [0-9]+\\) )?(developed|suffered|had) |year[- ]old|\\b(his|her) (huntington|\\w+ )?alleles?|[0-9]+ CAG repeats|molecular genetic analysis|(patient|he|she)'?s? (motor problems|symptoms)|clinically diagnosed|ashkenazi|patient was homozygous|this patient is [0-9]+ years|24 hour urine|\\b(young|old|elderly) (man|woman|boy|girl)\\b|\\bthis child|years? of age|[0-9]+ years after|\\b[0-9]+ ?(yo|y/o)\\b|patient is alive|(months|years) later the patient|onset of the patient|course of (his|her) illness|(his|her) wife|after [0-9]+ years,|patient's original presentation|\\b[0-9]+ (days|weeks|months) (before|after) (the )?(surgery|biopsy)|(January|February|March|April|May|June|July|August|September|October|November|December) [0-9]{1,2}\\b"
+history <- "\\bhistory ?-{2,}|the patient (was|is) an? |\\bthis patient (\\(case [0-9]+\\) )?(developed|suffered|had) |year[- ]old|\\b(his|her) (huntington|\\w+ )?alleles?|[0-9]+ CAG repeats|molecular genetic analysis|(patient|he|she)'?s? (motor problems|symptoms)|clinically diagnosed|ashkenazi|patient was homozygous|this patient is [0-9]+ years|24 hour urine|\\b(young|old|elderly) (man|woman|boy|girl)\\b|\\bthis child|years? of age|[0-9]+ years after|\\b[0-9]+ ?(yo|y/o)\\b|patient is alive|the (patient|decedent) (was|is|has|had)|\\b(she|he) (was|is|has|had|presented|died)\\b|\\bthis (man|woman) (was|is|had)|general autopsy showed|this patient has severe|\\bafter (his|her) (bleed|stroke)|since (his|her) biopsy|(months|years) later the patient|onset of the patient|course of (his|her) illness|(his|her) wife|after [0-9]+ years,|patient's original presentation|\\b[0-9]+ (days|weeks|months) (before|after) (the )?(surgery|biopsy)|(January|February|March|April|May|June|July|August|September|October|November|December) [0-9]{1,2}\\b"
 short_album <- \(a) sub("^[0-9]+ ", "", basename(a))
 disease <- \(a) case_when(
   startsWith(a, "NORMAL") ~ "Normal", startsWith(a, "PRION") ~ "Prion disease",
+  grepl("/Binswangers|Subcortical Arteriosclerotic", a) ~ "Binswanger disease", grepl("^VASCULAR/(Small Vessel|Infarct - Lacunar)", a) ~ "Small vessel disease",
+  grepl("^VASCULAR/Hemorrhage, hyper", a) ~ "Hypertensive haemorrhage",
   startsWith(a, "BASIC") ~ "Basic processes", startsWith(a, "VASCULAR/Hypoxia") ~ "Hypoxia-ischaemia (adult)",
   grepl("Alzheimer Disease/", a) ~ "Alzheimer disease", grepl("Lewy Body", a) ~ "Lewy body disease",
   grepl("Glial Globular", a) ~ "Globular glial tauopathy (GGT)", grepl("NMDA", a) ~ "Anti-NMDA receptor encephalitis",
@@ -25,6 +27,7 @@ out <- x |>
     lesion_mentioned = classify_lesion(caption),
     caption = if (identical(Sys.getenv("KEEP_HISTORIES"), "yes")) caption else
       if_else(!is.na(caption) & grepl(history, caption, ignore.case = TRUE), "[Contains a clinical history: read it at the source.]", caption),
+    title = gsub(" ?(in )?\\b[0-9]+ ?yo\\b", "", title),
     source = "WashU atlas", credit = "Image courtesy of Robert Schmidt",
     licence = "All rights reserved; reuse invited with acknowledgement") |>
   select(image_id, disease, album, title, caption, stain, region, lesion_mentioned, page_url, image_url, source, credit, licence) |>

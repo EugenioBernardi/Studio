@@ -134,10 +134,10 @@ What those autopsies show:
 
 | | What separates it |
 |---|---|
-| **Arteriolosclerosis** | Deep vessels, pink but negative for amyloid. Deep haemorrhage |
+| [**Arteriolosclerosis**](disease-svd.html) | Deep vessels, pink but negative for amyloid. Deep haemorrhage |
 | **Primary CNS vasculitis** | Inflammation without amyloid. **Always stain a vasculitis biopsy for amyloid-β** |
 | **Capillary amyloid taken for plaques** | Follow the brown lines: they branch and have a lumen |
-| **CADASIL** | Granular PAS-positive walls, negative for amyloid |
+| [**CADASIL**](disease-svd.html) | Granular PAS-positive walls, negative for amyloid |
 
 ## Clinical correlation
 

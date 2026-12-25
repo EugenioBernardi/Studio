@@ -26,6 +26,7 @@ navbar:
       menu:
         - {text: Alzheimer's disease, href: disease-ad.html}
         - {text: Cerebral amyloid angiopathy, href: disease-caa.html}
+        - {text: "Small vessel disease and CADASIL", href: disease-svd.html}
         - {text: Lewy body disease, href: disease-lbd.html}
         - {text: Multiple system atrophy, href: disease-msa.html}
         - {text: Progressive supranuclear palsy, href: disease-psp.html}

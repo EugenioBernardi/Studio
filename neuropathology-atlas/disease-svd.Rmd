@@ -1,0 +1,268 @@
+---
+title: "Small vessel disease"
+bibliography: references.bib
+link-citations: true
+---
+
+```{r, include=FALSE}
+source("_setup.R")
+```
+
+**In one line:** the brain's penetrating arteries and arterioles thicken, stiffen and lose their muscle. The deep grey matter, white matter and pons then collect lacunes, microinfarcts, pale myelin and bleeds. Most cases go with age and hypertension. A few are inherited, and CADASIL is the best known.
+
+This page covers disease of the **deep** vessels. When amyloid is in the walls of **surface** vessels, see [cerebral amyloid angiopathy](disease-caa.html).
+
+## How common it is
+
+- **More than half** of people aged 65 or over have it at autopsy [@hainsworth2024].
+- **Arteriolosclerosis** is seen in over 80\% of brains from people beyond 80 [@blevins2021].
+
+## Four changes in the vessel wall
+
+They are often lumped together, but they look different and probably mean different things.
+
+```{r}
+P("PF-svdtypes-2", "Start at panel A, the normal wall: thin, with many muscle nuclei. B: evenly thick, pink and almost without nuclei. C: thick on one side, with foamy macrophages. D: bright red fibrinoid material. E: a small plaque with cholesterol clefts, inside the elastic lamina. F is a large surface artery for comparison.")
+```
+
+| | Shape of the thickening | What is in it | Where, and when |
+|---|---|---|---|
+| **Arteriolosclerosis** | Concentric, even | Collagen. Few or no muscle cells. No lipid | Vessels up to about 300 µm. The common form |
+| **Lipohyalinosis** | Eccentric, in segments | Lipid-filled macrophages, fibrinoid | Severe untreated hypertension. Now rare |
+| **Fibrinoid necrosis** | Patchy | Bright pink-red, smudged | Malignant hypertension. Also severe amyloid angiopathy |
+| **Microatheroma** | Eccentric, in the intima | Plaque with lipid or clefts | Vessels of 0.3--0.8 mm, often at a branch point |
+
+The table follows two reviews [@hainsworth2024; @arteriolar2023]. **The words are used loosely:** many reports, and some captions here, say "lipohyalinosis" for any pink thick wall.
+
+### Arteriolosclerosis up close
+
+```{r}
+P("PF-svdwall-3", "Panel B: the endothelium is still there (brown). Panel C: hardly any muscle is left (black). Panels D and E: collagen, green on this trichrome. In panel D, compare the fibrotic vessel (arrow) with its normal neighbour (arrowhead).")
+grid(
+  W("WU-b894271d", "A thick, pink wall in rings. The space around the vessel is wide and the tissue beside it is loose."),
+  W("WU-c7489e3f", "Three thick arterioles in white matter full of holes."),
+  W("WU-526e5687", "The arrowhead marks a thick arteriole. The vessel at upper right is a venule of similar size with a thin wall."),
+  W("WU-d498a452", "Trichrome: collagen is blue. Every small vessel here has a blue wall."))
+```
+
+- **The endothelium stays intact** while muscle disappears and collagen builds up [@hainsworth2024].
+- **The lumen is not always narrow.** Stiffness may matter as much as blockage.
+- **Arteriole or venule?** They can be hard to tell apart on routine stains [@arteriolar2023].
+
+```{r}
+P("PF-svdhyp-1", "Panel A: lacunes in the basal ganglia and thalamus (arrows). B and C: glassy walls beside infarcts. D and E: the same change on trichrome. A normal arteriole would be red with muscle; these are blue with collagen.")
+```
+
+## What happens to the brain
+
+### Lacunes
+
+```{r}
+grid(
+  W("WU-c520da28", "The arrowhead marks small holes in the putamen. The arrow marks a white matter infarct."),
+  W("WU-0c1e8c6b", "Two old lacunes in the base of the pons, one each side of the midline."),
+  W("WU-d732ebbf", "An old lacune. Fine threads cross the space: these are surviving small vessels."),
+  W("WU-81de96af", "Thick-walled arterioles in the wall of a lacune. The upper one has almost no lumen left."))
+```
+
+- **Small cavities,** less than 15 mm across. Typical sites are putamen, thalamus, internal capsule and pons.
+- **A hole is not always an infarct.** An old small haemorrhage or a wide perivascular space can look the same to the naked eye [@kalaria2016].
+
+### Wide perivascular spaces
+
+```{r}
+grid(
+  W("WU-6c463c5b", "Each space holds a vessel, and its edge is smooth. That separates it from a lacune."),
+  W("WU-27e883f8", "Many wide spaces in the basal ganglia: the sieve-like state, or état criblé."))
+```
+
+In 654 autopsies, wide spaces went with infarcts, and with lower semantic memory and visuospatial scores. Their link with diabetes was independent of the other pathologies [@javierre2020].
+
+### White matter
+
+```{r}
+grid(
+  W("WU-3f8954c5", "Myelin is blue. Both deep hemispheres are pale (arrowheads), and a blue rim survives under the cortex: the U-fibres."),
+  W("WU-26d7a0b8", "The deep white matter at the bottom is pale and loose. The strip under the cortex is not."),
+  W("WU-6c3b5fd3", "Myelin stain. Pale on the right, with thick vessels in the middle."),
+  W("WU-4a20ab85", "The same field stained for axons. They are thinned in the same place."))
+P("PF-svdtissue-4", "Panels A to C are one block: bright on MRI, then pale on H&E and on the myelin stain (asterisks). D: astrocytes ring a microinfarct. E: swollen axon ends around a small artery (arrow). F: iron beside a small artery (arrow).")
+```
+
+- **Myelin and axons go together.** That argues against a primary demyelinating disease such as [MS](disease-ms.html).
+- **U-fibres are spared** [@kalaria2016].
+- **"Binswanger disease"** is the older name for the severe, confluent form.
+- **MRI and tissue do not match exactly.** A systematic review counted at least 33 bright lesions where the change went beyond the MRI edge. At least 178 tissue lesions were not seen on imaging, and at least 43 imaging lesions were not found in tissue [@humphreys2021].
+
+See [normal white matter](region-whitematter.html) for what else can look bright on MRI.
+
+### Microinfarcts
+
+```{r}
+grid(
+  W("WU-9b379b0a", "Several pale patches in the white matter. The cortex above is almost normal."),
+  W("WU-439dd8be", "One small pale scar in the cortex, found only with the microscope."))
+```
+
+- **Seen only with the microscope:** pallor, lost neurons and gliosis, up to about 5 mm across [@kalaria2016].
+- **Common and important.** They were found in 129 of 425 brains (30\%). Forty-five per cent of those had no infarct visible to the naked eye. The odds of dementia rose by 1.77 times, and most with multiple cortical microinfarcts [@arvanitakis2011].
+
+### Bleeding
+
+```{r}
+grid(
+  W("WU-84ddbdf7", "A large deep haemorrhage has replaced the basal ganglia and pushed the midline across."),
+  W("WU-b528662b", "Hypertensive haemorrhage in the centre of the pons."),
+  W("WU-f4924bcc", "Iron-laden macrophages in a line (arrowheads): an old, small bleed."))
+```
+
+- **Deep haemorrhage** points to these vessels: basal ganglia, thalamus, pons and cerebellum. **Lobar haemorrhage** suggests [amyloid angiopathy](disease-caa.html).
+- **A little iron in the putamen is normal in age.** It was present in 198 of 200 people aged 65 or over. More iron went with microinfarcts and arteriolosclerosis, so some "microbleeds" may begin with ischaemia [@janaway2014].
+
+## CADASIL
+
+**Cause:** mutations in *NOTCH3*, dominantly inherited. The outer part of the Notch3 protein collects around the muscle cells of small arteries, which then die.
+
+### The diagnostic wall
+
+```{r}
+grid(
+  W("WU-14261a6a", "PAS stain. The wall is full of magenta granules, and has no muscle nuclei."),
+  W("WU-23e2ab47", "The same granules on H&E: coarse, purple, in a broken ring."),
+  W("WU-78a62b14", "Muscle is brown. The pale outer ring (arrow) is where muscle has been replaced by granular material."),
+  W("WU-56e5c7a2", "Top: a normal venule. Bottom: a ruined arteriole. The disease picks arteries."))
+```
+
+- **Granules in the wall,** magenta on PAS. They do **not** stain for amyloid.
+- **Look in the right place.** In the WashU cases the granules are clear in leptomeningeal and white matter arteries, but few or absent in vessels within the cortex.
+
+```{r}
+P("PF-svdcad-5", "Panel B: onion-skin thickening at the age of 30. The authors note that severe hypertension can look the same. Panel D: lost muscle, with calcium in the outer wall (arrow).")
+P("PF-svdcad-6", "Panels A to D: blue or brown iron beside arterioles, from old small bleeds. Panel E: a wall with almost no muscle left on the actin stain.")
+```
+
+### GOM on electron microscopy
+
+GOM stands for granular osmiophilic material: dark, granular deposits next to the muscle cells of small arteries.
+
+```{r}
+grid(
+  W("WU-ba2fa0ef", "A whole small arteriole. Dark clumps of GOM ring it (arrow). Hardly any muscle is left."),
+  W("WU-3c4162ab", "Arrows: GOM, outside the cell. Arrowheads: normal dense bodies, inside it."))
+P("PF-svdgom-1", "One muscle cell cut across. GOM lies outside the cell, often in a dent in its membrane. Do not confuse it with dense bodies (db), which are normal and lie inside the cell.")
+P("PF-svdgom-3", "A skin capillary. The deposits lie in the thickened basement membrane, close to pericytes (P).")
+```
+
+- **Skin or muscle is enough.** In 32 people with suspected disease, GOM was found in 13. All 13 had a *NOTCH3* mutation, and nobody without GOM did [@morroni2013].
+- **The larger series agrees.** GOM was present in all 131 people with a pathogenic mutation and in none of 26 relatives without one. It looked back at selected patients, so the true sensitivity may be lower [@tikka2009].
+- **Sampling matters.** The biopsy should include the border between deep dermis and upper subcutis. If the first vessel is negative, look at others [@tikka2009].
+- **The gene test decides.** Biopsy helps most when a variant is of uncertain meaning.
+
+### The white matter
+
+```{r}
+grid(W("WU-08d24759", "Myelin stain. The deep white matter is pale, while the U-fibres next to the cortex stay blue."))
+P("PF-svdcadwm-1", "Top: the whole section on a myelin stain. Middle, left to right: normal-looking white matter, a wide perivascular space, and a pure pale lesion, each on myelin stain above and H&E below. Bottom: a lacune on both stains. This larger copy lacks the printed panel letters.")
+```
+
+- **Three kinds of lesion,** in 12 brains: around lacunes, around wide perivascular spaces, and "pure" pale areas.
+- **Blood protein had leaked** into the first two, but not into the pure lesions. So a leaky barrier does not explain all of it [@rajani2019].
+- **Microbleeds** were seen on MRI in 11 of 16 people with CADASIL and in none of 16 controls [@dichgans2002].
+
+## Other inherited forms
+
+| | Gene | What to look for |
+|---|---|---|
+| **CADASIL** | *NOTCH3*, dominant | PAS-positive granules, GOM |
+| **CARASIL** | *HTRA1*, recessive | Muscle loss, split elastic lamina, a wide rather than narrow lumen. **No GOM.** Baldness and back disease in life |
+| ***COL4A1* and *COL4A2* disease** | Dominant | Deep haemorrhage, often young. Muscle loss and fibrosis |
+| **RVCL** | *TREX1*, dominant | Retina, brain and other organs |
+| **CARASAL** | *CTSA*, dominant | White matter loss out of proportion to the vessel change [@bugiani2016] |
+| **Fabry disease** | *GLA*, X-linked | Lipid stored in endothelium and muscle |
+
+Unless marked, the vessel changes come from one review [@arteriolar2023]. Two sisters with CARASIL had strokes before 40 without hypertension, and severe arteriosclerosis at autopsy [@yanagawa2002].
+
+**Two of these may share a mechanism.** In CADASIL vessels, the HTRA1 enzyme is trapped in the Notch3 deposits, and the proteins it normally breaks down pile up [@zellner2018].
+
+```{r}
+P("PF-svdcol-8", "COL4A1 disease. Panel B: a cortical vessel with severe muscle loss and a fibrous outer coat. Panel C: a milder change at the age of 30, in someone who had a brain haemorrhage.")
+```
+
+## Stains
+
+| Stain | What it shows |
+|---|---|
+| H&E | Thick pink walls, cavities, foamy or brown macrophages |
+| Trichrome | Collagen replacing muscle |
+| Smooth muscle actin | Muscle loss |
+| PAS | Granules in CADASIL |
+| Amyloid-β or Congo red | Negative here. **Do one before calling a thick wall arteriolosclerosis** |
+| Luxol fast blue, with an axon stain | White matter loss, and whether axons go too |
+| Perls | Iron from old bleeding |
+| GFAP | Edges of small and old infarcts |
+
+## How much does it matter? Scoring and criteria
+
+- **VCING, a UK autopsy guideline.** Three findings best predicted vascular cognitive impairment: at least one large infarct, moderate or severe arteriolosclerosis in the occipital white matter, and moderate or severe occipital leptomeningeal amyloid angiopathy [@skrobot2016].
+
+| How many of the three | Predicted probability of vascular cognitive impairment |
+|---|---|
+| 0 | 16\% |
+| 1 | 43\% |
+| 2 | 73\% |
+| 3 | 95\% |
+
+- **It still needed validation** in an independent group when published. **Two of the three are small vessel changes.**
+- **The Newcastle scheme** puts small vessel disease in subtype II of six [@kalaria2016].
+- **On MRI,** the STRIVE-2 standards define lacunes, white matter hyperintensities, perivascular spaces and microbleeds [@strive2].
+
+**A minimum set of blocks:** frontal, parietal and occipital white matter with cortex, basal ganglia, thalamus, hippocampus, pons and cerebellum. This is my working list, not a published protocol.
+
+## Where the evidence disagrees
+
+- **What causes a lacune?** Fisher found lipohyalinosis upstream of 40 of 50 lacunes, but in four people with severe hypertension [@hainsworth2024]. A 2026 meta-analysis puts microatheroma first, at 43\% of lacunar strokes, with lipohyalinosis and embolism at 20\% each [@waghmare2026]. No study with serial sections has directly tied **arteriolosclerosis** to lacunes [@hainsworth2024].
+- **Does the blood--brain barrier leak?** Several MRI studies say yes. Most tissue studies find no local link [@hainsworth2024].
+- **Are Charcot-Bouchard aneurysms real?** With better staining, none appeared in 35 hypertensive and 20 normotensive brains, four of them with haemorrhage. Coiled arterioles can be mistaken for them. The authors accept that rare true ones exist [@challa1992].
+- **Are veins part of it?** Collagen had severely narrowed the veins beside the ventricles in 13 of 20 people over 60. Ten of those 13 had advanced white matter change [@moody1995].
+
+## Mimics
+
+| | What separates it |
+|---|---|
+| [**Amyloid angiopathy**](disease-caa.html) | Cortical and leptomeningeal vessels, amyloid-positive. Spares the deep white matter |
+| [**Multiple sclerosis**](disease-ms.html) | Sharp plaques with axons relatively kept. **CADASIL is often first called MS** |
+| **Vasculitis** | Inflammatory cells within the wall |
+| **Watershed infarcts** | Along the borders between large arteries |
+| **Perivascular space** | Smooth edge, vessel inside, no gliosis or macrophages |
+| **Hypertensive onion-skin wall taken for CADASIL** | Rings of collagen on trichrome, no PAS-positive granules |
+
+```{r}
+grid(
+  W("WU-18b36824", "Hypertension, not CADASIL. The walls stain green for collagen."),
+  W("WU-93d470d3", "CADASIL on Congo red. Damaged white matter, but the thick vessels carry no amyloid."))
+```
+
+## With other diseases
+
+- **It adds to Alzheimer's disease.** Arteriolosclerosis went with dementia of the Alzheimer type, and with lower scores in most areas of thinking [@arvanitakis2016]. The two effects appear to add up [@hainsworth2024].
+- **LATE:** arteriolosclerosis is also linked with [hippocampal sclerosis and TDP-43](disease-late.html).
+
+## Clinical correlation
+
+- **Lacunar strokes:** pure motor stroke is the commonest.
+- **Slowed thinking and poor planning,** more than early memory loss.
+- **Gait disorder, apathy and falls.**
+- **Vascular parkinsonism.** In 17 autopsied people without another parkinsonian disease, most had slowness and rigidity on both sides with a shuffling gait. Small vessel damage was significantly worse than in controls [@zijlmans2004].
+
+<div class="inference">
+**Inference, not a finding.** Hypertension should not end the search for CADASIL. Onion-skin walls, lacunes, deep microbleeds and spared U-fibres occur in both diseases. In someone with extensive white matter change before about 60, a family history of stroke or dementia, or migraine with aura, *NOTCH3* testing seems reasonable even when blood pressure is high. No paper read for this page tested that approach.
+</div>
+
+## Gaps on this page
+
+- **Not reviewed by a neuropathologist.** Of the 22 papers cited, seven were searched in full text. The other 15 were read only as abstracts.
+- **The key plate of four wall changes is small,** at 800 pixels. No larger open copy was found.
+- **No images** of CARASIL, RVCL, CARASAL, Fabry disease or venous collagenosis.
+- **Uncited points are standard teaching:** the *NOTCH3* mechanism, the genes in the table, the stains, the mimics and some clinical features.
+
+## References
