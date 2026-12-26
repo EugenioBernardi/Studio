@@ -80,6 +80,7 @@ navbar:
     - text: New research
       menu:
         - {text: "October to December 2026", href: research-2026-q4.html}
+    - {text: Beautiful images, href: gallery.html}
     - {text: Self-test, href: selftest.html}
     - {text: Image catalogue, href: catalogue.html}
     - {text: Sources & reuse, href: sources.html}

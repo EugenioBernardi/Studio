@@ -1,0 +1,27 @@
+---
+title: "Eleven beautiful images"
+---
+
+```{r, include=FALSE}
+source("_setup.R")
+```
+
+Chosen by eye from the WashU atlas for colour, form and composition, not for teaching value. The titles and notes are this atlas's own; the text beside the plum-coloured rule is the source's caption.
+
+Not every image was looked at: the choice was made from a shortlist drawn from captions, stains and colour, and one was a reader's request. All are shown at the size WashU provides for reuse, 595 pixels wide.
+
+```{r}
+grid(
+  W("WU-86ea7359", "The cerebellum as a coral reef. Rust-coloured synapses fill the folded molecular layer, above a deep blue granular layer. The faint ribbon in the pale centre is the dentate nucleus."),
+  W("WU-11140d59", "Where the brain ends and the nerve begins. The CNS-PNS junction. Deep blue Schwann cell myelin on the left meets turquoise oligodendrocyte myelin on the right."),
+  W("WU-b90991db", "A pearl in the nerve. A pink, ringed polyglucosan body sits inside one thickly myelinated axon, among hundreds of blue ones."),
+  W("WU-0c2bebed", "Night sky of amyloid. The feathery patches are plaques. The bright ring is a vessel with amyloid in its wall."),
+  W("WU-d498a452", "Blue rivers. Collagen stains blue around thickened vessels, against pink brain tissue."),
+  W("WU-cb6a195a", "An astrocyte in gold. Fine processes spread from a single astrocyte. This is the stain Cajal devised for these cells; Dr Schmidt calls his examples rare."),
+  W("WU-f8fe7d18", "Anatomy of a plaque. Swollen nerve endings in amber and black crowd into one neuritic plaque."),
+  W("WU-e1686e20", "A constellation of astrocytes. Reactive astrocytes at almost even spacing, some reaching out to touch the vessels."),
+  W("WU-12897646", "Moons under polarised light. Suture filaments cut across glow white, with giant cells pressed between them and scar curving around."),
+  W("WU-d5afe4b1", "Beads of the choroid plexus. Each bead is an epithelial cell. The brighter rings inside some of them are Biondi bodies, an amyloid of normal ageing."),
+  W("WU-b5ce0a69", "Lace made by ice. Ice crystals have turned the cortex to lace and largely spared the white matter. Beautiful, and entirely an artefact.")
+)
+```

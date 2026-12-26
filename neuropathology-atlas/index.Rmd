@@ -38,6 +38,7 @@ Written pages cover the main brain regions, the common neurodegenerative disease
 - [Telling plaques and other amyloid lesions apart](compare-plaques.html)
 - [Healthy and diseased, side by side](compare-viewer.html): choose a region and a disease
 - [Index of brain structures](region-structures.html), with a fact for each
+- [Eleven beautiful images](gallery.html), chosen for looks alone
 - [Self-test](selftest.html): `r nrow(readr::read_csv("data/selftest.csv", show_col_types = FALSE))` images to name, with the reason for each answer
 - [Image catalogue](catalogue.html): `r format(nrow(wu), big.mark = ",")` images, searchable by word, stain, region and lesion
 - [Sources and reuse terms](sources.html)

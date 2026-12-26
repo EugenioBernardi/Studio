@@ -65,6 +65,17 @@ Most human axons are thin:
 P("PF-wm-axons", "Top row, superior longitudinal fascicle; bottom row, uncinate and inferior fronto-occipital fascicles. In every panel most axons are thin, with a few several times wider.")
 ```
 
+### Where brain myelin meets nerve myelin
+
+```{r}
+grid(
+  W("WU-11140d59", "Third cranial nerve, just outside the brainstem. Brain myelin, made by oligodendrocytes, is turquoise (right). Nerve myelin, made by Schwann cells, is deep blue to purple (left). The change is abrupt."),
+  W("WU-31a68b69", "A root joining the cord. The purple bundles of the root give way to turquoise at the cord surface.")
+)
+```
+
+This is the Obersteiner-Redlich zone. The border can lie at the surface or a short way out along the nerve, so a piece of a root may hold a dome of normal central tissue. The colour change needs the LFB-PAS stain; the source notes that solochrome cyanine hardly shows it.
+
 ## Where the tracts run
 
 There are three families:
