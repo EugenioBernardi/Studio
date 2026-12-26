@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<title>The brain at work</title>
+<meta name="claude:search" content="An interactive three-dimensional human brain in which eight tasks are each run by a working simulation of the circuit that performs them: releasing a movement sequence, correcting a reach, relaying and feeling a touch, mapping a place and replaying it, learning a threat and then safety, holding a rule and deciding, recognising a moving object, and knowing what it means. Any structure can be lesioned at any severity and dopamine set, and the behaviour changes because the equations change. Built on the Julich-Brain cytoarchitectonic atlas with HCP-1065 tracts.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,600;1,400&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root { color-scheme: dark; --bg:#130c1c; --bg2:#1b1327; --line:#33263f; --ink:#efe6f5; --ink2:#cdbfd8; --ink3:#9a8aa8; --hot:#ff7dab; --cut:#7c8ba0;
+  --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#d28e05; --fs:16px; }
+* { box-sizing:border-box; }
+html,body { margin:0; background:var(--bg); color:var(--ink); font:300 var(--fs)/1.55 "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif; -webkit-text-size-adjust:100%; }
+h1,h2,h3 { font-family:"IBM Plex Sans Condensed","IBM Plex Sans",sans-serif; font-weight:600; line-height:1.2; margin:0 0 .35em; letter-spacing:.005em; }
+h1 { font-size:1.6rem; } h2 { font-size:1.12rem; } h3 { font-size:.95rem; color:var(--ink2); }
+p { margin:0 0 .7em; } a { color:var(--hot); }
+button { font:inherit; color:inherit; background:none; border:0; cursor:pointer; }
+.wrap { max-width:1500px; margin:0 auto; padding:14px 14px 40px; }
+header.top { display:flex; flex-wrap:wrap; gap:6px 18px; align-items:baseline; padding-bottom:10px; border-bottom:1px solid var(--line); }
+header.top p { margin:0; color:var(--ink2); font-size:.92rem; max-width:62ch; }
+.tag { font-family:"IBM Plex Sans Condensed",sans-serif; font-size:.74rem; color:var(--cut); border:1px solid var(--line); border-radius:99px; padding:2px 9px; white-space:nowrap; }
+.grid { display:grid; gap:16px; margin-top:14px; grid-template-columns:1fr; grid-template-areas:"nav" "stage" "panel" "extras"; }
+#tasks { grid-area:nav; } .stagecol { grid-area:stage; } #panel { grid-area:panel; } #extras { grid-area:extras; }
+@media (min-width:860px) { .grid { grid-template-columns:minmax(300px,1fr) minmax(320px,400px); grid-template-areas:"nav nav" "stage panel" "extras panel"; align-items:start; } }
+@media (min-width:1180px) { .grid { grid-template-columns:190px minmax(380px,1fr) minmax(330px,420px); grid-template-areas:"nav stage panel" "nav extras panel"; } }
+nav.tasks { display:flex; gap:6px; overflow-x:auto; padding-bottom:4px; scrollbar-width:thin; }
+@media (min-width:1180px) { nav.tasks { flex-direction:column; overflow:visible; position:sticky; top:12px; align-self:start; } }
+nav.tasks button { min-height:44px; padding:8px 12px; border:1px solid var(--line); border-radius:10px; background:var(--bg2); white-space:nowrap; text-align:left; font-size:.9rem; color:var(--ink2); }
+@media (min-width:1180px) { nav.tasks button { white-space:normal; } }
+nav.tasks button[aria-pressed=true] { border-color:var(--hot); color:var(--ink); box-shadow:inset 0 0 0 1px var(--hot); }
+.stage { position:relative; background:radial-gradient(120% 100% at 50% 0%, #1d1430 0%, var(--bg) 70%); border:1px solid var(--line); border-radius:14px; overflow:hidden; }
+canvas#gl { display:block; width:100%; aspect-ratio:1/1; max-height:min(74vh,720px); touch-action:none; }
+@media (min-width:860px) { canvas#gl { aspect-ratio:4/3; } }
+.caption { position:absolute; left:0; right:0; bottom:0; padding:12px 14px; background:linear-gradient(transparent,rgba(10,6,16,.92) 45%); pointer-events:none; }
+.caption b { display:block; font-family:"IBM Plex Sans Condensed",sans-serif; font-size:1rem; }
+.caption span { color:var(--ink2); font-size:.88rem; }
+.hover { position:absolute; top:10px; left:12px; font-size:.84rem; color:var(--ink2); background:rgba(10,6,16,.7); padding:3px 8px; border-radius:7px; pointer-events:none; }
+.views { position:absolute; top:8px; right:8px; display:flex; gap:4px; }
+.views button { width:34px; height:34px; min-height:34px; border:1px solid var(--line); border-radius:8px; background:rgba(10,6,16,.6); font-size:.72rem; color:var(--ink3); font-family:"IBM Plex Sans Condensed",sans-serif; }
+.views button:hover { color:var(--ink); border-color:var(--hot); }
+.transport { display:flex; gap:10px; align-items:center; padding:8px 2px 0; flex-wrap:wrap; }
+.transport button.play { min-width:44px; min-height:44px; border:1px solid var(--line); border-radius:10px; background:var(--bg2); font-size:1rem; }
+input[type=range] { -webkit-appearance:none; appearance:none; height:44px; background:none; flex:1 1 140px; min-width:120px; }
+input[type=range]::-webkit-slider-runnable-track { height:4px; background:var(--line); border-radius:3px; }
+input[type=range]::-moz-range-track { height:4px; background:var(--line); border-radius:3px; }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance:none; width:20px; height:20px; margin-top:-8px; border-radius:50%; background:var(--hot); }
+input[type=range]::-moz-range-thumb { width:20px; height:20px; border:0; border-radius:50%; background:var(--hot); }
+.clock { font-variant-numeric:tabular-nums; color:var(--ink2); font-size:.86rem; min-width:9ch; }
+select { background:var(--bg2); border:1px solid var(--line); border-radius:8px; color:var(--ink); padding:7px 8px; min-height:38px; }
+.card { background:var(--bg2); border:1px solid var(--line); border-radius:14px; padding:14px; margin-bottom:14px; }
+.outcome { font-size:1rem; color:var(--ink); }
+.structs { list-style:none; margin:0; padding:0; }
+.structs li { display:grid; grid-template-columns:1fr auto; gap:2px 10px; padding:7px 0; border-top:1px solid var(--line); }
+.structs li:first-child { border-top:0; }
+.structs .nm { display:flex; align-items:center; gap:7px; font-size:.93rem; }
+.structs .what { grid-column:1/-1; color:var(--ink3); font-size:.84rem; line-height:1.45; }
+.structs .bar { width:64px; height:7px; border-radius:4px; background:#2a2036; overflow:hidden; align-self:center; }
+.structs .bar i { display:block; height:100%; background:var(--hot); }
+.structs button.les { min-height:44px; min-width:44px; padding:4px 9px; border:1px solid var(--line); border-radius:8px; font-size:.78rem; color:var(--ink3); font-family:"IBM Plex Sans Condensed",sans-serif; }
+.structs li[data-cut=true] .nm { color:var(--cut); text-decoration:line-through; text-decoration-color:var(--cut); }
+.structs li[data-cut=true] button.les { border-color:var(--cut); color:var(--ink); }
+.row { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin:6px 0; }
+.row label { font-size:.88rem; color:var(--ink2); min-width:6.5em; }
+label.check { display:flex; gap:8px; align-items:center; min-height:44px; font-size:.9rem; color:var(--ink2); }
+input[type=checkbox] { width:19px; height:19px; accent-color:var(--hot); }
+.chart { width:100%; height:190px; display:block; }
+.gridline { stroke:#2a2036; stroke-width:1; } .tick { fill:var(--ink3); font-size:10px; font-family:"IBM Plex Sans Condensed",sans-serif; }
+.axis { fill:var(--ink3); font-size:10px; font-family:"IBM Plex Sans Condensed",sans-serif; }
+.cursor { stroke:var(--hot); stroke-width:1.5; } .mark { stroke:var(--ink3); stroke-width:1; } .band { fill:#ffffff0d; }
+ul.key { list-style:none; display:flex; flex-wrap:wrap; gap:4px 14px; margin:4px 0 0; padding:0; font-size:.82rem; color:var(--ink2); }
+ul.key i { display:inline-block; width:11px; height:11px; border-radius:3px; margin-right:6px; vertical-align:-1px; }
+table.data { border-collapse:collapse; font-size:.78rem; width:100%; margin-top:8px; }
+table.data caption { text-align:left; color:var(--ink3); font-size:.8rem; padding-bottom:4px; }
+table.data th, table.data td { border-top:1px solid var(--line); padding:3px 5px; text-align:right; font-variant-numeric:tabular-nums; }
+table.data th { text-align:left; font-weight:400; color:var(--ink2); }
+details { border-top:1px solid var(--line); padding:8px 0; } details summary { cursor:pointer; min-height:34px; color:var(--ink2); font-family:"IBM Plex Sans Condensed",sans-serif; }
+details[open] summary { color:var(--ink); }
+.grade { font-family:"IBM Plex Sans Condensed",sans-serif; font-size:.7rem; text-transform:none; border:1px solid var(--line); border-radius:99px; padding:1px 7px; margin-right:7px; white-space:nowrap; color:var(--ink3); }
+.grade[data-g=established] { color:#8fd6b6; border-color:#2f5a48; } .grade[data-g=plausible] { color:#e3c06a; border-color:#5a4a23; } .grade[data-g=speculative] { color:#d79fb8; border-color:#5c3346; }
+.claims, .limits, .refs { list-style:none; margin:0; padding:0; font-size:.88rem; }
+.claims li, .limits li, .refs li { padding:6px 0; border-top:1px solid var(--line); color:var(--ink2); }
+.limits li::before { content:"·"; color:var(--cut); margin-right:8px; }
+.tip { position:absolute; pointer-events:none; background:#0d0814ee; border:1px solid var(--line); border-radius:8px; padding:6px 9px; font-size:.8rem; z-index:5; min-width:120px; }
+.tip b { display:block; font-family:"IBM Plex Sans Condensed",sans-serif; color:var(--ink); }
+.tip div { display:flex; gap:8px; justify-content:space-between; color:var(--ink2); }
+.tip i { display:inline-block; width:9px; height:9px; border-radius:2px; margin-right:5px; }
+.load { position:fixed; inset:0; background:var(--bg); display:grid; place-content:center; gap:12px; text-align:center; padding:20px; z-index:20; }
+.load progress { width:min(300px,78vw); height:7px; }
+.note { color:var(--ink3); font-size:.82rem; }
+footer { margin-top:22px; padding-top:12px; border-top:1px solid var(--line); color:var(--ink3); font-size:.82rem; }
+@media (prefers-reduced-motion:reduce) { * { scroll-behavior:auto !important; } }
+.sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+</style>
+</head>
+<body data-palette="#338ced,#e76624,#00a888,#d28e05">
+<div class="load" id="load"><h1>The brain at work</h1><p class="note" id="loadtext">Loading the atlas</p><progress id="loadbar" max="100" value="0"></progress></div>
+<div class="wrap">
+  <header class="top">
+    <h1>The brain at work</h1>
+    <p>Eight tasks, one brain. Each task is run by a simulation of the circuit that performs it; damage a structure and the behaviour changes because the equations change.</p>
+    <span class="tag">Activity is simulated, not measured</span>
+  </header>
+  <div class="grid">
+    <nav class="tasks" id="tasks" aria-label="Tasks"></nav>
+    <section class="stagecol">
+      <div class="stage">
+        <canvas id="gl" aria-label="Three-dimensional brain. Click a structure to lesion it."></canvas>
+        <div class="views" id="views"></div>
+        <div class="hover" id="hover" hidden></div>
+        <div class="caption" id="caption"></div>
+      </div>
+      <div class="transport">
+        <button class="play" id="play" aria-label="Play">&#9654;</button>
+        <input type="range" id="scrub" min="0" max="1000" value="0" aria-label="Time in the run">
+        <span class="clock" id="clock">0.00 s</span>
+        <select id="speed" aria-label="Speed"><option value="0.25">Quarter speed</option><option value="0.5">Half speed</option><option value="1" selected>Normal</option><option value="2">Twice</option><option value="4">Four times</option></select>
+      </div>
+    </section>
+    <aside id="panel"></aside>
+    <div id="extras">
+      <ul class="key" id="legend" style="padding:8px 2px 0"></ul>
+      <div class="card" id="chartcard"><h2 id="charttitle"></h2><div id="chartbox" style="position:relative"></div><div id="tablebox"></div></div>
+      <div id="prose"></div>
+    </div>
+  </div>
+  <footer id="credits"></footer>
+</div>
+<script src="vendor/three.min.js"></script>
+<script src="vendor/OrbitControls.js"></script>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>

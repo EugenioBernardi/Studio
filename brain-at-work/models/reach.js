@@ -41,7 +41,7 @@ export function runReach(brain = {}, { seed = 3, noise = 1 } = {}) {
     [PRISM_ON]: ['A prism shifts the view', 'The hand is seen beside the target. The olive signals the miss.'], [PRISM_ON + 1]: ['Second reach with the prism', 'Each miss moves the next aim by a fraction of the error.'], [PRISM_ON + 3]: ['Fourth reach with the prism', 'Same process, smaller misses if learning works.'],
     [PRISM_OFF - 1]: ['Twentieth reach with the prism', 'What has been learned by now is the shift in aim.'], [PRISM_OFF]: ['The prism comes off', 'Any learned shift is still in place and now shows as a miss to the other side.'], [REACHES - 1]: ['Ten reaches later', 'The same rule unlearns the shift.'] };
   return { ...R, view: { hand, seen, which, errors, show, target: TARGET, prism: [PRISM_ON, PRISM_OFF], shift: SHIFT, per },
-    plot: { title: 'Miss at the end of each reach (degrees)', trials: errors, band: [PRISM_ON, PRISM_OFF], at: show.map((idx, j) => [j * DUR, idx]) }, metrics,
+    plot: { title: 'Miss at the end of each reach', unit: 'degrees', trials: errors, band: [PRISM_ON, PRISM_OFF], bandLabel: 'prism on', at: show.map((idx, j) => [j * DUR, idx]) }, metrics,
     phases: show.map((idx, j) => ({ t: j * DUR, title: TEXT[idx][0], text: TEXT[idx][1] })),
     outcome: `${drive < 0.05 ? 'No movement' : metrics.swing > 2.5 ? `Hand swings ${metrics.swing.toFixed(0)}° around the target at ${metrics.hz.toFixed(1)} Hz` : 'Hand settles on the target'}. Prism miss ${metrics.prism.toFixed(0)}° at first, ${metrics.late.toFixed(0)}° after 20 reaches` };
 }

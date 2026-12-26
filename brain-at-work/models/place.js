@@ -65,7 +65,7 @@ export function runPlace(brain = {}, { seed = 5 } = {}) {
     order: walked.length > 2 ? rho : null, swept: swept / LEN, speed: walked.length > 2 ? swept / (BURST * walked.length / steps) : 0, gridSelf: cos(grid10, far), readout: s('ca1'), relayed: s('ca1') * s('atn'), active: place.length / NCA3 };
   const compress = metrics.order !== null && metrics.swept > 0.4 ? (WALK * metrics.swept) / (BURST * walked.length / steps) : null;
   return { ...R, view: { pos, live, read, theta, peak, place, width, fields: M.fields, walkN, len: LEN, spots: SPOTS, seqFrom: walkN },
-    plot: { title: 'Where the active cells say the animal is', pos, walkN, len: LEN }, metrics: { ...metrics, compress },
+    plot: { title: 'Where the active cells say the animal is', unit: 'cm along the corridor', max: LEN, series: [{ name: 'Position the active cells report', y: pos }], band: [WALK, WALK + QUIET + BURST] }, metrics: { ...metrics, compress },
     phases: [{ t: 0, title: 'Walking the corridor', text: 'Grid cells repeat along the way. After the dentate gyrus sparsens them, each CA3 cell fires in one place only.' },
       { t: WALK + QUIET - 0.35, title: 'Rest', text: 'A cue at the start end. The links written during the walk carry activity along the corridor by themselves, inside a sharp-wave ripple.' }],
     outcome: metrics.fields < 4 ? `Only ${metrics.fields} place cells: the map did not form` : metrics.order === null || metrics.swept < 0.4 ? `${metrics.fields} place cells, but no replay` :

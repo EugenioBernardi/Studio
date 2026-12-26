@@ -33,10 +33,15 @@ for (const t of new Set(Object.values(TRACTS))) { const [f0, n] = ATLAS_TRACTS.t
   for (let s = 0; s < n && c < keep; s += step, c++) { let x = 0, y = 0, z = 0; for (let j = 0; j < NP; j++) { const o = ((f0 + s) * NP + j) * 3; x += lines[o]; y += lines[o + 1]; z += lines[o + 2]; pts.push(x, y, z); } } // stored as steps, in 1/20 mm
   tr[t] = [at, c]; }
 const slim = regions.map((r, i) => ({ n: r.name, s: shortOf(r.name), x: i >= NJ ? 1 : 0, c: r.cover ? 1 : 0, L: r.L?.com ?? null, R: r.R?.com ?? null }));
-const nodes = Object.fromEntries(Object.keys(NODES).map(k => [k, resolve(regions, k)]));
+// each structure: the shapes it is drawn from, which side of the brain it is taken from, and the centre the links run between
+const nodes = Object.fromEntries(Object.keys(NODES).map(k => { const a = resolve(regions, k), side = NODES[k].side;
+  const pts = a.flatMap(i => (side === 'R' ? ['R'] : side === 'L' ? ['L'] : ['L', 'R']).map(h => regions[i][h]?.com).filter(Boolean));
+  if (!pts.length) throw new Error(`No centre for ${k}`);
+  const c = [0, 1, 2].map(j => +(pts.reduce((s, p) => s + p[j], 0) / pts.length).toFixed(1));
+  return [k, { a, s: side, c, n: NODES[k].name, t: NODES[k].short }]; }));
 const out = { regions: slim, nodes, meshes, tracts: tr, np: NP,
   bin: { pial: ATLAS_BIN.pial, faces: ATLAS_BIN.faces, sulc: ATLAS_BIN.sulc, surf: enc(surf), meshv: enc(cat(Int16Array, v)), meshf: enc(cat(Uint16Array, f)), lines: enc(Int16Array.from(pts)) } };
 mkdirSync(join(root, 'data'), { recursive: true });
-writeFileSync(join(root, 'data/brain.js'), 'self.BRAIN=' + JSON.stringify(out) + ';\n');
+writeFileSync(join(root, 'data/brain.json'), JSON.stringify(out));
 for (const x of ['three.min.js', 'OrbitControls.js', 'LICENSE']) { mkdirSync(join(root, 'vendor'), { recursive: true }); writeFileSync(join(root, 'vendor', x), readFileSync(join(site, 'vendor', x))); }
-console.log(`data/brain.js ${(JSON.stringify(out).length / 1e6).toFixed(1)} MB, ${meshes.length} shapes, ${Object.keys(tr).length} tracts; covers: ${slim.filter(r => r.c).map(r => r.s).join(', ')}`);
+console.log(`data/brain.json ${(JSON.stringify(out).length / 1e6).toFixed(1)} MB, ${meshes.length} shapes, ${Object.keys(tr).length} tracts; covers: ${slim.filter(r => r.c).map(r => r.s).join(', ')}`);

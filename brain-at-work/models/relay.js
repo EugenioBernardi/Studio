@@ -32,12 +32,12 @@ export function runRelay(brain = {}, { seed = 11, distract = true } = {}) {
   const set = { relay: s('vpl'), gate: s('trn'), cortex: s('s1') * (0.35 + 0.65 * s('s2')), loop: 0.5 * (s('ipl') + s('dlpfc')), feedback: s('pul'), arousal: 0.55 + 0.45 * s('cl') };
   const curve = STRENGTHS.map(strength => { let felt = 0, peak = 0; for (let r = 0; r < REPEATS; r++) { const o = oneTouch({ ...set, strength, rng }); felt += o.felt ? 1 : 0; peak += o.peak; }
     return { strength, felt: felt / REPEATS, peak: peak / REPEATS }; });
-  const show = [0.35, 0.8], R = recorder(show.length * TRIAL, 1 / dt / 4, ['vpl', 'trn', 's1', 's2', 'ipl', 'dlpfc', 'pul', 'cl', 'act']);
+  const show = [0.35, 0.8], R = recorder(show.length * TRIAL, 1 / dt / 4, ['vpl', 'trn', 's1', 's2', 'ipl', 'dlpfc', 'pul', 'cl']);
   const wave = { s1: new Float32Array(R.n), work: new Float32Array(R.n), touch: new Float32Array(R.n) };
   show.forEach((strength, j) => { const tr = []; oneTouch({ ...set, strength, rng }); const o = oneTouch({ ...set, strength, rng, trace: tr });
     for (let i = 0; i < Math.round(TRIAL * R.fps); i++) { const at = j * Math.round(TRIAL * R.fps) + i, q = tr[Math.min(tr.length - 1, i * 4)]; if (at >= R.n) break;
       wave.s1[at] = q.s1; wave.work[at] = q.work; wave.touch[at] = q.touch;
-      R.put(at, { vpl: q.vpl, trn: 0.8 * q.trn * s('trn'), s1: q.s1, s2: q.s2, act: 0.8 * q.s2, ipl: q.work * s('ipl'), dlpfc: q.work * s('dlpfc'), pul: (0.1 + 0.7 * q.work) * s('pul'), cl: set.arousal * (0.35 + 0.5 * q.work) * s('cl') }); } });
+      R.put(at, { vpl: q.vpl, trn: 0.8 * q.trn * s('trn'), s1: q.s1, s2: q.s2, ipl: q.work * s('ipl'), dlpfc: q.work * s('dlpfc'), pul: (0.1 + 0.7 * q.work) * s('pul'), cl: set.arousal * (0.35 + 0.5 * q.work) * s('cl') }); } });
   const half = curve.find(c => c.felt >= 0.5), top = curve.at(-1);
   const metrics = { threshold: half ? half.strength : null, feltAtTop: top.felt, peakAtTop: top.peak, weakFelt: curve.find(c => c.strength === 0.35).felt, falseAlarm: curve[0].felt,
     linear: Math.max(...curve.map(c => c.peak)) > 0.05 ? corr(curve.map(c => c.strength), curve.map(c => c.peak)) : 0 };

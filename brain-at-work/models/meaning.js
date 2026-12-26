@@ -83,7 +83,7 @@ export function runMeaning(brain = {}, { seed = 23, from = 0 } = {}) {
     typicalNamed: pc(typical.map(n => seeing[n].ok ? 1 : 0)), oddNamed: pc(odd.map(n => seeing[n].ok ? 1 : 0)), keep };
   metrics.gap = metrics.shared - metrics.distinct;
   return { ...R, view: { seeing, hearing, doing, items: ITEMS, show, panel, mark, dur: DUR, spokes: SPOKES }, speed: 0.7,
-    plot: { title: 'What survives: shared features, distinctive features, and names', metrics, perItem: ITEMS.map((it, n) => ({ name: it.name, kind: it.kind, odd: !!it.odd, ok: seeing[n].ok, named: seeing[n].named })) }, metrics,
+    plot: { title: 'What survives', unit: 'share right', bars: [{ name: 'Category', v: metrics.category }, { name: 'Shared features', v: metrics.shared }, { name: 'Distinctive features', v: metrics.distinct }, { name: 'Name from sight', v: metrics.fromSight }, { name: 'Name from sound', v: metrics.fromSound }], perItem: ITEMS.map((it, n) => ({ name: it.name, kind: it.kind, odd: !!it.odd, ok: seeing[n].ok, named: seeing[n].named })) }, metrics,
     phases: show.map((n, j) => ({ t: j * DUR, title: `Seeing a ${ITEMS[n].name}`,
       text: j === 0 ? 'Only the visual spoke is given. It drives the hub, and the hub puts back the sound, the action and the name.'
         : j === 1 ? 'A different category, the same machinery. Nothing in the hub is reserved for one kind of thing.'

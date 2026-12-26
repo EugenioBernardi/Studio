@@ -50,7 +50,7 @@ export function runRule(brain = {}, { seed = 13 } = {}) {
   const metrics = { before: mean(trials.slice(0, after).filter(hard).map(t => t.ok ? 1 : 0)), after: mean(run.filter(hard).map(t => t.ok ? 1 : 0)),
     all: mean(trials.map(t => t.ok ? 1 : 0)), clash: mean(trials.filter(hard).map(t => t.ok ? 1 : 0)), toCriterion: hit < 0 ? null : hit,
     perseverative: run.filter(t => !t.ok && t.clash && t.choice === t.colour).length, rt: mean(trials.filter(t => t.rt).map(t => t.rt)), noAnswer: trials.filter(t => t.rt === null).length };
-  return { ...R, view: { trials, race, mark, show, per, fire: FIRE }, plot: { title: 'Right and wrong, trial by trial', trials: trials.map(t => t.ok ? 1 : 0), clash: trials.map(t => t.clash), blocks: BLOCKS }, metrics,
+  return { ...R, view: { trials, race, mark, show, per, fire: FIRE }, plot: { title: 'Right and wrong, trial by trial', unit: 'correct', trials: trials.map(t => t.ok ? 1 : 0), mark: trials.map(t => ({ right: t.ok, label: t.clash ? 'cues disagree' : 'cues agree', kind: t.rule === 0 ? 'colour rule' : 'direction rule' })), blocks: BLOCKS.reduce((a, b) => [...a, (a.at(-1) ?? 0) + b.n], []) }, metrics,
     phases: show.map((idx, j) => ({ t: j * per, title: trials[idx].first ? 'The rule has just changed' : idx < after ? `Trial ${idx + 1}: colour decides` : `Trial ${idx + 1} after the change`,
       text: trials[idx].first ? 'Nothing announces it. The held rule now gives the wrong answer, and the dip in dopamine that follows reaches the cingulate cortex.'
         : idx < after ? 'The rule held in prefrontal cortex lets the colour evidence through. The two populations race; the first past 15 Hz is the answer.'

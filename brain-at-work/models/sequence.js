@@ -34,7 +34,7 @@ export function runSequence(brain = {}, { dbs = false, cued = false, dur = 8, se
   }
   const correct = presses.filter(p => p.key === p.goal).length, stray = presses.length - correct, waits = presses.filter(p => p.wait !== null).map(p => p.wait);
   const metrics = { correct, stray, finish: phase === 'done' || step >= ORDER.length ? presses.at(-1).t - rest : null, wait: waits.length ? waits.reduce((a, b) => a + b) / waits.length : null, beta: beta.slice(R.n >> 1).reduce((a, b) => a + b, 0) / (R.n - (R.n >> 1)) };
-  return { ...R, view: { plans, gates, presses, wanted, order: ORDER }, plot: { title: 'Pallidal brake on each key', series: gates.map((g, c) => ({ name: `Key ${c + 1}`, y: g })), marks: presses.map(p => p.t) }, metrics,
+  return { ...R, view: { plans, gates, presses, wanted, order: ORDER }, plot: { unit: 'pallidal firing, relative', title: 'Pallidal brake on each key', series: gates.map((g, c) => ({ name: `Key ${c + 1}`, y: g })), marks: presses.map(p => p.t) }, metrics,
     phases: [{ t: 0, title: 'Rest', text: 'All four plans idle. The internal pallidum fires steadily and holds the motor thalamus down.' }, { t: rest, title: 'Sequence', text: 'The supplementary motor areas set one goal at a time. Watch the brake on that key drop, then the plan take hold.' }],
     outcome: `${correct} of ${ORDER.length} keys pressed in order${stray ? `, ${stray} unwanted` : ''}` };
 }

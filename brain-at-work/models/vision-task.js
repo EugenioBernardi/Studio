@@ -46,7 +46,7 @@ export function runVision(brain = {}, { seed = 17 } = {}) {
     margin: named.length ? mean(named.map(t => t.margin)) : 0, dirError: moving.length ? mean(moving.map(t => Math.abs(t.err) * 180 / Math.PI)) : null,
     coherence: moving.length ? mean(moving.map(t => t.coherence)) : 0, byShape: Object.fromEntries(SHAPES.map(k => [k, trials.filter(t => t.kind === k && t.label === k).length / DIRS.length])) };
   return { ...R, view: { trials, show, panel, mark, dur: DUR, shapes: SHAPES, dirs: DIRS }, speed: 0.6,
-    plot: { title: 'Naming and direction, trial by trial', trials: trials.map(t => ({ kind: t.kind, label: t.label, err: t.err === null ? null : t.err * 180 / Math.PI, margin: t.margin })) }, metrics,
+    plot: { title: 'How far off the direction was, picture by picture', unit: 'degrees', trials: trials.map(t => t.err === null ? null : Math.abs(t.err) * 180 / Math.PI), mark: trials.map(t => ({ right: t.label === t.kind, label: t.label, kind: t.kind })) }, metrics,
     phases: show.map((idx, j) => ({ t: j * DUR, title: `A ${trials[idx].kind} moving ${compass(trials[idx].dir)}`,
       text: j === 0 ? 'The same image goes two ways at once: along the ventral stream, where corners and curvature are measured and the shape is named, and along the dorsal stream, where motion energy filters recover the direction.'
         : j === 1 ? 'Corner energy at 60 degrees now dominates. The naming layer settles on the answer by mutual inhibition, not by a lookup.'
