@@ -2,3 +2,5 @@ note: configuration 1 (all at chance, steady 0.43-0.46) was logged before the di
 config 8 (seeds 101,102; n=7000; change 14, learned gates): steady .54/.54 inference .43/.48 order2 .40/.57
 config 9 (seeds 101,102; n=8000; change 16, learned gates): steady .54/.54 inference .49/.54 order2 .53/.48
 diagnostic, hand-set gates (n=8000; change 16): steady .64/.67 inference .58/.64 order2 .57/.59
+configs 10-13 (seeds 101,102; n=8000; change 16, learned gates): 10 g_bias=-1.4: steady .50/.50 inf .50/.51 | 11 g_bias=-1.4 lr_g=.1: .47/.50 inf .45/.44 | 12 lr_g=.1: .58/.55 inf .52/.52 | 13 g_bias=-2.5 lr_g=.1: .47/.50 inf .35/.48
+diagnostic, fixed gates (seeds 101,102; n=8000; change 16): open .55/.57 inf .48/.50 | random .54/.52 inf .54/.56 | closed .44/.49 inf .34/.56
