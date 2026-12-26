@@ -77,7 +77,8 @@ function prose() { const c = CONTENT[S.task], task = byId[S.task];
       <p><b>What is computed.</b> ${esc(c.levels.what)}</p><p><b>How.</b> ${esc(c.levels.how)}</p><p><b>Where.</b> ${esc(c.levels.where)}</p></details>
     <details><summary>What this model cannot do</summary><ul class="limits">${c.limits.map(l => `<li>${esc(l)}</li>`).join('')}</ul></details>
     <details><summary>Clinical claims, graded</summary><ul class="claims">${c.clinical.map(q => `<li><span class="grade" data-g="${q.grade}">${esc(q.grade)}</span>${esc(q.text)}</li>`).join('')}</ul></details>
-    <details><summary>Where this comes from</summary><ul class="refs">${c.refs.map(r => `<li>${esc(r.a)} (${r.y}). ${esc(r.t)}. <i>${esc(r.j)}</i>.${r.pmid ? ` <a href="https://pubmed.ncbi.nlm.nih.gov/${r.pmid}/" target="_blank" rel="noopener">PubMed ${r.pmid}</a>` : ''}</li>`).join('')}</ul></details></div>`;
+    <details><summary>Where this comes from</summary><ul class="refs">${c.refs.map(r => `<li>${esc(r.a)} (${r.y}). ${esc(r.t)}. <i>${esc(r.j)}</i>.${r.pmid ? ` <a href="https://pubmed.ncbi.nlm.nih.gov/${r.pmid}/" target="_blank" rel="noopener">PubMed ${r.pmid}</a>` : ' <span class="note">not indexed in PubMed</span>'}</li>`).join('')}</ul>
+      <p class="note">Every reference was looked up in PubMed; the link goes to the record found there. Three are older work PubMed does not index.</p></details></div>`;
 }
 // ---- running and redrawing ----
 function legend() { const task = byId[S.task], real = task.links.filter(l => TRACTS[`${l.from}>${l.to}`]).length;

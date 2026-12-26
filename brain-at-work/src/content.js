@@ -21,10 +21,10 @@ export const CONTENT = {
     clinical: [{ text: 'Reduced dopamine slows the start of a self-paced movement before it weakens it, and an external cue can bypass the deficit.', grade: 'established' },
       { text: 'The freezing that cueing relieves is a failure to release a held plan, not a failure to form one.', grade: 'plausible' },
       { text: 'The order in which the five keys arrive is held in the supplementary motor area and nowhere else in this model.', grade: 'speculative' }],
-    refs: [{ a: 'Albin RL, Young AB, Penney JB', y: 1989, j: 'Trends in Neurosciences', t: 'The functional anatomy of basal ganglia disorders' },
-      { a: 'Mink JW', y: 1996, j: 'Progress in Neurobiology', t: 'The basal ganglia: focused selection and inhibition of competing motor programs' },
-      { a: 'Frank MJ', y: 2005, j: 'Journal of Cognitive Neuroscience', t: 'Dynamic dopamine modulation in the basal ganglia: a neurocomputational account of cognitive deficits in medicated and nonmedicated Parkinsonism' },
-      { a: 'Nambu A, Tokuno H, Takada M', y: 2002, j: 'Neuroscience Research', t: 'Functional significance of the cortico-subthalamo-pallidal hyperdirect pathway' }] },
+    refs: [{ a: 'Albin RL, Young AB, Penney JB', y: 1989, j: 'Trends in Neurosciences', t: 'The functional anatomy of basal ganglia disorders' , pmid: '2479133' },
+      { a: 'Mink JW', y: 1996, j: 'Progress in Neurobiology', t: 'The basal ganglia: focused selection and inhibition of competing motor programs' , pmid: '9004351' },
+      { a: 'Frank MJ', y: 2005, j: 'Journal of Cognitive Neuroscience', t: 'Dynamic dopamine modulation in the basal ganglia: a neurocomputational account of cognitive deficits in medicated and nonmedicated Parkinsonism' , pmid: '15701239' },
+      { a: 'Nambu A, Tokuno H, Takada M', y: 2002, j: 'Neuroscience Research', t: 'Functional significance of the cortico-subthalamo-pallidal hyperdirect pathway' , pmid: '12067746' }] },
   reach: {
     summary: `Reaching for a target, being knocked off course, then reaching while a prism shifts the view. Feeling where the arm is takes about a hundred milliseconds.
       A controller that steers on that delayed feeling alone oscillates. The cerebellum runs a copy of the arm driven by the same motor command, so it knows where the arm is now;
@@ -44,11 +44,11 @@ export const CONTENT = {
     clinical: [{ text: 'Cerebellar damage gives tremor that grows as the hand nears the target, because the swing comes from steering on delayed feedback.', grade: 'established' },
       { text: 'Deafferentation leaves fast corrections impossible while leaving trial-to-trial adaptation intact.', grade: 'established' },
       { text: 'Losing the olive alone should spare the tremor and abolish the learning, dissociating the two cerebellar jobs.', grade: 'plausible' }],
-    refs: [{ a: 'Miall RC, Weir DJ, Wolpert DM, Stein JF', y: 1993, j: 'Journal of Motor Behavior', t: 'Is the cerebellum a Smith predictor?' },
-      { a: 'Wolpert DM, Miall RC, Kawato M', y: 1998, j: 'Trends in Cognitive Sciences', t: 'Internal models in the cerebellum' },
-      { a: 'Marr D', y: 1969, j: 'Journal of Physiology', t: 'A theory of cerebellar cortex' },
+    refs: [{ a: 'Miall RC, Weir DJ, Wolpert DM, Stein JF', y: 1993, j: 'Journal of Motor Behavior', t: 'Is the cerebellum a Smith predictor?' , pmid: '12581990' },
+      { a: 'Wolpert DM, Miall RC, Kawato M', y: 1998, j: 'Trends in Cognitive Sciences', t: 'Internal models in the cerebellum' , pmid: '21227230' },
+      { a: 'Marr D', y: 1969, j: 'Journal of Physiology', t: 'A theory of cerebellar cortex' , pmid: '5784296' },
       { a: 'Albus JS', y: 1971, j: 'Mathematical Biosciences', t: 'A theory of cerebellar function' },
-      { a: 'Martin TA, Keating JG, Goodkin HP, Bastian AJ, Thach WT', y: 1996, j: 'Brain', t: 'Throwing while looking through prisms' }] },
+      { a: 'Martin TA, Keating JG, Goodkin HP, Bastian AJ, Thach WT', y: 1996, j: 'Brain', t: 'Throwing while looking through prisms. I. Focal olivocerebellar lesions impair adaptation' , pmid: '8813282' }] },
   relay: {
     summary: `A touch on the hand, at several strengths. Two things happen and they come apart. The thalamus relays the touch and the somatosensory cortex answers in proportion to its strength.
       Then a loop of parietal and prefrontal cortex either catches fire or does not: above a threshold its recurrent excitation sustains itself long after the touch has ended, and below it the activity dies back.
@@ -67,10 +67,10 @@ export const CONTENT = {
       { text: 'Parietal damage can leave an intact early cortical response to a stimulus the patient does not report.', grade: 'established' },
       { text: 'Damage to the intralaminar nuclei impairs consciousness out of proportion to its size because it sets the threshold for ignition, not the content.', grade: 'plausible' },
       { text: 'Loss of the reticular nucleus should make the untouched hand report phantom touches, by lowering the threshold below the noise.', grade: 'speculative' }],
-    refs: [{ a: 'Dehaene S, Changeux JP', y: 2011, j: 'Neuron', t: 'Experimental and theoretical approaches to conscious processing' },
-      { a: 'Sherman SM, Guillery RW', y: 2002, j: 'Philosophical Transactions of the Royal Society B', t: 'The role of the thalamus in the flow of information to the cortex' },
-      { a: 'Crick F', y: 1984, j: 'Proceedings of the National Academy of Sciences', t: 'Function of the thalamic reticular complex: the searchlight hypothesis' },
-      { a: 'Schiff ND', y: 2008, j: 'Annals of the New York Academy of Sciences', t: 'Central thalamic contributions to arousal regulation and neurological disorders of consciousness' }] },
+    refs: [{ a: 'Dehaene S, Changeux JP', y: 2011, j: 'Neuron', t: 'Experimental and theoretical approaches to conscious processing' , pmid: '21521609' },
+      { a: 'Sherman SM, Guillery RW', y: 2002, j: 'Philosophical Transactions of the Royal Society B', t: 'The role of the thalamus in the flow of information to the cortex' , pmid: '12626004' },
+      { a: 'Crick F', y: 1984, j: 'Proceedings of the National Academy of Sciences', t: 'Function of the thalamic reticular complex: the searchlight hypothesis' , pmid: '6589612' },
+      { a: 'Schiff ND', y: 2008, j: 'Annals of the New York Academy of Sciences', t: 'Central thalamic contributions to arousal regulation and neurological disorders of consciousness' , pmid: '18591473' }] },
   place: {
     summary: `Walking a corridor once, then resting. Grid cells in the entorhinal cortex repeat along the way, so no single one says where the animal is.
       The dentate gyrus makes the combination sparse, and CA3 cells inherit a single place each. Walking writes forward links between cells whose places follow one another.
@@ -90,10 +90,10 @@ export const CONTENT = {
     clinical: [{ text: 'Hippocampal damage impairs new memories for places and events while leaving older ones and skills intact.', grade: 'established' },
       { text: 'Damage to the anterior thalamus or the fornix produces an amnesia like hippocampal amnesia, because it cuts the same circuit.', grade: 'established' },
       { text: 'Dentate damage should impair telling similar places apart before it impairs remembering any place.', grade: 'plausible' }],
-    refs: [{ a: 'O\u2019Keefe J, Dostrovsky J', y: 1971, j: 'Brain Research', t: 'The hippocampus as a spatial map. Preliminary evidence from unit activity in the freely-moving rat' },
-      { a: 'Hafting T, Fyhn M, Molden S, Moser MB, Moser EI', y: 2005, j: 'Nature', t: 'Microstructure of a spatial map in the entorhinal cortex' },
-      { a: 'Wilson MA, McNaughton BL', y: 1994, j: 'Science', t: 'Reactivation of hippocampal ensemble memories during sleep' },
-      { a: 'Leutgeb JK, Leutgeb S, Moser MB, Moser EI', y: 2007, j: 'Science', t: 'Pattern separation in the dentate gyrus and CA3 of the hippocampus' }] },
+    refs: [{ a: 'O\u2019Keefe J, Dostrovsky J', pmid: '5124915', y: 1971, j: 'Brain Research', t: 'The hippocampus as a spatial map. Preliminary evidence from unit activity in the freely-moving rat' },
+      { a: 'Hafting T, Fyhn M, Molden S, Moser MB, Moser EI', y: 2005, j: 'Nature', t: 'Microstructure of a spatial map in the entorhinal cortex' , pmid: '15965463' },
+      { a: 'Wilson MA, McNaughton BL', y: 1994, j: 'Science', t: 'Reactivation of hippocampal ensemble memories during sleep' , pmid: '8036517' },
+      { a: 'Leutgeb JK, Leutgeb S, Moser MB, Moser EI', y: 2007, j: 'Science', t: 'Pattern separation in the dentate gyrus and CA3 of the hippocampus' , pmid: '17303747' }] },
   threat: {
     summary: `A tone comes to predict a shock, then stops predicting it. The lateral amygdala strengthens the tone's input in proportion to how surprising the shock is, and stops learning once the tone predicts it.
       Extinction does not erase that: a second memory is built, in which the ventromedial prefrontal cortex drives intercalated cells to inhibit the output nucleus. The threat memory survives underneath,
@@ -114,9 +114,9 @@ export const CONTENT = {
     clinical: [{ text: 'Amygdala damage impairs learning that a signal predicts harm, while leaving the memory of being told so intact.', grade: 'established' },
       { text: 'Extinction is new learning, not erasure, which is why fear returns with time, with the context, and after a reminder.', grade: 'established' },
       { text: 'Weak ventromedial prefrontal control of the amygdala is a mechanism for the persistence of fear after trauma.', grade: 'plausible' }],
-    refs: [{ a: 'LeDoux JE', y: 2000, j: 'Annual Review of Neuroscience', t: 'Emotion circuits in the brain' },
-      { a: 'Quirk GJ, Mueller D', y: 2008, j: 'Neuropsychopharmacology', t: 'Neural mechanisms of extinction learning and retrieval' },
-      { a: 'Bouton ME', y: 2004, j: 'Learning & Memory', t: 'Context and behavioral processes in extinction' },
+    refs: [{ a: 'LeDoux JE', y: 2000, j: 'Annual Review of Neuroscience', t: 'Emotion circuits in the brain' , pmid: '10845062' },
+      { a: 'Quirk GJ, Mueller D', y: 2008, j: 'Neuropsychopharmacology', t: 'Neural mechanisms of extinction learning and retrieval' , pmid: '17882236' },
+      { a: 'Bouton ME', y: 2004, j: 'Learning & Memory', t: 'Context and behavioral processes in extinction' , pmid: '15466298' },
       { a: 'Rescorla RA, Wagner AR', y: 1972, j: 'Classical Conditioning II', t: 'A theory of Pavlovian conditioning: variations in the effectiveness of reinforcement and nonreinforcement' }] },
   rule: {
     summary: `Cards show moving coloured dots. Sometimes the colour says which button to press, sometimes the direction does, and the rule changes without warning.
@@ -138,11 +138,11 @@ export const CONTENT = {
       { text: 'Reaction time and accuracy trade off along one curve as evidence weakens, which a race to threshold explains and a lookup does not.', grade: 'established' },
       { text: 'Too little dopamine impairs learning from error rather than holding the rule, so it looks like a cingulate lesion.', grade: 'plausible' },
       { text: 'Mediodorsal thalamic damage should lengthen reaction time before it causes errors, because the rule is weaker but not wrong.', grade: 'speculative' }],
-    refs: [{ a: 'Wong KF, Wang XJ', y: 2006, j: 'Journal of Neuroscience', t: 'A recurrent network mechanism of time integration in perceptual decisions' },
-      { a: 'Miller EK, Cohen JD', y: 2001, j: 'Annual Review of Neuroscience', t: 'An integrative theory of prefrontal cortex function' },
-      { a: 'Schultz W, Dayan P, Montague PR', y: 1997, j: 'Science', t: 'A neural substrate of prediction and reward' },
-      { a: 'Shenhav A, Botvinick MM, Cohen JD', y: 2013, j: 'Neuron', t: 'The expected value of control: an integrative theory of anterior cingulate cortex function' },
-      { a: 'Schmitt LI, Wimmer RD, Nakajima M, Happ M, Mofakham S, Halassa MM', y: 2017, j: 'Nature', t: 'Thalamic amplification of cortical connectivity sustains attentional control' }] },
+    refs: [{ a: 'Wong KF, Wang XJ', y: 2006, j: 'Journal of Neuroscience', t: 'A recurrent network mechanism of time integration in perceptual decisions' , pmid: '16436619' },
+      { a: 'Miller EK, Cohen JD', y: 2001, j: 'Annual Review of Neuroscience', t: 'An integrative theory of prefrontal cortex function' , pmid: '11283309' },
+      { a: 'Schultz W, Dayan P, Montague PR', y: 1997, j: 'Science', t: 'A neural substrate of prediction and reward' , pmid: '9054347' },
+      { a: 'Shenhav A, Botvinick MM, Cohen JD', y: 2013, j: 'Neuron', t: 'The expected value of control: an integrative theory of anterior cingulate cortex function' , pmid: '23889930' },
+      { a: 'Schmitt LI, Wimmer RD, Nakajima M, Happ M, Mofakham S, Halassa MM', y: 2017, j: 'Nature', t: 'Thalamic amplification of cortical connectivity sustains attentional control' , pmid: '28467827' }] },
   vision: {
     summary: `A shape drifts across the visual field. The same image goes two ways at once. Along one route, oriented simple cells, complex cells pooling over phase, and second-order cells measuring corners and curvature
       feed a naming layer that settles by mutual inhibition. Along the other, motion energy filters recover the direction of travel. Damage one and the shape has no name while its direction is still known; damage the other and the reverse.`,
@@ -161,11 +161,11 @@ export const CONTENT = {
     clinical: [{ text: 'Damage to MT and its surround causes akinetopsia: loss of seen motion with intact object recognition.', grade: 'established' },
       { text: 'Damage to the lateral occipital complex causes visual agnosia, with intact acuity and intact motion.', grade: 'established' },
       { text: 'The double dissociation means the two streams compute different things from the same input, not that one is a refinement of the other.', grade: 'established' }],
-    refs: [{ a: 'Hubel DH, Wiesel TN', y: 1962, j: 'Journal of Physiology', t: 'Receptive fields, binocular interaction and functional architecture in the cat\u2019s visual cortex' },
-      { a: 'Adelson EH, Bergen JR', y: 1985, j: 'Journal of the Optical Society of America A', t: 'Spatiotemporal energy models for the perception of motion' },
-      { a: 'Riesenhuber M, Poggio T', y: 1999, j: 'Nature Neuroscience', t: 'Hierarchical models of object recognition in cortex' },
-      { a: 'Zihl J, von Cramon D, Mai N', y: 1983, j: 'Brain', t: 'Selective disturbance of movement vision after bilateral brain damage' },
-      { a: 'Goodale MA, Milner AD', y: 1992, j: 'Trends in Neurosciences', t: 'Separate visual pathways for perception and action' }] },
+    refs: [{ a: 'Hubel DH, Wiesel TN', y: 1962, j: 'Journal of Physiology', t: 'Receptive fields, binocular interaction and functional architecture in the cat\u2019s visual cortex' , pmid: '14449617' },
+      { a: 'Adelson EH, Bergen JR', y: 1985, j: 'Journal of the Optical Society of America A', t: 'Spatiotemporal energy models for the perception of motion' , pmid: '3973762' },
+      { a: 'Riesenhuber M, Poggio T', y: 1999, j: 'Nature Neuroscience', t: 'Hierarchical models of object recognition in cortex' , pmid: '10526343' },
+      { a: 'Zihl J, von Cramon D, Mai N', y: 1983, j: 'Brain', t: 'Selective disturbance of movement vision after bilateral brain damage' , pmid: '6850272' },
+      { a: 'Goodale MA, Milner AD', y: 1992, j: 'Trends in Neurosciences', t: 'Separate visual pathways for perception and action' , pmid: '1374953' }] },
   meaning: {
     summary: `Meaning here is nothing but the pattern that lets one sense recover the others. Each sense keeps its own code: how a thing looks, how it sounds, what the hands do with it, its name.
       All of them meet in one pattern in the temporal pole, trained only so that each code can be recovered from the rest. Because features shared by a whole category are carried by many of the patterns and distinctive ones by a single pattern,
@@ -185,8 +185,8 @@ export const CONTENT = {
     clinical: [{ text: 'Semantic dementia loses specific knowledge before general, and atypical items before typical, across every sense and in both directions.', grade: 'established' },
       { text: 'A lesion of one spoke gives a deficit in that modality alone, which is how a hub-and-spokes account is told apart from a distributed-only one.', grade: 'established' },
       { text: 'The ordering is an emergent property of a shared representation, not a hierarchy of stored categories.', grade: 'plausible' }],
-    refs: [{ a: 'Patterson K, Nestor PJ, Rogers TT', y: 2007, j: 'Nature Reviews Neuroscience', t: 'Where do you know what you know? The representation of semantic knowledge in the human brain' },
-      { a: 'Rogers TT, Lambon Ralph MA, Garrard P, Bozeat S, McClelland JL, Hodges JR, Patterson K', y: 2004, j: 'Psychological Review', t: 'Structure and deterioration of semantic memory: a neuropsychological and computational investigation' },
-      { a: 'Lambon Ralph MA, Jefferies E, Patterson K, Rogers TT', y: 2017, j: 'Nature Reviews Neuroscience', t: 'The neural and computational bases of semantic cognition' },
+    refs: [{ a: 'Patterson K, Nestor PJ, Rogers TT', y: 2007, j: 'Nature Reviews Neuroscience', t: 'Where do you know what you know? The representation of semantic knowledge in the human brain' , pmid: '18026167' },
+      { a: 'Rogers TT, Lambon Ralph MA, Garrard P, Bozeat S, McClelland JL, Hodges JR, Patterson K', y: 2004, j: 'Psychological Review', t: 'Structure and deterioration of semantic memory: a neuropsychological and computational investigation' , pmid: '14756594' },
+      { a: 'Lambon Ralph MA, Jefferies E, Patterson K, Rogers TT', y: 2017, j: 'Nature Reviews Neuroscience', t: 'The neural and computational bases of semantic cognition' , pmid: '27881854' },
       { a: 'Rumelhart DE, Hinton GE, Williams RJ', y: 1986, j: 'Nature', t: 'Learning representations by back-propagating errors' }] },
 };
