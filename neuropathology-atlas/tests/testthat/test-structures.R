@@ -26,3 +26,19 @@ test_that("each source has a DOI and a stated fit, and is the only one for its f
   x <- structure_index(dir); q <- setNames(x$q, x$a); expect_equal(unname(q[c("EC", "GPe")]), c(NA, 1L))
   r <- setNames(x$r, x$a); expect_equal(unname(r[c("SC", "HTHma")]), c(1L, NA))
 })
+test_that("what a structure does comes from itself or the nearest wider structure", {
+  x <- structure_index(dir); w <- setNames(x$w, x$a)
+  expect_equal(unname(w[c("SNC", "CbVIIa1", "PrCG", "LaV", "SN")]), c("SNC", "CBLP", "M1C", "La", "SN")); expect_true(is.na(w[["cs"]]))
+  f <- read_functions(dir); expect_true(all(nchar(na.omit(f$`function`)) > 15)); expect_true(all(na.omit(x$w) %in% f$acronym))
+})
+test_that("a bad function row stops the build", {
+  d <- copy(); f <- file.path(d, "functions.csv"); l <- readLines(f)
+  writeLines(c(l, l[2]), f); expect_error(structure_index(d), "two function rows")
+  writeLines(c(l, "NP,Nope,,,,"), f); expect_error(structure_index(d), "same_as names no function")
+  writeLines(c(l, "ZZZ,,It does nothing at all.,,,"), f); expect_error(structure_index(d), "unknown structure: ZZZ")
+  writeLines(c(l, "NP,,It does nothing at all.,not-a-doi,,full"), f); expect_error(structure_index(d), "bad source")
+})
+test_that("each region page can list what its structures do", {
+  p <- sub("[.]Rmd$", "", list.files("../..", "^region-.*Rmd$")); p <- setdiff(p, "region-structures")
+  for (i in p) expect_gt(length(function_table(i, dir)), 2)
+})

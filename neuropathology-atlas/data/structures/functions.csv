@@ -1,0 +1,266 @@
+acronym,same_as,function,doi,pmid,fit
+Cx,,"Builds perception, plans action, and supports language, memory and thought. Local circuits repeat across its layers, but each area does a different job because its inputs and outputs differ.",10.1113/jphysiol.1991.sp018733,1666655,part
+PFC,,"Holds goals in mind and uses them to steer attention, thought and action, above all when habits would give the wrong answer.",10.1146/annurev.neuro.24.1.167,11283309,full
+A10,,"Keeps track of the value of options that are not being pursued now, and helps to decide when to switch.",10.1038/s41598-021-98571-y,34645848,part
+DFC,,"Holds and works on information over seconds (working memory), and plans and monitors a sequence of steps.",10.1098/rstb.2005.1631,15937012,part
+A8,,"Contains or borders the frontal eye field, which directs voluntary gaze and shifts of visual attention.",10.1016/0028-3932(95)00134-4,8736560,part
+VFC,,"On the left, takes part in choosing words and producing speech. On the right, helps to stop an action that is under way.",10.1162/089892906775990606,16513008,part
+A44,,"On the left, forms part of Broca's region. It takes part in processing grammar; its role in planning speech is disputed.",10.3758/cabn.5.3.263,16396089,part
+A45,,"On the left, forms the front part of Broca's region. It helps to select among word meanings.",10.1016/j.cortex.2012.10.008,23260615,part
+OFC,,"Works out how good or bad an expected outcome is, and updates this when circumstances change.",10.1016/j.tins.2005.12.006,16406092,part
+OFCm,,"Compares the values of options when a choice has to be made, and takes part in emotion regulation.",10.1523/jneurosci.0692-17.2017,28630257,part
+PMC,,"Prepares movements. The lateral part links them to what is seen; the medial part, the supplementary motor area, links them to internal plans and sequences.",10.1016/j.clinph.2006.04.025,16876476,part
+M1C,,Drives voluntary movement of the opposite side through the corticospinal and corticobulbar tracts. Its layer 5 cells matter most for separate finger movements.,10.1126/science.aaa8035,26542568,part
+S1C,,"Receives touch and position sense from the opposite side of the body through the thalamus, and maps the body in order.",10.1016/j.neuroimage.2008.04.184,18550386,part
+SPC,,"Keeps track of where the body and limbs are, and uses vision to guide reaching.",10.1093/cercor/bhi034,15716470,part
+IPC,,"Brings together vision, touch, sound and language. The left side matters more for tool use and language, and the right side for spatial attention.",10.1089/brain.2013.0191,24308753,part
+A40,,"On the left, holds speech sounds in mind and stores knowledge of how to use tools.",10.1016/j.neubiorev.2016.03.009,26976352,part
+A39,,"Takes part in understanding words, reading, number and memory, and combines information from several senses.",10.1177/1073858412440596,22547530,full
+A7ip,,"Combines signals about eye, hand and target to direct attention and reaching.",10.1111/j.1469-7580.2005.00426.x,16011542,full
+A1C,,Receives sound from the medial geniculate nucleus and maps it by pitch.,10.1016/j.heares.2013.07.016,23916753,part
+SLTC,,Analyses complex sounds. Its back part sorts speech sounds into categories.,10.1038/nn.2641,20890293,part
+PSTC,,"Combines sight and sound, and responds to faces, voices and the movements of others.",10.1016/j.neuroimage.2013.02.064,23507387,part
+MTC,,Takes part in word meaning and in linking sounds to concepts.,10.1093/cercor/bhz180,31670779,part
+ITC,,"Recognises objects by their shape, whatever their size or position.",10.1016/s0960-9822(95)00108-4,7583105,part
+MITC,,"Recognises faces and, on the left, written words.",10.1016/j.cortex.2019.03.010,30986634,full
+PPHC,,"Recognises places and scenes, and links objects to their setting.",10.1523/jneurosci.0987-08.2008,18716212,part
+V1C,,"Receives the map of the opposite visual field from the lateral geniculate nucleus, and detects edges, contrast and direction.",10.1113/jphysiol.1968.sp008455,4966457,part
+ESOC,,"Processes colour, form and motion in separate but linked areas, and passes them to the temporal and parietal lobes.",10.1523/jneurosci.11-01-00168.1991,1702462,part
+ICx,,"Senses the state of the body: heartbeat, breathing, pain, temperature and taste. It links these to feeling.",10.1016/s0959-4388(03)00090-4,12965300,full
+Ig,,"Receives signals of pain, temperature and other body sensations from the thalamus.",10.1038/72131,10649575,part
+Iag,,"Links body states with emotion and attention, and holds von Economo neurons.",10.1007/s00429-010-0262-0,20512370,part
+MFC,,"Links emotion, reward and control of the heart and other organs.",10.1002/cne.21684,18404667,part
+MCC,,"Signals pain, conflict and effort, and helps to choose the next action.",10.1038/nrn2994,21331082,part
+PCC,,"Forms a hub of the default network, which is active in inward thought and recall of one's own past.",10.1093/brain/awt162,23869106,full
+RSC,,"Links what is seen with memory of places, and is needed to find one's way.",10.1111/1467-9450.00233,11501737,part
+A35,,"Judges whether something is familiar, and joins the features of an object.",10.1146/annurev.neuro.29.051605.113046,17417938,part
+EC,,"Acts as the gateway between neocortex and hippocampus, and carries signals of place and time.",10.1002/wcs.1272,24587849,full
+PaS,,"Carries signals of position and head direction in rodents, and projects to the entorhinal cortex.",10.1002/hipo.23596,38178693,part
+PrS,,Carries head direction signals in animals and links the anterior thalamus with the entorhinal cortex.,10.1523/eneuro.0370-16.2017,28508034,full
+PalCx,,"Receives smell directly from the olfactory bulb, without a relay in the thalamus first.",10.1016/s0301-0082(96)00036-6,9015822,part
+HIP,,"Forms new memories of events, places and facts. After damage on both sides, factual knowledge from long before is intact.",10.1016/s0896-6273(03)00146-6,12691670,full
+DG,,"Turns similar experiences into distinct patterns, so that they are not confused (pattern separation).",10.1126/science.1152882,18356518,full
+CA1,,Compares stored patterns with new input and sends the result to the subiculum and entorhinal cortex.,10.1073/pnas.0708611104,17989221,part
+CA2,,"Serves memory for other individuals in mice, and resists hypoxia better than its neighbours.",10.1038/nature13028,24572357,part
+CA3,,"Stores links between items through its own recurrent connections, and can recall a whole memory from a part.",10.1126/science.aaf1836,27609885,full
+CA4,,Holds mossy cells and interneurons that regulate the granule cells of the dentate gyrus.,10.1002/cne.10630,12629666,part
+Sub,,"Sends most of the output of the hippocampus, to cortex, mammillary bodies, thalamus and accumbens.",10.1016/j.bbr.2006.08.018,17034873,part
+AMY,,"Detects what matters, especially threat, and links it to bodily responses and memory.",10.1523/jneurosci.1175-07.2007,17715358,part
+CEN,,"Sends the output for fear responses to hypothalamus and brainstem: freezing, heart rate and stress hormones.",10.1523/jneurosci.19-23-10575.1999,10575053,part
+CMN,,"Receives smell and, in many animals, signals about other individuals.",10.1016/j.jchemneu.2008.09.001,18835351,part
+BLN,,"Receives sensory and cortical input, and learns which stimuli predict danger or reward.",10.1038/s41467-018-07679-9,30518754,part
+La,,"Receives sensory signals first, and is a main site where fear associations are formed.",10.1016/j.neuron.2004.09.014,15450161,full
+EXA,,"Sustains anxiety and stress responses, linking the central amygdala with the bed nucleus.",10.1016/j.pnpbp.2009.06.022,19595731,part
+BNST,,"Takes part in sustained fear, close to anxiety, and in the stress response.",10.1038/npp.2009.109,19693004,full
+BN,,"Select and scale movements, thoughts and habits through loops that run from cortex and back through the thalamus.",10.1006/nlme.1998.3843,9753592,part
+STR,,"Receives input from almost all of the cortex, and learns through dopamine which actions bring reward.",10.1152/jn.1998.80.1.1,9658025,part
+Ca,,"Belongs mainly to the loops for planning, eye movements and goal-directed action.",10.1016/j.pneurobio.2008.09.004,18824075,part
+Pu,,"Belongs mainly to the motor loop, and supports learned movements and habits.",10.1111/j.1460-9568.2009.06796.x,19490086,part
+NAC,,Turns motivation into action: it responds to rewards and to the cues that predict them.,10.1073/pnas.1101920108,21670308,part
+GP,,Sends the output of the basal ganglia. Its steady inhibition of the thalamus is lifted when a movement is chosen.,10.1093/brain/117.4.877,7922472,part
+GPe,,"Links striatum and subthalamic nucleus within the basal ganglia, and shapes their rhythm.",10.1016/j.celrep.2018.04.014,29742425,part
+GPi,,Sends steady inhibition to the motor thalamus and brainstem. Its rate and pattern are abnormal in parkinsonism and dystonia.,10.1152/jn.00594.2007,17942626,part
+Cla,,Connects with almost all of the cortex. Its role is debated; attention and coordination of cortical states are the leading ideas.,10.1016/j.cub.2018.06.068,30122531,part
+BF,,"Supplies acetylcholine to cortex, hippocampus and amygdala, and promotes wakefulness, attention and memory.",10.1016/s0306-4522(99)00487-x,10682701,part
+SEP,,Paces the theta rhythm of the hippocampus through cholinergic and GABA cells.,10.1073/pnas.1411233111,25197052,full
+NDB,,Supplies acetylcholine to the hippocampus and olfactory areas.,10.1016/0306-4522(83)90108-2,6320048,part
+BNM,,Supplies most of the acetylcholine of the cortex and amygdala.,10.1002/ana.410100203,7283399,part
+THM,,"Relays and gates almost all signals to the cortex except smell, and links cortical areas with each other.",10.1002/cphy.c160032,28333385,part
+ANC,,"Links the mammillary bodies and hippocampus with the cingulate cortex, and supports memory for events.",10.1212/01.wnl.0000436078.95856.56,24142476,part
+MD,,"Works with the prefrontal cortex in working memory, planning and flexible behaviour.",10.1016/j.biopsych.2017.11.008,29275841,part
+Pul,,Coordinates visual areas and directs attention to what matters in the scene.,10.1126/science.1223082,22879517,full
+VA,,"Passes signals from the pallidum and nigra to the frontal cortex, mainly for preparing movement.",10.1523/jneurosci.22-18-08117.2002,12223566,part
+VL,,Passes signals from the cerebellum and pallidum to the motor cortex.,10.1159/000102498,1052299,full
+VLC,,Receives the output of the opposite cerebellum. Stimulating or cutting this region stops tremor.,10.1093/brain/116.1.267,8453462,part
+VPL,,"Relays touch, position sense, pain and temperature from the opposite body.",10.1002/gps3.70076,43168994,part
+VPM,,"Relays sensation from the face, and its small medial part relays taste.",10.1111/j.1552-6569.2010.00491.x,21255178,part
+LG,,"Relays vision from retina to primary visual cortex, keeping the two eyes and the main types of signal in separate layers.",10.1152/jn.1992.68.4.1332,1432087,part
+MG,,Relays sound from the inferior colliculus to the auditory cortex.,10.1007/bf00228415,8050513,part
+ILN,,Raise arousal and link brainstem with cortex and striatum.,10.1196/annals.1417.029,18591473,part
+CM,,"Sends strong input to the striatum, and takes part in shifts of attention and in movement.",10.1002/cne.10247,11984822,part
+MiN,,"Link the hippocampus with the prefrontal cortex, and take part in memory and arousal.",10.1016/j.brainresbull.2006.12.002,17292803,part
+Pin,,"Makes melatonin at night, under control of the body clock.",10.1124/pr.55.2.2,12773631,full
+HN,,"Reports outcomes that are worse than expected, and lowers dopamine firing.",10.1523/jneurosci.1384-11.2011,21832176,full
+R,,"Surrounds the thalamus and inhibits its nuclei, which gates the flow to cortex and helps to make sleep spindles.",10.3389/fneur.2015.00135,26124745,part
+ZI,,"Sends inhibition to the thalamus and brainstem. In animals it dampens pain, and affects movement and feeding.",10.1152/jn.00152.2009,19403748,part
+STH,,Excites the pallidum and acts as a brake that holds back or stops action.,10.1016/j.neuron.2020.02.012,32155442,part
+HTH,,"Keeps the body in balance: temperature, hunger, thirst, sleep, stress and hormones.",10.1152/ajpregu.00109.2011,21900642,part
+HTHpo,,Controls body temperature and promotes sleep.,10.3389/fnins.2021.664781,34276287,full
+SCN,,"Keeps the body's daily clock, set by light from the retina.",10.1126/science.1067262,11834835,full
+SO,,"Makes vasopressin and oxytocin, and releases them from the posterior pituitary.",10.1016/s0306-4522(02)00128-8,12088743,full
+PV,,"Starts the hormonal stress response through CRH, and controls autonomic outflow.",10.1038/74263,10742108,part
+VMH,,"Takes part in fullness, blood sugar control and defence in rodents.",10.3390/biom14070821,39062535,part
+DMH,,"Links the body clock with feeding, body temperature and arousal in animals.",10.1016/j.tins.2004.12.009,15749169,part
+Arc,,"Senses leptin and other signals of energy stores, and raises or lowers hunger.",10.1016/j.beem.2014.03.003,25256767,full
+LHAtub,,"Holds the orexin (hypocretin) neurons, which keep us awake, and drives feeding.",10.1016/s0166-2236(00)02002-6,11718878,part
+HTHma,,Includes the mammillary bodies. The histamine neurons nearby promote wakefulness.,10.1016/0306-4522(95)00264-j,8552244,part
+MN,,"Passes signals from the hippocampus to the anterior thalamus, and supports memory of events.",10.1016/s0306-4522(01)00131-2,11440795,part
+cc,,"Joins the two hemispheres, so that each has access to what the other sees, feels and plans.",10.1093/brain/112.4.1019,2775991,part
+cb,,"Links the cingulate cortex with medial temporal and frontal regions, and takes part in memory, emotion and control.",10.1016/j.neubiorev.2018.05.008,29753752,full
+fx,,"Carries the main output of the hippocampus to the mammillary bodies, thalamus and septum.",10.1017/s0140525x99002034,11301518,part
+ic,,"Carries almost all traffic between cortex and thalamus, brainstem and spinal cord. The motor fibres lie in its posterior limb.",10.1093/brain/116.2.369,8461971,part
+slf,,"Links the frontal lobe with the parietal and temporal lobes. It takes part in attention and, on the left, in language.",10.1093/cercor/bhs351,23162045,part
+unf,,Links the front of the temporal lobe with the orbital frontal cortex. Its exact role is still debated.,10.1093/brain/awt094,23649697,full
+ilf,,"Links the occipital with the temporal lobe, for recognising objects, faces and words.",10.1093/brain/awg203,12821517,part
+MEN,,"Move the eyes and eyelids, narrow the pupil and focus the lens.",10.1016/j.exer.2009.09.015,19782072,part
+PAG,,"Organises defence, control of pain, vocal sounds and breathing.",10.1126/science.adu8846,40875849,part
+DR,,"Supplies most of the serotonin of the forebrain, with effects on mood, patience and sleep.",10.1016/j.cell.2018.07.043,30146164,part
+MRF,,"Takes part in arousal, gait and eye movement.",10.1016/j.neuroimage.2007.09.047,18029199,part
+SNC,,"Supplies dopamine to the striatum, which keeps movement fluent and reinforces learned actions.",10.1038/nature25457,29420469,part
+SNR,,"Sends steady inhibition to thalamus and superior colliculus, and pauses to release a movement or a gaze shift.",10.1152/physrev.2000.80.3.953,10893428,part
+VTA,,Supplies dopamine to accumbens and frontal cortex. It signals reward and the surprise of an unexpected one.,10.1038/nature10754,22258508,part
+RN,,"Receives cerebellar and motor input, and passes most of it to the inferior olive in people.",10.1007/s12311-009-0145-1,19898914,part
+SC,,Turns the eyes and head towards a target.,10.1016/0166-2236(92)90169-9,1377424,full
+IC,,Brings together the auditory signals of the brainstem on their way to the thalamus.,10.1523/jneurosci.2173-17.2018,29483283,part
+PTR,,"Controls the light reflex of the pupil, through the olivary pretectal nucleus.",10.1016/j.tics.2020.03.005,32331857,full
+CB,,"Adjusts the timing, force and accuracy of movement, learns from error, and adds to thought and emotion.",10.1016/j.neulet.2018.07.005,29997061,part
+CBV,,"Controls posture, gait and eye movement. Its back part is linked with emotion.",10.1007/s12311-022-01373-9,35414041,part
+VeF,,Uses balance signals to steady gaze and posture.,10.1007/s10827-021-00790-9,34003422,part
+CBPV,,"Helps to control reaching and grasping, and to correct limb movements while they are under way.",10.1002/9780470515563.ch13,9949824,part
+CBLP,,"Takes part in planning, language and working memory through loops with the association cortex.",10.1016/j.cortex.2009.11.008,20152963,part
+CBLA,,"Takes part in movement and touch, with a map of the body.",10.1016/j.neuroimage.2008.08.039,18835452,part
+CbDN,,"Send almost all of the output of the cerebellum, to thalamus, red nucleus and brainstem.",10.1523/jneurosci.19-04-01446.1999,9952421,part
+DT,,Sends the output of the lateral cerebellum through the thalamus to motor and prefrontal cortex.,10.1111/j.1749-6632.2002.tb07575.x,12582061,full
+PnBa,,Relays signals from the cortex to the opposite cerebellum.,10.1152/jn.00602.2002,12740419,part
+PnEN,,"Move the jaw, the face and, through the sixth nerve, turn the eye outwards.",10.1523/jneurosci.1391-17.2017,28842421,part
+8Co,,Receive sound from the ear and start separate pathways for its timing and pitch.,10.1146/annurev.physiol.61.1.497,10099699,part
+8Ve-p,,"Use balance signals to steady the eyes, head and posture.",10.1111/jnc.13554,26823384,full
+SOC,,Compares sound at the two ears to find where it comes from.,10.1016/s0361-9230(03)00050-9,12787867,part
+NC,,"Supplies noradrenaline to almost the whole brain, and sets alertness and attention.",10.1016/s0165-0173(03)00143-7,12668290,part
+PB,,"Passes on signals of taste, pain and breathing, and helps to keep us awake.",10.1523/jneurosci.0587-23.2023,37451980,part
+PTg,,"Takes part in gait, posture, sleep and arousal.",10.1016/j.nbd.2018.08.014,30149181,full
+PnRF,,Drives gaze to the same side through its paramedian part. Other cell groups help to produce REM sleep with loss of muscle tone.,10.1148/rg.331125033,23322826,part
+10N,,"Controls the gut, stomach and other organs through the vagus nerve.",10.1053/j.gastro.2017.08.069,28912019,part
+Sol,,"Receives taste and signals from heart, lungs and gut, and starts their reflexes.",10.1016/s1566-0702(00)00215-0,11189015,part
+Amb,,"Moves the palate, pharynx and larynx for swallowing and speech, and slows the heart.",10.1016/s0361-9230(99)00232-4,10709959,part
+12N,,Moves the tongue.,10.1177/10454411010120010101,11349959,part
+Sp5,,Receives pain and temperature from the face.,10.1002/ana.99,11310627,part
+MoSR,,"Relay fine touch, vibration and position sense from the body to the opposite thalamus.",10.1016/s0361-9230(01)00431-2,11275414,part
+IO,,"Sends climbing fibres to the cerebellum, which signal errors and timing.",10.1073/pnas.1302310110,24046366,full
+MoRF,,"Generates the rhythm of breathing (in the preBötzinger complex), and helps to control blood pressure and muscle tone.",10.1146/annurev.physiol.60.1.385,9558470,part
+MoRa,,"Send serotonin to the spinal cord, and adjust pain, breathing and body temperature.",10.1146/annurev.neuro.24.1.737,11520917,part
+AP,,"Senses toxins and hormones in the blood, and triggers vomiting.",10.1016/j.physbeh.2012.06.002,22722099,part
+py,,Carries voluntary movement from cortex to spinal cord. Most of its fibres cross in the lower medulla.,10.1523/jneurosci.3165-15.2015,26586827,part
+SpC,,"Carries signals between brain and body, and runs its own reflexes and rhythms, such as those of walking.",10.1016/j.brainresrev.2007.08.006,17936363,part
+SpIX,,"Holds the motor neurons, the last step of every voluntary movement.",10.1007/978-3-031-07167-6_9,36066827,full
+LV,,Hold and move the cerebrospinal fluid that the choroid plexus makes.,10.1152/physrev.00004.2013,24137023,part
+ac,,Links the temporal lobes and olfactory areas of the two sides.,10.1016/j.wneu.2020.11.157,33290898,part
+ar,,Carries sound from the medial geniculate nucleus to the auditory cortex.,10.1007/s00429-017-1471-6,28866840,full
+al,,Carries the output of the internal pallidum round the internal capsule to the thalamus.,10.1016/j.brainres.2016.04.016,27064077,part
+lf,,Carries the output of the internal pallidum through the internal capsule to the thalamus.,10.1016/j.brainres.2016.04.016,27064077,part
+af,,Links temporal and frontal language areas on the left. It takes part in matching speech sounds with the movements that make them.,10.1016/j.cortex.2014.07.001,25128898,part
+cor,,Carries the fibres between the cortex and the internal capsule as they fan out.,,,
+fim,,Carries fibres of the hippocampus into the fornix.,10.1155/2012/176157,22934160,full
+mtt,,Carries signals from the mammillary body to the anterior thalamus. Damage impairs memory.,10.1016/j.neuropsychologia.2009.10.019,19879886,full
+mfb,,"Carries dopamine and other fibres between midbrain, hypothalamus and accumbens, and takes part in reward.",10.1159/000324065,21508625,part
+or,,Carries vision from the lateral geniculate nucleus to the primary visual cortex.,10.1212/01.wnl.0000172858.20354.73,16116123,part
+or-lp,,Carries the signals of the upper visual field round the front of the temporal horn.,10.1186/s12883-019-1537-6,31779601,part
+offi,,Links the frontal lobe with the occipital and temporal lobes. On the left it takes part in word meaning.,10.1093/brain/awt205,23975453,part
+on,,"Carries vision from the eye, as the axons of retinal ganglion cells.",10.1523/jneurosci.20-12-04615.2000,10844031,part
+ox,,"Lets the fibres from the nasal half of each retina cross, so that each hemisphere sees the opposite visual field.",10.1136/bjo-2022-322235,36575620,part
+ot,,Carries the signals of the opposite visual field to the lateral geniculate nucleus and midbrain.,10.1016/b978-0-12-821377-3.00003-9,33832687,part
+st,,Links the amygdala with the bed nucleus and hypothalamus.,,,
+smt,,Carries signals from the basal forebrain and hypothalamus to the habenula.,10.1016/0006-8993(86)90347-1,2424555,part
+lost,,Carries smell from the olfactory bulb to the olfactory cortex.,,,
+SFG,,"Its medial part takes part in starting and ordering movements, and its lateral part in working memory.",,,
+PrCun,,"Takes part in imagery, recall of one's own past and self-awareness.",10.1093/brain/awl004,16399806,full
+PLT,,"Takes part in analysing complex sounds, speech included. It is often larger on the left.",10.1016/s0165-0173(98)00047-2,9974150,part
+TP,,"Takes part in knowledge of concepts and people, and in social and emotional processing.",10.1093/brain/awm052,17392317,part
+FrO,,"Takes part in control of the face, mouth and tongue, and in starting speech.",10.7705/biomedica.v28i2.89,18719720,part
+PaO,,"Holds the secondary somatosensory cortex, which processes touch and pain.",10.1016/s0304-3959(00)00350-x,10924804,part
+LiG,,"Processes the upper visual field, and takes part in seeing colour and in word reading.",,,
+SCG,,Takes part in mood and in control of the heart and other organs.,10.1152/jn.00875.2018,31314668,part
+ChoLV,,Makes cerebrospinal fluid and forms the barrier between blood and this fluid.,10.1016/j.cell.2021.04.003,33932339,full
+OVLT,,"Senses how concentrated the blood is, and helps to set thirst and vasopressin release.",10.1523/jneurosci.5420-13.2015,26338329,full
+SFO,,"Senses angiotensin and other hormones in the blood, and drives thirst.",10.1152/physrev.1998.78.3.583,9674690,part
+Me5,,"Holds the cell bodies of the fibres that sense jaw position, and serves the jaw jerk.",10.1002/cne.901920112,7410611,part
+MnR,,"Sends serotonin to the hippocampus and septum, and affects their rhythms.",10.1016/s0306-4522(97)00239-x,9330355,part
+SN,,"Supplies dopamine to the striatum through its compact part, and sends out the signals of the basal ganglia through its reticular part.",,,
+IP,,Receives the output of the medial habenula. In animals it takes part in nicotine aversion and withdrawal.,10.1523/jneurosci.4934-08.2009,19279237,part
+InC,,"Holds vertical and torsional gaze steady, and sets head posture.",10.1212/wnl.54.10.1985,10822441,part
+MTc,,"Serves reflex orienting: its upper pair of colliculi for sight, its lower pair for sound.",,,
+PBG,,Works with the superior colliculus. In mice it takes part in escape from threat seen above.,10.1016/0006-8993(78)90969-1,77176,part
+bic,,Carries sound from the inferior colliculus to the medial geniculate nucleus.,,,
+cpd,,Carries motor and pontine fibres from the cortex to brainstem and spinal cord.,10.1007/s00401-019-02075-z,31542807,part
+poc,,Lets fibres for upward gaze and the light reflex of the pupil cross.,10.3390/brainsci11111469,34827468,part
+scp,,Carries most of the output of the cerebellum to the red nucleus and thalamus.,10.3171/2015.4.jns142741,26452117,full
+fr,,Carries signals from the habenula to the interpeduncular nucleus and midbrain.,10.1523/jneurosci.06-03-00613.1986,3958786,part
+r3,,"Carries fibres to four eye muscles, the eyelid, the pupil and the lens.",10.1016/j.jstrokecerebrovasdis.2020.105555,33360510,full
+r4,,"Carries fibres to the superior oblique muscle, which turns the eye down when it looks inwards.",10.1002/cne.902540107,3805355,part
+Pr5,,Receives touch from the face and passes it to the thalamus.,10.1038/s41467-020-17087-7,32620835,part
+LLN,,Relay timing and pattern of sound on the way to the inferior colliculus.,10.1002/cne.901970410,7229134,part
+TrZ,,"Turns signals from the opposite ear into inhibition, for locating sound.",10.1113/jphysiol.2010.191973,20519310,full
+SubC,,Helps to produce the loss of muscle tone in REM sleep.,10.31083/jin38979,40919623,full
+Bar,,Triggers emptying of the bladder.,10.1016/0306-4522(94)90320-4,7816195,part
+LDTg,,"Sends acetylcholine to thalamus and midbrain, and takes part in REM sleep and arousal.",10.1002/cne.903300410,7686567,part
+KF,,Helps to shape the switch between breathing in and out.,10.1113/jp270822,26175072,full
+DTg,,Takes part in signals of head direction in rodents.,10.1037/0735-7044.115.3.571,11439447,full
+8Ve,,Use balance signals to steady gaze and posture.,10.1113/jphysiol.1986.sp015998,3487644,part
+PrH,,Holds the eye steady after a horizontal gaze shift.,10.1097/00001756-199201000-00026,1611041,full
+PrCbN,,"Gather signals from cortex, brainstem and cord, and pass them to the cerebellum.",10.7554/elife.00400,23467508,part
+PrBo,,Generates the rhythm of breathing in.,10.1038/s41467-018-03223-x,29483589,full
+RAmb,,"Takes part in breathing out, voice and other actions that need raised pressure in the trunk.",10.1007/s001140050519,9762689,part
+ctg,,"Carries fibres from the red nucleus to the inferior olive, and others that run up to the thalamus.",10.1007/bf00314146,90131,part
+cuf,,"Carries touch, vibration and position sense from the arm.",,,
+gr,,"Carries touch, vibration and position sense from the leg.",,,
+ml,,"Carries touch, vibration and position sense to the thalamus.",10.21315/mjms2023.30.2.16,37102052,full
+ll,,Carries sound to the inferior colliculus.,,,
+mlf,,"Links the nuclei that move the two eyes, so that they turn together.",10.1148/rg.331125033,23322826,full
+mcp,,Carries signals from the pons to the opposite cerebellum.,10.1227/01.neu.0000350865.85697.18,20173569,part
+icp,,"Carries signals from the spinal cord and medulla to the cerebellum, climbing fibres included.",,,
+sol,,"Carries taste and signals from heart, lungs and gut into the solitary nucleus.",10.1152/jn.1986.55.5.1076,3012009,part
+sp5,,Carries pain and temperature from the face down to the spinal trigeminal nucleus.,10.1002/ana.99,11310627,part
+slh,,Carries pain and temperature from the opposite side of the body.,10.1093/braincomms/fcaf237,40574969,full
+tsp,,Carries signals from the superior colliculus that turn the head.,10.1016/s0079-6123(05)51017-3,16221600,part
+xpy,,"Lets most corticospinal fibres cross, so that each hemisphere moves the opposite side.",10.1002/dneu.22455,27706924,full
+r7,,"Carries fibres to the muscles of the face, and others for tears, saliva and taste.",,,
+r5,,Carries sensation from the face and the motor fibres for chewing.,10.1002/cne.902500205,3745510,part
+r8,,Carries hearing and balance from the inner ear.,10.1148/radiology.202.3.9051033,9051033,part
+r12,,Carries fibres to the muscles of the tongue.,,,
+r10,,"Carries fibres to palate, larynx, heart and gut, and brings signals back from these organs.",10.1016/j.jneumeth.2019.108325,31260728,full
+r9,,"Carries taste and touch from the back of the tongue, and signals of blood pressure and oxygen from the neck.",10.1016/j.neuchi.2009.01.018,19304301,part
+r6,,"Carries fibres to the lateral rectus muscle, which turns the eye outwards.",10.5603/fm.2015.0037,26050813,full
+FNCb,,"Uses balance signals to steady gaze and posture, and keeps smooth pursuit accurate.",10.1097/wno.0000000000000456,27643747,part
+PrCG,M1C,,,,
+PoCG,S1C,,,,
+SPL,SPC,,,,
+IPL,IPC,,,,
+STG,SLTC,,,,
+MTG,MTC,,,,
+ITG,ITC,,,,
+FuGt,MITC,,,,
+TTG,A1C,,,,
+PHG,PPHC,,,,
+CgG,MCC,,,,
+HiF,HIP,,,,
+IFG,VFC,,,,
+MFG,DFC,,,,
+FP,A10,,,,
+InL,ICx,,,,
+SubTH,STH,,,,
+VTR,VTA,,,,
+FuGo,ESOC,,,,
+IOG,ESOC,,,,
+SOG,ESOC,,,,
+Cun,ESOC,,,,
+OP,V1C,,,,
+ReG,OFCm,,,,
+MOrG,OFCm,,,,
+AOrG,OFC,,,,
+POrG,OFC,,,,
+LOrG,OFC,,,,
+PCLr,M1C,,,,
+PCLc,S1C,,,,
+PLP,SLTC,,,,
+ACb,CBLA,,,,
+CbVI,CBLP,,,,
+CbVIIa1,CBLP,,,,
+CbVIIa2,CBLP,,,,
+CbVIIb,CBLP,,,,
+opt,OFC,,,,
+sst,or,,,,
+MoPy,py,,,,
+lfpn,cpd,,,,
+pncb,mcp,,,,
+me5,Me5,,,,
+HTHtub,HTH,,,,

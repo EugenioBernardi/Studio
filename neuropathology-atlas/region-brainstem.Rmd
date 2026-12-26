@@ -129,6 +129,14 @@ P("PF-brainstem-J", "Level J, the most caudal. The gracile and cuneate nuclei ta
 
 The same nuclei on Nissl stain are on the [cranial nerve page](region-cranial.html).
 
+## What each structure does
+
+These are this atlas's own short texts, on the structures outlined on the Allen human brain atlas. Each paper was compared as an abstract only: "Source" supports the text, "Related paper" only part of it, or in another species. An empty space means that no fitting paper was found. The [index of brain structures](region-structures.html) covers the smaller parts.
+
+```{r}
+source("R/structures.R"); function_table("region-brainstem")
+```
+
 ## What each disease does here
 
 | Structure | Lewy body disease | MSA | PSP | Alzheimer's disease |

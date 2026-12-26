@@ -84,6 +84,14 @@ P("PF-cells-6", "Long, slender, spindle-shaped neurons in layers V and VI, with 
 
 In the subgenual part of area 24, most large deep-layer neurons are spindle-shaped and large pyramids are scarce [@glianeuron2016].
 
+## What each structure does
+
+These are this atlas's own short texts, on the structures outlined on the Allen human brain atlas. Each paper was compared as an abstract only: "Source" supports the text, "Related paper" only part of it, or in another species. An empty space means that no fitting paper was found. The [index of brain structures](region-structures.html) covers the smaller parts.
+
+```{r}
+source("R/structures.R"); function_table("region-cortex")
+```
+
 ## What each disease does here
 
 | Disease | Where in the cortex | Page |

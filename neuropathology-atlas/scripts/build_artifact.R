@@ -76,18 +76,21 @@ block <- \(title, links) sprintf("<div><h2>%s</h2>%s</div>", title, paste(links,
 lists <- \(section) paste(vapply(Filter(\(g) section_of(slug(g$menu[[1]]$href)) == section, groups), \(g) block(g$text, vapply(g$menu, link, "")), ""), collapse = "")
 sights <- \(section) paste(vapply(know[[section]], \(s) sprintf('<a href="%s"><img src="img/%s.jpg" alt="" loading="lazy"><b>%s</b><span>%s</span></a>', page_link(s[2], s[1]), if (startsWith(s[1], "AL-")) paste0("thumb-", s[1]) else s[1], s[3], s[4]), ""), collapse = "")
 pages <- paste(vapply(c(ids, "gallery", "selftest", "sources"), page, ""), collapse = "\n")
-quiz <- selftest_questions(quiz_images(), img = \(id) paste0("img/", id, ".jpg"), link = page_link)
-stopifnot("self-test image not on a page" = all(sub("img/", "", quiz$img) %in% names(jobs)))
+# Test images that are on a page come from that page; the others wait in an inert <template>, packed as one bundle.
+quiz <- selftest_questions(quiz_images(), img = \(id) NA_character_, link = page_link)
+stopifnot("self-test image not on its page" = all(vapply(quiz$more[quiz$on], \(m) grepl(sprintf('id="%s"', substring(m, 2)), pages, fixed = TRUE), NA)))
+extra <- quiz$id[!quiz$on]; jobs[paste0(extra, ".jpg")] <- as.list(quiz_images()$image_url[match(extra, quiz_images()$image_id)])
+store <- paste0('<template id="selftest-store">', paste(sprintf('<img src="img/%s.jpg" data-id="%s" alt="">', extra, extra), collapse = ""), "</template>")
 heading <- \(p) vapply(p, \(x) rmarkdown::yaml_front_matter(paste0(x, ".Rmd"))$title, "")
 # The viewer takes each picture from the figure on its own page, so its data carries no image address.
 pairs <- viewer_pairs(quiz_images(), page_notes(), img = \(id, url) NA_character_, link = page_link, title = heading)
 stopifnot("viewer image not on a page" = all(vapply(c(pairs$a$more, pairs$b$more), \(m) grepl(sprintf('id="%s"', substring(m, 2)), pages, fixed = TRUE), NA)))
 ix <- structure_index(); at_page <- unique(na.omit(ix$p))
-sx <- list(rows = ix, types = as.list(fact_types), doi = "https://doi.org/", pages = sapply(at_page, \(p) list(heading(p)[[1]], page_link(p)), simplify = FALSE))
+sx <- list(does = functions_data(), rows = ix, types = as.list(fact_types), doi = "https://doi.org/", pages = sapply(at_page, \(p) list(heading(p)[[1]], page_link(p)), simplify = FALSE))
 h <- txt("artifact/template.html"); n <- format(nrow(x), big.mark = ",")
 fill <- c(words, list(MENU = paste0(lists("anatomy"), lists("pathology"), block("Practice and reference", '<a href="#gallery">Beautiful images</a><a href="#selftest">Self-test</a><a href="#catalogue">Image catalogue</a><a href="#sources">Sources and reuse</a>')),
   ANATOMYLISTS = lists("anatomy"), PATHOLOGYLISTS = lists("pathology"), ANATOMYSIGHTS = sights("anatomy"), PATHOLOGYSIGHTS = sights("pathology"),
-  PAGES = pages, NP = nrow(pairs), NS = format(nrow(ix), big.mark = ","), VIEWCSS = txt("viewer/viewer.css"), VIEWJS = txt("viewer/viewer.js"), VIEWDATA = json_block(pairs, "viewer-data"), SXJS = txt("viewer/structures.js"), SXDATA = json_block(sx, "structure-data"), NQ = nrow(quiz), TESTCSS = txt("selftest/selftest.css"), TESTJS = txt("selftest/selftest.js"), TESTDATA = selftest_data(quiz), N = n))
+  PAGES = pages, NP = nrow(pairs), NS = format(nrow(ix), big.mark = ","), VIEWCSS = txt("viewer/viewer.css"), VIEWJS = txt("viewer/viewer.js"), VIEWDATA = json_block(pairs, "viewer-data"), SXJS = txt("viewer/structures.js"), SXDATA = json_block(sx, "structure-data"), NQ = nrow(quiz), TESTCSS = txt("selftest/selftest.css"), TESTJS = txt("selftest/selftest.js"), TESTDATA = paste0(store, selftest_data(quiz)), N = n))
 for (k in names(fill)) h <- gsub(paste0("{{", k, "}}"), fill[[k]], h, fixed = TRUE)
 z <- function(v) ifelse(is.na(v), "", v)
 d <- data.frame(id = x$image_id, title = z(x$title), disease = z(x$disease), stain = z(x$stain), region = z(x$region), lesion = z(x$lesion_mentioned), caption = z(x$caption), url = x$page_url)

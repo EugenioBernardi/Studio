@@ -106,6 +106,14 @@ P("AL-cells-tectum", "Both healthy. Left, the surface of the superior colliculus
 
 **Use this as the normal comparison** for the PSP tectum shown below, where almost no neurons are left.
 
+## What each structure does
+
+These are this atlas's own short texts, on the structures outlined on the Allen human brain atlas. Each paper was compared as an abstract only: "Source" supports the text, "Related paper" only part of it, or in another species. An empty space means that no fitting paper was found. The [index of brain structures](region-structures.html) covers the smaller parts.
+
+```{r}
+source("R/structures.R"); function_table("region-midbrain")
+```
+
 ## What each disease does here
 
 ### PSP: tau everywhere except the peduncles

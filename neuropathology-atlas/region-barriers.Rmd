@@ -87,6 +87,14 @@ grid(
 
 **A closed canal is normal in adults.** The WashU author puts the usual time of closure around puberty. The leftover cells are not a tumour or an infiltrate.
 
+## What each structure does
+
+These are this atlas's own short texts, on the structures outlined on the Allen human brain atlas. Each paper was compared as an abstract only: "Source" supports the text, "Related paper" only part of it, or in another species. An empty space means that no fitting paper was found. The [index of brain structures](region-structures.html) covers the smaller parts.
+
+```{r}
+source("R/structures.R"); function_table("region-barriers")
+```
+
 ## Look-alikes to remember
 
 ```{r}

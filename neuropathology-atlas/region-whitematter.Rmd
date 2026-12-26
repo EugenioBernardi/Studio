@@ -180,6 +180,14 @@ P("PF-wm-wmh", "FLAIR on the left, myelin stain on the right, where normal white
 **Inference, not a finding.** In someone with suspected Alzheimer's disease, bright parietal white matter should not by itself add a diagnosis of vascular dementia. Part of it may be axons dying behind diseased cortex [@mcaleese2017], and signal beside the ventricles overstates myelin loss [@wmh2013]. Lacunes, strategic infarcts and irregular confluent lesions are better evidence. No study read here tested this as a rule.
 </div>
 
+## What each structure does
+
+These are this atlas's own short texts, on the structures outlined on the Allen human brain atlas. Each paper was compared as an abstract only: "Source" supports the text, "Related paper" only part of it, or in another species. An empty space means that no fitting paper was found. The [index of brain structures](region-structures.html) covers the smaller parts.
+
+```{r}
+source("R/structures.R"); function_table("region-whitematter")
+```
+
 ## Is this white matter abnormal?
 
 | What you see | Normal explanation | What would make it disease |

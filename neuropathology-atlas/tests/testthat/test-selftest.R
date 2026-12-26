@@ -1,14 +1,14 @@
 root <- "../.."
 pool <- quiz_images(root)
 bank <- file.path(root, "data/selftest.csv")
-ask <- function(f = bank) selftest_questions(pool, NULL, \(p, i) paste0(p, "#", i), f)
+ask <- function(f = bank) selftest_questions(pool, NULL, \(p, i = NULL) paste0(p, if (!is.null(i)) paste0("#", i)), f, root)
 broken <- function(edit) { q <- edit(readr::read_csv(bank, show_col_types = FALSE)); f <- tempfile(fileext = ".csv"); readr::write_csv(q, f, na = ""); f }
 
-test_that("every question is complete and its image is on the page it links to", {
+test_that("every question is complete, and links to its figure or, for an image on no page, to a page", {
   q <- readr::read_csv(bank, show_col_types = FALSE)
   expect_equal(nrow(ask()), nrow(q))
-  on_page <- mapply(\(p, i) any(grepl(paste0(if (startsWith(i, "WU-")) 'W("' else 'P("', i, '"'), readLines(file.path(root, paste0(p, ".Rmd")), warn = FALSE), fixed = TRUE)), q$page, q$image_id)
-  expect_equal(q$image_id[!on_page], character())
+  expect_equal(ask()$on, grepl("#", ask()$more)); expect_true(all(ask()$on[!startsWith(q$image_id, "WU-")]))
+  expect_equal(on_page("disease-ad", c("WU-c77be71f", "WU-none"), root), c(TRUE, FALSE))
 })
 test_that("the question never contains its own answer", {
   q <- ask(); expect_equal(q$id[mapply(\(a, s) grepl(tolower(a), tolower(s), fixed = TRUE), q$a, q$q)], character())

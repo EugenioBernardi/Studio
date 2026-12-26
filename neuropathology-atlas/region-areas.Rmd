@@ -107,6 +107,14 @@ In a three-dimensional map of the layers in one whole brain, total thickness inc
 
 **Practical point:** a thin visual cortex is normal. Compare thickness only with the same area in a control.
 
+## What each structure does
+
+These are this atlas's own short texts, on the structures outlined on the Allen human brain atlas. Each paper was compared as an abstract only: "Source" supports the text, "Related paper" only part of it, or in another species. An empty space means that no fitting paper was found. The [index of brain structures](region-structures.html) covers the smaller parts.
+
+```{r}
+source("R/structures.R"); function_table("region-areas")
+```
+
 ## Which areas to compare in disease
 
 | Question | Area to look at | Page |

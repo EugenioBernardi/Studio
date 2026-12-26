@@ -6,6 +6,7 @@
 .st-bar{display:flex;flex-wrap:wrap;gap:4px 20px;justify-content:space-between;font-weight:600;margin:0 0 12px}
 .st-q{display:grid;grid-template-columns:minmax(0,595px) minmax(230px,1fr);gap:20px 28px;align-items:start}
 .st-q img{display:block;max-width:100%;max-height:74vh;width:auto;height:auto;background:#fff}
+.st-img{min-height:240px}
 .st-stem{font-size:19px;line-height:1.4;font-weight:600;margin:0 0 14px}.st-stem:focus{outline:0}
 .st-opts{display:grid;gap:10px}
 .st .st-opt{text-align:left;background:var(--f);color:inherit;font-weight:500;overflow-wrap:anywhere}.st .st-opt:not(:disabled):hover{border-color:var(--k)}

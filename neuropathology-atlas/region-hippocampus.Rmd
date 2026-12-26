@@ -80,6 +80,14 @@ grid(
 P("AL-entorhinal", "Left: the islands of layer II show as a row of dark beads under the surface. Right: one island close up, with a cell-poor gap below it.")
 ```
 
+## What each structure does
+
+These are this atlas's own short texts, on the structures outlined on the Allen human brain atlas. Each paper was compared as an abstract only: "Source" supports the text, "Related paper" only part of it, or in another species. An empty space means that no fitting paper was found. The [index of brain structures](region-structures.html) covers the smaller parts.
+
+```{r}
+source("R/structures.R"); function_table("region-hippocampus")
+```
+
 ## What disease does here
 
 ### Alzheimer's disease

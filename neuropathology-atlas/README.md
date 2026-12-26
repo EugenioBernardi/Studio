@@ -45,7 +45,7 @@ Stain, region and lesion labels are automatic, taken from titles and captions. R
 | `scripts/pack_artifact.R` | Turn that into `_publish/`, the folder to upload. An artifact holds at most 512 files and 256 MiB, plus 1 GiB of assets, so the large anatomy plates are assets and photos are packed page by page. All are recompressed without loss. Needs `jpegtran` and `cwebp` |
 | `data/asset_ids.csv` | The plates already uploaded as assets, with their addresses |
 | `data/pairs.csv`, `compare-viewer.Rmd` | The side-by-side viewer: one row per pair of images. Both must already be on a page |
-| `data/structures/`, `region-structures.Rmd` | The structure index: the Allen list, the facts (`acronyms\|P, C or A\|fact`) and the sources of those checked |
+| `data/structures/`, `region-structures.Rmd` | The structure index: the Allen list, the facts (`acronyms\|P, C or A\|fact`) and the sources of those checked. `functions.csv` says what each main structure does; `same_as` lets a gyrus or tract use another's text, and `function_table()` in `R/structures.R` prints the table on each region page |
 | `viewer/` | Script and style of both |
 | `tests/testthat.R` | Tests |
 
@@ -66,7 +66,7 @@ Copy `disease-psp.Rmd`, pick images by `image_id`, and add the page to `_site.ym
 ## Status
 
 Written: two foundation pages (stains; basic reactions and artefacts), thirteen regions, an index of structures, thirty-four diseases, ten comparison pages and a quarterly page of new research. The navigation menu in `_site.yml` lists them.
-Self-test: the questions are rows in `data/selftest.csv`; add a row to add a question. The image can be any `image_id` from the WashU catalogue or `figure_id` from `data/paper_figures.csv`. It must already be on the page named in the `page` column.
+Self-test: the questions are rows in `data/selftest.csv`; add a row to add a question. The image can be any `image_id` from the WashU catalogue or `figure_id` from `data/paper_figures.csv`. If it is a figure on the page named in the `page` column, the answer links to it there; otherwise the answer links to that page as further reading, and the image is bundled for the self-test.
 The spinocerebellar ataxia page uses paper figures, because WashU has no album for them.
 
 ## Credit

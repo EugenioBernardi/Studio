@@ -50,8 +50,9 @@ cut_at <- regexpr('<div id="[a-z0-9-]+" data-page="[^"]*" class="band" hidden>',
 starts <- gregexpr('<div id="[a-z0-9-]+" data-page="[^"]*" class="band" hidden>', h)[[1]]
 part <- substring(h, starts, c(starts[-1] - 1, nchar(h)))
 names(part) <- sub('^<div id="([^"]+)".*', "\\1", substr(part, 1, 200))
-quiz <- sub('.*id="selftest-data">(.*)', "\\1", h)
-loose <- wu[vapply(wu, \(f) grepl(f, substr(h, 1, cut_at), fixed = TRUE) || grepl(paste0("img/", f), quiz, fixed = TRUE), NA)]
+# Images used only by the self-test sit in its <template>: they get a bundle of their own.
+k <- length(part); cut <- regexpr('<template id="selftest-store">', part[[k]], fixed = TRUE); part <- c(part, `selftest-store` = substring(part[[k]], cut)); part[[k]] <- substr(part[[k]], 1, cut - 1)
+loose <- wu[vapply(wu, \(f) grepl(f, substr(h, 1, cut_at), fixed = TRUE), NA)]
 home <- at <- c()
 for (p in names(part)) {
   use <- setdiff(wu[vapply(wu, \(f) grepl(paste0('src="img/', f, '"'), part[[p]], fixed = TRUE), NA)], c(loose, home))
