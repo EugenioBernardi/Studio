@@ -44,3 +44,12 @@ test_that("cerebellum: off by default, learns to predict its input, lesionable",
   fr <- run(s0, P2, 300, list(cb_plastic=0), 4); expect_identical(fr$state$Pk, s0$Pk)
   expect_lt(mean(b$trials$cberr[200:300]), mean(fr$trials$cberr[200:300]))
   z <- run(s0, P2, 60, list(cb=0), 4); expect_identical(z$gate, a$gate) })
+test_that("striatum and gates can be frozen separately", {
+  a <- run(s0, P0, 60, list(str_plastic=0), 4)$state; b <- run(s0, P0, 60, list(gate_plastic=0), 4)$state
+  expect_identical(a$sF, s0$sF); expect_false(identical(a$gate, s0$gate)); expect_identical(b$gate, s0$gate); expect_false(identical(b$sF, s0$sF)) })
+test_that("metaplasticity: off by default, slows code change with use, lesionable", {
+  P1 <- modifyList(P0, list(m0=1)); a <- run(s0, P0, 100, list(), 4); b <- run(s0, P1, 100, list(), 4)
+  expect_identical(run(s0, P1, 100, list(meta=0), 4)$state$Wh, a$state$Wh)
+  old <- b$state; for (k in c("mD","mC","mI")) { expect_true(all(b$state[[k]] >= 0) && any(b$state[[k]] > 0)); old[[k]] <- old[[k]] + 1000 }
+  move <- function(s, w) sum(abs(run(s, P1, 60, list(), 5)$state[[w]] - s[[w]]))
+  for (w in c("Fu","Wh","Wd")) expect_lt(move(old, w), .1*move(b$state, w)) })
