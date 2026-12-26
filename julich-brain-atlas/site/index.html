@@ -22,11 +22,12 @@ button{cursor:pointer}
 .seg button{background:none;border:0;padding:0 11px;min-height:36px;color:#cdbfd8}
 .seg button+button{border-left:1px solid #4a3a5c}
 .seg [aria-pressed=true]{background:#efe6f5;color:#1f1330}
-#gotr{background:#ff7dab;color:#1f1330;border:0;border-radius:6px;min-height:36px;padding:0 14px;font-weight:600}
 #tools select,#mni input{background:#24182f;border:1px solid #4a3a5c;border-radius:6px;min-height:36px;padding:0 8px;color:#efe6f5}
 input[type=range]{accent-color:#ff7dab;width:96px}
 #v3{position:relative;overflow:hidden}
 #gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#hid{position:absolute;right:10px;top:6px;display:flex;background:#130c1cd9;border:1px solid #4a3a5c;border-radius:6px;font-size:14px;overflow:hidden}#hid[hidden]{display:none}
+#hid button{background:none;border:0;min-height:36px;padding:0 11px;color:#efe6f5}#hid button+button{border-left:1px solid #4a3a5c}#hid button:disabled{opacity:.45}
 #tip{position:absolute;pointer-events:none;background:#efe6f5;color:#1f1330;font-size:14px;padding:3px 8px;border-radius:4px;white-space:nowrap;display:none;z-index:3}
 #legend{background:#120c1acc;border-radius:6px;position:absolute;left:14px;bottom:10px;font-size:13px;color:#cdbfd8;display:flex;flex-wrap:wrap;gap:3px 12px;max-width:90%;pointer-events:none}
 #legend i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:5px;vertical-align:-1px}
@@ -83,9 +84,14 @@ nav [aria-selected=true]{color:var(--ink);border-color:var(--acc);font-weight:60
 .row{display:flex;gap:9px;align-items:center;width:100%;background:none;border:0;border-bottom:1px solid var(--line);padding:6px 0;text-align:left;min-height:44px}
 .row:hover{background:var(--soft)}.row i{flex:none;width:12px;height:12px;border-radius:3px}.row small{color:var(--mut);display:block;font-size:13px}
 .row[aria-pressed=true] strong{color:var(--acc)}
+.rw{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}.rw .row{border:0;flex:1}
+.eyes{display:inline-flex;gap:4px;flex:none}.eyes button{width:36px;min-height:36px;border:1px solid var(--line);border-radius:6px;background:var(--ink);color:var(--bg);font-size:14px;padding:0}
+.eyes [aria-pressed=false]{background:none;color:var(--mut);text-decoration:line-through}.eyes [aria-pressed=mixed]{background:var(--soft);color:var(--ink);border-color:var(--ink)}
+.grp{position:relative}.grp>.eyes{position:absolute;right:0;top:2px}.grp summary{padding-right:88px;user-select:none;-webkit-user-select:none;touch-action:manipulation;gap:8px;list-style:none}.grp summary::-webkit-details-marker{display:none}
+.grp summary::before{content:"";flex:none;width:7px;height:7px;border:solid var(--mut);border-width:0 2px 2px 0;transform:rotate(-45deg);transition:transform .12s}.grp details[open]>summary::before{transform:rotate(45deg)}.grp .in{padding-left:14px;border-left:1px solid var(--line);margin-left:3px}
+.crumb{display:flex;flex-wrap:wrap;gap:0 6px;align-items:center;font-size:14px;color:var(--mut)}.crumb button{background:none;border:0;padding:0;min-height:28px;color:var(--mut);text-decoration:underline;text-underline-offset:3px}
 table{border-collapse:collapse;font-size:14px;width:100%;margin:6px 0}th,td{text-align:left;padding:5px 8px 5px 0;border-bottom:1px solid var(--line)}th{color:var(--mut);font-weight:400}
 .src{border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:14px}
-#fill{width:18px;height:18px;accent-color:#ff7dab}
 details summary{cursor:pointer;min-height:40px;display:flex;align-items:center;font-weight:600}
 ol{padding-left:20px;font-size:14px;margin:0}li{margin-bottom:6px;overflow-wrap:anywhere}a{color:var(--acc)}
 #load{position:fixed;inset:0;background:var(--stage);color:#efe6f5;display:grid;place-content:center;gap:12px;z-index:9;padding:24px;text-align:center}
@@ -97,20 +103,16 @@ ol{padding-left:20px;font-size:14px;margin:0}li{margin-bottom:6px;overflow-wrap:
 <main id="app">
 <section id="stage" aria-label="Brain views">
  <div id="tools">
-  <button id="gotr">Tracts</button>
-  <span class="seg" id="shape"><button data-v="pial">Folded</button><button data-v="infl">Inflated</button></span>
   <span class="seg" id="hemi"><button data-v="L">Left</button><button data-v="B">Both</button><button data-v="R">Right</button></span>
   <span class="seg" id="drag" title="What dragging the 3D brain does. Right-drag or two fingers always move it."><button data-v="turn">Rotate</button><button data-v="move">Move</button></span>
+  <span class="seg"><button id="hidem" aria-pressed="false" title="While this is on, a click on the 3D brain hides that structure">Hide</button></span>
   <span class="seg" id="view"><button data-v="lat">Lateral</button><button data-v="med">Medial</button><button data-v="top">Top</button><button data-v="bot">Base</button><button data-v="ant">Front</button></span>
   <label>Cortex <input type="range" id="op" min="0" max="100" value="100" aria-label="Cortex opacity"></label>
-  <label title="Show structures that Julich-Brain does not chart, taken from other atlases"><input type="checkbox" id="fill"> Fill gaps</label>
   <label>Colour <select id="mode"></select></label>
-  <span class="seg" id="conv" title="Slice orientation"><button data-v="rad">Radiological</button><button data-v="neu">Neurological</button></span>
   <label>Overlay <input type="range" id="ov" min="0" max="100" value="55" aria-label="Slice overlay opacity"></label>
   <label>Slice atlas <select id="ly"></select></label>
-  <span class="seg" id="slay"><button data-v="lab">Areas</button><button data-v="pm">Probability</button></span>
  </div>
- <div id="v3"><canvas id="gl"></canvas><div id="tip"></div><div id="legend"></div></div>
+ <div id="v3"><canvas id="gl"></canvas><div id="tip"></div><div id="legend"></div><div id="hid" hidden><button id="hidn" title="Open the list of areas"></button><button id="undo">Undo</button><button id="showall">Show all</button></div></div>
  <div id="sl">
   <div class="pl"><canvas data-p="2"></canvas><button class="bigb" data-big="2" title="Fill the screen" aria-label="Fill the screen with the axial slice"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/></svg></button><span class="n"></span><span class="a"></span><span class="b"></span></div>
   <div class="pl"><canvas data-p="1"></canvas><button class="bigb" data-big="1" title="Fill the screen" aria-label="Fill the screen with the coronal slice"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/></svg></button><span class="n"></span><span class="a"></span><span class="b"></span></div>
@@ -128,7 +130,7 @@ ol{padding-left:20px;font-size:14px;margin:0}li{margin-bottom:6px;overflow-wrap:
 </section>
 <section id="panel" aria-label="Atlas text">
  <div id="top"><h1>Jülich brain atlas <span class="sub">Julich-Brain v3.1, gaps filled</span></h1><input id="q" type="search" placeholder="Area, tract, sign, disease or MNI x y z" aria-label="Search the atlas"></div>
- <nav role="tablist" id="tabs"><button role="tab" data-v="area">Area</button><button role="tab" data-v="list">All areas</button><button role="tab" data-v="tract">Tracts</button><button role="tab" data-v="syn">Localise</button><button role="tab" data-v="about">Sources and limits</button></nav>
+ <nav role="tablist" id="tabs"><button role="tab" data-v="area">Area</button><button role="tab" data-v="list">Structures</button><button role="tab" data-v="tract">Tracts</button><button role="tab" data-v="syn">Localise</button><button role="tab" data-v="about">Sources and limits</button></nav>
  <div id="body"></div>
 </section></main>
 <script src="app.js"></script></body></html>

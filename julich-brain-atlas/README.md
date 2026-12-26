@@ -3,8 +3,10 @@
 Interactive atlas of the human brain on **Julich-Brain v3.1** (227 cytoarchitectonic structures per hemisphere, MNI152 2009c), with its gaps filled from nine other open atlases and an atlas of 87 white matter tracts.
 Open `site/index.html` in a browser. It needs no server and no network.
 
-- 3D cortex (folded or inflated) and nuclei, linked to MRI slices with area borders or probability maps
+- 3D cortex and nuclei, linked to MRI slices with area borders; subdivisions show their probability map
 - Drag the 3D brain to turn it, or to move it with `Move`, right-drag or two fingers; a view button centres it again
+- Hide any number of structures, per side: click them in 3D with `Hide` on, or use the L and R switches in `Structures`; `Show only`, `Undo` and `Show all`
+- Structures sit in a category tree (`site/ontology.js`), by anatomy and by clinical system; double-click a category to see only its structures
 - Any slice (axial, coronal, sagittal) over the whole screen: button or double-click, then arrows, wheel, slider and zoom; drag to move the picture, click to place the crosshair
 - MNI coordinate lookup with the probability of every area and tract at that point, and its name in six other whole atlases
 - `Slice atlas`: replace the combined map on the slices with one complete atlas for comparison
@@ -16,7 +18,7 @@ Open `site/index.html` in a browser. It needs no server and no network.
 
 ## What fills the gaps
 
-Julich-Brain labels are never overwritten: other atlases only fill empty voxels and its gap maps. Every borrowed structure is tagged, and the `Fill gaps` switch hides them all.
+Julich-Brain labels are never overwritten: other atlases only fill empty voxels and its gap maps. Every borrowed structure is tagged.
 
 | Atlas | Used for | Licence |
 |---|---|---|

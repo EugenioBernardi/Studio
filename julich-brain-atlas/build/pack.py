@@ -74,17 +74,16 @@ def main():
 
     # cortical surface, fsaverage6; MNI305 -> MNI152 affine (FreeSurfer CoordinateSystems)
     M = np.array([[.9975, -.0073, .0176, -.0429], [.0146, 1.0009, -.0024, 1.5496], [-.0130, -.0093, .9971, 1.1840]])
-    vp, vi, lb, su, fc = [], [], [], [], []
+    vp, lb, su, fc = [], [], [], []
     for k, h in enumerate(H):
-        p = load_surf_mesh(f'{FS}pial_{h}.gii.gz'); q = load_surf_mesh(f'{FS}infl_{h}.gii.gz').coordinates
+        p = load_surf_mesh(f'{FS}pial_{h}.gii.gz')
         x = p.coordinates @ M[:, :3].T + M[:, 3]; vp.append(x)
-        q = q * 0.82; q = q - [(q[:, 0].max() if k == 0 else q[:, 0].min()), 0, 0] + [(-2 if k == 0 else 2), 0, 0]; vi.append(q + [0, x[:, 1].mean(), x[:, 2].mean()])
         l = np.load(f'{RAW}fslab_{h}.npz')['labels'][:len(x)].astype(int); lut = np.zeros(l.max() + 1, int)
         for r, v in fi.items():
             if r.endswith(' ' + h): lut[v[0][1]] = ix[r[:-len(h) - 1]] + 1
         lb.append(lut[np.maximum(l, 0)]); su.append(np.clip(load_surf_data(f'{FS}sulc_{h}.gii.gz') * 8, -127, 127)); fc.append(p.faces)
     q16 = lambda v: np.rint(np.concatenate(v) * 100).astype(np.int16)
-    dump('pial', q16(vp)); dump('infl', q16(vi)); dump('surflab', np.concatenate(lb).astype(np.uint8))
+    dump('pial', q16(vp)); dump('surflab', np.concatenate(lb).astype(np.uint8))
     dump('sulc', np.concatenate(su).astype(np.int8)); dump('faces', np.concatenate(fc).astype(np.uint16))
     onsurf = {r[:-5] for r in fi if r.endswith(' left')}
 

@@ -1,7 +1,7 @@
 {
 const $=i=>document.getElementById(i),$$=(s,e=document)=>[...e.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const FILES=[['vendor/three.min.js',608],['vendor/OrbitControls.js',27],['refs.js',35],['content.js',75],['content_ext.js',90],['content_tracts.js',21],['data/regions.js',160],...[['t1',3951],['labels',406],['pmaps',604],['pial',613],['infl',615],['surflab',30],['sulc',45],['faces',1018],['meshv',248],['meshf',470],['sc',146],['fc',146],['ext_regions',45],['ext_labels',200],['ext_surflab',12],['ext_pmaps',500],['ext_meshv',420],['ext_meshf',780],['tracts',30],['tr_lines',1500],['tr_maps',900]].map(([n,k])=>['data/'+n+'.js',k])];
+const FILES=[['vendor/three.min.js',608],['vendor/OrbitControls.js',27],['refs.js',35],['content.js',75],['content_ext.js',90],['content_tracts.js',21],['ontology.js',11],['data/regions.js',160],...[['t1',3951],['labels',406],['pmaps',604],['pial',613],['surflab',30],['sulc',45],['faces',1018],['meshv',248],['meshf',470],['sc',146],['fc',146],['ext_regions',45],['ext_labels',200],['ext_surflab',12],['ext_pmaps',500],['ext_meshv',420],['ext_meshf',780],['tracts',30],['tr_lines',1500],['tr_maps',900]].map(([n,k])=>['data/'+n+'.js',k])];
 const TOT=FILES.reduce((a,f)=>a+f[1],0);
 const add=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>no(Error('Could not load '+src));document.head.append(s)});
 const unpack=async(n,T)=>{const b=atob(self.ATLAS_BIN[n]);delete self.ATLAS_BIN[n];const u=new Uint8Array(b.length);for(let i=0;i<u.length;i++)u[i]=b.charCodeAt(i);
@@ -9,7 +9,7 @@ const unpack=async(n,T)=>{const b=atob(self.ATLAS_BIN[n]);delete self.ATLAS_BIN[
 
 const main=async()=>{
 let done=0;for(const [f,k] of FILES){await add(f);done+=k;$('lp').value=done/TOT*100;$('lt').textContent=`Loading maps: ${(done/1000).toFixed(1)} of ${(TOT/1000).toFixed(1)} MB`}
-const D={};for(const [n,T] of [['t1',Uint8Array],['labels',Uint16Array],['pmaps',Uint8Array],['pial',Int16Array],['infl',Int16Array],['surflab',Uint8Array],['sulc',Int8Array],['faces',Uint16Array],['meshv',Int16Array],['meshf',Uint16Array],['sc',Uint8Array],['fc',Int8Array],['ext_labels',Uint16Array],['ext_surflab',Uint16Array],['ext_pmaps',Uint8Array],['ext_meshv',Int16Array],['ext_meshf',Uint16Array],['tr_lines',Int16Array],['tr_maps',Uint8Array]])D[n]=await unpack(n,T);
+const D={};for(const [n,T] of [['t1',Uint8Array],['labels',Uint16Array],['pmaps',Uint8Array],['pial',Int16Array],['surflab',Uint8Array],['sulc',Int8Array],['faces',Uint16Array],['meshv',Int16Array],['meshf',Uint16Array],['sc',Uint8Array],['fc',Int8Array],['ext_labels',Uint16Array],['ext_surflab',Uint16Array],['ext_pmaps',Uint8Array],['ext_meshv',Int16Array],['ext_meshf',Uint16Array],['tr_lines',Int16Array],['tr_maps',Uint8Array]])D[n]=await unpack(n,T);
 
 /* ---------- model ---------- */
 const {regions:RG,pmeta,meshes,conn}=self.ATLAS,EXT=self.ATLAS_EXT,NJ=RG.length,HB=1024; // label = id+1 + HB on the right
@@ -17,7 +17,7 @@ const {regions:RG,pmeta,meshes,conn}=self.ATLAS,EXT=self.ATLAS_EXT,NJ=RG.length,
   const join=(a,b)=>{const o=new a.constructor(a.length+b.length);o.set(a);o.set(b,a.length);return o},P=D.pmaps.length,V=D.meshv.length/3,F=D.meshf.length/3;
   for(const k in EXT.pmeta)pmeta[k]=[EXT.pmeta[k][0]+P,...EXT.pmeta[k].slice(1)];for(const k in EXT.meshes){const [a,b,c,d]=EXT.meshes[k];meshes[k]=[a+V,b,c+F,d]}
   for(const k of ['pmaps','meshv','meshf']){D[k]=join(D[k],D['ext_'+k]);delete D['ext_'+k]}
-  D.lab0=D.labels.map(v=>(v&255)+(v>>8)*HB);D.lab1=D.ext_labels;for(let i=0;i<D.lab1.length;i++)D.lab1[i]||=D.lab0[i];
+  D.lab0=D.labels.map(v=>(v&255)+(v>>8)*HB);D.labels=D.ext_labels;for(let i=0;i<D.ext_labels.length;i++)D.labels[i]||=D.lab0[i];delete D.lab0;
   D.sur0=Uint16Array.from(D.surflab);D.sur1=D.ext_surflab;for(let i=0;i<D.sur1.length;i++)D.sur1[i]||=D.sur0[i];
   RG.push(...EXT.regions)}
 const SRC=self.SOURCES,DIM=[193,229,193],ORG=[-96,-132,-78],NC=conn.length;
@@ -33,7 +33,7 @@ const draw=i=>RG[i].parent??i;                    // structure that carries the 
 const cix={};conn.forEach(([i,h],k)=>cix[i+h]=k);
 const FC=(a,b)=>{const v=D.fc[a*NC+b];return v===-128?null:v/100},SC=(a,b)=>10**(D.sc[a*NC+b]/40)-1;
 const vox=(x,y,z)=>x+DIM[0]*(y+DIM[1]*z);
-const probAt=p=>{const v=p.map((c,k)=>Math.floor((c-ORG[k])/2)),o=[];for(const k in pmeta){if(!S.fill&&parseInt(k)>=NJ)continue;const [f,x,y,z,a,b,c]=pmeta[k],i=v[0]-x,j=v[1]-y,l=v[2]-z;if(i<0||j<0||l<0||i>=a||j>=b||l>=c)continue;const q=D.pmaps[f+i+a*(j+b*l)];if(q)o.push([+k.slice(0,-1),k.slice(-1),q])}return o.sort((a,b)=>b[2]-a[2])};
+const probAt=p=>{const v=p.map((c,k)=>Math.floor((c-ORG[k])/2)),o=[];for(const k in pmeta){if(RG[parseInt(k)].name.includes('GapMap'))continue;const [f,x,y,z,a,b,c]=pmeta[k],i=v[0]-x,j=v[1]-y,l=v[2]-z;if(i<0||j<0||l<0||i>=a||j>=b||l>=c)continue;const q=D.pmaps[f+i+a*(j+b*l)];if(q)o.push([+k.slice(0,-1),k.slice(-1),q])}return o.sort((a,b)=>b[2]-a[2])};
 const REC=['AMPA','kainate','NMDA','mGluR2_3','GABAA','GABAB','BZ','M1','M2','M3','alpha4beta2','alpha1','alpha2','5-HT1A','5-HT2','D1'];
 const RN={mGluR2_3:'mGluR2/3',GABAA:'GABA-A',GABAB:'GABA-B',BZ:'GABA-A (BZ site)',alpha4beta2:'nicotinic α4β2',alpha1:'α1',alpha2:'α2'};
 const recVal=(r,n)=>{const a=(r.rec||[]).flatMap(e=>{const k=e.r.indexOf(n);return k<0?[]:[e.m[k]]});return a.length?a.reduce((x,y)=>x+y)/a.length:null};
@@ -57,8 +57,10 @@ const lyC=i=>{const h=i*137.508%360,s=hsl(h,.6,.6);return hex(s)};
 const lyAt=(k,p)=>{const l=LD[k]?.[vox(...p.map((c,j)=>c-ORG[j]))];return l?LN[k][l-1]:null};
 
 /* ---------- state ---------- */
-const S={tract:null,ly:'',big:null,sel:by['44'].id,h:'L',syn:null,xyz:[-52,12,18],shape:'pial',hemi:'B',view:'lat',mode:'atlas',conv:'rad',slay:'lab',op:100,ov:55,tab:'area',q:'',fill:true};
-const save=()=>({...S,big:null});
+const S={tract:null,ly:'',big:null,sel:by['44'].id,h:'L',syn:null,xyz:[-52,12,18],hemi:'B',view:'lat',mode:'atlas',op:100,ov:55,tab:'area',q:''};
+const save=()=>({...S,big:null,hid:[...HID]});
+/* hidden structures, as label values; 0 and HB stand for the unlabelled surface of each side */
+const HID=new Set(),PAST=[];
 const tk=()=>S.tract&&tkey(S.tract,S.h),endSet=()=>{const o={};if(S.tract)TD[tk()].e.forEach(([i,h,q])=>o[i+1+(h==='R'?HB:0)]=q);return o};
 const ramp=t=>{t=Math.max(0,Math.min(1,t));const a=[62,44,88],b=[232,68,124],c=[255,232,196],[p,q,u]=t<.55?[a,b,t/.55]:[b,c,(t-.55)/.45];return p.map((v,k)=>v+(q[k]-v)*u)};
 /* one colour per label value (index+1 + 256*right); alpha is used on slices */
@@ -72,7 +74,7 @@ const colours=()=>{const en=endSet(),ss=synSet(),sh=S.syn!=null?self.SYNDROMES[S
     else if(S.mode==='sys')c=me?[255,255,255]:hex(sysC(r));
     else if(S.mode==='fc'||S.mode==='sc'){const j=cix[i+h];const v=seed==null||j==null?null:S.mode==='fc'?FC(seed,j):SC(seed,j);if(me)c=[255,255,255];else if(v==null){c=GREY;a=0}else c=ramp(S.mode==='fc'?v/.6:Math.log10(1+v)/4)}
     else{const v=recVal(r,S.mode.slice(4));if(v==null){c=[74,64,84];a=0}else c=ramp(v/recMax[S.mode.slice(4)])}
-    LUT.set([...c,a*255],(i+1+HB*k)*4)}));LUT.set([...GREY,0],0)};
+    LUT.set([...c,a*255],(i+1+HB*k)*4)}));LUT.set([...GREY,0],0);HID.forEach(l=>{if(l%HB)LUT[l*4+3]=0})};
 
 /* ---------- 3D ---------- */
 const THREE=self.THREE,ren=new THREE.WebGLRenderer({canvas:$('gl'),antialias:true});
@@ -81,30 +83,32 @@ const ctl=new THREE.OrbitControls(cam,$('gl'));ctl.minDistance=35;ctl.maxDistanc
 /* left drag or one finger turns or moves the brain; right drag and two fingers always move it */
 const dragMode=m=>{const mv=m==='move';ctl.mouseButtons.LEFT=mv?THREE.MOUSE.PAN:THREE.MOUSE.ROTATE;ctl.mouseButtons.RIGHT=mv?THREE.MOUSE.ROTATE:THREE.MOUSE.PAN;ctl.touches.ONE=mv?THREE.TOUCH.PAN:THREE.TOUCH.ROTATE;$('gl').style.cursor=mv?'move':'grab';$$('#drag button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===m))};
 const light=new THREE.DirectionalLight(0xffffff,.78);cam.add(light);light.position.set(-.5,.7,1);scene.add(cam,new THREE.HemisphereLight(0xffffff,0x9a86a8,.52));
-const useFill=()=>{D.labels=S.fill?D.lab1:D.lab0};useFill();
 const NV=40962,NF=81920;
 const build=k=>{ // one hemisphere, unindexed; triangles crossing a border are cut at edge midpoints so borders look smooth
-  const f=D.faces.subarray(k*NF*3,(k+1)*NF*3),g=new THREE.BufferGeometry(),L=v=>D.sur1[v+k*NV],lab=[],old=[],C=[]; // C holds corner triples: a corner is the mean of up to 3 vertices
-  const tri=(l,...c)=>{lab.push(l?l+HB*k:0);const o=D.sur0[c[0][0]+k*NV];old.push(l>NJ?(RG[o-1]?.name.includes('GapMap')?o:gapNear(c)):l);old[old.length-1]&&=old.at(-1)+HB*k;c.forEach(q=>C.push(q[0],q[1]??q[0],q[2]??-1))};
-  const gapNear=c=>{for(const v of c.flat()){const o=D.sur0[v+k*NV];if(o&&RG[o-1].name.includes('GapMap'))return o}return 0};
+  const f=D.faces.subarray(k*NF*3,(k+1)*NF*3),g=new THREE.BufferGeometry(),L=v=>D.sur1[v+k*NV],lab=[],C=[]; // C holds corner triples: a corner is the mean of up to 3 vertices
+  const tri=(l,...c)=>{lab.push(l?l+HB*k:0);c.forEach(q=>C.push(q[0],q[1]??q[0],q[2]??-1))};
   for(let i=0;i<NF;i++){let a=f[i*3],b=f[i*3+1],c=f[i*3+2],x=L(a),y=L(b),z=L(c);
     if(x===y&&y===z){tri(x,[a],[b],[c]);continue}
     if(x!==y&&y!==z&&x!==z){const m=[a,b,c];tri(x,[a],[a,b],m);tri(x,[a],m,[a,c]);tri(y,[b],[b,c],m);tri(y,[b],m,[a,b]);tri(z,[c],[a,c],m);tri(z,[c],m,[b,c]);continue}
     if(y===z)[a,b,c,x,y,z]=[b,c,a,y,z,x];else if(x===z)[a,b,c,x,y,z]=[c,a,b,z,x,y]; // now c is the odd corner, winding kept
     tri(z,[c],[c,a],[b,c]);tri(x,[a],[b],[b,c]);tri(x,[a],[b,c],[c,a])}
   const n=lab.length,mix=(src,w,out,o)=>{for(let i=0;i<n*3;i++){const p=C[i*3],q=C[i*3+1],r=C[i*3+2];for(let j=0;j<w;j++)out[i*w+j]=o*(r<0?(src[p*w+j]+src[q*w+j])/2:(src[p*w+j]+src[q*w+j]+src[r*w+j])/3)}return out};
-  const pos={},nor={};for(const s of ['pial','infl']){const src=D[s].subarray(k*NV*3,(k+1)*NV*3),q=new THREE.BufferGeometry();q.setAttribute('position',new THREE.BufferAttribute(Float32Array.from(src,v=>v/100),3));q.setIndex(new THREE.BufferAttribute(f,1));q.computeVertexNormals();
+  const pos={},nor={};for(const s of ['pial']){const src=D[s].subarray(k*NV*3,(k+1)*NV*3),q=new THREE.BufferGeometry();q.setAttribute('position',new THREE.BufferAttribute(Float32Array.from(src,v=>v/100),3));q.setIndex(new THREE.BufferAttribute(f,1));q.computeVertexNormals();
     pos[s]=new THREE.BufferAttribute(mix(q.attributes.position.array,3,new Float32Array(n*9),1),3);nor[s]=new THREE.BufferAttribute(mix(q.attributes.normal.array,3,new Float32Array(n*9),1),3)}
   const sh=mix(D.sulc.subarray(k*NV,(k+1)*NV),1,new Float32Array(n*3),1/127);
   g.setAttribute('color',new THREE.BufferAttribute(new Uint8Array(n*12),4,true));
   g.setAttribute('pid',new THREE.BufferAttribute(new Uint8Array(n*9),3,true));
-  const mat=new THREE.MeshLambertMaterial({vertexColors:true}),m=new THREE.Mesh(g,mat),d=new THREE.Mesh(g,new THREE.MeshBasicMaterial({colorWrite:false,transparent:true}));d.renderOrder=1;m.renderOrder=2;scene.add(d,m);return{g,m,d,lab,lab1:lab,lab0:old,pos,nor,sh,mat,k,n}};
+  const mat=new THREE.MeshLambertMaterial({vertexColors:true}),m=new THREE.Mesh(g,mat),d=new THREE.Mesh(g,new THREE.MeshBasicMaterial({colorWrite:false,transparent:true}));d.renderOrder=1;m.renderOrder=2;scene.add(d,m);g.setAttribute('position',pos.pial);g.setAttribute('normal',nor.pial);return{g,m,d,lab,pos,nor,sh,mat,k,n}};
 const HS=[build(0),build(1)];
-const relabel=()=>HS.forEach(o=>{o.lab=S.fill?o.lab1:o.lab0;const a=o.g.attributes.pid.array;for(let i=0;i<o.n;i++)for(let j=0;j<9;j+=3){const l=o.lab[i]%HB;a[i*9+j]=l&255;a[i*9+j+1]=l>>8;a[i*9+j+2]=1+o.k}o.g.attributes.pid.needsUpdate=true});relabel();
+const holes=()=>HS.forEach(o=>{const no=HB*o.k,ix=[];let cut=false;if(HID.size)for(let i=0;i<o.n;i++){if(HID.has(o.lab[i]||no))cut=true;else ix.push(i*3,i*3+1,i*3+2)}
+  o.g.setIndex(cut?new THREE.BufferAttribute(Uint32Array.from(ix),1):null);const s=cut?THREE.DoubleSide:THREE.FrontSide;for(const m of [o.mat,o.d.material])if(m.side!==s){m.side=s;m.needsUpdate=true}});
+HS.forEach(o=>{const a=o.g.attributes.pid.array;for(let i=0;i<o.n;i++)for(let j=0;j<9;j+=3){const l=o.lab[i]%HB;a[i*9+j]=l&255;a[i*9+j+1]=l>>8;a[i*9+j+2]=1+o.k}});
 const NU=[];{for(const key in meshes){const [vo,vn,fo,fn]=meshes[key],i=+key.slice(0,-1),h=key.slice(-1),g=new THREE.BufferGeometry();
   g.setAttribute('position',new THREE.BufferAttribute(Float32Array.from(D.meshv.subarray(vo*3,(vo+vn)*3),v=>v/100),3));g.setIndex(new THREE.BufferAttribute(D.meshf.slice(fo*3,(fo+fn)*3),1));g.computeVertexNormals();
   const id=new Uint8Array(vn*3);for(let v=0;v<vn;v++){id[v*3]=i+1&255;id[v*3+1]=i+1>>8;id[v*3+2]=h==='L'?1:2}g.setAttribute('pid',new THREE.BufferAttribute(id,3,true));
   const m=new THREE.Mesh(g,new THREE.MeshLambertMaterial());m.userData={i,h};m.renderOrder=RG[i].cover?.5:0;scene.add(m);NU.push(m)}}
+/* a deep structure too small for a mesh becomes a ball of the same volume */
+RG.forEach((r,i)=>{if(r.src!=='jul'&&r.src!=='hoc'&&r.parent==null)for(const h of 'LR')if(!meshes[i+h]&&r[h].vol){const g=new THREE.SphereGeometry(Math.cbrt(r[h].vol*3/4/Math.PI),12,8),n=g.attributes.position.count,id=new Uint8Array(n*3);g.translate(...r[h].com);for(let v=0;v<n;v++)id.set([i+1&255,i+1>>8,h==='L'?1:2],v*3);g.setAttribute('pid',new THREE.BufferAttribute(id,3,true));const m=new THREE.Mesh(g,new THREE.MeshLambertMaterial());m.userData={i,h};scene.add(m);NU.push(m)}});
 const marker=new THREE.Mesh(new THREE.SphereGeometry(1.6,16,12),new THREE.MeshBasicMaterial({color:0xffffff,depthTest:false,transparent:true}));marker.renderOrder=5;scene.add(marker);
 const pickM=new THREE.ShaderMaterial({vertexShader:'attribute vec3 pid;varying vec3 p;void main(){p=pid;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec3 p;void main(){gl_FragColor=vec4(p,1.);}'});
 const rt=new THREE.WebGLRenderTarget(1,1);
@@ -120,30 +124,57 @@ let TM=null,TMk=null;const tractMesh=()=>{const k=tk();if(k===TMk)return;TMk=k;i
 let dirty=true;const need=()=>{dirty=true};ctl.addEventListener('change',()=>{const o=new THREE.Vector3(0,-18,8),v=ctl.target.clone().sub(o),n=v.length();if(n>120){v.multiplyScalar(120/n-1);ctl.target.add(v);cam.position.add(v)}need()});
 const show=h=>S.hemi==='B'||S.hemi===h;
 /* highlighted areas stay solid while the rest of the cortex fades */
-const paint3=()=>{const op=S.op/100,hot={},ss=synSet();if(S.syn!=null){const h=self.SYNDROMES[S.syn].h;ss.forEach(i=>{if(h!=='R')hot[i+1]=1;if(h!=='L')hot[i+1+HB]=1})}else if(S.tract)Object.assign(hot,endSet());else hot[draw(S.sel)+1+(S.h==='R'?HB:0)]=1;const top=S.tract?.4:.92;HS.forEach(o=>{const a=o.g.attributes.color.array;for(let i=0;i<o.n;i++){const l=o.lab[i]*4,r=LUT[l],g=LUT[l+1],b=LUT[l+2];for(let j=0;j<3;j++){const q=i*3+j,s=1-.3*Math.max(0,Math.min(1,o.sh[q]*(S.shape==='infl'?1.4:.9)));a[q*4]=r*s;a[q*4+1]=g*s;a[q*4+2]=b*s;a[q*4+3]=hot[o.lab[i]]?Math.max(op,top)*255:op*255}}o.g.attributes.color.needsUpdate=true});
+const paint3=()=>{const op=S.op/100,hot={},ss=synSet();if(S.syn!=null){const h=self.SYNDROMES[S.syn].h;ss.forEach(i=>{if(h!=='R')hot[i+1]=1;if(h!=='L')hot[i+1+HB]=1})}else if(S.tract)Object.assign(hot,endSet());else hot[draw(S.sel)+1+(S.h==='R'?HB:0)]=1;const top=S.tract?.4:.92;HS.forEach(o=>{const a=o.g.attributes.color.array;for(let i=0;i<o.n;i++){const l=o.lab[i]*4,r=LUT[l],g=LUT[l+1],b=LUT[l+2];for(let j=0;j<3;j++){const q=i*3+j,s=1-.3*Math.max(0,Math.min(1,o.sh[q]*.9));a[q*4]=r*s;a[q*4+1]=g*s;a[q*4+2]=b*s;a[q*4+3]=hot[o.lab[i]]?Math.max(op,top)*255:op*255}}o.g.attributes.color.needsUpdate=true});
   NU.forEach(m=>{const q=m.userData.i+1+(m.userData.h==='R'?HB:0),l=q*4;if(RG[m.userData.i].cover){const M=m.material,fade=op<1&&!hot[q];if(M.transparent!==fade)M.needsUpdate=true;M.transparent=fade;M.depthWrite=!fade;M.opacity=fade?op*.7:1}m.material.color.setRGB(LUT[l]/255,LUT[l+1]/255,LUT[l+2]/255)});need()};
-const shape3=()=>{tractMesh();if(TM)TM.visible=S.shape==='pial'&&(TD[TMk].h==='B'||show(TD[TMk].h));const en=S.tract?endSet():null;HS.forEach((o,k)=>{o.g.setAttribute('position',o.pos[S.shape]);o.g.setAttribute('normal',o.nor[S.shape]);o.g.computeBoundingSphere();const v=show('LR'[k]),t=S.op/100;o.m.visible=v&&t>0;o.d.visible=v&&t>0&&t<1;o.mat.transparent=t<1;o.mat.depthWrite=t>=1;o.mat.needsUpdate=true});
-  NU.forEach(m=>m.visible=show(m.userData.h)&&S.shape==='pial'&&(S.fill||m.userData.i<NJ)&&(!en||!!en[m.userData.i+1+(m.userData.h==='R'?HB:0)]));need()};
-const camTo=()=>{const c=new THREE.Vector3(0,-18,8),s=(S.hemi==='B'?S.h:S.hemi)==='R'?1:-1,a=cam.aspect,f=Math.max(1,1.15/a),d={lat:[s*375,0,0],med:[-s*375,0,0],top:[0,-1,420],bot:[0,-1,-420],ant:[0,375,25]}[S.view];if(S.hemi!=='B')c.x=S.view==='lat'||S.view==='med'?s*34:s*30;ctl.target.copy(c);cam.position.set(c.x+d[0]*f,c.y+d[1]*f,c.z+d[2]*f);ctl.update();need()};
+const shape3=()=>{tractMesh();if(TM)TM.visible=(TD[TMk].h==='B'||show(TD[TMk].h));const en=S.tract?endSet():null;HS.forEach((o,k)=>{const v=show('LR'[k]),t=S.op/100;o.m.visible=v&&t>0;o.d.visible=v&&t>0&&t<1;o.mat.transparent=t<1;o.mat.depthWrite=t>=1;o.mat.needsUpdate=true});
+  NU.forEach(m=>m.visible=show(m.userData.h)&&!HID.has(m.userData.i+1+(m.userData.h==='R'?HB:0))&&(!en||!!en[m.userData.i+1+(m.userData.h==='R'?HB:0)]));need()};
+const camTo=()=>{const c=new THREE.Vector3(0,-18,8),s=(S.hemi==='B'?S.h:S.hemi)==='R'?1:-1,a=cam.aspect,f=Math.max(1,1.15/a),d={lat:[s*375,0,0],med:[-s*375,0,0],top:[0,-1,420],bot:[0,-1,-420],ant:[0,375,25]}[S.view];if(S.hemi!=='B')c.x=S.view==='lat'||S.view==='med'?s*34:s*30;if(focus){c.copy(focus.c);d.forEach((v,k)=>d[k]=v*focus.d/375);if(a<1.15)d.forEach((v,k)=>d[k]=v*Math.max(1,1/a)/f)}ctl.target.copy(c);cam.position.set(c.x+d[0]*f,c.y+d[1]*f,c.z+d[2]*f);ctl.update();need()};
 const pick=(x,y)=>{const w=$('gl').clientWidth,h=$('gl').clientHeight;cam.setViewOffset(w,h,x,y,1,1);const vis=scene.children.filter(o=>o.visible&&o!==TM&&o!==marker),aux=[TM,marker].filter(o=>o?.visible);aux.forEach(o=>o.visible=false);const go=l=>{vis.forEach(o=>{if(o.isMesh)o.visible=l.includes(o)});scene.overrideMaterial=pickM;ren.setRenderTarget(rt);const cc=ren.getClearColor(new THREE.Color()).getHex();ren.setClearColor(0);ren.clear();ren.render(scene,cam);const p=new Uint8Array(4);ren.readRenderTargetPixels(rt,0,0,1,1,p);ren.setRenderTarget(null);ren.setClearColor(cc);scene.overrideMaterial=null;vis.forEach(o=>o.visible=true);return p};
   const all=NU.filter(m=>vis.includes(m)),cv=S.op<60?all.filter(m=>m.material.transparent):[],nu=all.filter(m=>!cv.includes(m)),cx=HS.map(o=>o.m).filter(m=>vis.includes(m));let p=S.op<60&&nu.length?go(nu):[0,0,0];if(!p[2])p=go(S.op<60?(S.op>0?[...cx,...cv]:cv):[...cx,...nu]);cam.clearViewOffset();aux.forEach(o=>o.visible=true);return p[2]?{i:p[0]+256*p[1]-1,h:p[2]===1?'L':'R'}:null};
 const ray=new THREE.Raycaster();
-const hit=(x,y)=>{const c=$('gl');ray.setFromCamera({x:x/c.clientWidth*2-1,y:1-y/c.clientHeight*2},cam);const r=ray.intersectObjects(HS.map(o=>o.m).filter(m=>m.visible),false)[0];if(!r)return null;const o=HS.find(o=>o.m===r.object),P=o.pos.pial.array,f=r.faceIndex*9;return[0,1,2].map(j=>Math.round((P[f+j]+P[f+3+j]+P[f+6+j])/3))};
+const hit=(x,y)=>{const c=$('gl');ray.setFromCamera({x:x/c.clientWidth*2-1,y:1-y/c.clientHeight*2},cam);const r=ray.intersectObjects(HS.map(o=>o.m).filter(m=>m.visible),false)[0];if(!r)return null;const o=HS.find(o=>o.m===r.object),P=o.pos.pial.array,f=r.face.a*3;return[0,1,2].map(j=>Math.round((P[f+j]+P[f+3+j]+P[f+6+j])/3))};
 {let dn=null,busy=0;const c=$('gl'),xy=e=>{const b=c.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]};
 c.addEventListener('pointerdown',e=>{dn=e.isPrimary&&e.button===0?xy(e):null;$('tip').style.display='none'});
-c.addEventListener('pointerup',e=>{const p=xy(e);if(!dn||Math.hypot(p[0]-dn[0],p[1]-dn[1])>5){dn=null;return}dn=null;const r=pick(...p);if(!r)return;if(r.i<0)return;const at=RG[r.i].surf?hit(...p):null;S.syn=S.tract=null;select(r.i,r.h,at)});
-c.addEventListener('pointermove',e=>{if(e.buttons||e.pointerType!=='mouse'||busy)return;busy=1;requestAnimationFrame(()=>{busy=0;const p=xy(e),r=pick(...p),t=$('tip');need();if(!r||r.i<0){t.style.display='none';return}t.textContent=`${RG[r.i].s} ${r.h==='L'?'left':'right'} · ${RG[r.i].g.t}${tag(RG[r.i],' · ')}`;t.style.display='block';t.style.left=Math.min(p[0]+14,Math.max(0,c.clientWidth-t.offsetWidth-6))+'px';t.style.top=Math.max(4,p[1]-30)+'px'})});
+c.addEventListener('pointerup',e=>{const p=xy(e);if(!dn||Math.hypot(p[0]-dn[0],p[1]-dn[1])>5){dn=null;return}dn=null;const r=pick(...p);if(!r)return;if(hideOn){$('tip').style.display='none';setHid([r.i+1+(r.h==='R'?HB:0)],true);return}if(r.i<0)return;const at=RG[r.i].surf?hit(...p):null;S.syn=S.tract=null;select(r.i,r.h,at)});
+c.addEventListener('pointermove',e=>{if(e.buttons||e.pointerType!=='mouse'||busy)return;busy=1;requestAnimationFrame(()=>{busy=0;const p=xy(e),r=pick(...p),t=$('tip');need();if(!r||r.i<0&&!hideOn){t.style.display='none';return}t.textContent=r.i<0?'Hide unlabelled surface':`${hideOn?'Hide ':''}${RG[r.i].s} ${r.h==='L'?'left':'right'} · ${RG[r.i].g.t}${tag(RG[r.i],' · ')}`;t.style.display='block';t.style.left=Math.min(p[0]+14,Math.max(0,c.clientWidth-t.offsetWidth-6))+'px';t.style.top=Math.max(4,p[1]-30)+'px'})});
 c.addEventListener('pointerleave',()=>$('tip').style.display='none')}
-const loop=()=>{if(dirty){dirty=false;marker.visible=S.shape==='pial';marker.position.set(...S.xyz);ren.render(scene,cam)}requestAnimationFrame(loop)};
+const loop=()=>{if(dirty){dirty=false;marker.visible=!HID.has(draw(S.sel)+1+(S.h==='R'?HB:0));marker.position.set(...S.xyz);ren.render(scene,cam)}requestAnimationFrame(loop)};
+
+/* ---------- hiding ---------- */
+let hideOn=false,ONLY='';const drawn=i=>RG[i].parent==null&&!RG[i].name.includes('GapMap');
+/* the category tree: ONT[k] is {n:name, ids:drawn structures, kids, own, up} */
+const ONT=[];{const node=(a,up)=>{const k=ONT.length,o={k,n:a[0],up,kids:[],own:[],ids:null};ONT.push(o);const s=new Set();a.slice(1).forEach(c=>{if(Array.isArray(c)){const q=node(c,k);o.kids.push(q.k);q.ids.forEach(i=>s.add(i))}else c.split('|').forEach(m=>{const r=by[m];if(!r||!drawn(r.id)){console.warn('ontology: unknown structure',m);return}o.own.push(r.id);s.add(r.id)})});o.ids=[...s];return o};
+  self.ONTOLOGY.forEach(a=>node(a,null))}
+const upOf=k=>{const o=[];for(;k!=null;k=ONT[k].up)o.unshift(k);return o};
+const SYSN=ONT.findIndex((o,k)=>k&&o.up==null),home={};ONT.forEach(o=>{if(upOf(o.k)[0]===0)o.own.forEach(i=>{if(home[i]!=null)console.warn('ontology: twice under Anatomy',RG[i].s);home[i]=o.k})});
+RG.forEach((r,i)=>{if(drawn(i)&&home[i]==null)console.warn('ontology: not placed',r.s)});
+/* the camera turns around what is shown alone, close enough to fill the view */
+let focus=null;const unFocus=()=>{ONLY='';if(focus){focus=null;camTo()}};
+const focusOn=keep=>{const B=new THREE.Box3(),v=new THREE.Vector3();NU.forEach(m=>{if(keep.has(m.userData.i+1+(m.userData.h==='R'?HB:0)))B.expandByObject(m)});HS.forEach(o=>{const P=o.pos.pial.array;for(let i=0;i<o.n;i++)if(o.lab[i]&&keep.has(o.lab[i]))for(let j=0;j<9;j+=3)B.expandByPoint(v.set(P[i*9+j],P[i*9+j+1],P[i*9+j+2]))});if(B.isEmpty())return;
+  const c=B.getCenter(new THREE.Vector3()),r=B.getSize(v).length()/2;focus={c,d:Math.max(45,Math.min(400,.85*r/Math.sin(Math.PI*14/180)))};const dir=cam.position.clone().sub(ctl.target).normalize();ctl.target.copy(c);cam.position.copy(c).addScaledVector(dir,focus.d*Math.max(1,1/cam.aspect));ctl.update();need()};
+const IN3=new Set(NU.map(m=>m.userData.i));
+/* ids: 'cx' all cortex, 'dp' all deep structures, or region ids joined by commas */
+const labs=(ids,h)=>{const o=[];for(const k of h==='B'?['L','R']:[h]){const b=k==='R'?HB:0;
+  if(ids==='cx'||ids==='dp'){RG.forEach((r,i)=>{if(drawn(i)&&IN3.has(i)===(ids==='dp'))o.push(i+1+b)});if(ids==='cx')o.push(b)}
+  else if(ids[0]==='n')ONT[ids.slice(1)].ids.forEach(i=>o.push(i+1+b));else String(ids).split(',').forEach(i=>o.push(draw(+i)+1+b))}return[...new Set(o)]};
+const visOf=l=>{const n=l.filter(x=>HID.has(x)).length;return n===0?'true':n===l.length?'false':'mixed'};
+const visUi=()=>{$('hid').hidden=!HID.size&&!PAST.length;$('hidn').textContent=ONLY?ONLY+' only':`${HID.size} hidden`;$('undo').disabled=!PAST.length;$('showall').disabled=!HID.size;$('hidem').setAttribute('aria-pressed',hideOn);
+  $$('[data-vis]').forEach(b=>{const v=visOf(labs(b.dataset.vis,b.dataset.vh));if(b.dataset.nm)b.textContent=(v==='false'?'Show ':'Hide ')+b.dataset.nm;else b.setAttribute('aria-pressed',v)})};
+const reHide=()=>{holes();paint();shape3();visUi()};
+const past=()=>{PAST.push([...HID]);if(PAST.length>100)PAST.shift()};
+const setHid=(l,v)=>{past();ONLY='';l.forEach(x=>v?HID.add(x):HID.delete(x));reHide()};
+const only=(ids,h)=>{const keep=new Set(labs(ids,h));past();HID.clear();[...labs('cx','B'),...labs('dp','B')].forEach(x=>keep.has(x)||HID.add(x));S.hemi='B';ONLY=ids[0]==='n'?ONT[ids.slice(1)].n:RG[draw(+ids)].s;focusOn(keep);ui();reHide()};
+const eyes=(ids,n)=>`<span class="eyes">${['L','R'].map(h=>`<button data-vis="${ids}" data-vh="${h}" aria-pressed="${visOf(labs(ids,h))}" aria-label="Show ${esc(n)}, ${h==='L'?'left':'right'}">${h}</button>`).join('')}</span>`;
+const hideB=(ids,h,n)=>`<button data-vis="${ids}" data-vh="${h}" data-nm="${esc(n)}">${visOf(labs(ids,h))==='false'?'Show':'Hide'} ${esc(n)}</button><button data-only="${ids}" data-oh="${h}">Show only ${esc(n)}</button>`;
 
 const tag=(r,a='')=>r.src==='jul'?'':a+SRC[r.src].n;
 
 /* ---------- slices ---------- */
 const PL=$$('.pl canvas').map(c=>({c,ax:+c.dataset.p,off:document.createElement('canvas')}));
 const UV={2:[0,1],1:[0,2],0:[1,2]};
-const flip=ax=>ax!==0&&S.conv==='rad';
+const flip=ax=>ax!==0;
 const zoom={k:1,at:null,free:false};
-const slices=()=>{const v=S.xyz.map((c,k)=>Math.max(0,Math.min(DIM[k]-1,Math.round(c-ORG[k]))));const LB=S.ly&&!S.tract?LD[S.ly]:null,LC=LB?[0,...LN[S.ly].map((_,i)=>lyC(i))]:null,tr=tk();let pmK=null;if(S.slay==='pm'&&S.syn==null&&!S.tract&&!LB){const r=RG[S.sel];pmK=(r.kids.length?r.kids:[r.id]).map(i=>pmeta[i+S.h]).filter(Boolean);if(!pmK.length)pmK=null}
+const slices=()=>{const v=S.xyz.map((c,k)=>Math.max(0,Math.min(DIM[k]-1,Math.round(c-ORG[k]))));const LB=S.ly&&!S.tract?LD[S.ly]:null,LC=LB?[0,...LN[S.ly].map((_,i)=>lyC(i))]:null,tr=tk();let pmK=null;if(RG[S.sel].parent!=null&&S.syn==null&&!S.tract&&!LB){const r=RG[S.sel];pmK=(r.kids.length?r.kids:[r.id]).map(i=>pmeta[i+S.h]).filter(Boolean);if(!pmK.length)pmK=null}
   const sd=draw(S.sel)+1+(S.h==='R'?HB:0),ov=S.ov/100;
   PL.forEach(o=>{const [a,b]=UV[o.ax],W=DIM[a],H=DIM[b],im=new ImageData(W,H),d=im.data,p=[0,0,0];p[o.ax]=v[o.ax];const fl=flip(o.ax);
     for(let y=0;y<H;y++)for(let x=0;x<W;x++){p[a]=fl?W-1-x:x;p[b]=H-1-y;const i=vox(p[0],p[1],p[2]),t=D.t1[i];let r=t,g=t,bl=t;
@@ -199,14 +230,14 @@ const areaT=()=>{const r=RG[S.sel],g=r.g,q=r[S.h],o=S.h==='L'?'R':'L',par=r.pare
   const note=self.NOTES[r.s]||(par&&self.NOTES[par.s])||'',syn=self.SYNDROMES.map((s,i)=>[s,i]).filter(([s])=>s.r.some(m=>by[m]===r||by[m]===par||r.kids.includes(by[m]?.id)));
   const ext=r.src!=='jul',V=x=>x.full??x.vol??x.evol,vol=V(q),ov=V(r[o]),as=(V(r.L)-V(r.R))/(V(r.L)+V(r.R))*200;
   const fc=seed!=null?top(seed,FC):[],sc=seed!=null?top(seed,SC):[],pt=q.com||q.peak;
-  let t=`<h2>${esc(r.s)}</h2><p class="sub">${esc(r.name)}, ${side}<br>${esc(r.path.join(' › '))}</p><div class="chips"><button data-side="L" aria-pressed="${S.h==='L'}">Left</button><button data-side="R" aria-pressed="${S.h==='R'}">Right</button><button data-go="${q.at||q.peak}">Centre slices</button>${r.surf||r.parent!=null&&RG[r.parent].surf?'':'<button data-glass="1">See through cortex</button>'}</div>`;
+  let t=`<h2>${esc(r.s)}</h2><p class="sub">${esc(r.name)}, ${side}</p><p class="crumb">${upOf(home[draw(r.id)]).slice(1).map(k=>`<button data-node="${k}">${esc(ONT[k].n)}</button>`).join('<span>›</span>')}</p><div class="chips"><button data-side="L" aria-pressed="${S.h==='L'}">Left</button><button data-side="R" aria-pressed="${S.h==='R'}">Right</button><button data-go="${q.at||q.peak}">Centre slices</button>${r.surf||r.parent!=null&&RG[r.parent].surf?'':'<button data-glass="1">See through cortex</button>'}${drawn(draw(r.id))?hideB(draw(r.id),S.h,par?par.s:'this'):''}</div>`;
   if(ext)t+=`<p class="src"><strong>Not from Julich-Brain.</strong> ${esc(SRC[r.src].d)}${q.vol<q.full*.9?` Julich-Brain labels take precedence, so only ${q.vol} of its ${q.full} mm³ are drawn here.`:''}</p>`;
   t+=`<p><span class="key">${esc(g.sys)}.</span> ${esc(note)}</p>`;
-  if(par)t+=`<p class="sub">Subdivision with its own probability map. The combined map draws it as ${esc(par.s)}, which is what the 3D view highlights; set the slices to Probability to see this part.</p>`;
+  if(par)t+=`<p class="sub">Subdivision with its own probability map. The combined map draws it as ${esc(par.s)}, which is what the 3D view highlights; the slices show the probability map of this part.</p>`;
   if(r.kids.length)t+=`<p class="sub">Subdivisions with their own probability maps:</p><div class="chips">${r.kids.map(i=>chip(i,S.h)).join('')}</div>`;
   t+=`<div class="facts"><div><b>${vol.toLocaleString('en')} mm³</b><span>${ext?(r.src==='hoc'?'inside the gap maps':'in the source atlas'):q.vol!=null?'in the combined map':'sum of probabilities'}, ${side}</span></div><div><b>${pt.map(Math.round).join(', ')}</b><span>MNI ${q.com?'centre of mass':'peak'}</span></div><div>${q.pmax?`<b>${Math.round(q.pmax*100)}%</b><span>peak overlap at ${q.peak.join(', ')}</span>`:ext?'<b>None</b><span>probability map: the source gives labels only</span>':`<b>${r.kids.length}</b><span>mapped parts</span>`}</div></div><p class="sub">Volume asymmetry (L−R)/mean: ${as>0?'+':''}${as.toFixed(0)}%; ${o==='L'?'left':'right'} ${ov.toLocaleString('en')} mm³.</p>`;
   const ck=Object.entries(EXT.check).find(([k])=>k.split(',').includes(r.s));if(ck){const c=ck[1][S.h],n=ck[0].split(',').join(' and ');t+=`<h3>Position in other atlases</h3><p>Centre of ${esc(n)} here: ${c.j.join(', ')}.</p><table><tr><th>Atlas</th><th>Centre (MNI)</th><th>Distance</th></tr>${c.alt.map(([a,x,d])=>`<tr><td>${esc(a)}</td><td>${x.join(', ')}</td><td>${d} mm</td></tr>`).join('')}</table><p class="sub">Julich-Brain, NextBrain and the Allen atlases come from post mortem brains, the others from MRI of living people. Definitions of the borders differ as well.</p>`}
-  if(r.nb?.length)t+=`<h3>Neighbours in the map</h3><div class="chips">${r.nb.map(i=>chip(i,S.h)).join('')}</div>`;
+  if(r.nb?.length)t+=`<h3>Neighbours in the map</h3><div class="chips">${r.nb.filter(i=>!RG[i].name.includes('GapMap')).map(i=>chip(i,S.h)).join('')}</div>`;
   t+=`<div class="clin"><h3>Clinical picture</h3><p>${esc(g.c)}</p><h3>Pathology</h3><p>${esc(g.x)}</p><h3>Examination and tests</h3><p>${esc(g.e)}</p>${syn.length?`<h3>Syndromes that include it</h3><div class="chips">${syn.map(([s,i])=>`<button data-syn="${i}">${esc(s.n)}</button>`).join('')}</div>`:''}</div>`;
   t+=`<h3>Anatomy and microstructure</h3><p>${esc(g.a)}</p><h3>Arterial supply</h3><p>${esc(g.v)}</p><h3>Connections</h3><p>${esc(g.k)}</p><h3>Physiology</h3><p>${esc(g.p)}</p><h3>Stimulation and surgery</h3><p>${esc(g.s)}</p><p class="sub">Text is written for the group “${esc(g.t)}” (${g.m.length} ${g.m.length>1?'maps':'map'}). Measurements are specific to this area.</p>`;
   {const ti=endsIn(draw(r.id),S.h);if(ti.length)t+=`<h3>Tracts that end here</h3><p class="sub">Share of the bundle's streamline ends${par?`, for ${esc(par.s)}`:''}, HCP-1065 atlas.</p><div class="bars">${ti.slice(0,8).map(([k,q])=>bar(TD[k].b.replace('_',' ')+(TD[k].h==='B'?'':' '+TD[k].h)+' · '+TX[TD[k].b].n,q,q+'%',`data-t="${k}"`)).join('')}</div>`}
@@ -216,14 +247,14 @@ const areaT=()=>{const r=RG[S.sel],g=r.g,q=r[S.h],o=S.h==='L'?'R':'L',par=r.pare
   t+=`<h3>Strongest structural connections</h3><p class="sub">Streamline count, same subjects. Bars are logarithmic.</p>`+(sc.length?`<div class="bars">${sc.map(([i,h,v])=>bar(`${RG[i].s} ${h}`,Math.log10(1+v)/5*100,v>=100?Math.round(v).toLocaleString('en'):v.toFixed(1),`data-r="${i}" data-h="${h}"`)).join('')}</div>`:'<p>No streamlines were reconstructed for this small nucleus. That reflects tractography resolution, not absent wiring.</p>')}
   return t+`<h3>References</h3><ol>${[...new Set([...g.r,...SRC[r.src].r])].map(ref).join('')}</ol>`};
 const hay=r=>r._h||(r._h=[r.name,r.s,SRC[r.src].n,ALIAS[r.s],self.NOTES[r.s],r.g.t,r.g.sys,...'akpxcevs'.split('').map(k=>r.g[k]),...self.SYNDROMES.filter(s=>s.r.some(m=>by[m]===r)).map(s=>s.n)].join(' ').toLowerCase());
-const rowR=r=>`<button class="row" data-r="${r.id}" aria-pressed="${r.id===S.sel}"><i style="background:${r.rgb}"></i><span><strong>${esc(r.s)}</strong><small>${esc(r.g.t)}${tag(r,' · ')}</small></span></button>`;
+const rowR=r=>`<div class="rw"><button class="row" data-r="${r.id}" aria-pressed="${r.id===S.sel}"><i style="background:${r.rgb}"></i><span><strong>${esc(r.s)}</strong><small>${esc(r.g.t)}${tag(r,' · ')}</small></span></button>${drawn(r.id)?eyes(r.id,r.s):''}</div>`;
 const words=()=>S.q.toLowerCase().split(/\s+/).filter(Boolean);
-const find=()=>{const w=words();if(!w.length)return RG;const sc=r=>{const s=r.s.toLowerCase(),n=(r.name+' '+(ALIAS[r.s]||'')).toLowerCase(),q=w.join(' ');return s===q?0:s.startsWith(q)?1:w.every(x=>n.includes(x))?2:w.every(x=>r.g.t.toLowerCase().includes(x))?3:4};return RG.filter(r=>w.every(x=>hay(r).includes(x))).sort((a,b)=>sc(a)-sc(b))};
+const find=()=>{const w=words();if(!w.length)return[];const sc=r=>{const s=r.s.toLowerCase(),n=(r.name+' '+(ALIAS[r.s]||'')).toLowerCase(),q=w.join(' ');return s===q?0:s.startsWith(q)?1:w.every(x=>n.includes(x))?2:w.every(x=>r.g.t.toLowerCase().includes(x))?3:4};return RG.filter(r=>!r.name.includes('GapMap')&&w.every(x=>hay(r).includes(x))).sort((a,b)=>sc(a)-sc(b))};
 const findS=()=>{const w=words();return self.SYNDROMES.map((s,i)=>[s,i]).filter(([s])=>w.every(x=>(s.n+' '+s.d+' '+s.g+' '+s.r.join(' ')).toLowerCase().includes(x)))};
-const listT=()=>{const f=find();if(S.q){const s=findS(),tt=findT();return(tt.length?`<h3 style="margin-top:0">Tracts</h3>${tt.map(rowT).join('')}`:'')+(s.length?`<h3 style="margin-top:0">Syndromes and targets</h3>${s.map(([x,i])=>rowS(x,i)).join('')}`:'')+`<h3>${f.length} area${f.length===1?'':'s'} match “${esc(S.q)}”</h3>`+f.map(rowR).join('')}
-  const T={};f.forEach(r=>{const k=r.src!=='jul'?'+'+r.path[0]:r.path.filter(p=>!/^(telencephalon|cerebral cortex|cerebral nuclei|diencephalon)$/.test(p))[0]||'Gap maps (uncharted)';(T[k]=T[k]||[]).push(r)});
-  const E=Object.entries(T),part=E=>E.map(([k,a])=>`<details ${a.some(r=>r.id===S.sel)?'open':''}><summary>${esc((k=k.replace('+',''))[0].toUpperCase()+k.slice(1))} (${a.length})</summary>${a.map(rowR).join('')}</details>`).join('');
-  return`<h3 style="margin-top:0">Julich-Brain v3.1</h3><p class="sub">227 structures per hemisphere: 207 drawn in the combined map, the rest are subdivisions.</p>${part(E.filter(([k])=>k[0]!=='+'))}<h3>Added from other atlases</h3><p class="sub">${EXT.regions.length} structures per hemisphere where Julich-Brain has no map.</p>${part(E.filter(([k])=>k[0]==='+'))}`};
+const listT=()=>{const f=find(),w=words(),cats=S.q?ONT.filter(o=>w.every(x=>o.n.toLowerCase().includes(x))):[];if(S.q){const s=findS(),tt=findT();return(cats.length?`<h3 style="margin-top:0">Categories</h3><p class="sub">Double-click one to see only its structures.</p>${cats.map(o=>nodeT(o.k)).join('')}`:'')+(tt.length?`<h3 style="margin-top:0">Tracts</h3>${tt.map(rowT).join('')}`:'')+(s.length?`<h3 style="margin-top:0">Syndromes and targets</h3>${s.map(([x,i])=>rowS(x,i)).join('')}`:'')+`<h3>${f.length} area${f.length===1?'':'s'} match “${esc(S.q)}”</h3>`+f.map(rowR).join('')}
+  return`<h3 style="margin-top:0">Structures</h3><p class="sub">Click a category to open it. <strong>Double-click to see only its structures.</strong> L and R switch a category or structure off and on, on that side.</p>${ONT[0].kids.map(nodeT).join('')}<h3>${esc(ONT[SYSN].n)}</h3><p class="sub">The same structures, grouped by clinical system. One structure can appear in several.</p>${ONT[SYSN].kids.map(nodeT).join('')}`};
+const OPEN=new Set();
+const nodeT=k=>{const o=ONT[k];return`<div class="grp"><details data-k="${k}" ${OPEN.has(k)?'open':''}><summary data-n="${k}">${esc(o.n)} (${o.ids.length})</summary><div class="in">${o.kids.map(nodeT).join('')}${o.own.map(i=>rowR(RG[i])+RG[i].kids.map(j=>rowR(RG[j])).join('')).join('')}</div></details>${eyes('n'+k,o.n)}</div>`};
 const rowS=(s,i)=>`<button class="row" data-syn="${i}" aria-pressed="${S.syn===i}"><span><strong>${esc(s.n)}</strong><small>${esc(s.d)}</small></span></button>`;
 const rowT=b=>`<button class="row" data-t="${b}" aria-pressed="${S.tract===b}"><span><strong>${esc(TX[b].n)}</strong><small>${esc(TX[b].f)}</small></span></button>`;
 const findT=()=>{const w=words();return TK.filter(b=>w.every(x=>(b.replace('_',' ')+' tract '+Object.values(TX[b]).join(' ')).toLowerCase().includes(x)))};
@@ -244,9 +275,9 @@ const aboutT=()=>`<h2>Sources and limits</h2>
 <h3>Not for clinical decisions</h3><p>This is a reference and teaching tool. The maps are averages of ten post mortem brains in template space. The structures added from other atlases are group maps from MRI or from the histology of one to five brains. None of them locate an area in an individual patient, and they must not guide surgery or electrode placement.</p>
 <h3>What is measured</h3><p>Maps: Julich-Brain Cytoarchitectonic Atlas v3.1, the newest version listed by EBRAINS on 22 December 2026 (<a href="https://doi.org/10.25493/KNSN-XB4">10.25493/KNSN-XB4</a>). Probability maps are shown at 2 mm in whole percent; labels and the MNI 152 ICBM 2009c asymmetric T1 at 1 mm. Volumes, centres, peaks and neighbours are calculated from those files.</p>
 <p>Connectivity: 200 Human Connectome Project subjects parcellated with v3.1 (<a href="https://doi.org/10.25493/3PMM-FPW">10.25493/3PMM-FPW</a>). Receptors: autoradiography for ${RG.filter(r=>r.rec).length} areas. Cell density: BigBrain patches for ${RG.filter(r=>r.cell).length} areas. Areas without measurements show none.</p>
-<h3>What fills the gaps</h3><p>Where Julich-Brain has no map, structures come from the atlases below. They rest on different methods, people and definitions, so they are tagged everywhere and can be switched off with “Fill gaps”. Julich-Brain labels are never overwritten, only its gap maps and empty voxels.</p><table><tr><th>Atlas</th><th>Used for</th><th>Licence</th></tr>${Object.entries(SRC).filter(([k])=>k!=='jul').map(([k,s])=>`<tr><td><a href="${s.u}">${esc(s.n)}</a></td><td>${esc(s.w)} (${EXT.regions.filter(r=>r.src===k).length})</td><td>${s.lic}</td></tr>`).join('')}</table>
+<h3>What fills the gaps</h3><p>Where Julich-Brain has no map, structures come from the atlases below. They rest on different methods, people and definitions, so they are tagged everywhere. Julich-Brain labels are never overwritten, only its gap maps and empty voxels.</p><table><tr><th>Atlas</th><th>Used for</th><th>Licence</th></tr>${Object.entries(SRC).filter(([k])=>k!=='jul').map(([k,s])=>`<tr><td><a href="${s.u}">${esc(s.n)}</a></td><td>${esc(s.w)} (${EXT.regions.filter(r=>r.src===k).length})</td><td>${s.lic}</td></tr>`).join('')}</table>
 <p>SUIT, Harvard AAN and Harvard-Oxford cortex were moved from the FSL template (MNI152NLin6Asym) to the Julich-Brain template with the TemplateFlow transform; without it they would sit about 2 mm off. The FreeSurfer brainstem and NextBrain files are already in the template of Julich-Brain. The Allen maps were registered to FSL space by the Allen Institute and moved here in the same way.</p>
-<p>NextBrain maps one side only. The other side is its mirror image, so left–right differences of these nuclei mean nothing. Nuclei of a few cubic millimetres sit on a 1 mm grid: trust their neighbourhood, not their outline. The brain surface of NextBrain lies a few millimetres outside that of the template; pontine nuclei, middle peduncle and reticular formation were trimmed to brain tissue.</p>
+<p>NextBrain maps one side only. The other side is its mirror image, so left–right differences of these nuclei mean nothing. Nuclei of a few cubic millimetres sit on a 1 mm grid: trust their neighbourhood, not their outline. SuVe is too small for a 3D shape and is drawn as a ball of its volume. Two leftover pieces of cortex (Supracalcarine left, Pars triangularis right) appear only on the slices. The brain surface of NextBrain lies a few millimetres outside that of the template; pontine nuclei, middle peduncle and reticular formation were trimmed to brain tissue.</p>
 <h3>Whole atlases you can switch to</h3><p>“Slice atlas” replaces the combined map on the slices with one complete atlas, for comparison. The box beside the slices also names the structure each of them gives at the crosshair.</p><table><tr><th>Atlas</th><th>Licence</th></tr>${Object.values(LY).map(l=>`<tr><td><a href="${l.u}">${esc(l.n)}</a></td><td>${l.lic}</td></tr>`).join('')}</table>
 <h3>Tracts</h3><p>${Object.keys(TD).length} bundles from the <a href="https://brain.labsolver.org/hcp_trk_atlas.html">HCP-1065 population tract atlas</a> (CC BY-SA 4.0), built from diffusion MRI of the Human Connectome Project. ${Object.values(TD).filter(d=>d.p).length} have a population probability; the others show the outline of the average bundle. A sample of up to ${Math.max(...Object.values(TD).map(d=>d.s[1]))} streamlines per bundle is drawn. The atlas is in the older ICBM 2009a version of the template, which differs slightly from the 2009c version used here.</p><p>Tractography shows likely paths of water diffusion. It cannot show direction or synapses, misses sharply curving fibres and invents some false ones where bundles cross. It must not replace tractography of the individual patient.</p>
 <h3>Midbrain positions disagree</h3><p>The subthalamic nucleus of Julich-Brain lies 1–2 mm from its position in two other histology atlases (NextBrain, Allen v2), but 2–3 mm from three MRI atlases and 3–4 mm from the Allen basal ganglia atlas. All of them place it higher. For the red nucleus every atlas differs from Julich-Brain, by 3–5 mm. This is more than half the width of either nucleus, so do not take electrode coordinates from here. Some midbrain nuclei are partly covered by Julich-Brain labels. The pages of these nuclei list the positions side by side.</p>
@@ -267,42 +298,47 @@ const legend=()=>{let t='';const R=(a,b)=>`<span>${a} <i class="ramp" style="bac
   else{const n=S.mode.slice(4);t=`<span>${esc(RN[n]||n)}</span>`+R('0',Math.round(recMax[n])+' fmol/mg')+'<span>Dark grey: not measured</span>'}$('legend').innerHTML=t};
 const paint=()=>{colours();paint3();slices();legend()};
 const hash=()=>{try{history.replaceState(null,'',S.tract?'#t'+S.tract+'-'+S.h:'#r'+S.sel+S.h)}catch{}};
-let autoOff=false; // a gap map page hides the fill only while it is open
-const setFill=v=>{if(S.fill===v)return;S.fill=v;useFill();relabel();shape3()};
-const select=(i,h,at,tab=true)=>{if(RG[i].name.includes('GapMap')){if(S.fill){setFill(false);autoOff=true}}else if(i>=NJ||autoOff){setFill(true);autoOff=false}S.sel=i;S.h=h;const q=RG[i][h];S.xyz=[...(at||q.at||q.peak)];if(!at&&S.hemi!=='B'&&S.hemi!==h){S.hemi=h;shape3();camTo()}if(tab)S.tab='area';ui();paint();here();text();hash()};
-const pickTract=(k,h)=>{const d=TD[k],b=d?d.b:k;S.h=d&&d.h!=='B'?d.h:h||S.h;S.tract=b;S.syn=null;autoOff=false;setFill(true);S.shape='pial';if(S.op>30||S.op<8)S.op=18;S.xyz=mid(tk());if(S.hemi!=='B'&&S.hemi!==S.h&&TD[tk()].h!=='B'){S.hemi=S.h;camTo()}S.tab='tract';ui();paint();shape3();here();text();hash()};
-const pickSyn=i=>{S.tract=null;S.syn=i;const s=self.SYNDROMES[i];if(s.r.some(m=>by[m]?.id>=NJ))setFill(true);const h=s.h==='R'?'R':'L',r=by[s.r[0]];S.xyz=[...(r[h].at||r[h].peak)];if(s.r.some(m=>by[m]&&!by[m].surf&&!(by[m].parent!=null&&RG[by[m].parent].surf))){S.shape='pial';if(S.op>40)S.op=25}else S.op=100;S.tab='syn';ui();paint();shape3();here();text()};
-const ui=()=>{for(const k of ['shape','hemi','view','conv','slay'])$$(`#${k} button`).forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S[k]));$('mode').value=S.mode;$('op').value=S.op;$('ov').value=S.ov;$('fill').checked=S.fill;$('ly').value=S.ly};
+const select=(i,h,at,tab=true)=>{if(RG[i].name.includes('GapMap'))return;const lb=draw(i)+1+(h==='R'?HB:0);if(HID.has(lb)){past();HID.delete(lb);unFocus();holes();shape3();visUi()}S.sel=i;S.h=h;const q=RG[i][h];S.xyz=[...(at||q.at||q.peak)];if(!at&&S.hemi!=='B'&&S.hemi!==h){S.hemi=h;shape3();camTo()}if(tab)S.tab='area';ui();paint();here();text();hash()};
+const pickTract=(k,h)=>{const d=TD[k],b=d?d.b:k;S.h=d&&d.h!=='B'?d.h:h||S.h;S.tract=b;S.syn=null;if(S.op>30||S.op<8)S.op=18;S.xyz=mid(tk());if(S.hemi!=='B'&&S.hemi!==S.h&&TD[tk()].h!=='B'){S.hemi=S.h;camTo()}S.tab='tract';ui();paint();shape3();here();text();hash()};
+const pickSyn=i=>{S.tract=null;S.syn=i;const s=self.SYNDROMES[i],ss=[...synSet()].flatMap(i=>[i+1,i+1+HB]);if(ss.some(x=>HID.has(x))){past();ss.forEach(x=>HID.delete(x));unFocus();holes()}const h=s.h==='R'?'R':'L',r=by[s.r[0]];S.xyz=[...(r[h].at||r[h].peak)];if(s.r.some(m=>by[m]&&!by[m].surf&&!(by[m].parent!=null&&RG[by[m].parent].surf))){if(S.op>40)S.op=25}else S.op=100;S.tab='syn';ui();paint();shape3();here();text()};
+const ui=()=>{for(const k of ['hemi','view'])$$(`#${k} button`).forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S[k]));$('mode').value=S.mode;$('op').value=S.op;$('ov').value=S.ov;$('ly').value=S.ly};
 
 $('mode').innerHTML=`<option value="atlas">Atlas colours</option><option value="sys">Functional system</option><optgroup label="From selected area"><option value="fc">Functional connectivity</option><option value="sc">Streamlines</option></optgroup><optgroup label="Receptor density">${REC.map(n=>`<option value="rec:${n}">${RN[n]||n}</option>`).join('')}</optgroup>`;
 $('ly').innerHTML='<option value="">Combined map</option>'+Object.entries(LY).map(([k,l])=>`<option value="${k}">${esc(l.n)}</option>`).join('');
 $('ly').onchange=async e=>{const k=e.target.value;if(k&&!LD[k]){try{await lyLoad()}catch(x){console.error(x);e.target.value=S.ly;$('legend').textContent='This atlas could not be loaded. Check the connection and try again.';return}}
   if(S.tract){S.tract=null;S.op=100;text()}S.ly=k;ui();if(k&&!lyAt(k,S.xyz))S.xyz=[...LY[k].at];paint();shape3();here()};
 $('mode').onchange=e=>{if(S.tract){S.tract=null;S.op=100;ui();shape3();text()}S.mode=e.target.value;if(S.syn!=null){S.syn=null;text()}paint()};
-for(const k of ['shape','hemi','view','conv','slay'])$(k).onclick=e=>{const b=e.target.closest('button');if(!b)return;S[k]=b.dataset.v;if(k==='view'&&S.view==='med'&&S.hemi==='B')S.hemi=S.h;if(k==='slay'&&(S.syn!=null||S.tract||S.ly)){if(S.tract)S.op=100;S.syn=S.tract=null;S.ly='';paint();shape3();text()}ui();if(k==='shape'){if(S.shape==='infl'){S.op=100;ui()}paint3();shape3()}else if(k==='hemi'||k==='view'){shape3();camTo()}else slices()};
+for(const k of ['hemi','view'])$(k).onclick=e=>{const b=e.target.closest('button');if(!b)return;S[k]=b.dataset.v;if(k==='view'&&S.view==='med'&&S.hemi==='B')S.hemi=S.h;ui();shape3();camTo()};
 $('op').oninput=e=>{S.op=+e.target.value;paint3();shape3()};$('ov').oninput=e=>{S.ov=+e.target.value;slices()};
-$('fill').onchange=e=>{const v=e.target.checked;autoOff=false;setFill(v);if(!v&&S.sel>=NJ||v&&RG[S.sel].name.includes('GapMap')){S.syn=null;{const l=(v?D.lab1:D.lab0)[vox(...S.xyz.map((c,k)=>c-ORG[k]))];select(...(l?[l%HB-1,l>=HB?'R':'L',S.xyz]:[by['44'].id,'L']))}}else if(!v&&S.syn!=null&&self.SYNDROMES[S.syn].r.some(m=>by[m]?.id>=NJ)){S.syn=null;ui();paint();here();text()}else{ui();paint();here()}};
 $('tabs').onclick=e=>{const b=e.target.closest('button');if(b){S.tab=b.dataset.v;if(S.tab!=='list'&&S.q){S.q='';$('q').value=''}text()}};
-$('drag').onclick=e=>{const b=e.target.closest('button');if(b)dragMode(b.dataset.v)};dragMode('turn');
-$('gotr').onclick=()=>{$('tabs').querySelector('[data-v=tract]').click();const r=$('tabs').getBoundingClientRect();if(r.top<0||r.top>innerHeight*.6)$('tabs').scrollIntoView({behavior:'smooth'})};
+const cursor3=()=>{$('gl').style.cursor=hideOn?'crosshair':ctl.mouseButtons.LEFT===THREE.MOUSE.PAN?'move':'grab'};
+$('hidem').onclick=()=>{hideOn=!hideOn;cursor3();visUi()};
+$('undo').onclick=()=>{const p=PAST.pop();if(!p)return;HID.clear();p.forEach(x=>HID.add(x));unFocus();reHide()};
+$('showall').onclick=()=>{past();HID.clear();unFocus();reHide()};
+$('hidn').onclick=()=>{$('tabs').querySelector('[data-v=list]').click();toTabs()};
+/* a category: one click opens or closes it, two show only its structures */
+{let last={};$('body').addEventListener('click',e=>{const s=e.target.closest('summary[data-n]');if(!s)return;const n=s.dataset.n;if(last.n===n&&e.timeStamp-last.t<450){e.preventDefault();s.parentNode.open=true;last={};only('n'+n,'B')}else last={n,t:e.timeStamp}});
+$('body').addEventListener('toggle',e=>{const n=e.target.dataset?.k;if(n!=null)e.target.open?OPEN.add(+n):OPEN.delete(+n)},true)}
+$('drag').onclick=e=>{const b=e.target.closest('button');if(b){dragMode(b.dataset.v);cursor3()}};dragMode('turn');
+const toTabs=()=>{const r=$('tabs').getBoundingClientRect();if(r.top<0||r.top>innerHeight*.6)$('tabs').scrollIntoView({behavior:'smooth'})};
 $('mni').onsubmit=e=>{e.preventDefault();const p=['mx','my','mz'].map(i=>parseFloat($(i).value));if(p.every(isFinite))goTo(p)};
 $('q').oninput=e=>{S.q=e.target.value.trim();S.tab='list';text()};
 $('q').onkeydown=e=>{if(e.key!=='Enter')return;const m=S.q.match(/^(-?\d+(?:\.\d+)?)[,\s]+(-?\d+(?:\.\d+)?)[,\s]+(-?\d+(?:\.\d+)?)$/);if(m){goTo(m.slice(1).map(Number));return}const f=find();if(S.q&&f.length){S.syn=S.tract=null;select(f[0].id,S.h)}};
 const leave=()=>{if(S.tract){S.tract=null;S.op=RG[S.sel].surf?100:25}};
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
-  if(d.big!=null)setBig(+d.big);else if(d.step)step(S.big,+d.step);else if(d.t!=null)pickTract(d.t);
+  if(d.vis!=null){const l=labs(d.vis,d.vh);setHid(l,visOf(l)!=='false')}else if(d.node!=null){upOf(+d.node).forEach(k=>OPEN.add(k));S.q='';$('q').value='';S.tab='list';text();$('body').querySelector(`[data-n="${d.node}"]`)?.scrollIntoView({block:'center'})}else if(d.only!=null)only(d.only,d.oh);else if(d.big!=null)setBig(+d.big);else if(d.step)step(S.big,+d.step);else if(d.t!=null)pickTract(d.t);
   else if(d.r!=null){leave();S.syn=null;select(+d.r,d.h||S.h)}else if(d.syn!=null)pickSyn(+d.syn);else if(d.side&&S.tract)pickTract(S.tract,d.side);else if(d.side){S.syn=null;select(S.sel,d.side)}else if(d.go)goTo(d.go.split(',').map(Number));
-  else if(d.glass){S.op=20;S.shape='pial';ui();paint3();shape3()}else if(d.clear){S.syn=S.tract=null;S.op=100;ui();paint();shape3();text()}
+  else if(d.glass){S.op=20;ui();paint3();shape3()}else if(d.clear){S.syn=S.tract=null;S.op=100;ui();paint();shape3();text()}
   else if(b.id==='copy')navigator.clipboard.writeText(csv()).then(()=>$('copied').textContent='Copied.',()=>$('copied').textContent='Copying was blocked by the browser.');
   else if(b.id==='copyt')navigator.clipboard.writeText(csvT()).then(()=>$('copied').textContent='Copied.',()=>$('copied').textContent='Copying was blocked by the browser.')});
 addEventListener('claude:export',e=>e.detail.setRows('#body',RG.map(r=>({Area:r.s,Name:r.name,Group:r.g.t,'Left centre':(r.L.com||r.L.peak).join(', '),'Right centre':(r.R.com||r.R.peak).join(', '),Clinical:r.g.c}))));
-const fromHash=()=>{const m=location.hash.match(/^#r(\d+)([LR])$/);if(m&&RG[m[1]])return[+m[1],m[2]]};
+const fromHash=()=>{const m=location.hash.match(/^#r(\d+)([LR])$/);if(m&&RG[m[1]]&&!RG[m[1]].name.includes('GapMap'))return[+m[1],m[2]]};
 addEventListener('hashchange',()=>{const m=fromHash();if(m&&(m[0]!==S.sel||m[1]!==S.h)){S.syn=S.tract=null;select(...m)}});
 addEventListener('hashchange',()=>{const m=tHash();if(m&&(m[0]!==S.tract||m[1]!==S.h))pickTract(...m)});const tHash=()=>{const m=location.hash.match(/^#t(\w+)-([LR])$/);if(m&&TX[m[1]])return[m[1],m[2]]};
 const hot=self.claude?.hot;hot?.snapshot?.(save);
-const start=d=>{if(d&&d.xyz&&RG[d.sel]){Object.assign(S,{fill:true,tract:null},d,{big:null,ly:''});useFill();relabel()}else{const m=fromHash();if(m){[S.sel,S.h]=m;S.xyz=[...(RG[m[0]][m[1]].at||RG[m[0]][m[1]].peak)];if(RG[m[0]].name.includes('GapMap'))setFill(false)}}
+const start=d=>{if(d&&d.xyz&&RG[d.sel]){Object.assign(S,{tract:null},d,{big:null,ly:''});(S.hid||[]).forEach(x=>HID.add(x));holes()}else{const m=fromHash();if(m){[S.sel,S.h]=m;S.xyz=[...(RG[m[0]][m[1]].at||RG[m[0]][m[1]].peak)];}}
   $('q').value=S.q;ui();colours();paint3();shape3();const size=()=>{const e=$('v3'),w=e.clientWidth,h=e.clientHeight;if(!w||!h)return;ren.setPixelRatio(Math.min(2,devicePixelRatio||1));ren.setSize(w,h,false);const a=cam.aspect;cam.aspect=w/h;cam.updateProjectionMatrix();if(!size.f||Math.abs(a-cam.aspect)>.3)camTo();size.f=1;need();slices()};
-  size();const ro=new ResizeObserver(size);ro.observe($('v3'));ro.observe($('sl'));legend();here();text();loop();{const m=tHash();if(m&&!d?.xyz)pickTract(...m)}$('load').remove();self.READY=true;setTimeout(()=>lyLoad().then(here,e=>console.warn(e.message)),400)};
+  size();const ro=new ResizeObserver(size);ro.observe($('v3'));ro.observe($('sl'));legend();here();text();visUi();loop();{const m=tHash();if(m&&!d?.xyz)pickTract(...m)}$('load').remove();self.READY=true;setTimeout(()=>lyLoad().then(here,e=>console.warn(e.message)),400)};
 hot?.ready?hot.ready(start):start(hot?.data)};
 main().catch(e=>{console.error(e);const l=$('load');if(l){$('lt').textContent='The atlas could not start: '+e.message;$('lp').remove()}});
 }
