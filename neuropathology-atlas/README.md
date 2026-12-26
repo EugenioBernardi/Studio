@@ -72,3 +72,10 @@ The spinocerebellar ataxia page uses paper figures, because WashU has no album f
 ## Credit
 
 WashU images: "Image courtesy of Robert Schmidt". Other terms are on the Sources page.
+
+## Copies that work offline
+
+After `Rscript scripts/build_artifact.R`, run `python3 scripts/export_offline.py`. It writes two files to `_export/` (not committed):
+
+- `Neurohistopathographia.zip` for a computer: unzip it and open `index.html`. Everything works and images are at full quality.
+- `Neurohistopathographia.epub` for a phone or tablet: the written pages as an e-book, with large plates reduced to 1,600 pixels. The viewer, structure index, self-test and catalogue search are not in it.
