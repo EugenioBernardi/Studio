@@ -35,5 +35,12 @@ test_that("thalamus: switchable, graded, plastic, and replaceable by a replay", 
   cl <- matrix(.3, 60, 20); expect_equal(run(s0, P1, 60, list(thal_replay=cl), 4)$gate, cl) })
 test_that("no context leak through the thalamus", {
   P1 <- modifyList(P0, list(thal=1)); sc <- make_schedule(40, 9); s2 <- sc; s2$ctx[20:40] <- 3 - s2$ctx[20:40]
+  for (P1 in list(P1, modifyList(P1, list(cb=1)))) {
   a <- run(s0, P1, 40, list(rec=1), 4, sched=sc); b <- run(s0, P1, 40, list(rec=1), 4, sched=s2)
-  expect_identical(a$postP[1:20,], b$postP[1:20,]); expect_identical(a$gate[1:19,], b$gate[1:19,]); expect_identical(a$gate[20,1:12], b$gate[20,1:12]) })
+  expect_identical(a$postP[1:20,], b$postP[1:20,]); expect_identical(a$gate[1:19,], b$gate[1:19,]); expect_identical(a$gate[20,1:12], b$gate[20,1:12]) } })
+test_that("cerebellum: off by default, learns to predict its input, lesionable", {
+  P1 <- modifyList(P0, list(thal=1)); P2 <- modifyList(P1, list(cb=1)); a <- run(s0, P1, 60, list(), 4); b <- run(s0, P2, 300, list(), 4)
+  expect_identical(a$state$Pk, s0$Pk); expect_false(identical(b$state$Pk, s0$Pk)); expect_true(all(b$state$Cn >= 0))
+  fr <- run(s0, P2, 300, list(cb_plastic=0), 4); expect_identical(fr$state$Pk, s0$Pk)
+  expect_lt(mean(b$trials$cberr[200:300]), mean(fr$trials$cberr[200:300]))
+  z <- run(s0, P2, 60, list(cb=0), 4); expect_identical(z$gate, a$gate) })

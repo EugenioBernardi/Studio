@@ -9,7 +9,7 @@
 using namespace Rcpp;
 typedef std::vector<double> vd;
 
-static const int NE=160, NI=40, NP=200, NH=400, ND=800, NU=45, NSENS=40, NST=4, NGATED=80, NM=400, NT=40;   // NT: thalamic relay cells, 10 per stripe
+static const int NE=160, NI=40, NP=200, NH=400, ND=800, NU=45, NSENS=40, NST=4, NGATED=80, NM=400, NT=40, NG=400, NMF=2*45+160;   // NG: granule cells, NMF: mossy fibres; NT: thalamic relay cells, 10 per stripe
 // striatal units: k%4 = 0 D1/action1, 1 D2/action1, 2 D1/action0, 3 D2/action0. Fixed push-pull output: D1 for, D2 against its action
 static inline double msign(int k){ int q=k%4; return (q==0||q==3)?1.0:-1.0; }
 // E units 0-79: gated maintenance stripes (4 x 20); 80-159: ungated input cells; 160-199: inhibitory
@@ -58,7 +58,9 @@ List circuit_init(List P,int seed){
   z0["Wd"]=Wd; z0["dm"]=vd(NE-NGATED,0); z0["dv"]=vd(NE-NGATED,0.1); z0["mu"]=vd(NE+NH,0); z0["td"]=vd(ND,0); z0["tb"]=vd(NH,0);
   vd sF(NE*NM,0); for(auto&z:sF) if(R.U()<0.5) z=std::fabs(R.N())/std::sqrt(0.5*NE); z0["sF"]=sF;
   Rng RT(1000003ULL*seed+29); vd Ct(NT*NE,0); for(auto&z:Ct) if(RT.U()<0.2) z=std::fabs(RT.N());     // own stream: leaves every earlier connection unchanged
-  z0["Ct"]=Ct; z0["xT"]=vd(NT,0); z0["xi"]=vd(NST,0); z0["mT"]=vd(NT,1.0); return z0;
+  z0["Ct"]=Ct; z0["xT"]=vd(NT,0); z0["xi"]=vd(NST,0); z0["mT"]=vd(NT,1.0);
+  Rng RC(1000003ULL*seed+41); vd Mf(NG*NMF,0),Cn(NST*NU,0); for(auto&z:Mf) if(RC.U()<0.05) z=RC.N(); for(auto&z:Cn) z=0.1*RC.U();
+  z0["Mf"]=Mf; z0["Pk"]=vd(NG*NU,0); z0["Cn"]=Cn; z0["uT"]=vd(NU,0); return z0;
 }
 
 // ctx, stim: schedules made in R. act_tab/val_tab: 4 x 2 tables. flags: lesions and recording.
@@ -78,6 +80,8 @@ List circuit_run(List st,List P,IntegerVector ctx,IntegerVector stim,NumericMatr
   const double alG=20/num(P,"tau_gated"), gBias=num(P,"g_bias"); const bool outRet=num(P,"out_ret")>0; const double outF=num(P,"out_from"); const bool dgpl=getd(flags,"dg_plastic",1)>0; const int NF=NE-NGATED; const double kDen=getd(flags,"k_dend",num(P,"k_dend")), aMu=num(P,"a_mu"), etaS=getd(flags,"sst_plastic",1)*num(P,"eta_sst"), ffi=getd(flags,"ffi",num(P,"ffi")); vd Wd=as<vd>(st["Wd"]),dm=as<vd>(st["dm"]),dvv=as<vd>(st["dv"]),mu=as<vd>(st["mu"]),dI(NF),sI(NP); vd sF=as<vd>(st["sF"]),hS(NM),tS(NM),eS(NM,0.0),eSx(NE,0.0); const bool msn=getd(flags,"msn",1)>0; const int KS=(int)num(P,"k_msn"); const double lrS=num(P,"lr_s"),betaS=num(P,"beta_s"); const bool thal=getd(flags,"thal",num(P,"thal"))>0; const double tonic=num(P,"t_tonic"),wTRN=getd(flags,"w_trn",num(P,"w_trn")),sigT=num(P,"sig_thal"),betaT=num(P,"beta_t");
   vd Ct=as<vd>(st["Ct"]),xT=as<vd>(st["xT"]),xi=as<vd>(st["xi"]),mT=as<vd>(st["mT"]),rTs(NST,0.0),It(NT); Rng RT(6007ULL*seed+11);
   vd mTh=getv(flags,"maskT",NT,1.0); const bool replay=flags.containsElementNamed("thal_replay"); NumericMatrix TR(0,0); if(replay) TR=as<NumericMatrix>(flags["thal_replay"]);   // T x 20, same layout as the recorded gate
+  const bool cb=thal&&getd(flags,"cb",num(P,"cb"))>0, cbpl=getd(flags,"cb_plastic",1)>0; const double etaC=num(P,"eta_cb"),gCb=num(P,"g_cb"),lrC=num(P,"lr_cb");
+  vd Mf=as<vd>(st["Mf"]),Pk=as<vd>(st["Pk"]),Cn=as<vd>(st["Cn"]),uT=as<vd>(st["uT"]),gI(NG),gS(NG),cE(NU,0.0),eC(NST*NU,0.0),dC(NST,0.0); std::vector<std::vector<std::pair<int,double>>> gq(5); int gp=0; NumericVector oE(T);
   vd en(NU),chg(NU,1.0); for(int j=0;j<NSENS;j++)chg[j]=num(P,"w_hs"); chg[40]=0.3; chg[41]=chg[42]=num(P,"w_ha"); chg[43]=chg[44]=num(P,"w_ho");
   const double etaD=num(P,"eta_dg"),etaTd=num(P,"eta_td"); vd td=as<vd>(st["td"]); const bool theta=getd(flags,"theta",1)>0; const bool slow=getd(flags,"slow",1)>0,pfcpl=slow&&getd(flags,"pfc_plastic",1)>0&&lrP>0,hebb=getd(flags,"hebb",1)>0,rec=getd(flags,"rec",0)>0;
   const int gmode=(int)getd(flags,"gate_mode",0);  // 0 learned, 1 open, 2 closed, 3 random, 4 hand-set (diagnostic upper bound only)
@@ -103,6 +107,7 @@ List circuit_run(List st,List P,IntegerVector ctx,IntegerVector stim,NumericMatr
         for(int j=0;j<NP;j++) for(int i=0;i<NP;i++){ double&w=W[i+NP*j]; if(w==0) continue; w+=k*eW[i+NP*j];
           if(j<NE) w=std::min(wmax,std::max(1e-6,w)); else w=std::max(-4*wmax,std::min(-1e-6,w)); }   // Dale: sign never changes
         for(int j=0;j<NH;j++) for(int i:outH[j]){ double&w=Whp[i+NP*j]; w=std::min(wmax,std::max(1e-6,w+k*eH[i+NP*j])); } } }
+    if(cb&&slow) for(int i=0;i<NST*NU;i++) if(eC[i]!=0) Cn[i]=std::min(4.0,std::max(0.0,Cn[i]+lrC*d*eC[i])); if(cb) for(auto&z:eC) z*=lam*gam;
     double q=lam*gam; for(auto&z:eV)z*=q; for(auto&z:eA)z*=q; for(auto&z:eS)z*=q; for(auto&z:eG)z*=q;
     if(pfcpl){ for(auto&z:eW)z*=q; for(auto&z:eH)z*=q; } };
   double Vprev=last[1]; rates();
@@ -122,14 +127,22 @@ List circuit_run(List st,List P,IntegerVector ctx,IntegerVector stim,NumericMatr
       std::fill(fa.begin(),fa.end(),0.0);
       for(int k=0;k<EP[e];k++){
         if(thal){ double n=1e-6; for(int i=0;i<NE;i++){fg[i]=rP[i]-ffi*mu[i];n+=fg[i]*fg[i];} for(int q=0;q<NU;q++){fg[NE+q]=u0[q];n+=u0[q]*u0[q];} n=1/std::sqrt(n); for(auto&z:fg)z*=n;
+          if(cb){ // forward model: granule state 100 ms ago predicts the present input; mismatch excites the relay cells
+            auto&G0=gq[gp]; std::fill(cE.begin(),cE.end(),0.0); double g2=1e-9; for(auto&z:G0){ g2+=z.second*z.second; for(int j=0;j<NU;j++) cE[j]+=z.second*Pk[z.first+NG*j]; }
+            for(int j=0;j<NU;j++){ double er=u0[j]-cE[j]; if(cbpl&&!G0.empty()) for(auto&z:G0) Pk[z.first+NG*j]+=etaC*er*z.second/g2; cE[j]=std::min(1.0,std::fabs(er))*(j<NSENS?0.3:1.0); }
+            if(e==3) oE[t]+=(cE[43]+cE[44])/EP[3];
+            std::fill(gI.begin(),gI.end(),0.0); for(int j=0;j<NU;j++){ if(u0[j]!=0) axpy(NG,u0[j],&Mf[NG*j],gI.data()); if(uT[j]>1e-4) axpy(NG,uT[j],&Mf[NG*(NU+j)],gI.data()); uT[j]+=0.1*(u0[j]-uT[j]); }
+            for(int j=0;j<NE;j++) if(rP[j]>0) axpy(NG,0.5*rP[j],&Mf[NG*(2*NU+j)],gI.data());
+            gS=gI; std::nth_element(gS.begin(),gS.begin()+20,gS.end(),std::greater<double>()); double c0=gS[20]; G0.clear(); for(int i=0;i<NG;i++) if(gI[i]>c0) G0.push_back({i,gI[i]-c0}); gp=(gp+1)%5;
+            for(int q=0;q<NST;q++){ dC[q]=0; for(int j=0;j<NU;j++) dC[q]+=gCb*Cn[q+NST*j]*cE[j]; } }
           std::fill(It.begin(),It.end(),0.0); for(int j=0;j<NE;j++) if(rP[j]>0) axpy(NT,rP[j],&Ct[NT*j],It.data());
           double tot=0; for(double z:rTs) tot+=z; vd nw(NST,0.0); const int c=NT/NST;
           for(int q=0;q<NST;q++){ double L=0; for(int i=0;i<nf;i++) L+=(gG[i+nf*q]-gN[i+nf*q])*fg[i];
             double gpi=2*tonic/(1+std::exp(betaT*L));                                   // Go lowers, NoGo raises pallidal inhibition
             xi[q]=0.9*xi[q]+0.436*RT.N();                                               // slow drive fluctuation, unit s.d., ~200 ms
-            if(slow) for(int i=0;i<nf;i++) eG[i+nf*q]+=0.1*xi[q]*fg[i];                 // tag: own fluctuation x cortical input
+            if(slow) for(int i=0;i<nf;i++) eG[i+nf*q]+=0.1*xi[q]*fg[i]; if(cb&&slow) for(int j=0;j<NU;j++) eC[q+NST*j]+=0.1*xi[q]*cE[j];                // tag: own fluctuation x cortical input
             for(int m=q*c;m<(q+1)*c;m++){ mT[m]+=5e-4*(It[m]-mT[m]); double ex=It[m]/(mT[m]+0.05);
-              xT[m]+=0.33*(-xT[m]+0.5+ex-gpi-wTRN*(tot-rTs[q])/(NST-1)+(slow?sigT*xi[q]:0.0)); nw[q]+=std::min(1.0,std::max(0.0,xT[m]))*mTh[m]/c; } }
+              xT[m]+=0.33*(-xT[m]+0.5+ex+dC[q]-gpi-wTRN*(tot-rTs[q])/(NST-1)+(slow?sigT*xi[q]:0.0)); nw[q]+=std::min(1.0,std::max(0.0,xT[m]))*mTh[m]/c; } }
           rTs=nw; for(int q=0;q<NST;q++){ double v= replay?TR(t,e*NST+q):rTs[q]; if(gmode!=0) v= gmode==1?1:gmode==2?0:gmode==3?(k==0?(double)(RT.U()<0.5):(alpha[q]>0.5)):(e!=1&&e!=2);
             alpha[q]=gc+(1-gc)*v; oG(t,e*NST+q)+=v/EP[e]; } }
         for(int j=0;j<NSENS;j++) u[j]=std::max(0.0,u0[j]+sigU*R.N());
@@ -209,7 +222,7 @@ List circuit_run(List st,List P,IntegerVector ctx,IntegerVector stim,NumericMatr
   List ns=List::create(_["W"]=W,_["Win"]=Win,_["Whp"]=Whp,_["Fu"]=Fu,_["Fp"]=Fp,_["Mo"]=Mo,_["Wh"]=Wh,_["S"]=S,_["aG"]=aG,_["aN"]=aN,
     _["gate"]=List::create(_["G"]=gG,_["N"]=gN),_["critic"]=List::create(_["G"]=vG,_["N"]=vN),
     _["xP"]=xP,_["xbar"]=xb,_["xH"]=xH,_["rH"]=rH,_["tr"]=tr,_["th"]=th,_["last"]=last);
-  ns["ec"]=ec; ns["xD"]=xD; ns["phase"]=phase; ns["Wd"]=Wd; ns["dm"]=dm; ns["dv"]=dvv; ns["mu"]=mu; ns["td"]=td; ns["tb"]=tb; ns["sF"]=sF; ns["Ct"]=Ct; ns["xT"]=xT; ns["xi"]=xi; ns["mT"]=mT;
-  return List::create(_["state"]=ns,_["trials"]=DataFrame::create(_["ctx"]=ctx,_["stim"]=oS,_["action"]=oA,_["correct"]=oC,_["reward"]=oR,_["rep"]=oRep,_["p"]=oP,_["rpe"]=oD),
+  ns["ec"]=ec; ns["xD"]=xD; ns["phase"]=phase; ns["Wd"]=Wd; ns["dm"]=dm; ns["dv"]=dvv; ns["mu"]=mu; ns["td"]=td; ns["tb"]=tb; ns["sF"]=sF; ns["Ct"]=Ct; ns["xT"]=xT; ns["xi"]=xi; ns["mT"]=mT; ns["Mf"]=Mf; ns["Pk"]=Pk; ns["Cn"]=Cn; ns["uT"]=uT;
+  return List::create(_["state"]=ns,_["trials"]=DataFrame::create(_["ctx"]=ctx,_["stim"]=oS,_["action"]=oA,_["correct"]=oC,_["reward"]=oR,_["rep"]=oRep,_["p"]=oP,_["rpe"]=oD,_["cberr"]=oE),
     _["gate"]=oG,_["preP"]=rPreP,_["postP"]=rPostP,_["preH"]=rPreH,_["postH"]=rPostH);
 }
