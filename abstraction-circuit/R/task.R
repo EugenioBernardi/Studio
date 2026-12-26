@@ -4,7 +4,7 @@ VAL_FULL  <- cbind(c(1,1,0,0), c(0,0,1,1))   # robustness check: reverses for al
 
 P0 <- list(g=1, p_conn=.2, inh=2, g_in=3, g_hp=3, g_gu=.3, hp_ungated=0, tau=100, tau_gated=1000, out_ret=1, out_from=5, tauH=20, tau_ec=1000, g_closed=.005, sig_p=.03, sig_in=.3,
   pert_rate=3, pert_amp=.5, bias=-1, k_h=20, c_h=5, g_mossy=1, k_dg=16, sig_dg=.1, th_rec=0, th_inp=0, g_hu=1, w_hs=.5, w_ho=1, w_ha=1, eta_dg=.01, k_dend=2, eta_sst=.01, d_sst=.2, a_mu=5e-5, ffi=1, eta_td=.0005, d_hs=.5, g_hpfc=.005, eta_h=.01, tau_tr=1e4, tau_bar=1e6, h_decay=0,
-  eta_th=.0003, lr_a=.1, lr_s=.1, beta_s=12, k_msn=40, lr_g=.02, g_bias=0, lr_v=.05, lr_p=1e-4, gamma=.9, lambda=.8, beta=4, r_timeout=-.5, wmax=2)
+  eta_th=.0003, lr_a=.1, lr_s=.1, beta_s=12, k_msn=40, lr_g=.02, g_bias=0, thal=0, t_tonic=1, w_trn=.5, sig_thal=.4, beta_t=4, lr_v=.05, lr_p=1e-4, gamma=.9, lambda=.8, beta=4, r_timeout=-.5, wmax=2)
 
 make_schedule <- function(n, seed, bmin=50, bmax=70, interleaved=FALSE, start=1) {
   set.seed(seed)

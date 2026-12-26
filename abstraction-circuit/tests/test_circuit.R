@@ -27,3 +27,13 @@ test_that("each hippocampal mechanism has a working lesion switch", {
   for (f in list(list(theta=0), list(k_dg=400), list(sig_dg=0), list(maskH=rep(0,400))))
     expect_false(identical(run(s0, P0, 60, modifyList(list(slow=0), f), 4)$state$xP, x$state$xP)) })
 test_that("hippocampal output is excitatory only", expect_true(all(o$state$Whp >= 0) && all(o$state$Wh >= 0)))
+test_that("thalamus: switchable, graded, plastic, and replaceable by a replay", {
+  a <- run(s0, P0, 60, list(), 4); P1 <- modifyList(P0, list(thal=1)); b <- run(s0, P1, 60, list(), 4)
+  expect_identical(a$state$xT, s0$xT); expect_true(all(b$gate >= 0 & b$gate <= 1 + 1e-9)); expect_true(mean(b$gate > .01 & b$gate < .99) > .3)
+  expect_false(identical(b$state$gate, s0$gate)); expect_identical(run(s0, P1, 60, list(slow=0), 4)$state$gate, s0$gate)
+  expect_true(all(run(s0, P1, 60, list(maskT=rep(0,40)), 4)$gate == 0))
+  cl <- matrix(.3, 60, 20); expect_equal(run(s0, P1, 60, list(thal_replay=cl), 4)$gate, cl) })
+test_that("no context leak through the thalamus", {
+  P1 <- modifyList(P0, list(thal=1)); sc <- make_schedule(40, 9); s2 <- sc; s2$ctx[20:40] <- 3 - s2$ctx[20:40]
+  a <- run(s0, P1, 40, list(rec=1), 4, sched=sc); b <- run(s0, P1, 40, list(rec=1), 4, sched=s2)
+  expect_identical(a$postP[1:20,], b$postP[1:20,]); expect_identical(a$gate[1:19,], b$gate[1:19,]); expect_identical(a$gate[20,1:12], b$gate[20,1:12]) })
