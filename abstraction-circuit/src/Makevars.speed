@@ -1,0 +1,2 @@
+CXXFLAGS = -O3 -march=native -fno-math-errno -fno-trapping-math -std=gnu++17
+CXX17FLAGS = -O3 -march=native -fno-math-errno -fno-trapping-math

@@ -1,0 +1,1 @@
+note: configuration 1 (all at chance, steady 0.43-0.46) was logged before the diagnostic columns existed
