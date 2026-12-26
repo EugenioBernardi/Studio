@@ -4,7 +4,8 @@ Interactive atlas of the human brain on **Julich-Brain v3.1** (227 cytoarchitect
 Open `site/index.html` in a browser. It needs no server and no network.
 
 - 3D cortex (folded or inflated) and nuclei, linked to MRI slices with area borders or probability maps
-- Any slice (axial, coronal, sagittal) over the whole screen: button or double-click, then arrows, wheel, slider and zoom
+- Drag the 3D brain to turn it, or to move it with `Move`, right-drag or two fingers; a view button centres it again
+- Any slice (axial, coronal, sagittal) over the whole screen: button or double-click, then arrows, wheel, slider and zoom; drag to move the picture, click to place the crosshair
 - MNI coordinate lookup with the probability of every area and tract at that point, and its name in six other whole atlases
 - `Slice atlas`: replace the combined map on the slices with one complete atlas for comparison
 - Tracts: streamlines in 3D, probability on slices, areas where they end, and clinical text

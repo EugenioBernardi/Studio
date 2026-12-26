@@ -76,8 +76,10 @@ const colours=()=>{const en=endSet(),ss=synSet(),sh=S.syn!=null?self.SYNDROMES[S
 
 /* ---------- 3D ---------- */
 const THREE=self.THREE,ren=new THREE.WebGLRenderer({canvas:$('gl'),antialias:true});
-ren.setClearColor(0x130c1c);const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(28,1,10,2000);cam.up.set(0,0,1);
-const ctl=new THREE.OrbitControls(cam,$('gl'));ctl.enablePan=false;ctl.minDistance=150;ctl.maxDistance=900;
+ren.setClearColor(0x130c1c);const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(28,1,2,2000);cam.up.set(0,0,1);
+const ctl=new THREE.OrbitControls(cam,$('gl'));ctl.minDistance=35;ctl.maxDistance=900;
+/* left drag or one finger turns or moves the brain; right drag and two fingers always move it */
+const dragMode=m=>{const mv=m==='move';ctl.mouseButtons.LEFT=mv?THREE.MOUSE.PAN:THREE.MOUSE.ROTATE;ctl.mouseButtons.RIGHT=mv?THREE.MOUSE.ROTATE:THREE.MOUSE.PAN;ctl.touches.ONE=mv?THREE.TOUCH.PAN:THREE.TOUCH.ROTATE;$('gl').style.cursor=mv?'move':'grab';$$('#drag button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===m))};
 const light=new THREE.DirectionalLight(0xffffff,.78);cam.add(light);light.position.set(-.5,.7,1);scene.add(cam,new THREE.HemisphereLight(0xffffff,0x9a86a8,.52));
 const useFill=()=>{D.labels=S.fill?D.lab1:D.lab0};useFill();
 const NV=40962,NF=81920;
@@ -115,7 +117,7 @@ let TM=null,TMk=null;const tractMesh=()=>{const k=tk();if(k===TMk)return;TMk=k;i
       if(j<NP-1){const g=(s*NP+j)*4;for(let e=0;e<4;e++){const f=(e+1)%4;ix.set([g+e,g+f,g+4+e,g+f,g+4+f,g+4+e],q);q+=6}}}}
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('normal',new THREE.BufferAttribute(nor,3));g.setAttribute('color',new THREE.BufferAttribute(col,3));g.setIndex(new THREE.BufferAttribute(ix,1));
   TM=new THREE.Mesh(g,new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide}));TM.frustumCulled=false;scene.add(TM)};
-let dirty=true;const need=()=>{dirty=true};ctl.addEventListener('change',need);
+let dirty=true;const need=()=>{dirty=true};ctl.addEventListener('change',()=>{const o=new THREE.Vector3(0,-18,8),v=ctl.target.clone().sub(o),n=v.length();if(n>120){v.multiplyScalar(120/n-1);ctl.target.add(v);cam.position.add(v)}need()});
 const show=h=>S.hemi==='B'||S.hemi===h;
 /* highlighted areas stay solid while the rest of the cortex fades */
 const paint3=()=>{const op=S.op/100,hot={},ss=synSet();if(S.syn!=null){const h=self.SYNDROMES[S.syn].h;ss.forEach(i=>{if(h!=='R')hot[i+1]=1;if(h!=='L')hot[i+1+HB]=1})}else if(S.tract)Object.assign(hot,endSet());else hot[draw(S.sel)+1+(S.h==='R'?HB:0)]=1;const top=S.tract?.4:.92;HS.forEach(o=>{const a=o.g.attributes.color.array;for(let i=0;i<o.n;i++){const l=o.lab[i]*4,r=LUT[l],g=LUT[l+1],b=LUT[l+2];for(let j=0;j<3;j++){const q=i*3+j,s=1-.3*Math.max(0,Math.min(1,o.sh[q]*(S.shape==='infl'?1.4:.9)));a[q*4]=r*s;a[q*4+1]=g*s;a[q*4+2]=b*s;a[q*4+3]=hot[o.lab[i]]?Math.max(op,top)*255:op*255}}o.g.attributes.color.needsUpdate=true});
@@ -128,7 +130,7 @@ const pick=(x,y)=>{const w=$('gl').clientWidth,h=$('gl').clientHeight;cam.setVie
 const ray=new THREE.Raycaster();
 const hit=(x,y)=>{const c=$('gl');ray.setFromCamera({x:x/c.clientWidth*2-1,y:1-y/c.clientHeight*2},cam);const r=ray.intersectObjects(HS.map(o=>o.m).filter(m=>m.visible),false)[0];if(!r)return null;const o=HS.find(o=>o.m===r.object),P=o.pos.pial.array,f=r.faceIndex*9;return[0,1,2].map(j=>Math.round((P[f+j]+P[f+3+j]+P[f+6+j])/3))};
 {let dn=null,busy=0;const c=$('gl'),xy=e=>{const b=c.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]};
-c.addEventListener('pointerdown',e=>{dn=xy(e);$('tip').style.display='none'});
+c.addEventListener('pointerdown',e=>{dn=e.isPrimary&&e.button===0?xy(e):null;$('tip').style.display='none'});
 c.addEventListener('pointerup',e=>{const p=xy(e);if(!dn||Math.hypot(p[0]-dn[0],p[1]-dn[1])>5){dn=null;return}dn=null;const r=pick(...p);if(!r)return;if(r.i<0)return;const at=RG[r.i].surf?hit(...p):null;S.syn=S.tract=null;select(r.i,r.h,at)});
 c.addEventListener('pointermove',e=>{if(e.buttons||e.pointerType!=='mouse'||busy)return;busy=1;requestAnimationFrame(()=>{busy=0;const p=xy(e),r=pick(...p),t=$('tip');need();if(!r||r.i<0){t.style.display='none';return}t.textContent=`${RG[r.i].s} ${r.h==='L'?'left':'right'} · ${RG[r.i].g.t}${tag(RG[r.i],' · ')}`;t.style.display='block';t.style.left=Math.min(p[0]+14,Math.max(0,c.clientWidth-t.offsetWidth-6))+'px';t.style.top=Math.max(4,p[1]-30)+'px'})});
 c.addEventListener('pointerleave',()=>$('tip').style.display='none')}
@@ -140,7 +142,7 @@ const tag=(r,a='')=>r.src==='jul'?'':a+SRC[r.src].n;
 const PL=$$('.pl canvas').map(c=>({c,ax:+c.dataset.p,off:document.createElement('canvas')}));
 const UV={2:[0,1],1:[0,2],0:[1,2]};
 const flip=ax=>ax!==0&&S.conv==='rad';
-const zoom={k:1,at:[0,0,0]};
+const zoom={k:1,at:null,free:false};
 const slices=()=>{const v=S.xyz.map((c,k)=>Math.max(0,Math.min(DIM[k]-1,Math.round(c-ORG[k]))));const LB=S.ly&&!S.tract?LD[S.ly]:null,LC=LB?[0,...LN[S.ly].map((_,i)=>lyC(i))]:null,tr=tk();let pmK=null;if(S.slay==='pm'&&S.syn==null&&!S.tract&&!LB){const r=RG[S.sel];pmK=(r.kids.length?r.kids:[r.id]).map(i=>pmeta[i+S.h]).filter(Boolean);if(!pmK.length)pmK=null}
   const sd=draw(S.sel)+1+(S.h==='R'?HB:0),ov=S.ov/100;
   PL.forEach(o=>{const [a,b]=UV[o.ax],W=DIM[a],H=DIM[b],im=new ImageData(W,H),d=im.data,p=[0,0,0];p[o.ax]=v[o.ax];const fl=flip(o.ax);
@@ -152,21 +154,31 @@ const slices=()=>{const v=S.xyz.map((c,k)=>Math.max(0,Math.min(DIM[k]-1,Math.rou
       else{const l=D.labels[i];if(l&&LUT[l*4+3]){const w=l===sd&&S.syn==null?Math.max(ov,.6*(ov>0)):ov;const s=.55+t/460;r+=(LUT[l*4]*s-r)*w;g+=(LUT[l*4+1]*s-g)*w;bl+=(LUT[l*4+2]*s-bl)*w}}
       const k=(y*W+x)*4;d[k]=r;d[k+1]=g;d[k+2]=bl;d[k+3]=255}
     o.off.width=W;o.off.height=H;o.off.getContext('2d').putImageData(im,0,0);
-    const c=o.c,q=Math.min(2,devicePixelRatio||1),cw=c.clientWidth,ch=c.clientHeight;if(!cw)return;c.width=cw*q;c.height=ch*q;const g=c.getContext('2d');g.scale(q,q);const big=S.big===o.ax,room=big?$('bar').offsetHeight:0,Z=big?zoom.k:1,s=Math.min(cw/W,(ch-room)/H)*.98*Z;let ox=(cw-W*s)/2,oy=(ch-room-H*s)/2;if(Z>1){const u=zoom.at[a]-ORG[a];ox=cw/2-((fl?W-1-u:u)+.5)*s;oy=(ch-room)/2-(H-1-(zoom.at[b]-ORG[b])+.5)*s}o.t={s,ox,oy,W,H,a,b,fl};
+    const c=o.c,q=Math.min(2,devicePixelRatio||1),cw=c.clientWidth,ch=c.clientHeight;if(!cw)return;c.width=cw*q;c.height=ch*q;const g=c.getContext('2d');g.scale(q,q);const big=S.big===o.ax,room=big?$('bar').offsetHeight:0,Z=big?zoom.k:1,s=Math.min(cw/W,(ch-room)/H)*.98*Z;let ox=(cw-W*s)/2,oy=(ch-room-H*s)/2;if(big&&zoom.at){const u=zoom.at[a]-ORG[a];ox=cw/2-((fl?W-1-u:u)+.5)*s;oy=(ch-room)/2-(H-1-(zoom.at[b]-ORG[b])+.5)*s}o.t={s,ox,oy,W,H,a,b,fl};
     g.imageSmoothingQuality='high';g.drawImage(o.off,ox,oy,W*s,H*s);const X=ox+((fl?W-1-v[a]:v[a])+.5)*s,Y=oy+(H-1-v[b]+.5)*s;g.strokeStyle='rgba(255,255,255,.6)';g.lineWidth=1;g.beginPath();for(const [x1,y1,x2,y2] of [[X,oy,X,Y-6],[X,Y+6,X,oy+H*s],[ox,Y,X-6,Y],[X+6,Y,ox+W*s,Y]]){g.moveTo(x1,y1);g.lineTo(x2,y2)}g.stroke();
     const e=c.parentNode;e.querySelector('.n').textContent=`${['Sagittal x','Coronal y','Axial z'][o.ax]} ${S.xyz[o.ax]}`;if(o.ax){e.querySelector('.a').textContent=fl?'R':'L';e.querySelector('.b').textContent=fl?'L':'R'}});if(S.big!=null)bigUi()};
 const goTo=p=>{S.xyz=p.map((c,k)=>Math.max(ORG[k],Math.min(ORG[k]+DIM[k]-1,Math.round(c))));slices();here();need()};
-let raf=0;PL.forEach(o=>{const at=e=>{const b=o.c.getBoundingClientRect(),t=o.t;let x=Math.floor((e.clientX-b.left-t.ox)/t.s),y=Math.floor((e.clientY-b.top-t.oy)/t.s);if(t.fl)x=t.W-1-x;const p=[...S.xyz];p[t.a]=x+ORG[t.a];p[t.b]=t.H-1-y+ORG[t.b];return p},mv=e=>{const p=at(e);cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>goTo(p))};
-  o.c.addEventListener('pointerdown',e=>{o.c.setPointerCapture(e.pointerId);mv(e)});o.c.addEventListener('pointermove',e=>{if(e.buttons)mv(e)});
-  o.c.addEventListener('wheel',e=>{e.preventDefault();if(e.ctrlKey){if(S.big!=null)setZoom(e.deltaY<0?1:-1);return}step(o.ax,e.deltaY<0?1:-1)},{passive:false});
+let raf=0;PL.forEach(o=>{const at=e=>{const b=o.c.getBoundingClientRect(),t=o.t;let x=Math.floor((e.clientX-b.left-t.ox)/t.s),y=Math.floor((e.clientY-b.top-t.oy)/t.s);if(t.fl)x=t.W-1-x;const p=[...S.xyz];p[t.a]=x+ORG[t.a];p[t.b]=t.H-1-y+ORG[t.b];return p},mv=e=>{const p=at(e);cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>goTo(p))},big=()=>S.big===o.ax,pts=new Map();let moved=0;
+  /* small slices: drag the crosshair. Full screen: drag the picture, click for the crosshair, pinch to zoom */
+  o.c.addEventListener('pointerdown',e=>{o.c.setPointerCapture(e.pointerId);if(!big()){mv(e);return}if(!pts.size)moved=0;else moved=99;pts.set(e.pointerId,[e.clientX,e.clientY])});
+  o.c.addEventListener('pointermove',e=>{if(!big()){if(e.buttons)mv(e);return}const p=pts.get(e.pointerId);if(!p)return;const n=[e.clientX,e.clientY],q=[...pts].find(([id])=>id!==e.pointerId)?.[1];moved=Math.max(moved,Math.hypot(n[0]-p[0],n[1]-p[1]));if(moved<5)return;
+    const f=q?2:1;panBy(o,(n[0]-p[0])/f,(n[1]-p[1])/f);if(q){const d0=Math.hypot(p[0]-q[0],p[1]-q[1]),d1=Math.hypot(n[0]-q[0],n[1]-q[1]);if(d0>0)zoomTo(o,zoom.k*d1/d0,(n[0]+q[0])/2,(n[1]+q[1])/2)}pts.set(e.pointerId,n);o.c.style.cursor='grabbing';redraw()});
+  for(const t of ['pointerup','pointercancel'])o.c.addEventListener(t,e=>{const had=pts.delete(e.pointerId);if(!pts.size)o.c.style.cursor='';if(had&&t==='pointerup'&&!pts.size&&moved<5&&e.button===0){zoom.free=false;mv(e)}});
+  o.c.addEventListener('wheel',e=>{e.preventDefault();if(e.ctrlKey){if(big()){zoomTo(o,zoom.k*Math.exp(-Math.max(-60,Math.min(60,e.deltaY))/150),e.clientX,e.clientY);redraw()}return}step(o.ax,e.deltaY<0?1:-1)},{passive:false});
   o.c.addEventListener('dblclick',()=>S.big==null&&setBig(o.ax));
   o.c.addEventListener('pointermove',e=>{const t2=$('tip2');if(e.buttons||e.pointerType!=='mouse'||S.big==null){t2.style.display='none';return}const n=nameAt(at(e));t2.style.display=n?'block':'none';t2.textContent=n;t2.style.left=Math.min(e.clientX+16,innerWidth-t2.offsetWidth-8)+'px';t2.style.top=Math.max(4,e.clientY-34)+'px'});o.c.addEventListener('pointerleave',()=>$('tip2').style.display='none')});
 /* one slice over the whole screen */
 const step=(ax,n)=>{const p=[...S.xyz];p[ax]+=n;goTo(p)};
 const nameAt=p=>{if(p.some((c,k)=>c<ORG[k]||c>=ORG[k]+DIM[k]))return'';if(S.ly&&!S.tract)return lyAt(S.ly,p)||'';const l=D.labels[vox(...p.map((c,k)=>c-ORG[k]))],q=S.tract?trAt(tk(),...p.map((c,k)=>(c-ORG[k])>>1)):0;return[l?`${RG[l%HB-1].s} ${l>=HB?'right':'left'}`:'',q?`${TX[S.tract].n}${TD[tk()].p?' '+q+'%':''}`:''].filter(Boolean).join(' · ')};
-const bigUi=()=>{const ax=S.big,i=$('pos');$$('#plane button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===ax));i.min=ORG[ax];i.max=ORG[ax]+DIM[ax]-1;i.value=S.xyz[ax];$('under').textContent=nameAt(S.xyz)||'No area here';$('under').disabled=!!(S.ly&&!S.tract)||!D.labels[vox(...S.xyz.map((c,k)=>c-ORG[k]))];$('zoom').children[0].disabled=zoom.k===1;$('zoom').children[1].disabled=zoom.k>=8};
-const setZoom=n=>{zoom.k=Math.max(1,Math.min(8,zoom.k*(n>0?1.5:1/1.5)));if(zoom.k<1.05)zoom.k=1;zoom.at=[...S.xyz];slices()};
-let back=null;const setBig=ax=>{const was=S.big;S.big=ax;if(was==null&&ax!=null)back=document.activeElement;$('bar').hidden=ax==null;$('tip2').style.display='none';PL.forEach(o=>o.c.parentNode.classList.toggle('big',o.ax===ax));document.body.style.overflow=ax==null?'':'hidden';zoom.at=[...S.xyz];
+const bigUi=()=>{const ax=S.big,i=$('pos');$$('#plane button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===ax));i.min=ORG[ax];i.max=ORG[ax]+DIM[ax]-1;i.value=S.xyz[ax];$('under').textContent=nameAt(S.xyz)||'No area here';$('under').disabled=!!(S.ly&&!S.tract)||!D.labels[vox(...S.xyz.map((c,k)=>c-ORG[k]))];$('zoom').children[0].disabled=zoom.k===1;$('zoom').children[1].disabled=zoom.k>=8;$('zoom').children[2].disabled=zoom.k===1&&!zoom.at};
+const setZoom=n=>{if(!n){zoom.k=1;zoom.at=null;zoom.free=false}else{zoom.k=Math.max(1,Math.min(8,zoom.k*(n>0?1.5:1/1.5)));if(zoom.k<1.05){zoom.k=1;zoom.at=null;zoom.free=false}else if(!zoom.free)zoom.at=[...S.xyz]}slices()};
+let raf2=0;const redraw=()=>{cancelAnimationFrame(raf2);raf2=requestAnimationFrame(slices)};
+/* o.t can be a frame old while dragging, so its scale is rebuilt from the zoom it was drawn at */
+const mid3=()=>zoom.at||(zoom.at=ORG.map((g,k)=>g+(DIM[k]-1)/2)),scaleOf=o=>Math.min(o.c.clientWidth/o.t.W,(o.c.clientHeight-$('bar').offsetHeight)/o.t.H)*.98*zoom.k;
+const keep=()=>{zoom.at=zoom.at.map((c,k)=>Math.max(ORG[k],Math.min(ORG[k]+DIM[k]-1,c)));zoom.free=true};
+const panBy=(o,dx,dy)=>{const m=mid3(),s=scaleOf(o),{a,b,fl}=o.t;m[a]-=(fl?-1:1)*dx/s;m[b]+=dy/s;keep()};
+const zoomTo=(o,k,x,y)=>{const m=mid3(),r=o.c.getBoundingClientRect(),{a,b,fl}=o.t,X=(x-r.left-o.c.clientWidth/2)*(fl?-1:1),Y=y-r.top-(o.c.clientHeight-$('bar').offsetHeight)/2,s0=scaleOf(o);zoom.k=Math.max(1,Math.min(8,k));const s1=scaleOf(o);m[a]+=X/s0-X/s1;m[b]-=Y/s0-Y/s1;keep()};
+let back=null;const setBig=ax=>{const was=S.big;S.big=ax;if(was==null&&ax!=null)back=document.activeElement;$('bar').hidden=ax==null;$('tip2').style.display='none';PL.forEach(o=>o.c.parentNode.classList.toggle('big',o.ax===ax));document.body.style.overflow=ax==null?'':'hidden';zoom.free=false;zoom.at=zoom.k>1&&ax!=null?[...S.xyz]:null;
   if(ax==null){zoom.k=1;if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});back?.focus?.()}else if(was==null){document.documentElement.requestFullscreen?.().catch(()=>{});$('shut').focus()}slices()};
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&S.big!=null)setBig(null)});
 $('plane').onclick=e=>{const b=e.target.closest('button');if(b)setBig(+b.dataset.v)};$('pos').oninput=e=>step(S.big,e.target.value-S.xyz[S.big]);$('shut').onclick=()=>setBig(null);$('zoom').onclick=e=>{const b=e.target.closest('button');if(b)setZoom(+b.dataset.z)};
@@ -271,6 +283,7 @@ for(const k of ['shape','hemi','view','conv','slay'])$(k).onclick=e=>{const b=e.
 $('op').oninput=e=>{S.op=+e.target.value;paint3();shape3()};$('ov').oninput=e=>{S.ov=+e.target.value;slices()};
 $('fill').onchange=e=>{const v=e.target.checked;autoOff=false;setFill(v);if(!v&&S.sel>=NJ||v&&RG[S.sel].name.includes('GapMap')){S.syn=null;{const l=(v?D.lab1:D.lab0)[vox(...S.xyz.map((c,k)=>c-ORG[k]))];select(...(l?[l%HB-1,l>=HB?'R':'L',S.xyz]:[by['44'].id,'L']))}}else if(!v&&S.syn!=null&&self.SYNDROMES[S.syn].r.some(m=>by[m]?.id>=NJ)){S.syn=null;ui();paint();here();text()}else{ui();paint();here()}};
 $('tabs').onclick=e=>{const b=e.target.closest('button');if(b){S.tab=b.dataset.v;if(S.tab!=='list'&&S.q){S.q='';$('q').value=''}text()}};
+$('drag').onclick=e=>{const b=e.target.closest('button');if(b)dragMode(b.dataset.v)};dragMode('turn');
 $('gotr').onclick=()=>{$('tabs').querySelector('[data-v=tract]').click();const r=$('tabs').getBoundingClientRect();if(r.top<0||r.top>innerHeight*.6)$('tabs').scrollIntoView({behavior:'smooth'})};
 $('mni').onsubmit=e=>{e.preventDefault();const p=['mx','my','mz'].map(i=>parseFloat($(i).value));if(p.every(isFinite))goTo(p)};
 $('q').oninput=e=>{S.q=e.target.value.trim();S.tab='list';text()};

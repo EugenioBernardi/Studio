@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>Jülich brain atlas</title>
+<title>Interactive Brain Atlas</title>
 <meta name="claude:search" content="Interactive human brain atlas built on the Julich-Brain v3.1 cytoarchitectonic maps, with basal ganglia, hypothalamus, brainstem nuclei, cerebellum, uncharted cortex and 87 white matter tracts added from other open atlases. Rotate a 3D cortex with deep nuclei, scroll linked MNI slices or fill the screen with one, read the probability of each area at any coordinate, and open anatomy, receptor, connectivity, pathology and clinical notes per area. Dark stage with a reading panel. Also a neuroanatomy atlas, brain map viewer or lesion localiser.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@600&family=IBM+Plex+Sans:wght@400;600&display=swap">
@@ -37,7 +37,7 @@ input[type=range]{accent-color:#ff7dab;width:96px}
 .pl span{position:absolute;font-size:13px;color:#fff;pointer-events:none;text-shadow:0 0 4px #000}
 .pl .n{left:8px;top:5px}.pl .a{left:7px;top:50%}.pl .b{right:7px;top:50%}
 .bigb{position:absolute;right:5px;top:5px;width:36px;height:36px;display:grid;place-items:center;background:#130c1ccc;border:0;border-radius:6px;color:#efe6f5}
-.pl.big{position:fixed;inset:0;z-index:8;aspect-ratio:auto!important}.pl.big .bigb{display:none}
+.pl.big{position:fixed;inset:0;z-index:8;aspect-ratio:auto!important}.pl.big .bigb{display:none}.pl.big canvas{cursor:grab}
 .pl.big span{font-size:18px}.pl.big .n{top:14px;left:16px}.pl.big .a{left:16px}.pl.big .b{right:16px}
 #bar{position:fixed;left:0;right:0;bottom:0;z-index:9;display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;justify-content:center;padding:10px 14px;background:#130c1cd9;font-size:14px}
 #bar[hidden]{display:none}#bar .act{background:#24182f;border:1px solid #4a3a5c;color:#efe6f5;min-width:36px}#pos{width:min(300px,40vw)}
@@ -100,6 +100,7 @@ ol{padding-left:20px;font-size:14px;margin:0}li{margin-bottom:6px;overflow-wrap:
   <button id="gotr">Tracts</button>
   <span class="seg" id="shape"><button data-v="pial">Folded</button><button data-v="infl">Inflated</button></span>
   <span class="seg" id="hemi"><button data-v="L">Left</button><button data-v="B">Both</button><button data-v="R">Right</button></span>
+  <span class="seg" id="drag" title="What dragging the 3D brain does. Right-drag or two fingers always move it."><button data-v="turn">Rotate</button><button data-v="move">Move</button></span>
   <span class="seg" id="view"><button data-v="lat">Lateral</button><button data-v="med">Medial</button><button data-v="top">Top</button><button data-v="bot">Base</button><button data-v="ant">Front</button></span>
   <label>Cortex <input type="range" id="op" min="0" max="100" value="100" aria-label="Cortex opacity"></label>
   <label title="Show structures that Julich-Brain does not chart, taken from other atlases"><input type="checkbox" id="fill"> Fill gaps</label>
@@ -119,7 +120,7 @@ ol{padding-left:20px;font-size:14px;margin:0}li{margin-bottom:6px;overflow-wrap:
  <div id="bar" hidden role="toolbar" aria-label="Large slice">
   <span class="seg" id="plane"><button data-v="2">Axial</button><button data-v="1">Coronal</button><button data-v="0">Sagittal</button></span>
   <button class="act" data-step="-1" aria-label="Previous slice">−</button><input type="range" id="pos" aria-label="Slice position"><button class="act" data-step="1" aria-label="Next slice">+</button>
-  <span class="seg" id="zoom"><button data-z="-1" aria-label="Zoom out">Zoom −</button><button data-z="1" aria-label="Zoom in">Zoom +</button></span>
+  <span class="seg" id="zoom"><button data-z="-1" aria-label="Zoom out">Zoom −</button><button data-z="1" aria-label="Zoom in">Zoom +</button><button data-z="0" aria-label="Fit the whole slice and centre it">Fit</button></span>
   <button class="act" id="under"></button>
   <button class="act" id="shut">Close</button>
  </div>
