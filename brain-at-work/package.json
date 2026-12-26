@@ -1,0 +1,1 @@
+{"name":"brain-at-work","private":true,"type":"module","scripts":{"pack":"node build/pack-brain.mjs","build":"node build.mjs","test":"node --test test/","browser":"node test/browser.mjs","crosscheck":"node test/crosscheck.mjs"}}
