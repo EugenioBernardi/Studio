@@ -37,6 +37,18 @@ node test/browser.mjs # three widths, eight tasks, lesions, repeatability
 node test/crosscheck.mjs   # the R companions against the models (needs Rscript)
 ```
 
+## Films
+
+```bash
+node build/film.mjs                  # the sequence film, to out/
+node build/film.mjs --task reach     # or reach, or threat
+```
+
+The page itself is the renderer: the script hides the interface, steps time frame by frame, and photographs the
+result, so a film can only show what the page shows. Each film runs a task on a healthy brain, takes one structure
+away, and runs it again, with the structure activity bars and the same captions the page uses. 1920x1080, 30 frames a
+second, h264. Needs `site/` built and ffmpeg. A new film is a new entry in the `FILMS` table at the top of the script.
+
 ## Honesty
 
 The geometry is real; the activity on it is simulated and has not been measured in anyone. The page

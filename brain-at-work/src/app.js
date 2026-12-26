@@ -11,7 +11,7 @@ const QUIET = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let BRAIN = null, brain3d = null, run = null, NODE = {}, lastChart = null, chartAt = -1;
 const brainOf = () => ({ lesions: { ...S.lesions }, dopamine: S.dopamine });
 // stand-in for a browser with no working WebGL: the page keeps every part that is not the picture
-const flat = () => ({ render() {}, resize() {}, setColours() {}, setLinks() {}, setLinkGlow() {}, setHalos() {}, setHaloGlow() {}, lookAt() {}, focus() {}, pickAt: () => null });
+const flat = () => ({ render() {}, resize() {}, setColours() {}, setLinks() {}, setLinkGlow() {}, setHalos() {}, setHaloGlow() {}, lookAt() {}, focus() {}, spin() {}, zoom() {}, wide() {}, pickAt: () => null });
 const keyOf = () => `${S.task}|${JSON.stringify(S.lesions)}|${S.dopamine}|${JSON.stringify(S.options)}`;
 const cache = new Map();
 function compute() { const k = keyOf(); if (cache.has(k)) return cache.get(k);
@@ -19,15 +19,17 @@ function compute() { const k = keyOf(); if (cache.has(k)) return cache.get(k);
 // activity of a structure at a time, with the frames either side blended
 const at = (node, t) => { const a = run.act[node]; if (!a) return 0; const x = Math.max(0, Math.min(run.n - 1, t * run.fps)), i = Math.floor(x), f = x - i;
   return a[i] * (1 - f) + (a[Math.min(run.n - 1, i + 1)] ?? a[i]) * f; };
-const DIM = [0.46, 0.38, 0.56], LIVE = [1.0, 0.52, 0.70], CUT = [0.49, 0.55, 0.64];
+// A structure at rest is a cool violet; at full activity it is hot pink, through a warm middle. The step from rest to
+// burning has to be large, because at a glance the eye compares brightness between structures, not along a scale.
+const DIM = [0.30, 0.24, 0.44], MID = [0.86, 0.33, 0.56], LIVE = [1.0, 0.72, 0.82], CUT = [0.42, 0.47, 0.56];
 function paint() { const task = byId[S.task], inTask = new Set(task.nodes);
   brain3d.setColours(k => { if (!inTask.has(k)) return null;                      // not part of this task: left as glass
     const les = S.lesions[k] || 0;
     if (les >= 0.999) return [...CUT, 0.6];
     const a = Math.max(0, Math.min(1, at(k, S.t))), g = a * a * (3 - 2 * a);        // ease so that the eye reads the peaks
-    const c = [0, 1, 2].map(j => DIM[j] + (LIVE[j] - DIM[j]) * g + 0.35 * Math.max(0, g - 0.75) * 4 * (1 - DIM[j]));
-    const mix = [0, 1, 2].map(j => c[j] * (1 - les) + CUT[j] * les);
-    return [...mix, 0.55 + 0.45 * g - 0.12 * les]; });
+    const c = [0, 1, 2].map(j => g < 0.5 ? DIM[j] + (MID[j] - DIM[j]) * (g * 2) : MID[j] + (LIVE[j] - MID[j]) * (g * 2 - 1));
+    const mix = [0, 1, 2].map(j => Math.min(1, c[j] * (1 - les) + CUT[j] * les));
+    return [...mix, 0.40 + 0.60 * g - 0.14 * les]; });
   brain3d.setLinkGlow(at, run.act, S.t);
   brain3d.setHaloGlow(k => (S.lesions[k] || 0) >= 0.999 ? 0 : at(k, S.t) * (1 - (S.lesions[k] || 0)));
 }
@@ -93,6 +95,22 @@ function selectTask(id, keep) { S.task = id; S.t = 0; chartAt = -1;
   run = compute(); brain3d.setLinks(byId[id].links); brain3d.setHalos(byId[id].nodes); brain3d.focus(byId[id].nodes); brain3d.lookAt(byId[id].view, !keep);
   panel(); prose(); legend(); drawOutcome(); drawChart(true); drawCaption(); drawBars(); paint(); need();
   if (location.hash.slice(1) !== id) history.replaceState(null, '', '#' + id); }
+// The handle a camera uses. Everything a film needs is already here: a run is a pure function of the task and the
+// brain, and seek draws one exact moment, so a frame can be asked for and waited on instead of being caught as it goes by.
+self.__film = {
+  task: (id) => { selectTask(id, false); brain3d.lookAt(byId[id].view, true); },
+  dur: () => run.dur, speed: () => run.speed ?? 1, phases: () => run.phases, outcome: () => run.outcome,
+  seek: (t) => { setPlaying(false); seek(Math.max(0, Math.min(run.dur, t))); brain3d.render(); },
+  lesion: (k, v) => { if (v > 0) S.lesions[k] = v; else delete S.lesions[k]; reRun(true); brain3d.render(); },
+  dopamine: (v) => { S.dopamine = v; reRun(true); brain3d.render(); },
+  spin: (deg) => { brain3d.spin(deg); brain3d.render(); },
+  zoom: (k) => { brain3d.zoom(k); brain3d.lookAt(S.view, true); brain3d.render(); },
+  wide: (k, dz) => { brain3d.wide(dz); brain3d.zoom(k); brain3d.lookAt(S.view, true); brain3d.render(); },
+  look: (v) => { S.view = v; brain3d.lookAt(v, true); brain3d.render(); },
+  phase: () => phaseNow(),
+  bars: () => byId[S.task].nodes.map(k => ({ name: BRAIN.nodes[k].t, a: Math.max(0, Math.min(1, at(k, S.t))), cut: S.lesions[k] || 0 })),
+  title: () => byId[S.task].title,
+  ready: () => !!run };
 let dirty = true; const need = () => { dirty = true; };
 let last = performance.now();
 function frame(now) { const dt = Math.min(0.05, (now - last) / 1000); last = now;
