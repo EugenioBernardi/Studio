@@ -67,6 +67,12 @@ for (const [w, h, name] of [[1280, 900, 'wide'], [760, 900, 'medium'], [400, 820
     await page.waitForTimeout(500);
     const part = await page.$eval('#outcome', e => e.textContent);
     note(full !== gone && part !== gone, `a partial cerebellar lesion differs from a complete one: "${part.slice(0, 48)}"`);
+    // "Undo every lesion" puts the brain back exactly
+    await page.click('#panel button[data-les="cbx"]'); await page.click('#panel button[data-les="io"]');
+    await page.waitForTimeout(400);
+    await page.click('#heal'); await page.waitForTimeout(600);
+    const healed = await page.$eval('#outcome', e => e.textContent);
+    note(healed === full, 'undoing every lesion restores the original behaviour');
     // how fast it redraws
     const fps = await page.evaluate(() => new Promise(ok => { let n = 0; const t0 = performance.now();
       const tick = () => { n++; if (performance.now() - t0 > 1000) ok(n); else requestAnimationFrame(tick); }; requestAnimationFrame(tick); }));

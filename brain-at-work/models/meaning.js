@@ -77,7 +77,7 @@ export function runMeaning(brain = {}, { seed = 23, from = 0 } = {}) {
     panel.push({ item: n, give: 0, step: out, word: out > 0.6 ? o.named : null }); mark[i] = n;
     const live = o.h.reduce((a, b) => a + b, 0) / HUB;
     R.put(i, { lo: inp * 0.9 * spoke[0], snd: out * 0.55 * spoke[1] * keep, act: out * 0.6 * spoke[2] * keep, wrd: out * (o.named ? 0.9 : 0.15) * spoke[3] * keep,
-      hub: hub * Math.min(1, live * 1.4) * keep, itc: inp * 0.6 * spoke[0], ipl: out * 0.4 * spoke[2] }); }
+      hub: hub * Math.min(1, live * 1.4) * keep, itc: inp * 0.6 * spoke[0] * s('itc'), ipl: out * 0.4 * spoke[2] * s('ipl') }); }
   const pc = v => v.length ? v.reduce((a, b) => a + b, 0) / v.length : 0;
   const metrics = { fromSight: pc(seeing.map(o => o.ok ? 1 : 0)), fromSound: pc(hearing.map(o => o.ok ? 1 : 0)), fromAction: pc(doing.map(o => o.ok ? 1 : 0)),
     category: pc(seeing.map(o => o.kindOk ? 1 : 0)), shared: pc(seeing.map(o => o.shared)), distinct: pc(seeing.map(o => o.distinct)),

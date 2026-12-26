@@ -12,6 +12,7 @@ import { runRule, decide } from '../models/rule.js';
 import { runVision } from '../models/vision-task.js';
 import { runMeaning } from '../models/meaning.js';
 import { makeRng } from '../models/rng.js';
+import { TASKS as SHOWN } from '../src/tasks.js';
 
 export const TASKS = { sequence: runSequence, reach: runReach, relay: runRelay, place: runPlace, threat: runThreat, rule: runRule, vision: runVision, meaning: runMeaning };
 const finite = v => Number.isFinite(v);
@@ -166,4 +167,26 @@ test('meaning: hub damage is graded and general; spoke damage is specific to one
   const sight = runMeaning({ lesions: { lo: 1 } }), word = runMeaning({ lesions: { wrd: 1 } });
   assert.ok(sight.metrics.fromSight === 0 && sight.metrics.fromSound > 0.5, 'losing the visual spoke should leave naming from sound');
   assert.ok(word.metrics.fromSight === 0 && word.metrics.shared === 1, 'losing the name spoke should leave the meaning intact');
+});
+
+test('the structures a task only watches are named as such, and no others', () => {
+  // The page tells the reader which structures it draws but gives no causal role. That claim has to
+  // be exactly true: every one of them must leave the behaviour alone, and every other must not.
+  for (const t of SHOWN) {
+    const base = JSON.stringify(t.run({ lesions: {}, dopamine: 1 }, t.options || {}).metrics);
+    const inert = t.nodes.filter(n => JSON.stringify(t.run({ lesions: { [n]: 1 }, dopamine: 1 }, t.options || {}).metrics) === base);
+    assert.deepEqual(inert.sort(), [...(t.watching || [])].sort(),
+      `${t.id}: lesioning ${inert.join(', ') || 'nothing'} leaves the behaviour unchanged, but the page says ${(t.watching || []).join(', ') || 'none'}`);
+  }
+});
+
+test('every lesion is visible on the brain', () => {
+  // Whatever a lesion does to the behaviour, the structure itself must go dark; otherwise clicking
+  // it looks as though nothing happened at all.
+  const total = r => Object.entries(r.act).map(([k, v]) => k + ':' + Array.from(v).reduce((a, b) => a + b, 0).toFixed(6)).join('|');
+  for (const t of SHOWN) {
+    const base = total(t.run({ lesions: {}, dopamine: 1 }, t.options || {}));
+    for (const n of t.nodes)
+      assert.notEqual(total(t.run({ lesions: { [n]: 1 }, dopamine: 1 }, t.options || {})), base, `${t.id}: lesioning ${n} changes nothing on the brain`);
+  }
 });

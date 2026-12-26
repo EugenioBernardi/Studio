@@ -45,8 +45,8 @@ export function runRule(brain = {}, { seed = 13 } = {}) {
     const k = Math.min(tr.r1.length - 1, Math.round(t / 0.0005)), h1 = look ? tr.r1[k] : 0, h2 = look ? tr.r2[k] : 0, done = tr.rt !== null && t > tr.rt && look;
     race.A[i] = h1 / 40; race.B[i] = h2 / 40; mark[i] = show[j];
     R.put(i, { v4: (look ? 0.25 + 0.65 * tr.belief[0] : 0.08) * see[0], lo: (look ? 0.2 + 0.55 * tr.belief[0] : 0.07) * see[0], mt: (look ? 0.25 + 0.65 * tr.belief[1] : 0.08) * see[1],
-      ips: look ? Math.max(h1, h2) / 30 : 0.1, dlpfc: (0.3 + 0.55 * tr.firm) * hold, md: (0.25 + 0.5 * tr.firm) * s('md') * s('dlpfc'), dacc: (look ? 0.15 + 0.5 * tr.conflict : 0.3 + 0.6 * Math.abs(tr.surprise)) * s('dacc'),
-      vta: (!look && t < SHOW + 0.35 ? clamp(0.45 + 0.95 * tr.surprise) : 0.22) * da, m1: done ? 0.9 : 0.05 }); }
+      ips: (look ? Math.max(h1, h2) / 30 : 0.1) * s('ips'), dlpfc: (0.3 + 0.55 * tr.firm) * hold, md: (0.25 + 0.5 * tr.firm) * s('md') * s('dlpfc'), dacc: (look ? 0.15 + 0.5 * tr.conflict : 0.3 + 0.6 * Math.abs(tr.surprise)) * s('dacc'),
+      vta: (!look && t < SHOW + 0.35 ? clamp(0.45 + 0.95 * tr.surprise) : 0.22) * da, m1: (done ? 0.9 : 0.05) * s('m1') }); }
   const metrics = { before: mean(trials.slice(0, after).filter(hard).map(t => t.ok ? 1 : 0)), after: mean(run.filter(hard).map(t => t.ok ? 1 : 0)),
     all: mean(trials.map(t => t.ok ? 1 : 0)), clash: mean(trials.filter(hard).map(t => t.ok ? 1 : 0)), toCriterion: hit < 0 ? null : hit,
     perseverative: run.filter(t => !t.ok && t.clash && t.choice === t.colour).length, rt: mean(trials.filter(t => t.rt).map(t => t.rt)), noAnswer: trials.filter(t => t.rt === null).length };

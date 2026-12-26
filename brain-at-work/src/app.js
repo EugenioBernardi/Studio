@@ -58,7 +58,7 @@ function panel() { const task = byId[S.task], c = CONTENT[S.task], cut = Object.
         <button class="les" data-les="${k}">${les ? 'restore' : 'lesion'}</button>
         ${les > 0 ? `<label class="row" style="grid-column:1/-1; margin:2px 0 0"><span class="note" style="min-width:5.5em">${Math.round(les * 100)}% lost</span>
           <input type="range" min="5" max="100" step="5" value="${Math.round(les * 100)}" data-sev="${k}" aria-label="How much of ${esc(n.t)} is lost"></label>` : ''}
-        <span class="what">${esc(c.computes[k] || '')}</span></li>`; }).join('')}</ul>
+        <span class="what">${esc(c.computes[k] || '')}</span>${(task.watching || []).includes(k) ? `<span class="what"><em>This model gives it no part in the behaviour, so lesioning it dims the structure and changes nothing else.</em></span>` : ''}</li>`; }).join('')}</ul>
     <p class="note">Click a structure in the brain, or here, to lesion it, and again to restore it. The slider under a lesioned structure sets how much of it is lost.</p></div>`;
   NODE = {}; for (const k of task.nodes) NODE[k] = { bar: $('panel').querySelector(`[data-bar="${k}"]`) };
   $('da').oninput = e => { S.dopamine = +e.target.value / 100; $('daval').textContent = S.dopamine.toFixed(2) + '×'; reRun(); };

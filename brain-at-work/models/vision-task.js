@@ -41,7 +41,7 @@ export function runVision(brain = {}, { seed = 17 } = {}) {
     mark[i] = show[j];
     R.put(i, { lgn: ramp * 0.9 * tr.stage.relay, v1: ramp * 0.85 * tr.stage.early, v2: ramp * (0.3 + 0.55 * late) * tr.stage.ventral, v4: ramp * (0.25 + 0.6 * late) * tr.stage.ventral,
       lo: ramp * late * (tr.label ? 0.35 + 0.6 * Math.min(1, tr.margin * 3) : 0.1) * tr.stage.name, mt: ramp * (0.3 + 0.6 * Math.min(1, tr.coherence * 1.6)) * tr.stage.dorsal,
-      ips: ramp * late * 0.5 * tr.stage.dorsal, pul: ramp * 0.35 * s('pul') }); }
+      ips: ramp * late * 0.5 * tr.stage.dorsal * s('ips'), pul: ramp * 0.35 * s('pul') }); }
   const metrics = { named: named.length, correct: right.length, accuracy: trials.length ? right.length / trials.length : 0,
     margin: named.length ? mean(named.map(t => t.margin)) : 0, dirError: moving.length ? mean(moving.map(t => Math.abs(t.err) * 180 / Math.PI)) : null,
     coherence: moving.length ? mean(moving.map(t => t.coherence)) : 0, byShape: Object.fromEntries(SHAPES.map(k => [k, trials.filter(t => t.kind === k && t.label === k).length / DIRS.length])) };
