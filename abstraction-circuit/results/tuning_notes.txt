@@ -1,1 +1,4 @@
 note: configuration 1 (all at chance, steady 0.43-0.46) was logged before the diagnostic columns existed
+config 8 (seeds 101,102; n=7000; change 14, learned gates): steady .54/.54 inference .43/.48 order2 .40/.57
+config 9 (seeds 101,102; n=8000; change 16, learned gates): steady .54/.54 inference .49/.54 order2 .53/.48
+diagnostic, hand-set gates (n=8000; change 16): steady .64/.67 inference .58/.64 order2 .57/.59
