@@ -1,0 +1,110 @@
+---
+title: "Seeing a moving object: oriented filters, and energy in space-time"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(message = FALSE, warning = FALSE, fig.width = 8, fig.height = 5, dpi = 120)
+library(ggplot2)
+theme_set(theme_minimal(base_size = 13))
+source("atlas.R")
+```
+
+**This companion is a reduced model, not a restatement.** The page runs the repository's full
+visual pipeline — retina, lateral geniculate nucleus, simple and complex cells, second-order cells
+for corners and curvature, a naming layer, and beside it the motion filters. Repeating those
+convolutions in R would be slow and would teach nothing extra. What is worth having in R is the
+piece everything downstream depends on: the motion energy of Adelson & Bergen (1985,
+[PubMed 3973762](https://pubmed.ncbi.nlm.nih.gov/3973762/)), which is where a direction first
+exists as a number.
+
+The claim being checked is the one the page makes: direction and identity are computed by
+different filters over the same picture, so a lesion can take one and leave the other (Zihl, von
+Cramon & Mai, 1983, [PubMed 6850272](https://pubmed.ncbi.nlm.nih.gov/6850272/); Goodale & Milner,
+1992, [PubMed 1374953](https://pubmed.ncbi.nlm.nih.gov/1374953/)).
+
+## Quadrature filters in space and time
+
+A motion sequence is one pattern in x–y–t. A velocity is an orientation in that space, so a filter
+oriented in space-time answers to it. Two filters a quarter cycle apart, squared and summed, give
+an energy that does not flicker with the phase of the stimulus; opposite directions are subtracted.
+
+```{r model}
+# separable Gabors in space and in time, combined into the two space-time quadrature pairs
+gabor <- function(x, sigma, freq, phase) exp(-x^2 / (2 * sigma^2)) * cos(2 * pi * freq * x + phase)
+temporal <- function(t, k = 1, n1 = 3, n2 = 5, tau = 0.06)
+  (k * t / tau)^n1 * exp(-t / tau) / factorial(n1) - 0.7 * (k * t / tau)^n2 * exp(-t / tau) / factorial(n2)
+
+motion_energy <- function(speed = 2, freq = 2, sigma = 0.25, dur = 0.5, dt = 0.005, n = 65,
+                          contrast = 1) {
+  x <- seq(-0.5, 0.5, length.out = n); t <- seq(0, dur, by = dt)
+  # a grating drifting to the right at `speed` cycles per second
+  img <- contrast * outer(t, x, function(tt, xx) cos(2 * pi * (freq * xx - speed * tt)))
+  se <- gabor(x, sigma, freq, 0); so <- gabor(x, sigma, freq, -pi / 2)   # even and odd in space
+  te <- temporal(t); to <- temporal(t, k = 1.4)                          # fast and slow in time
+  a <- img %*% se; b <- img %*% so                                       # space first
+  conv <- function(v, f) stats::filter(v, f, sides = 1)                  # then time, causal
+  ee <- conv(a, te); eo <- conv(a, to); oe <- conv(b, te); oo <- conv(b, to)
+  right <- (oe - eo)^2 + (ee + oo)^2        # the two space-time oriented pairs
+  left  <- (oe + eo)^2 + (ee - oo)^2
+  keep <- !is.na(right)
+  list(right = sum(right[keep]), left = sum(left[keep]),
+       opponent = sum(right[keep] - left[keep]) / sum(right[keep] + left[keep]))
+}
+```
+
+## It answers to direction, not to contrast
+
+```{r tuning}
+speeds <- c(-4, -2, -1, 0, 1, 2, 4)
+d <- do.call(rbind, lapply(speeds, function(s) {
+  m <- motion_energy(speed = s); data.frame(speed = s, opponent = m$opponent) }))
+print(round(d, 4))
+```
+
+The opponent answer changes sign with the direction and is zero for a stimulus that does not move,
+which is what makes it a direction signal rather than a contrast signal.
+
+## Key numbers
+
+The page checks the signs and the dissociations against its own pipeline; the decimals differ,
+because the page's filters run over shapes and these run over a grating.
+
+```{r metrics}
+right <- motion_energy(speed = 2); left <- motion_energy(speed = -2); still <- motion_energy(speed = 0)
+faint <- motion_energy(speed = 2, contrast = 0.25)       # a quarter of the contrast
+slow  <- motion_energy(speed = 0.5)
+metrics <- c(
+  opponent_rightward = right$opponent,
+  opponent_leftward  = left$opponent,
+  opponent_still     = still$opponent,
+  opponent_slow      = slow$opponent,
+  signs_opposite     = as.numeric(sign(right$opponent) == -sign(left$opponent)),
+  energy_rightward_wins = as.numeric(right$right > right$left),
+  energy_is_quadratic = faint$right / right$right,       # 0.25 contrast, so a sixteenth
+  contrast_keeps_direction = as.numeric(abs(faint$opponent - right$opponent) < 1e-9))
+print(round(metrics, 5))
+```
+
+Energy is quadratic in contrast, so a quarter of the contrast gives a sixteenth of the energy and
+exactly the same direction: what the filters report is motion, not brightness.
+
+One thing is structural rather than measured: in this model, as in the page's, the two readouts
+take the same picture and share nothing downstream of it. That is the whole content of the double
+dissociation, and it is why a lesion of area MT in the page leaves naming untouched while a lesion
+of the lateral occipital complex leaves the direction untouched.
+
+## Figure
+
+```{r figure}
+fine <- seq(-4, 4, by = 0.25)
+f <- do.call(rbind, lapply(fine, function(s) {
+  m <- motion_energy(speed = s)
+  data.frame(speed = s, opponent = m$opponent) }))
+ggplot(f, aes(speed, opponent)) +
+  geom_hline(yintercept = 0, colour = "grey60") +
+  geom_line(linewidth = 0.9, colour = "#338ced") +
+  labs(x = "drift (cycles per second; negative is the other way)",
+       y = "opponent energy, right minus left",
+       title = "One filter pair, read as a direction")
+```

@@ -1,0 +1,117 @@
+---
+title: "Relaying a touch, and feeling it: a threshold the thalamus does not have"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(message = FALSE, warning = FALSE, fig.width = 8, fig.height = 5, dpi = 120)
+library(ggplot2)
+theme_set(theme_minimal(base_size = 13))
+source("atlas.R")
+```
+
+A touch of graded strength arrives at the hand. Two things happen, and they are not the same thing.
+The thalamus relays it to primary somatosensory cortex, where the first response grows smoothly with
+the strength. Then a parieto-frontal loop either catches fire or does not: its recurrent excitation
+makes the second step all-or-none and keeps it alight after the touch has ended. That is the
+ignition of a global workspace (Dehaene & Changeux, 2011,
+[PubMed 21521609](https://pubmed.ncbi.nlm.nih.gov/21521609/)); the reticular nucleus is the
+thalamus's own inhibitory shell (Crick, 1984,
+[PubMed 6589612](https://pubmed.ncbi.nlm.nih.gov/6589612/)), and the intralaminar nuclei set how
+excitable the cortex is (Schiff, 2008, [PubMed 18591473](https://pubmed.ncbi.nlm.nih.gov/18591473/)).
+
+The R below is the page's model restated, with the noise switched off so that every number is
+reproducible.
+
+## The circuit
+
+```{r model}
+dt <- 0.005; TOUCH <- 0.1; TRIAL <- 2.4
+STRENGTHS <- c(0, 0.2, 0.35, 0.5, 0.65, 0.8, 1)
+P <- list(tauFast = 0.02, tauMid = 0.05, tauSlow = 0.11, relay = 2.6, trn = 1.1,
+          s1 = 0.45, s2 = 0.75, up = 1.0, back = 0.35, J = 1.4, theta = 0.45,
+          steep = 11, need = 0.4)
+
+one_touch <- function(strength = 1, arousal = 1, relay = 1, gate = 1, cortex = 1,
+                      loop = 1, feedback = 1, trace = FALSE) {
+  vpl <- 0; trn <- 0.25; s1 <- 0; s2 <- 0; work <- 0; peak <- 0
+  n <- round(TRIAL / dt); start <- round(0.4 / dt); stop <- start + round(TOUCH / dt)
+  sg <- function(v) 1 / (1 + exp(-P$steep * v))
+  keep <- if (trace) data.frame(t = (seq_len(n) - 1) * dt, s1 = 0, work = 0, touch = 0) else NULL
+  for (k in seq_len(n) - 1) {
+    touch <- if (k >= start && k < stop) strength else 0
+    drive <- relay * relu(P$relay * touch - P$trn * gate * trn + P$back * work * feedback)
+    vpl <- vpl + dt / P$tauFast * (drive - vpl)
+    trn <- trn + dt / P$tauFast * (clamp(0.25 + vpl + 0.4 * s1 * cortex) - trn)
+    s1  <- s1  + dt / P$tauFast * (cortex * P$s1 * vpl - s1)
+    s2  <- s2  + dt / P$tauMid  * (cortex * P$s2 * s1 + P$back * work * feedback - s2)
+    inp <- P$up * loop * (0.5 * s1 + s2) * cortex
+    # the workspace unit is bistable: above threshold the recurrent term J*work holds it up alone
+    work <- work + dt / P$tauSlow * (-work + sg(arousal * (P$J * work + inp) - P$theta))
+    if (k >= start) peak <- max(peak, s1)
+    if (trace) { keep$s1[k + 1] <- s1; keep$work[k + 1] <- work; keep$touch[k + 1] <- touch }
+  }
+  list(peak = peak, work = work, felt = work > P$need, trace = keep)
+}
+
+# the weakest touch of the ladder that is felt at all
+threshold <- function(...) {
+  felt <- vapply(STRENGTHS, function(x) one_touch(strength = x, ...)$felt, logical(1))
+  if (any(felt)) STRENGTHS[which(felt)[1]] else NA_real_
+}
+```
+
+## The two steps come apart
+
+```{r curve}
+curve <- data.frame(strength = STRENGTHS,
+  peak = vapply(STRENGTHS, function(x) one_touch(strength = x)$peak, 0),
+  work = vapply(STRENGTHS, function(x) one_touch(strength = x)$work, 0))
+print(round(curve, 3))
+```
+
+The cortical response is close to linear in the strength of the touch; what is felt is a step.
+
+## Key numbers
+
+The page checks these against its own JavaScript, to 1e-6.
+
+```{r metrics}
+# the lesions of the page, as the settings they produce
+set_s2    <- list(cortex = 0.35)                       # second somatosensory area gone
+set_loop  <- list(loop = 0.5)                          # one of the two loop areas gone
+set_cl    <- list(arousal = 0.55)                      # intralaminar nuclei gone
+set_trn   <- list(gate = 0)                            # reticular nucleus gone
+metrics <- c(
+  threshold_healthy = threshold(),
+  threshold_no_s2   = do.call(threshold, set_s2),
+  threshold_half_loop = do.call(threshold, set_loop),
+  threshold_no_cl   = do.call(threshold, set_cl),
+  threshold_no_trn  = do.call(threshold, set_trn),
+  peak_at_035       = one_touch(strength = 0.35)$peak,
+  peak_at_08        = one_touch(strength = 0.8)$peak,
+  work_at_035       = one_touch(strength = 0.35)$work,
+  work_at_08        = one_touch(strength = 0.8)$work,
+  peak_no_s2_at_08  = do.call(one_touch, c(list(strength = 0.8), set_s2))$peak,
+  linearity         = cor(curve$strength, curve$peak))
+print(round(metrics, 4))
+```
+
+Losing the second somatosensory area leaves a cortical response and abolishes the report: the
+touch arrives and is not felt. Losing the reticular nucleus lowers the threshold instead, because
+the relay is no longer held down.
+
+## Figure
+
+```{r figure}
+w <- rbind(cbind(one_touch(strength = 0.35, trace = TRUE)$trace, which = "0.35, unfelt"),
+           cbind(one_touch(strength = 0.80, trace = TRUE)$trace, which = "0.80, felt"))
+long <- rbind(data.frame(t = w$t, v = w$s1,   what = "Cortex, first response", which = w$which),
+              data.frame(t = w$t, v = w$work, what = "Workspace",              which = w$which))
+ggplot(long, aes(t, v, colour = what)) + geom_line(linewidth = 0.8) +
+  facet_wrap(~ which) +
+  annotate("rect", xmin = 0.4, xmax = 0.5, ymin = -Inf, ymax = Inf, fill = "grey80", alpha = 0.4) +
+  scale_colour_manual(values = c("#338ced", "#e76624")) +
+  labs(x = "time (s)", y = "activity", colour = NULL,
+       title = "The same relay; ignition only above threshold")
+```

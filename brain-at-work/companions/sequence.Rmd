@@ -1,0 +1,122 @@
+---
+title: "Releasing a sequence: what the box model predicts, and what the circuit does"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(message = FALSE, warning = FALSE, fig.width = 8, fig.height = 5, dpi = 120)
+library(ggplot2)
+theme_set(theme_minimal(base_size = 13))
+source("atlas.R")
+```
+
+**This companion is a reduced model, not a restatement.** The page runs a spiking-rate circuit with
+four competing channels, a thalamocortical loop and a sequencing layer; what follows is the
+classical rate box model of the same circuit (Albin, Young & Penney, 1989,
+[PubMed 2479133](https://pubmed.ncbi.nlm.nih.gov/2479133/); Mink, 1996,
+[PubMed 9004351](https://pubmed.ncbi.nlm.nih.gov/9004351/); Frank, 2005,
+[PubMed 15701239](https://pubmed.ncbi.nlm.nih.gov/15701239/)), written down in five lines.
+
+Be clear about what is fitted and what is not. Two of its weights were set so that the box model
+stops releasing at about the dopamine level where the page's circuit stops, so that agreement is a
+fit and not a result. What the box model then gets for nothing is everything else: that silencing
+the subthalamic nucleus rescues movement at a dopamine level that otherwise gives none, how far the
+chosen channel's brake sits below every other channel's, and the direction of each lesion. Those
+are the comparisons worth making, and the page makes them.
+
+## The box model
+
+Striatal D1 cells release, D2 cells hold back, and dopamine weights the two in opposite directions.
+The internal pallidum fires tonically and so keeps the thalamus down; the chosen channel's brake
+lifts only if its direct pathway beats its indirect pathway plus the subthalamic drive, which is
+broadcast to every channel at once (Nambu, Tokuno & Takada, 2002,
+[PubMed 12067746](https://pubmed.ncbi.nlm.nih.gov/12067746/)).
+
+```{r model}
+# one goal, four channels; channel 1 is the one the plan proposes
+# The four weights below are fixed once, by asking the box model to release at a healthy
+# dopamine level and to stop releasing near where the page's circuit stops. Nothing else is tuned.
+gpi_out <- function(da = 1, cortex = c(1, 0.08, 0.08, 0.08), put = 1, gpe = 1, stn = 1,
+                    gpi = 1, dbs = 0,
+                    wD1 = 1.3, wD2 = 0.6, wGpeGpi = 0.39, wStnGpi = 0.344, tonic = 1.0) {
+  d1 <- put * cortex * (0.5 + 0.5 * da)          # D1 is helped by dopamine
+  d2 <- put * cortex * (1.5 - 0.5 * da)          # D2 is hindered by it
+  gpe_rate <- relu(gpe * (tonic - wD2 * d2))     # external pallidum, inhibited by D2
+  stn_rate <- relu(stn * (1 - dbs) * (0.6 + 0.9 * (tonic - gpe_rate) / tonic))
+  # the subthalamic drive is diffuse: every channel feels the mean of it
+  gpi * relu(tonic - wD1 * d1 + wGpeGpi * (tonic - gpe_rate) + wStnGpi * mean(stn_rate))
+}
+released <- function(..., need = 0.55) gpi_out(...)[1] < need   # the thalamus escapes its brake
+```
+
+## The dopamine at which movement stops
+
+```{r threshold}
+ladder <- seq(0.2, 1.5, by = 0.01)
+moves <- vapply(ladder, function(da) released(da = da), logical(1))
+box_threshold <- ladder[which(moves)[1]]
+box_threshold
+```
+
+Below that level the brake on the chosen channel never lifts, though nothing is wrong with the
+muscles, with the plan, or with any connection: one scalar has moved. The page's circuit stops at
+0.562. That the two agree is the fit described above; the page re-checks it so that a later change
+to either model cannot quietly break it.
+
+## Stimulating the subthalamic nucleus
+
+```{r dbs}
+rescued <- vapply(ladder, function(da) released(da = da, dbs = 1), logical(1))
+c(box_threshold = box_threshold, with_stimulation = ladder[which(rescued)[1]])
+```
+
+Silencing the subthalamic nucleus lowers the dopamine needed to move, which is why the page's
+circuit presses all five keys at a dopamine level that otherwise gives none. The model says why:
+the subthalamic term raises the brake on every channel at once, so removing it helps the only
+channel that was close.
+
+## Key numbers
+
+The page checks these against its own JavaScript. The first three are predictions compared within a
+stated tolerance; the last two are facts both must agree on.
+
+```{r metrics}
+metrics <- c(
+  box_threshold      = box_threshold,
+  box_threshold_dbs  = ladder[which(rescued)[1]],
+  moves_at_1         = as.numeric(released(da = 1)),
+  moves_at_04        = as.numeric(released(da = 0.4)),
+  moves_at_04_dbs    = as.numeric(released(da = 0.4, dbs = 1)),
+  focus              = gpi_out(1)[2] - gpi_out(1)[1],          # rival brake minus chosen brake
+  brake_without_gpi  = gpi_out(1, gpi = 0)[1])
+print(round(metrics, 4))
+```
+
+The chosen channel's brake sits about a unit below every other channel's: focused selection with
+surround inhibition, which is the point of the diffuse subthalamic term.
+
+The two models part company on one lesion, and it is worth saying so rather than tuning it away.
+Silencing the external pallidum removes its inhibition of both the internal pallidum and the
+subthalamic nucleus, so in the box model the brake rises and movement stops; in the page's circuit
+the sequence still runs. Neither produces hemiballismus after a subthalamic lesion. Both
+limitations are stated on the page.
+
+```{r divergence}
+c(box_moves_without_gpe = as.numeric(released(da = 1, gpe = 0)))
+```
+
+## Figure
+
+```{r figure}
+d <- do.call(rbind, lapply(ladder, function(da) data.frame(
+  dopamine = da,
+  chosen = gpi_out(da)[1], rival = gpi_out(da)[2])))
+long <- rbind(data.frame(dopamine = d$dopamine, out = d$chosen, who = "Chosen key"),
+              data.frame(dopamine = d$dopamine, out = d$rival,  who = "A key not chosen"))
+ggplot(long, aes(dopamine, out, colour = who)) + geom_line(linewidth = 0.9) +
+  geom_hline(yintercept = 0.55, linetype = 2, colour = "grey50") +
+  annotate("point", x = box_threshold, y = 0.55, size = 3, colour = "#d28e05") +
+  scale_colour_manual(values = c("#338ced", "#e76624")) +
+  labs(x = "dopamine (1 = healthy)", y = "pallidal output (the brake)", colour = NULL,
+       title = "The brake on the chosen key lifts only above a level of dopamine")
+```

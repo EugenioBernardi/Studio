@@ -37,7 +37,8 @@ export function buildSemantics(seed = 23) {
   const forward = (x, keepHub = 1, noise = 0, rg = null) => { const h = new Float64Array(HUB);
     for (let i = 0; i < HUB; i++) { let a = b1[i]; for (let j = 0; j < total; j++) a += W1[i][j] * x[j]; h[i] = sig(a) * keepHub + (noise && rg ? noise * rg.n() : 0); }
     const y = new Float64Array(total); for (let i = 0; i < total; i++) { let a = b2[i]; for (let j = 0; j < HUB; j++) a += W2[i][j] * h[j]; y[i] = sig(a); } return { h, y }; };
-  for (let ep = 0; ep < EPOCHS; ep++) { const order = [...data.keys()].sort(() => rng.u() - 0.5);
+  for (let ep = 0; ep < EPOCHS; ep++) { const order = [...data.keys()];
+    for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(rng.u() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; } // Fisher-Yates: a sort with a random comparator is not a shuffle
     for (const n of order) { const target = data[n];
       for (const mask of [null, 0, 1, 2, 3]) { const x = Float64Array.from(target); if (mask !== null) for (let j = 0; j < total; j++) if (j < at[mask] || j >= at[mask] + sizes[mask]) x[j] = 0;
         const { h, y } = forward(x), dy = new Float64Array(total), dh = new Float64Array(HUB);

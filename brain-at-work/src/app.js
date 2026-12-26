@@ -78,6 +78,7 @@ function prose() { const c = CONTENT[S.task], task = byId[S.task];
     <details><summary>What this model cannot do</summary><ul class="limits">${c.limits.map(l => `<li>${esc(l)}</li>`).join('')}</ul></details>
     <details><summary>Clinical claims, graded</summary><ul class="claims">${c.clinical.map(q => `<li><span class="grade" data-g="${q.grade}">${esc(q.grade)}</span>${esc(q.text)}</li>`).join('')}</ul></details>
     <details><summary>Where this comes from</summary><ul class="refs">${c.refs.map(r => `<li>${esc(r.a)} (${r.y}). ${esc(r.t)}. <i>${esc(r.j)}</i>.${r.pmid ? ` <a href="https://pubmed.ncbi.nlm.nih.gov/${r.pmid}/" target="_blank" rel="noopener">PubMed ${r.pmid}</a>` : ' <span class="note">not indexed in PubMed</span>'}</li>`).join('')}</ul>
+      <p class="note">An R Markdown companion, <code>companions/${S.task}.Rmd</code> in the repository, works the same model through in R; <code>test/crosscheck.mjs</code> checks the two against each other.</p>
       <p class="note">Every reference was looked up in PubMed; the link goes to the record found there. Three are older work PubMed does not index.</p></details></div>`;
 }
 // ---- running and redrawing ----

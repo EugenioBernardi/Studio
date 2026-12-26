@@ -1,0 +1,111 @@
+---
+title: "Mapping a corridor, then replaying it: grid cells, pattern separation, compressed replay"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(message = FALSE, warning = FALSE, fig.width = 8, fig.height = 5, dpi = 120)
+library(ggplot2)
+theme_set(theme_minimal(base_size = 13))
+source("atlas.R")
+```
+
+An animal walks a 180 cm corridor and then rests. Three findings are at stake, and the model is
+built so that each depends on a different structure.
+
+Entorhinal grid cells fire at many places, periodically, in modules of different spacing (Hafting
+et al., 2005, [PubMed 15965463](https://pubmed.ncbi.nlm.nih.gov/15965463/)): no one cell says where
+the animal is, but the combination does. The dentate gyrus takes a sparse random mixture of that
+input, and how few of its cells may fire at once is what keeps nearby places apart (Leutgeb et al.,
+2007, [PubMed 17303747](https://pubmed.ncbi.nlm.nih.gov/17303747/)). CA3 cells then fire in one
+place only (O'Keefe & Dostrovsky, 1971,
+[PubMed 5124915](https://pubmed.ncbi.nlm.nih.gov/5124915/)), and during the rest the same sequence
+runs again, far faster than the walk (Wilson & McNaughton, 1994,
+[PubMed 8036517](https://pubmed.ncbi.nlm.nih.gov/8036517/)).
+
+`atlas.R` carries the page's own random generator, so the map built here is the map on the page,
+cell for cell.
+
+## Building the map
+
+```{r model}
+SPOTS <- 60; LEN <- 180; NGRID <- 60; NDG <- 400; NCA3 <- 80
+MODULES <- c(28, 40, 58, 84); ACTIVE_DG <- 0.03; ACTIVE_CA3 <- 0.08
+
+kbest <- function(v, k) order(v, seq_along(v), decreasing = c(TRUE, FALSE),
+                              method = "radix")[seq_len(k)]   # ties by index, as the page breaks them
+
+build_map <- function(ec = 1, dg = 1, ca3 = 1, seed = 5) {
+  rng <- make_rng(seed)
+  mod <- MODULES[(seq_len(NGRID) - 1) %% length(MODULES) + 1]
+  phase <- vapply(seq_len(NGRID), function(i) rng$u(), 0)
+  grid_at <- function(x) ec * (0.5 + 0.5 * cos(2 * pi * (x / mod - phase)))^3
+  grid <- lapply(seq_len(SPOTS) - 1, function(p) grid_at(p * LEN / (SPOTS - 1)))
+
+  wDG <- matrix(0, NDG, NGRID)                       # drawn in the page's order: row by row
+  for (i in seq_len(NDG)) for (j in seq_len(NGRID)) wDG[i, j] <- rng$u()
+  wCA <- matrix(0, NCA3, NDG)
+  for (i in seq_len(NCA3)) for (j in seq_len(NDG)) wCA[i, j] <- if (rng$u() < 0.08) rng$u() else 0
+
+  sparse <- ACTIVE_DG / max(0.08, dg)
+  kDG <- min(NDG, max(1, round(sparse * NDG))); kCA <- max(1, round(ACTIVE_CA3 * NCA3))
+  dg_sets <- lapply(grid, function(g) kbest(as.vector(wDG %*% g), kDG))
+  fields <- lapply(dg_sets, function(on) {
+    v <- rowSums(wCA[, on, drop = FALSE]) * ca3
+    m <- max(v); if (m == 0) v else v / m
+  })
+  list(grid = grid, fields = do.call(rbind, fields), dg_sets = dg_sets, kDG = kDG)
+}
+```
+
+Rounding to the nearest whole cell is what makes the dentate lesion bite: with half the dentate
+left, three times as many cells may fire at once, and two nearby places stop being told apart.
+
+## What the map looks like
+
+```{r map}
+M <- build_map()
+over <- function(a, b) mean(a %in% b)
+place_cells <- sum(apply(M$fields, 2, function(f) max(f) > 0.6 && sum(f > 0.5 * max(f)) <= 20))
+width <- mean(apply(M$fields, 2, function(f) sum(f > 0.5 * max(f)))[
+  apply(M$fields, 2, function(f) max(f) > 0.6)]) * LEN / (SPOTS - 1)
+c(place_cells = place_cells, field_width_cm = round(width, 1),
+  neighbour_overlap = round(over(M$dg_sets[[20]], M$dg_sets[[22]]), 3))
+```
+
+## Key numbers
+
+The page checks these against its own JavaScript, to 1e-6.
+
+```{r metrics}
+sick <- build_map(dg = 0.25)                                   # dentate gyrus mostly gone
+blind <- build_map(ec = 0)                                     # no entorhinal input at all
+metrics <- c(
+  active_dg_cells   = M$kDG,
+  active_dg_sick    = sick$kDG,
+  overlap_healthy   = over(M$dg_sets[[20]], M$dg_sets[[22]]),
+  overlap_sick      = over(sick$dg_sets[[20]], sick$dg_sets[[22]]),
+  overlap_far       = over(M$dg_sets[[10]], M$dg_sets[[50]]),
+  field_peak_mean   = mean(apply(M$fields, 2, max)),
+  blind_field_spread = sd(apply(blind$fields, 1, which.max)),
+  walk_seconds      = 6, rest_seconds = 3.2, burst_seconds = 0.28,
+  replay_speed      = 6 / 0.28)
+print(round(metrics, 5))
+```
+
+With the entorhinal cortex silent every spot drives the same cells, so the peak of every field sits
+in the same place and its spread across spots is zero: there is no map to replay. The replay itself
+is the walk's 6 s run again inside a 0.28 s burst, a compression of about 21.
+
+## Figure
+
+```{r figure}
+pick <- order(apply(M$fields, 2, which.max))[seq(1, NCA3, length.out = 12)]
+d <- do.call(rbind, lapply(seq_along(pick), function(i)
+  data.frame(cm = (seq_len(SPOTS) - 1) * LEN / (SPOTS - 1),
+             rate = M$fields[, pick[i]], cell = factor(i))))
+ggplot(d, aes(cm, rate, colour = cell)) + geom_line(linewidth = 0.7) +
+  scale_colour_viridis_d(option = "mako", end = 0.85, guide = "none") +
+  labs(x = "position along the corridor (cm)", y = "firing, relative to the cell's best place",
+       title = "Twelve CA3 cells; each fires in one place")
+```

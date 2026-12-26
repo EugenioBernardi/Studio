@@ -1,0 +1,166 @@
+---
+title: "Knowing what something means: one hub, four spokes, and what graded damage takes first"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(message = FALSE, warning = FALSE, fig.width = 8, fig.height = 5, dpi = 120)
+library(ggplot2)
+theme_set(theme_minimal(base_size = 13))
+source("atlas.R")
+```
+
+**This companion is an independent implementation, not a restatement.** The page trains its network
+in JavaScript; this trains the same architecture in R, from a different random start and with R's
+own shuffling. If the findings only held for one particular set of weights they would not be
+findings, so the page compares the orderings rather than the decimals — and that comparison is the
+stronger one.
+
+The architecture is the hub-and-spokes account of semantic memory (Patterson, Nestor & Rogers,
+2007, [PubMed 18026167](https://pubmed.ncbi.nlm.nih.gov/18026167/); Lambon Ralph et al., 2017,
+[PubMed 27881854](https://pubmed.ncbi.nlm.nih.gov/27881854/)). Modality-specific spokes — how a
+thing looks, how it sounds, what the hands do with it, what it is called — all connect to one
+hub in the anterior temporal lobe, and the hub connects to nothing in the world. It is trained to
+put every spoke back from whichever spokes it is given, which is all that "knowing what something
+means" is taken to be here (Rogers et al., 2004,
+[PubMed 14756594](https://pubmed.ncbi.nlm.nih.gov/14756594/)).
+
+Everything that follows comes from degrading that one hub.
+
+## The items and their features
+
+```{r items}
+items <- list(
+  robin   = list(kind = "bird",   lo = c("small", "brown"),  snd = c("chirp"),  act = c("watch")),
+  sparrow = list(kind = "bird",   lo = c("small", "grey"),   snd = c("chirp"),  act = c("watch")),
+  ostrich = list(kind = "bird",   lo = c("huge", "long_neck"), snd = c("boom"), act = c("avoid")),
+  daisy   = list(kind = "flower", lo = c("white", "round"),  snd = character(0), act = c("pick")),
+  rose    = list(kind = "flower", lo = c("red", "layered"),  snd = character(0), act = c("smell")),
+  cactus  = list(kind = "flower", lo = c("green", "spiky"),  snd = character(0), act = c("avoid")),
+  hammer  = list(kind = "tool",   lo = c("heavy", "handle"), snd = c("bang"),   act = c("swing")),
+  saw     = list(kind = "tool",   lo = c("flat", "handle"),  snd = c("rasp"),   act = c("push_pull")),
+  spoon   = list(kind = "tool",   lo = c("small", "curved"), snd = character(0), act = c("scoop")))
+# what every member of a category shares, which is what makes some features typical
+shared <- list(bird   = list(lo = c("feathers", "wings"), snd = c("call"), act = c("watch")),
+               flower = list(lo = c("petals", "stem"),    snd = character(0), act = c("pick")),
+               tool   = list(lo = c("made"),              snd = c("clatter"), act = c("grip")))
+```
+
+The ostrich is the atypical bird and the cactus the atypical flower: each shares its category's
+features but has none of the usual distinctive ones.
+
+## The network
+
+```{r model}
+set.seed(23)
+HUB <- 12; EPOCHS <- 2600; RATE <- 0.28
+spokes <- c("lo", "snd", "act", "wrd")
+vocab <- lapply(spokes, function(s) if (s == "wrd") names(items) else
+  unique(unlist(lapply(items, function(it) c(it[[s]], shared[[it$kind]][[s]])))))
+names(vocab) <- spokes
+sizes <- vapply(vocab, length, 0L); at <- cumsum(c(0, sizes[-length(sizes)])); total <- sum(sizes)
+
+pattern <- function(nm) {
+  it <- items[[nm]]; x <- numeric(total)
+  for (j in seq_along(spokes)) {
+    s <- spokes[j]
+    own <- if (s == "wrd") nm else c(it[[s]], shared[[it$kind]][[s]])
+    k <- match(own, vocab[[s]]); k <- k[!is.na(k)]
+    x[at[j] + k] <- 1
+  }
+  x
+}
+data <- t(vapply(names(items), pattern, numeric(total)))
+sg <- function(z) 1 / (1 + exp(-z))
+
+W1 <- matrix(0.4 * rnorm(HUB * total), HUB); b1 <- numeric(HUB)
+W2 <- matrix(0.4 * rnorm(total * HUB), total); b2 <- numeric(total)
+# Damage scales the hub's activity and makes it noisy, as the page does: a worn hub is not a
+# quieter hub, it is a less reliable one, and that is what loses the fine distinctions first.
+forward <- function(x, keep = 1, noise = 0) {
+  h <- sg(W1 %*% x + b1) * keep + if (noise > 0) rnorm(HUB, 0, noise) else 0
+  list(h = h, y = sg(W2 %*% h + b2))
+}
+for (ep in seq_len(EPOCHS)) {
+  for (n in sample(nrow(data))) {
+    target <- data[n, ]
+    for (mask in 0:4) {                      # the whole item, then each spoke alone
+      x <- target
+      if (mask > 0) { keepj <- (at[mask] + 1):(at[mask] + sizes[mask])
+                      x <- numeric(total); x[keepj] <- target[keepj] }
+      f <- forward(x)
+      dy <- (f$y - target) * f$y * (1 - f$y)
+      dh <- (t(W2) %*% dy) * f$h * (1 - f$h)
+      b2 <- b2 - RATE * dy; W2 <- W2 - RATE * (dy %*% t(f$h))
+      b1 <- b1 - RATE * dh; W1 <- W1 - RATE * (dh %*% t(x))
+    }
+  }
+}
+```
+
+## Reading it out under damage
+
+```{r readout}
+wrd <- (at[4] + 1):(at[4] + sizes[4]); kinds <- vapply(items, function(i) i$kind, "")
+REPEATS <- 40
+name_of <- function(n, keep = 1, give = 1) {        # show one spoke, ask for the name
+  target <- data[n, ]; x <- numeric(total)
+  j <- (at[give] + 1):(at[give] + sizes[give]); x[j] <- target[j]
+  y <- forward(x, keep, (1 - keep) * 0.35)$y[wrd]
+  if (max(y) < 0.3) NA_integer_ else which.max(y)   # below this it will not commit to a name
+}
+score <- function(k, who = seq_len(nrow(data)), give = 1, what = "name") {
+  set.seed(100 + round(1000 * k) + give)
+  mean(replicate(REPEATS, mean(vapply(who, function(n) {
+    got <- name_of(n, k, give)
+    if (is.na(got)) FALSE else if (what == "name") got == n else kinds[[got]] == kinds[[n]]
+  }, TRUE))))
+}
+levels <- c(1, 0.8, 0.6, 0.45, 0.3)
+curve <- do.call(rbind, lapply(levels, function(k) data.frame(
+  hub = k, named = score(k), category = score(k, what = "kind"))))
+print(round(curve, 3))
+```
+
+Names go before categories, at every level of damage: the hub loses what tells two birds apart
+before it loses what tells a bird from a flower.
+
+## Key numbers
+
+The page checks these orderings against its own trained network.
+
+```{r metrics}
+typical  <- which(names(items) %in% c("robin", "sparrow", "daisy", "rose", "hammer", "saw"))
+atypical <- which(names(items) %in% c("ostrich", "cactus", "spoon"))
+at_level <- function(k, who) score(k, who)
+metrics <- c(
+  named_intact       = curve$named[1],
+  category_intact    = curve$category[1],
+  named_mild         = curve$named[2],
+  category_mild      = curve$category[2],
+  named_severe       = curve$named[5],
+  category_severe    = curve$category[5],
+  category_outlasts_names = as.numeric(all(curve$category >= curve$named)),
+  typical_mild       = at_level(0.6, typical),
+  atypical_mild      = at_level(0.6, atypical),
+  typical_outlasts_atypical = as.numeric(at_level(0.6, typical) >= at_level(0.6, atypical)),
+  naming_from_sound  = score(1, give = 2),
+  naming_from_action = score(1, give = 3))
+print(round(metrics, 4))
+```
+
+Naming from how a thing looks is near perfect; naming from how it sounds is not, because several
+items make no sound at all. That is a spoke's limit, not the hub's, and it is why a lesion of one
+spoke in the page takes one route to meaning and leaves the others.
+
+## Figure
+
+```{r figure}
+long <- rbind(data.frame(hub = curve$hub, p = curve$named,    what = "Names it correctly"),
+              data.frame(hub = curve$hub, p = curve$category, what = "Gets the category right"))
+ggplot(long, aes(hub, p, colour = what)) + geom_line(linewidth = 0.9) + geom_point(size = 2) +
+  scale_x_reverse() + scale_y_continuous(limits = c(0, 1)) +
+  scale_colour_manual(values = c("#338ced", "#e76624")) +
+  labs(x = "how much of the hub is left", y = "share of items", colour = NULL,
+       title = "Graded damage to one hub: the name goes first")
+```

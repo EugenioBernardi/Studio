@@ -1,0 +1,101 @@
+---
+title: "Holding a rule and deciding: an attractor that integrates, a loop that remembers"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(message = FALSE, warning = FALSE, fig.width = 8, fig.height = 5, dpi = 120)
+library(ggplot2)
+theme_set(theme_minimal(base_size = 13))
+source("atlas.R")
+```
+
+Cards show moving coloured dots. Sometimes the colour says which button to press, sometimes the
+direction does; nobody says which, and it changes without warning.
+
+Two mechanisms, one card. The decision itself is the reduced two-variable cortical attractor of
+Wong & Wang (2006, [PubMed 16436619](https://pubmed.ncbi.nlm.nih.gov/16436619/)), with their
+published constants: two populations excite themselves, inhibit each other, and the first to reach
+15 Hz is the answer. How long that takes is the reaction time, and it falls out of the model rather
+than being written into it.
+
+Which evidence reaches those populations is set by a rule held in prefrontal cortex and kept alive
+across the gap between cards by its loop with the mediodorsal thalamus (Miller & Cohen, 2001,
+[PubMed 11283309](https://pubmed.ncbi.nlm.nih.gov/11283309/); Schmitt et al., 2017,
+[PubMed 28467827](https://pubmed.ncbi.nlm.nih.gov/28467827/)). After an error the dip in dopamine
+teaches the cingulate cortex to push the other rule forward (Schultz, Dayan & Montague, 1997,
+[PubMed 9054347](https://pubmed.ncbi.nlm.nih.gov/9054347/)).
+
+## The decision
+
+```{r model}
+a <- 270; b <- 108; d <- 0.154; GAM <- 0.641; TAU_S <- 0.1; TAU_A <- 0.002
+J11 <- 0.2609; J12 <- 0.0497; I0 <- 0.3255; JEXT <- 5.2e-4; MU <- 30; FIRE <- 15
+
+H <- function(x) { u <- a * x - b; if (abs(u) < 1e-9) 1 / d else u / (1 - exp(-d * u)) }
+
+decide <- function(evA = 0, evB = 0, dur = 2, dt = 0.0005, gain = 1, trace = FALSE) {
+  s1 <- 0.1; s2 <- 0.1; r1 <- r2 <- numeric(0); k <- 0
+  while (k * dt < dur) {
+    h1 <- H(J11 * s1 - J12 * s2 + I0 + gain * JEXT * MU * evA)
+    h2 <- H(J11 * s2 - J12 * s1 + I0 + gain * JEXT * MU * evB)
+    s1 <- s1 + dt * (-s1 / TAU_S + (1 - s1) * GAM * h1)
+    s2 <- s2 + dt * (-s2 / TAU_S + (1 - s2) * GAM * h2)
+    if (trace) { r1 <- c(r1, h1); r2 <- c(r2, h2) }
+    if (h1 > FIRE || h2 > FIRE)
+      return(list(choice = if (h1 > h2) 0 else 1, rt = k * dt, r1 = r1, r2 = r2))
+    k <- k + 1
+  }
+  list(choice = NA, rt = NA, r1 = r1, r2 = r2)
+}
+```
+
+A card's evidence is one minus the other, so a coherence `c` is `evA = 1 + c`, `evB = 1 - c` in the
+page's scaling. Stronger evidence is decided sooner. The noise is switched off here so that every
+number is reproducible, and that has one consequence worth stating: at zero coherence the two
+populations are exactly matched, neither ever reaches threshold, and the model returns no answer
+(`NA`). On the page, where the noise is on, it is the noise that breaks the tie, slowly.
+
+```{r chronometry}
+coh <- c(0, 0.032, 0.064, 0.128, 0.256, 0.512)
+rt <- vapply(coh, function(c) decide(1 + c, 1 - c)$rt, 0)
+data.frame(coherence = coh, reaction_time_s = round(rt, 4))   # NA at 0: see above
+```
+
+## Key numbers
+
+The page checks these against its own JavaScript, to 1e-6. `gain` is what a lesion changes: the
+prefrontal loop sets how much of the evidence arrives at all.
+
+```{r metrics}
+metrics <- c(
+  fI_at_0      = H(0),
+  fI_at_02     = H(0.2),
+  rt_coh_0     = decide(1, 1)$rt,
+  rt_coh_0128  = decide(1.128, 0.872)$rt,
+  rt_coh_0512  = decide(1.512, 0.488)$rt,
+  choice_0512  = decide(1.512, 0.488)$choice,
+  rt_half_gain = decide(1.128, 0.872, gain = 0.5)$rt,
+  rt_no_evidence = decide(0, 0)$rt,
+  slope        = unname(coef(lm(rt ~ log(coh), subset = coh > 0))[2]))  # the tie at 0 is left out
+print(round(metrics, 5))
+```
+
+With no evidence at all neither population reaches threshold inside two seconds and the model
+returns no answer. That is what a lesion of the structure carrying one kind of evidence does to the
+rule that needs it: the colour rule survives a lesion of area MT, the direction rule does not.
+
+## Figure
+
+```{r figure}
+tr <- decide(1.128, 0.872, trace = TRUE)
+d <- data.frame(t = (seq_along(tr$r1) - 1) * 0.0005,
+                A = tr$r1, B = tr$r2)
+long <- rbind(data.frame(t = d$t, hz = d$A, pop = "Towards one button"),
+              data.frame(t = d$t, hz = d$B, pop = "Towards the other"))
+ggplot(long, aes(t, hz, colour = pop)) + geom_line(linewidth = 0.9) +
+  geom_hline(yintercept = FIRE, linetype = 2, colour = "grey50") +
+  scale_colour_manual(values = c("#338ced", "#e76624")) +
+  labs(x = "time from the card appearing (s)", y = "firing rate (Hz)", colour = NULL,
+       title = "One decision, 12.8% coherence; the dashed line is the threshold")
+```

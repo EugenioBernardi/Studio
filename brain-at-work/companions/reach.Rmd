@@ -1,0 +1,121 @@
+---
+title: "Correcting a reach: the cerebellum as a Smith predictor"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(message = FALSE, warning = FALSE, fig.width = 8, fig.height = 5, dpi = 120)
+library(ggplot2)
+theme_set(theme_minimal(base_size = 13))
+source("atlas.R")
+```
+
+Feeling where the arm is takes about 100 ms. A controller that steers on a signal that old
+oscillates. The cerebellum is thought to run a forward model of the arm from a copy of the motor
+command, so the arm's state is predicted rather than awaited, and the late feeling corrects only
+what the copy failed to foresee: a Smith predictor (Miall, Weir, Wolpert & Stein, 1993,
+[PubMed 12581990](https://pubmed.ncbi.nlm.nih.gov/12581990/)).
+
+Between reaches the climbing fibres carry the miss and shift the aim, the Marr–Albus learning rule
+(Marr, 1969, [PubMed 5784296](https://pubmed.ncbi.nlm.nih.gov/5784296/)).
+
+This file restates the page's model in R, equation for equation and constant for constant, so its
+numbers are the page's numbers and not an approximation of them.
+
+## The arm and its controller
+
+```{r model}
+DELAY <- 0.1; REACHES <- 40; PRISM_ON <- 10; PRISM_OFF <- 30; SHIFT <- 15
+TARGET <- 20; KNOCK <- 5; DUR <- 1.4; RATE <- 0.2; KEEP <- 0.99; PUSH <- 1600
+KP <- 50; KD <- 14; LIMIT <- 1500; B <- 4   # pull, damping, strongest force, limb viscosity
+
+one_reach <- function(goal = TARGET, predict = 1, drive = 1, sense = 1, push = 0,
+                      dt = 0.002, dur = DUR) {
+  n <- round(dur / dt); lag <- round(DELAY / dt)
+  x <- v <- cx <- cv <- force <- surprise <- numeric(n + 1)
+  for (k in seq_len(n)) {
+    o <- k - lag                                     # what the arm did 100 ms ago
+    fx <- if (o >= 1) sense * x[o] else 0; fv <- if (o >= 1) sense * v[o] else 0
+    ex <- if (o >= 1) sense * cx[o] else 0; ev <- if (o >= 1) sense * cv[o] else 0
+    surprise[k] <- fx - ex                           # feeling minus the delayed prediction
+    px <- predict * (cx[k] + fx - ex + DELAY * (fv - ev)) + (1 - predict) * fx
+    pv <- predict * (cv[k] + fv - ev) + (1 - predict) * fv
+    f <- clamp(KP * (goal - px) - KD * pv, -LIMIT, LIMIT) * drive
+    force[k] <- f
+    jolt <- if ((k - 1) * dt >= 0.45 && (k - 1) * dt < 0.51) push else 0
+    v[k + 1] <- v[k] + dt * (f + jolt - B * v[k]); x[k + 1] <- x[k] + dt * v[k + 1]
+    cv[k + 1] <- cv[k] + dt * (f - B * cv[k]);     cx[k + 1] <- cx[k] + dt * cv[k + 1]
+  }
+  tail <- x[(n - round(0.35 / dt) + 1):(n + 1)]     # the last 0.35 s, once the reach is over
+  turn <- which(v[(lag + 1):n] * v[(lag + 2):(n + 1)] < 0)   # every time the hand changes direction
+  at <- (lag + turn - 1) * dt
+  hz <- if (length(turn) > 2) (length(turn) - 1) / 2 / (max(at) - min(at)) else 0
+  list(x = x, force = force, surprise = surprise, dt = dt, n = n,
+       mean = mean(tail), swing = max(tail) - min(tail), hz = hz)
+}
+```
+
+With the prediction the hand settles; without it the same controller swings around the target at
+a few hertz, which is what an intention tremor looks like.
+
+```{r single}
+healthy <- one_reach(); open_loop <- one_reach(predict = 0)
+c(settles = healthy$swing, swings = open_loop$swing, hz = open_loop$hz)
+```
+
+## Forty reaches, with a prism in the middle
+
+```{r learning}
+run_reach <- function(predict = 1, drive = 1, sense = 1, nuclei = 1, learn = RATE) {
+  aim <- 0; errors <- numeric(REACHES)
+  for (n in seq_len(REACHES) - 1) {
+    shift <- if (n >= PRISM_ON && n < PRISM_OFF) SHIFT else 0
+    r <- one_reach(goal = TARGET + aim * nuclei, predict = predict, drive = drive,
+                   sense = sense, push = if (n == KNOCK) PUSH else 0)
+    errors[n + 1] <- r$mean + shift - TARGET        # the prism moves the seen hand, not the hand
+    if (n != KNOCK) aim <- KEEP * aim - learn * errors[n + 1]
+  }
+  errors
+}
+errors <- run_reach()
+```
+
+## Key numbers
+
+The page checks these against its own JavaScript, to 1e-6.
+
+```{r metrics}
+avg <- function(e, a, b) mean(e[(a + 1):b])
+no_olive <- run_reach(learn = 0)                      # climbing fibres silent
+no_sense <- one_reach(sense = 0, push = PUSH)         # a knock that cannot be felt
+metrics <- c(
+  swing_with_prediction = healthy$swing,
+  swing_without        = open_loop$swing,
+  tremor_hz            = open_loop$hz,
+  knock_uncorrected    = no_sense$mean - TARGET,
+  prism_first          = errors[PRISM_ON + 1],
+  prism_late           = avg(errors, PRISM_OFF - 5, PRISM_OFF),
+  aftereffect          = errors[PRISM_OFF + 1],
+  no_olive_late        = avg(no_olive, PRISM_OFF - 5, PRISM_OFF),
+  no_olive_after       = no_olive[PRISM_OFF + 1])
+print(round(metrics, 4))
+```
+
+The olive-lesioned run tells the two halves apart: the reach is still smooth, because the forward
+model is intact, but the miss never shrinks and no aftereffect follows, as in the patients of
+Martin et al. (1996, [PubMed 8813282](https://pubmed.ncbi.nlm.nih.gov/8813282/)).
+
+## Figure
+
+```{r figure}
+d <- rbind(data.frame(reach = seq_len(REACHES), miss = errors, who = "Intact"),
+           data.frame(reach = seq_len(REACHES), miss = no_olive, who = "Olive silent"))
+ggplot(d, aes(reach, miss, colour = who)) +
+  annotate("rect", xmin = PRISM_ON + 0.5, xmax = PRISM_OFF + 0.5, ymin = -Inf, ymax = Inf,
+           fill = "grey80", alpha = 0.35) +
+  geom_hline(yintercept = 0, colour = "grey50") +
+  geom_line(linewidth = 0.8) + geom_point(size = 1.6) +
+  scale_colour_manual(values = c(Intact = "#338ced", `Olive silent` = "#e76624")) +
+  labs(x = "reach", y = "miss at the end of the reach (degrees)", colour = NULL,
+       title = "Prism adaptation, and the aftereffect when the prism comes off")
+```

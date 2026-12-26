@@ -1,0 +1,128 @@
+---
+title: "Learning a threat, then learning safety: two memories, not one erased"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(message = FALSE, warning = FALSE, fig.width = 8, fig.height = 5, dpi = 120)
+library(ggplot2)
+theme_set(theme_minimal(base_size = 13))
+source("atlas.R")
+```
+
+**This companion is a reduced model, not a restatement.** The page runs a rate model of the
+amygdalar nuclei with plastic synapses; what follows is the learning rule underneath it, written
+as Rescorla & Wagner (1972) wrote it, run over the page's own trial plan. The question is whether
+the rule alone produces the four behavioural facts the page shows. It does, and the page compares
+them.
+
+The facts: a tone paired with shock comes to produce freezing while another tone does not; after
+extinction in the same room the freezing goes; it returns when the tone is heard somewhere else
+(Bouton, 2004, [PubMed 15466298](https://pubmed.ncbi.nlm.nih.gov/15466298/)); and the threat
+memory itself is still there, because extinction writes a second, context-bound memory rather than
+erasing the first (LeDoux, 2000, [PubMed 10845062](https://pubmed.ncbi.nlm.nih.gov/10845062/);
+Quirk & Mueller, 2008, [PubMed 17882236](https://pubmed.ncbi.nlm.nih.gov/17882236/)).
+
+## The rule, and the two memories
+
+```{r model}
+# the page's session: 2 habituation, 14 paired tones with 14 other tones between them,
+# a test, 24 extinction trials in the same room, then one tone in another room
+plan <- function() rbind(
+  data.frame(cue = "tone",  shock = 0, room = "A", phase = "before"),
+  data.frame(cue = "other", shock = 0, room = "A", phase = "before"),
+  do.call(rbind, lapply(seq_len(14), function(i) rbind(
+    data.frame(cue = "tone",  shock = 1, room = "A", phase = "pairing"),
+    data.frame(cue = "other", shock = 0, room = "A", phase = "pairing")))),
+  data.frame(cue = "tone",  shock = 0, room = "A", phase = "test"),
+  do.call(rbind, lapply(seq_len(24), function(i)
+    data.frame(cue = "tone", shock = 0, room = "A", phase = "extinction"))),
+  data.frame(cue = "tone", shock = 0, room = "B", phase = "elsewhere"))
+
+run_threat <- function(alpha = 0.3, beta = 0.25, lambda = 1,
+                       amygdala = 1, output = 1, inhibit = 1, context = 1) {
+  tr <- plan(); n <- nrow(tr)
+  w <- c(tone = 0, other = 0)               # threat memory, in the lateral amygdala
+  safe <- c(A = 0, B = 0)                   # safety memory, bound to the room it was learned in
+  freeze <- numeric(n); threat <- numeric(n); hold <- numeric(n)
+  for (i in seq_len(n)) {
+    cue <- tr$cue[i]; room <- tr$room[i]
+    v <- amygdala * w[[cue]]                                   # what the tone predicts
+    # without a hippocampus the safety memory is not bound to the room: one pool serves both
+    here <- context * safe[[room]] + (1 - context) * mean(safe)
+    brake <- inhibit * here
+    freeze[i] <- output * relu(v - brake)
+    threat[i] <- w[[cue]]; hold[i] <- here
+    err <- tr$shock[i] * lambda - v                            # Rescorla-Wagner
+    if (err > 0) w[[cue]] <- w[[cue]] + amygdala * alpha * err  # threat only grows with shock
+    if (tr$shock[i] == 0 && v - brake > 0.05) {                # a prediction that failed
+      grew <- beta * inhibit * (v - brake)
+      # a working hippocampus files the safety under this room; without one it spreads to both
+      safe <- safe + grew * (context * (names(safe) == room) + (1 - context))
+    }
+  }
+  cbind(tr, freeze = freeze, threat = threat, safety = hold)
+}
+```
+
+The threat memory never falls. What grows during extinction is the safety memory, and it is
+indexed by the room, which is why it does not travel.
+
+## The four facts
+
+```{r facts}
+d <- run_threat()
+pick <- function(d, p) d$freeze[d$phase == p]
+c(before      = round(pick(d, "before")[1], 4),
+  after_pairing = round(pick(d, "test"), 3),
+  other_tone  = round(tail(d$freeze[d$cue == "other"], 1), 3),
+  after_extinction = round(tail(pick(d, "extinction"), 1), 3),
+  elsewhere   = round(pick(d, "elsewhere"), 3),
+  threat_memory_still = round(tail(d$threat[d$cue == "tone"], 1), 3))
+```
+
+## Key numbers
+
+The page checks the signs and the ordering of these against its own circuit; the decimals differ,
+because the circuit is not this rule.
+
+```{r metrics}
+amyg_gone  <- run_threat(amygdala = 0)      # lateral nucleus, or its input
+out_gone   <- run_threat(output = 0)        # central nucleus, or the grey matter it drives
+no_brake   <- run_threat(inhibit = 0)       # prefrontal cortex, or the intercalated cells
+no_context <- run_threat(context = 0)       # hippocampus: safety no longer bound to the room
+last <- function(r, p) tail(r$freeze[r$phase == p], 1)
+metrics <- c(
+  learned          = last(d, "test"),
+  other_tone       = tail(d$freeze[d$cue == "other"], 1),
+  after_extinction = last(d, "extinction"),
+  elsewhere        = last(d, "elsewhere"),
+  engram           = tail(d$threat[d$cue == "tone"], 1),
+  learned_no_amygdala = last(amyg_gone, "test"),
+  learned_no_output   = last(out_gone, "test"),
+  engram_no_output    = tail(out_gone$threat[out_gone$cue == "tone"], 1),
+  extinction_no_brake = last(no_brake, "extinction"),
+  elsewhere_no_context = last(no_context, "elsewhere"))
+print(round(metrics, 4))
+```
+
+Four dissociations, each a different structure. Without the lateral nucleus nothing is learned.
+Without the central nucleus the memory forms and nothing comes out of it: the freezing is gone and
+the engram is intact. Without the prefrontal brake extinction fails while acquisition is normal.
+Without the hippocampus safety is no longer bound to the room, so it travels and the renewal does
+not happen.
+
+## Figure
+
+```{r figure}
+tone <- d[d$cue == "tone", ]; tone$trial <- seq_len(nrow(tone))
+long <- rbind(data.frame(trial = tone$trial, v = tone$threat, what = "Threat memory"),
+              data.frame(trial = tone$trial, v = tone$safety, what = "Safety memory"),
+              data.frame(trial = tone$trial, v = tone$freeze, what = "Freezing"))
+ggplot(long, aes(trial, v, colour = what)) + geom_line(linewidth = 0.9) +
+  geom_vline(xintercept = which(tone$phase == "extinction")[1] - 0.5, linetype = 2, colour = "grey50") +
+  geom_vline(xintercept = which(tone$phase == "elsewhere")[1] - 0.5, linetype = 3, colour = "grey30") +
+  scale_colour_manual(values = c("#338ced", "#e76624", "#00a888")) +
+  labs(x = "tone presentation", y = "strength", colour = NULL,
+       title = "The threat memory stays; the last point is another room")
+```
