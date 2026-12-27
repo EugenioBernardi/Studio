@@ -51,7 +51,7 @@ The conjunctivity index was wrong once probe numbers differed between displays; 
 **Seeds 201-220**, never used. Version 1, frozen, nothing tuned.
 
 Training conditions, 12,000 trials each: intact; hippocampus silenced; Hebbian learning blocked; lists intermixed instead of in blocks.
-Test-time lesions of the intact circuits: hippocampus silenced; the same share of random PFC excitatory cells silenced as in the first task (20%); gates always open.
+Test-time lesions of the intact circuits: hippocampus silenced; the same share of random PFC excitatory cells silenced as in the first task (80 of 160; first written as 20% by mistake, corrected before any lesion ran); gates always open.
 Linking to criterion with matched sham: intact; intermixed; and intact circuits with Hebbian learning blocked during linking.
 
 **Gate:** at least 15 of 20 intact seeds with premises at or above 0.80 (last 2,000 trials). Otherwise the lesions are not used to judge the theories.

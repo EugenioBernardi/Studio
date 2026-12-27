@@ -5,7 +5,7 @@ sf <- function(k, s) sprintf("build/states6/%s_%d.rds", k, s); cf <- function(k,
 save1 <- function(k, s, st, extra=list(), flags=list(), rec=FALSE) { p <- ti_probe(st, s, flags, rec); write.csv(p$d, sprintf("%s/probe_%s_%d.csv", D, k, s), row.names=FALSE)
   if (rec) extra <- c(extra, alphaP=ti_alpha(p$C,"P"), alphaH=ti_alpha(p$C,"H")); write.csv(data.frame(cond=k, seed=s, t(ti_score(p$d)), extra), cf(k, s), row.names=FALSE) }
 train <- function(s, k) if (!file.exists(cf(k,s))) { o <- ti_run(ti_init(s), ti_train_sched(N, s, k!="intermixed"), TR[[k]], s); saveRDS(o$state, sf(k,s), compress=FALSE); save1(k, s, o$state, list(last2000=mean(tail(o$trials$correct,2000))), TR[[k]], rec=k=="intact") }
-testles <- function(s, k) if (!file.exists(cf(k,s))) { st <- readRDS(sf("intact",s)); set.seed(s); m <- rep(1,200); m[sample(160, 32)] <- 0; save1(k, s, st, list(), switch(k, test_hpc=list(maskH=rep(0,400)), test_random=list(maskP=m), test_open=list(gate_mode=1))) }
+testles <- function(s, k) if (!file.exists(cf(k,s))) { st <- readRDS(sf("intact",s)); set.seed(s); m <- rep(1,200); m[sample(160, 80)] <- 0; save1(k, s, st, list(), switch(k, test_hpc=list(maskH=rep(0,400)), test_random=list(maskP=m), test_open=list(gate_mode=1))) }
 link <- function(s, k) { b <- if (k=="link_intermixed") "intermixed" else "intact"; fl <- if (k=="link_nohebb") list(hebb=0) else list(); if (file.exists(cf(paste0(k,"_sham"),s))) return()
   st0 <- readRDS(sf(b,s)); set.seed(s); w <- sample(2, 3000, TRUE); st <- st0; n <- 0; c1 <- 0
   repeat { o <- ti_run(st, ids("EF")[w[n+1:100]], fl, s*100+n/100); st <- o$state; n <- n+100; c1 <- mean(o$trials$correct); if (c1 >= .8 || n >= 3000) break; if (n %in% c(100,500) && k=="link") save1(paste0("link_at",n), s, st) }
