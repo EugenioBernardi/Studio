@@ -60,3 +60,19 @@ Venues, author pays nothing (requirement set by the user; fees checked 27 Decemb
 
 Ruled out: PLOS Computational Biology (about $3,000 per article; fee assistance exists but isn't guaranteed), Neural Computation (non-refundable submission fee since May 2025).
 eNeuro not checked.
+
+## Published mechanisms to reuse (27 December 2026)
+
+Asked for by the user: check existing models before building. Source: Firecrawl paper search and PubMed Central. Two UnderMind deep searches were still running when this was written. "Methods read" means the mechanism and equations were read, not the whole paper. "Abstract" means only that.
+
+| Problem here | Published mechanism | Read | Decision |
+|---|---|---|---|
+| PFC loses the context the hippocampus keeps | **Attractor concretion**, Rigotti et al. 2010 (10.1016/j.neuroimage.2010.01.047). Hebbian term makes each event pattern self-sustaining; temporal sequence term links patterns that follow each other, so events of one context merge into one attractor. Both have soft bounds and stop once a pattern sustains itself. A mismatch signal resets activity. | Methods read | **Test next**, in place of the home-made PFC recurrent rule |
+| Surprise overwrites good mappings | **SpikeSuM-C**, Barry & Gerstner 2024 (10.1371/journal.pcbi.1011839; code github.com/martinbarry59/SpikeSuMNet, not run). Surprise = eta1 tanh(A) + eta2 tanh(A) for A above a threshold (expected vs unexpected uncertainty). It also switches modules, and only the best-predicting module is plastic. | Passages read | Reuse the surprise function if arousal is kept. **Not the modules**: at least as many modules as rules must be supplied, which is close to building the contexts in |
+| When the striatum may learn | **Cholinergic interneuron pause**, Franklin & Frank 2015 (10.7554/eLife.12029); Ashby & Crossley 2011 (10.1162/jocn.2010.21523) | Passages / abstract | Second candidate, in place of `amy_s` |
+| Amygdala | Carrere & Alexandre 2015 (10.3389/fnsys.2015.00041): context from hippocampus and PFC selects fear or extinction cells, and the amygdala drives acetylcholine, which facilitates hippocampal learning. Moustafa et al. 2013 (10.1016/j.bandc.2012.10.005). | Abstracts | Template if an amygdala module is built; ours is only a scalar |
+| Noradrenaline and acetylcholine as unexpected and expected uncertainty | Avery et al. 2012 (10.3389/fncom.2012.00005) | Abstract | Background |
+| Striatal acetylcholine and new states in reversal | Stalnaker et al. 2016 (10.1523/JNEUROSCI.0157-16.2016); Lowes et al. 2026, preprint (10.64898/2026.07.29.741321) | Abstracts | Experimental support for the second candidate |
+
+### Effect on our novelty claim
+Rigotti et al. 2010 already form hidden-context representations with local rules from the statistics of events, and infer the value of one stimulus from the other after a reversal. **Local learning of context with inference to an unseen stimulus is therefore not new.** Their model has 12 idealised populations, two stimuli and passive value prediction, with the conjunctions supplied. What may remain new here: learned action selection in a multi-area circuit with separate excitatory and inhibitory cells, geometry, and matched lesions of competing proposals. This corrects the novelty section above.

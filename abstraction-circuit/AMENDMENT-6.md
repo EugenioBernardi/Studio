@@ -31,7 +31,7 @@ A mechanism is kept as a finding only if it beats both the circuit without it an
 Raised by the user: amygdala tagging is usually linked to negative value. **Written before any result of the first set was looked at.**
 
 - For: the classic evidence is aversive learning (LeDoux 2000, 10.1146/annurev.neuro.23.1.155).
-- Against a purely negative account: monkey amygdala has separate cells for positive and negative value (Paton 2006, 10.1038/nature04490); review in Janak & Tye 2015 (10.1038/nature14188, DOI check pending). Not read in full for this addition.
+- Against a purely negative account: monkey amygdala has separate cells for positive and negative value (Paton 2006, 10.1038/nature04490); review in Janak & Tye 2015 (10.1038/nature14188). Not read in full for this addition.
 
 New versions: arousal driven only by outcomes **worse** than expected (`_neg`: hippocampus, PFC reset, all targets) and, for contrast, only **better** (`amyAll_pos`). Configurations 14-17. Each is scaled by its own recent average, and each has a yoked control.
 
