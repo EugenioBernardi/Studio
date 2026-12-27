@@ -1,0 +1,12 @@
+        arm seed transfer direct hpc_group_after
+ hpc_frozen  101   0.1026  0.773           0.908
+ hpc_frozen  102   0.1417  0.826           0.966
+ hpc_frozen  103   0.1485  0.795           0.958
+ hpc_frozen  104  -0.0569  0.741           0.945
+    plastic  101   0.0358  0.891           0.709
+    plastic  102   0.0833  0.769           0.850
+    plastic  103   0.0281  0.693           0.872
+    plastic  104  -0.0995  0.747           0.682
+         arm transfer direct hpc_group_after
+1 hpc_frozen   0.0840  0.784           0.944
+2    plastic   0.0119  0.775           0.778
