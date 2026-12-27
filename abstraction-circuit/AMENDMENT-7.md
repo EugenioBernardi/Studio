@@ -32,3 +32,13 @@ Primary contrast: blocked minus random training, paired by seed.
 **Decoder check before any result:** 300 random codes give 0.517 (SE 0.011), so chance is close to 0.5. A single random code varies widely (SD 0.19), so four pilot seeds can show only a large effect; the pilot cannot settle the question. (An earlier note here blamed missing values on undertraining. That was wrong, see the next paragraph.)
 
 **Bug found from the first pilot run:** the measure was missing in all eight circuits although accuracy was about 95%. The simulator numbers stimuli 1-4 in its output; `R/contiguity.R` assumed 0-3. Fixed, with a check that stops the script if the numbering is wrong. The first run gave no usable value and was repeated. A 1,000-trial check of the fixed script on seeds 101-102 was seen before the repeat; design, measure and predictions are unchanged.
+
+## Pilot result (tuning seeds 101-104)
+Group-code generalization, blocked against random training: hippocampus 0.939 against 0.457 (difference 0.338 to 0.602 across seeds), PFC 0.739 against 0.413 (0.244 to 0.428). All four seeds in the same direction in both areas. Accuracy is the same (0.968 against 0.965). Matches the temporal-contiguity row. Four tuning seeds: a lead, to be confirmed on 20 new seeds.
+
+## Step 2: where does the PFC code come from? (written before these runs)
+Blocked and random training, each with one kind of plasticity off throughout training:
+- **No PFC plasticity.** If the group code in PFC stays, PFC inherits it from the hippocampus and is not itself merging events. If it falls to the random-training level, PFC learning makes it.
+- **No CA3 Hebbian plasticity.** If the hippocampal code goes, Hebbian association across time makes it.
+- **No dentate plasticity.** If the code goes here instead, it comes from competitive learning on slowly changing input, a simpler mechanism than the merging of attractors that Rigotti et al. propose.
+My expectation: PFC inherits it, and dentate learning matters at least as much as CA3.
