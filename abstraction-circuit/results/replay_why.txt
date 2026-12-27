@@ -1,0 +1,17 @@
+      arm seed transfer_hpc transfer_pfc direct_hpc direct_pfc
+     none  101       -0.107       0.1325       0.52       0.55
+     none  102       -0.096      -0.0048       0.47       0.22
+     none  103        0.109       0.0410       0.72       0.20
+     none  104        0.097       0.0028       0.70       0.27
+   replay  101       -0.041       0.0796       0.68       0.58
+   replay  102        0.167       0.0107       0.76       0.25
+   replay  103        0.351       0.1281       1.00       0.22
+   replay  104        0.129      -0.0471       0.77       0.22
+ shuffled  101       -0.022       0.1961       0.58       0.60
+ shuffled  102       -0.089       0.0112       0.51       0.20
+ shuffled  103        0.162       0.1193       0.80       0.25
+ shuffled  104        0.079      -0.0231       0.71       0.23
+       arm transfer_hpc transfer_pfc direct_hpc direct_pfc
+1     none      0.00092        0.043       0.60       0.31
+2   replay      0.15180        0.043       0.80       0.32
+3 shuffled      0.03240        0.076       0.65       0.32

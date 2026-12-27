@@ -23,3 +23,11 @@ test_that("each arousal switch changes the circuit", {
   r <- go(P(homeo=1, nmda=1))$preP; for (k in c("amy_h","amy_s","ne_reset")) expect_false(isTRUE(all.equal(go(do.call(P, c(list(homeo=1, nmda=1), setNames(list(1), k))))$preP, r))) })
 test_that("negative arousal follows only worse-than-expected outcomes, positive only better", {
   for (v in c(-1, 1)) { a <- go(P(homeo=1, nmda=1, amy_h=1, amy_val=v), 2000, list())$trials[-(1:1000),]; expect_true(all(a$arousal[a$rpe*v < 0] == 0)); expect_gt(min(a$arousal[a$rpe*v > .2]), 0); expect_equal(mean(a$arousal), 1, tolerance=.25) } })
+test_that("replay changes only the critic (and its stored value estimates), and only its hippocampal synapses, when later prediction errors cannot see the change (gamma = 0)", {
+  P <- modifyList(P0, list(homeo=1,nmda=1,gamma=0)); s <- circuit_init(P,1); sc <- list(ctx=rep(1L,1), stim=0L)
+  a <- run(s,P,1,list(),1,sched=sc)$state; b <- run(s,P,1,list(swr=1),1,sched=sc)$state
+  same <- setdiff(names(a), c("critic","last","thV")); expect_equal(a[same], b[same]); expect_equal(a$critic$G[1:160], b$critic$G[1:160]); expect_gt(sum(abs(a$critic$G-b$critic$G)), 0) })
+test_that("shuffled replay keeps activity values but moves them to other cells", {
+  P <- modifyList(P0, list(homeo=1,nmda=1)); s <- circuit_init(P,1); sc <- list(ctx=rep(1L,1), stim=0L)
+  a <- run(s,P,1,list(swr=1,rec=1),1,sched=sc)$swr; b <- run(s,P,1,list(swr=1,swr_shuffle=1,rec=1),1,sched=sc)$swr
+  expect_equal(sort(a), sort(b)); expect_false(isTRUE(all.equal(a, b))); expect_gt(sum(a>0), 10) })

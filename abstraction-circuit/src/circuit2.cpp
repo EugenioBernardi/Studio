@@ -86,7 +86,10 @@ List circuit_run(List st,List P,IntegerVector ctx,IntegerVector stim,NumericMatr
   // arousal (AMENDMENT-6): unsigned outcome surprise relative to its recent mean; diffuse, blind to context and stimulus
   const double amH=num(P,"amy_h"),amS=num(P,"amy_s"),neR=num(P,"ne_reset"),amV=getd(P,"amy_val",0); const bool amCr=getd(P,"amy_critic",1)>0;   // amy_val: -1 only worse than expected, +1 only better, 0 both
   const bool amy=amH>0||amS>0||neR>0, yoke=getd(flags,"amy_yoke",0)>0;
-  vd am=getv(st,"am",2,1.0),aHist; Rng RA(4001ULL*seed+7); NumericVector oAr(T),oV(T); auto arM=[&](double w){ return w>0? 1+w*(am[0]-1):1.0; };
+  vd am=getv(st,"am",2,1.0),aHist; Rng RA(4001ULL*seed+7); NumericVector oAr(T),oV(T);
+  // awake replay at the outcome (AMENDMENT-9): CA3 runs on its recurrent synapses, recently active cells adapted; the outcome's dopamine also reaches critic synapses of replayed cells
+  const double swr=getd(flags,"swr",0), swrA=getd(flags,"swr_adapt",1); const bool swrSh=getd(flags,"swr_shuffle",0)>0; const int SWN=8; vd sH(NH,0.0),qR(NH),qA(NH),qI(NH),qT(NH),qS(NH); Rng RS(5003ULL*seed+13);
+  NumericMatrix oSw(swr>0&&getd(flags,"rec",0)>0?T:0,NH); auto arM=[&](double w){ return w>0? 1+w*(am[0]-1):1.0; };
   auto slowdown=[&](double m){ return m0>0? 1/(1+m/m0):1.0; };
   const bool strpl=getd(flags,"str_plastic",1)>0, gatpl=getd(flags,"gate_plastic",1)>0;
   const bool cb=thal&&getd(flags,"cb",num(P,"cb"))>0, cbpl=getd(flags,"cb_plastic",1)>0; const double etaC=num(P,"eta_cb"),gCb=num(P,"g_cb"),lrC=num(P,"lr_cb");
@@ -218,9 +221,21 @@ List circuit_run(List st,List P,IntegerVector ctx,IntegerVector stim,NumericMatr
           if(e==1&&k>=10){double w=1.0/(EP[1]-10); /* 200-500 ms after onset: before the choice, so no action signal */  for(int i=0;i<NP;i++)aqP[i]+=rP[i]*w; for(int i=0;i<NH;i++)aqH[i]+=rH[i]*w;} }
       }
       if(hebb&&hdec>0) for(auto&z:Wh) z*=(1-hdec);
-      if(e==2) continue;
+      if(e==1) sH=rH; if(e==2) continue;
       double V=value(), rr=0; if(e==1) oV[t]=V;
-      if(e==3) rr=r; double d=rr+gam*V-Vprev; if(e==3){ dRPE=d; if(amy){ double sd= amV<0? std::max(0.0,-d): amV>0? std::max(0.0,d):std::fabs(d), z=std::min(4.0,sd/(am[1]+1e-3)); am[1]+=0.005*(sd-am[1]); aHist.push_back(z); int h=aHist.size(),w=std::min(h,200); am[0]= yoke? aHist[h-1-(int)(RA.U()*w)]:z; oAr[t]=am[0]; } } learn(d); Vprev=V; for(int i=0;i<nv;i++) eV[i]+=phi[i];
+      if(e==3) rr=r; double d=rr+gam*V-Vprev; if(e==3){ dRPE=d; if(amy){ double sd= amV<0? std::max(0.0,-d): amV>0? std::max(0.0,d):std::fabs(d), z=std::min(4.0,sd/(am[1]+1e-3)); am[1]+=0.005*(sd-am[1]); aHist.push_back(z); int h=aHist.size(),w=std::min(h,200); am[0]= yoke? aHist[h-1-(int)(RA.U()*w)]:z; oAr[t]=am[0]; } }
+      if(e==3&&swr>0){
+        qR=rH; std::fill(qS.begin(),qS.end(),0.0); double mx0=1e-9; for(double z:sH) mx0=std::max(mx0,z); for(int i=0;i<NH;i++) qA[i]=sH[i]/mx0;
+        for(int n=0;n<SWN;n++){
+          double mr=0; for(int i=0;i<NH;i++){ const double*w=&Wh[NH*i]; double z=0; for(int j=0;j<NH;j++) if(qR[j]>0) z+=w[j]*qR[j]; qI[i]=z; mr=std::max(mr,z); }
+          for(int i=0;i<NH;i++){ qI[i]=qI[i]/(mr+0.005)-swrA*qA[i]; qT[i]=qI[i]; }
+          std::nth_element(qT.begin(),qT.begin()+(int)K,qT.end(),std::greater<double>()); double cu=qT[(int)K],mx=*std::max_element(qI.begin(),qI.end())-cu+1e-9;
+          for(int i=0;i<NH;i++){ qR[i]= qI[i]>cu? (qI[i]-cu)/mx*mH[i]:0; qA[i]=0.8*qA[i]+0.2*qR[i]; qS[i]+=qR[i]/SWN; } }
+        if(swrSh) for(int i=NH-1;i>0;i--) std::swap(qS[i],qS[(int)(RS.U()*(i+1))]);
+        double q=1e-9; for(double z:qS) q+=z*z; q=1/std::sqrt(2*q);                       // same normalisation as the critic's hippocampal input
+        if(slow) for(int i=0;i<NH;i++) if(qS[i]>0){ double c=swr*lrV*d*q*qS[i]; vG[NE+i]=std::max(0.0,vG[NE+i]+c); vN[NE+i]=std::max(0.0,vN[NE+i]-c); }
+        if(oSw.nrow()>0) for(int i=0;i<NH;i++) oSw(t,i)=qS[i]; }
+      learn(d); Vprev=V; for(int i=0;i<nv;i++) eV[i]+=phi[i];
       if(e==1){
         double n=1e-9; for(int i=0;i<NE;i++) fa[i]=fa[i]/5-ffi*mu[i]; for(double z:fa)n+=z*z; n=1/std::sqrt(n); double L=0; for(int i=0;i<NE;i++){fa[i]*=n; L+=(aG[i]-aN[i])*fa[i];}
         if(msn){ L=0; for(int k=0;k<NM;k++){ const double*w=&sF[NE*k]; double z=0; for(int i=0;i<NE;i++) z+=w[i]*fa[i]; if(homeo>0){ hS[k]=z-thS[k]; thS[k]+=aTh*(z-thS[k]); } else hS[k]=z; }
@@ -243,6 +258,6 @@ List circuit_run(List st,List P,IntegerVector ctx,IntegerVector stim,NumericMatr
     _["gate"]=List::create(_["G"]=gG,_["N"]=gN),_["critic"]=List::create(_["G"]=vG,_["N"]=vN),
     _["xP"]=xP,_["xbar"]=xb,_["xH"]=xH,_["rH"]=rH,_["tr"]=tr,_["th"]=th,_["last"]=last);
   ns["ec"]=ec; ns["xD"]=xD; ns["phase"]=phase; ns["Wd"]=Wd; ns["dm"]=dm; ns["dv"]=dvv; ns["mu"]=mu; ns["td"]=td; ns["tb"]=tb; ns["sF"]=sF; ns["Ct"]=Ct; ns["xT"]=xT; ns["xi"]=xi; ns["mT"]=mT; ns["Mf"]=Mf; ns["Pk"]=Pk; ns["Cn"]=Cn; ns["uT"]=uT; ns["mD"]=mD; ns["mC"]=mC; ns["mI"]=mI; ns["thS"]=thS; ns["thG"]=thG; ns["thV"]=thV; ns["sN"]=sN; ns["mR"]=mR; ns["am"]=am;
-  return List::create(_["state"]=ns,_["trials"]=DataFrame::create(_["ctx"]=ctx,_["stim"]=oS,_["action"]=oA,_["correct"]=oC,_["reward"]=oR,_["rep"]=oRep,_["p"]=oP,_["rpe"]=oD,_["cberr"]=oE,_["arousal"]=oAr,_["vstim"]=oV),
+  return List::create(_["state"]=ns,_["trials"]=DataFrame::create(_["ctx"]=ctx,_["stim"]=oS,_["action"]=oA,_["correct"]=oC,_["reward"]=oR,_["rep"]=oRep,_["p"]=oP,_["rpe"]=oD,_["cberr"]=oE,_["arousal"]=oAr,_["vstim"]=oV),_["swr"]=oSw,
     _["gate"]=oG,_["preP"]=rPreP,_["postP"]=rPostP,_["preH"]=rPreH,_["postH"]=rPostH);
 }

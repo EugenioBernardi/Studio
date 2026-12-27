@@ -1,0 +1,16 @@
+   train seed transfer.none transfer.replay transfer.shuffled
+ blocked  101         0.036         -0.0054            0.0470
+ blocked  102         0.083          0.1746            0.1032
+ blocked  103         0.028          0.2622            0.1940
+ blocked  104        -0.100         -0.1193           -0.1288
+  random  101         0.073          0.0277            0.0705
+  random  102         0.014         -0.0538           -0.0007
+  random  103         0.177          0.1618            0.1385
+  random  104        -0.133         -0.1542           -0.0796
+       arm   train transfer direct accuracy
+1     none blocked  0.01191  0.775    0.941
+2   replay blocked  0.07801  0.858    0.942
+3 shuffled blocked  0.05386  0.795    0.942
+4     none  random  0.03292  0.778    0.952
+5   replay  random -0.00462  0.821    0.949
+6 shuffled  random  0.03217  0.791    0.951
