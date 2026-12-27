@@ -1,0 +1,11 @@
+"seed","lesion","measure","value"
+4,"axis_context","steady",0.5948
+4,"axis_context","inference",0.476190476190476
+4,"axis_context","order2",0.408163265306122
+4,"axis_context","order3",0.551020408163265
+4,"axis_context","order4",0.469387755102041
+4,"axis_context","first",0.469387755102041
+4,"axis_context","preP.dec_context",0.862173445678284
+4,"axis_context","preP.ccgp_context",0.642220785347479
+4,"axis_context","var_pfc",0.400836366459323
+4,"axis_context","var_hpc",0.490149675291135
