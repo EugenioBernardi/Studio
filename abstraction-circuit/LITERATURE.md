@@ -53,8 +53,10 @@ Blocking:
 5. A causal geometry test that removes the whole redundant context code, with a matched control.
 6. Read the closest papers in full, above all CogLinks, Bhatia, Wang-Johnston-Fusi and Tang.
 
-Venues:
-- **PLOS Computational Biology** (scope checked): best fit, but asks for new biological insight, preferably validated against experiments or real data, so items 3-4 matter. Code must be public.
-- **Journal of Computational Neuroscience, Neural Computation, eNeuro**: realistic alternatives; scopes not checked in detail.
-- **bioRxiv preprint**: sensible once items 1-2 are done, given how many related preprints appeared in 2026.
-- Nature Neuroscience / Neuron: unlikely without new data.
+Venues, author pays nothing (requirement set by the user; fees checked 27 December 2026):
+- **Neurons, Behavior, Data Analysis, and Theory (NBDT)**: best fit. Computational neuroscience, open access, no fees (DOAJ), still publishing (latest article November 2026). Small journal.
+- **Journal of Computational Neuroscience** (Springer): free on the subscription route; decline the open-access option. A preprint keeps the work readable.
+- **Preprint** on bioRxiv or arXiv first.
+
+Ruled out: PLOS Computational Biology (about $3,000 per article; fee assistance exists but isn't guaranteed), Neural Computation (non-refundable submission fee since May 2025).
+eNeuro not checked.

@@ -1,0 +1,18 @@
+library(testthat); setwd(rprojroot::find_root("PREREGISTRATION.md", testthat::test_path())); source("R/build2.R")
+P <- function(...) modifyList(P0, list(...)); go <- function(p, n=300, fl=list(rec=1), s=5) run(circuit_init(p, s), p, n, fl, s)
+test_that("with every fix off, version 2 reproduces version 1 exactly", {
+  a <- go(P0); e <- new.env(); f <- tempfile(fileext=".R")
+  writeLines(c('source("R/build.R");source("R/task.R");a<-commandArgs(TRUE);p<-modifyList(P0,list(pert_rate=0,lr_p=0,lr_g=.1,m0=1));o<-run(circuit_init(p,5),p,300,list(rec=1),5);saveRDS(o,a[1])'), f)
+  g <- tempfile(); system2("Rscript", c(f, g), stdout=FALSE, stderr=FALSE); b <- readRDS(g)
+  expect_equal(a$preP, b$preP); expect_equal(a$trials$action, b$trials$action); expect_equal(a$state$sF, b$state$sF) })
+test_that("homeostasis: striatal input weight is conserved and thresholds move", {
+  p <- P(homeo=1); s0 <- circuit_init(p, 5); o <- run(s0, p, 300, list(), 5); f <- function(s) colSums(matrix(s$sF, 160))
+  expect_equal(f(o$state), f(s0), tolerance=1e-6); expect_gt(sd(o$state$thS), 0); expect_false(isTRUE(all.equal(o$state$sF, s0$sF))) })
+test_that("NMDA memory: a closed gate holds an active state, and loses it without the current", {
+  p <- P(nmda=1, sig_p=.03); s <- circuit_init(p, 5); on <- rep(c(1,0), 40); s$xP[1:80] <- on; s$sN <- on
+  a <- run(s, p, 5, list(rec=1, gate_mode=2), 5)$preP[5, 1:80]; b <- run(s, p, 5, list(rec=1, gate_mode=2, nmda=1e-9), 5)$preP[5, 1:80]
+  expect_gt(min(a[on == 1]), .5); expect_lt(max(a[on == 0]), .2); expect_lt(max(b), .2) })
+test_that("PFC learning keeps Dale's law and total excitatory input", {
+  p <- P(lr_p=1e-3); s0 <- circuit_init(p, 5); o <- run(s0, p, 300, list(), 5); W0 <- matrix(s0$W, 200); W <- matrix(o$state$W, 200)
+  expect_false(isTRUE(all.equal(W, W0))); expect_true(all(W[,1:160] >= 0)); expect_true(all(W[,161:200] <= 0))
+  expect_equal(rowSums(W[,1:160]), rowSums(W0[,1:160]), tolerance=1e-3); expect_true(all(is.finite(W))) })
