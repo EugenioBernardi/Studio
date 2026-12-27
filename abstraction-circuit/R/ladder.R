@@ -1,6 +1,7 @@
 # Version 2, fixes added one at a time (AMENDMENT-5). One file per run; finished runs are skipped. Usage: Rscript R/ladder.R set
 source("R/build2.R"); n <- 24000; dir.create("results/v2_tuning", FALSE)
-SETS <- list(ladder=list(A=list(homeo=1), B=list(nmda=1), AB=list(homeo=1,nmda=1), ABC=list(homeo=1,nmda=1,lr_p=1e-4)))
+SETS <- list(ladder=list(A=list(homeo=1), B=list(nmda=1), AB=list(homeo=1,nmda=1), ABC=list(homeo=1,nmda=1,lr_p=1e-4)),
+  set2=lapply(list(inhib=list(inh=5,g_hp=2), hold=list(nmda_rel=.2), gain=list(beta_s=24), inhib_gain=list(inh=5,g_hp=2,beta_s=24)), function(v) c(list(homeo=1,nmda=1,lr_p=1e-4), v)))
 L <- SETS[[commandArgs(TRUE)[1]]]; g <- expand.grid(k=names(L), s=101:104, stringsAsFactors=FALSE)
 x <- parallel::mclapply(seq_len(nrow(g)), function(z) {
   f <- sprintf("results/v2_tuning/%s_%d.csv", g$k[z], g$s[z]); if (file.exists(f)) return(NULL)

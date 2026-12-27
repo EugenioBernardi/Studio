@@ -1,0 +1,13 @@
+       change area shift steady
+1       noise    H 0.030  0.937
+2      reward    H 0.170  0.847
+3 transitions    H 0.051  0.955
+4       noise    P 0.093  0.937
+5      reward    P 0.284  0.847
+6 transitions    P 0.091  0.955
+H transitions reward -0.119 [-0.144,-0.093] n=20 pos=0 
+H transitions noise 0.022 [0.012,0.033] n=20 pos=16 
+H reward noise 0.140 [0.112,0.168] n=20 pos=19 
+P transitions reward -0.193 [-0.257,-0.130] n=20 pos=2 
+P transitions noise -0.001 [-0.029,0.024] n=20 pos=11 
+P reward noise 0.191 [0.126,0.258] n=20 pos=18 
