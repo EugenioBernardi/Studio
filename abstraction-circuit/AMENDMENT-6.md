@@ -43,3 +43,9 @@ Predictions:
 This arousal has no unit for pain or threat: "negative" means a missed reward or a time-out, a mild form.
 
 Scaling check (one seed, trials 1,000-3,000): mean arousal 0.99-1.00 negative, 0.99-1.02 unsigned, 0.90 positive (rare large values capped at 4). The positive version therefore gets about 10% less total modulation; its yoked control shares this. All versions start low for the first 500 trials.
+
+## Correction: arousal must not gate the critic (27 December 2026, after seeing results)
+In every version with a striatal target (`amyS`, `amyAll`, `amyAll_neg`, `amyAll_pos` and their controls) arousal also scaled learning of the critic, which estimates value. With one-sided arousal the critic learns from only one sign of error and runs away. Checked in seed 101: with the negative-only version the mean dopamine signal after errors reached +2.8, and with the positive-only version it fell to -29 after rewarded trials. Dopamine then teaches the wrong action. **These runs say nothing about emotion or valence**, and the unsigned striatal result (including "surprise-timed is worse than random") is not interpretable either, since it carries the same confound.
+
+Rerun: arousal scales striatal action learning and gate learning, but not the critic (`amy_critic=0`). Configurations 18-19: `amyA` (unsigned), `amyA_neg` (negative only), each with a yoked control.
+Predictions, written before these runs: the original one stands, that surprise-timed action learning harms stored mappings (timed below yoked and below ABC). If timed is at least equal to yoked, the overwriting account is wrong and the earlier harm came from the critic.

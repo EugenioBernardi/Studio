@@ -81,3 +81,9 @@ Corrected after the user's comment. The aim is to test theories of how abstract 
 - **Not claimed:** that the circuit, its learning rules, or local learning of hidden context is new.
 - **Rigotti et al. 2010 is a theory to test, not only a tool.** It proposes that abstract context forms because events that follow each other in time are merged. It joins the list of theories, with its own predictions and its own result that would count against it.
 - The novelty section above, where it stresses the combination of model features, is replaced by this one.
+
+### Deep-search results (UnderMind, finished 27 December 2026)
+From the reports only; the papers below have not been read in full.
+- **Surprise and context switching:** the main design choice reported is whether surprise raises a global learning rate or moves activity into another stored context; the second protects associations that become valid again. This is a contrast between proposals that our circuit can test.
+- **Attractor switching:** He 2025 (10.1101/2025.03.13.643078), entropy of thalamic activity switches the active PFC attractor and does not change the striatal learning rate. Code not established.
+- **PFC memory:** no published model found combines 100 ms cells, NMDA-like maintenance, sparse activity, retention over many trials, fast switching and local learning.

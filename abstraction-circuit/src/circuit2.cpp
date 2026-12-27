@@ -84,7 +84,7 @@ List circuit_run(List st,List P,IntegerVector ctx,IntegerVector stim,NumericMatr
   // metaplasticity: a cell's learning rate falls with the number of times it has already rewritten its input weights
   const double m0=getd(flags,"meta",1)>0? num(P,"m0"):0; vd mD=as<vd>(st["mD"]),mC=as<vd>(st["mC"]),mI=as<vd>(st["mI"]);
   // arousal (AMENDMENT-6): unsigned outcome surprise relative to its recent mean; diffuse, blind to context and stimulus
-  const double amH=num(P,"amy_h"),amS=num(P,"amy_s"),neR=num(P,"ne_reset"),amV=getd(P,"amy_val",0);   // amy_val: -1 only worse than expected, +1 only better, 0 both
+  const double amH=num(P,"amy_h"),amS=num(P,"amy_s"),neR=num(P,"ne_reset"),amV=getd(P,"amy_val",0); const bool amCr=getd(P,"amy_critic",1)>0;   // amy_val: -1 only worse than expected, +1 only better, 0 both
   const bool amy=amH>0||amS>0||neR>0, yoke=getd(flags,"amy_yoke",0)>0;
   vd am=getv(st,"am",2,1.0),aHist; Rng RA(4001ULL*seed+7); NumericVector oAr(T); auto arM=[&](double w){ return w>0? 1+w*(am[0]-1):1.0; };
   auto slowdown=[&](double m){ return m0>0? 1/(1+m/m0):1.0; };
@@ -112,8 +112,8 @@ List circuit_run(List st,List P,IntegerVector ctx,IntegerVector stim,NumericMatr
   auto apply=[&](vd&G,vd&N,const vd&e,double k){ for(size_t i=0;i<e.size();i++) if(e[i]!=0){ G[i]=std::max(0.0,G[i]+k*e[i]); N[i]=std::max(0.0,N[i]-k*e[i]); } };
   auto value=[&](){ double s=1e-6; for(int i=0;i<NE;i++){phi[i]=rP[i]-ffi*mu[i]; s+=phi[i]*phi[i];} double q=1e-6; for(int i=0;i<NH;i++){double z=rH[i]-ffi*mu[NE+i]; phi[NE+i]=z; q+=z*z;}
     s=1/std::sqrt(2*s); q=1/std::sqrt(2*q); double v=0; for(int i=0;i<nv;i++){ phi[i]*= i<NE?s:q; v+=(vG[i]-vN[i])*phi[i]; } if(homeo>0){ double d0=v; v-=thV[0]; thV[0]+=aTh*(d0-thV[0]); } return v; };
-  auto learn=[&](double d){ const double sa=arM(amS);                    // one scalar, dopamine, multiplies every eligibility trace
-    if(slow){ apply(vG,vN,eV,lrV*d*sa); if(!strpl); else if(!msn) apply(aG,aN,eA,lrA*d); else for(int k=0;k<NM;k++) if(eS[k]!=0){ double c=lrS*d*sa*eS[k]; double*w=&sF[NE*k]; for(int i=0;i<NE;i++) if(w[i]>0) w[i]=std::max(1e-9,w[i]+c*eSx[i]);
+  auto learn=[&](double d){ const double sa=arM(amS),sv=amCr?sa:1.0;                    // one scalar, dopamine, multiplies every eligibility trace
+    if(slow){ apply(vG,vN,eV,lrV*d*sv); if(!strpl); else if(!msn) apply(aG,aN,eA,lrA*d); else for(int k=0;k<NM;k++) if(eS[k]!=0){ double c=lrS*d*sa*eS[k]; double*w=&sF[NE*k]; for(int i=0;i<NE;i++) if(w[i]>0) w[i]=std::max(1e-9,w[i]+c*eSx[i]);
         if(homeo>0){ double o=0; for(int i=0;i<NE;i++) o+=w[i]; o=sF0[k]/o; for(int i=0;i<NE;i++) w[i]*=o; } }   // cortex -> striatum: excitatory, three-factor
       if(gatpl) apply(gG,gN,eG,lrG*d*sa);
       if(pfcpl){ double k=lrP*std::max(-1.0,std::min(1.0,d)); vd ch(NP,0.0);
