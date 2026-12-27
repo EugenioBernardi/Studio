@@ -42,3 +42,4 @@ Blocked and random training, each with one kind of plasticity off throughout tra
 - **No CA3 Hebbian plasticity.** If the hippocampal code goes, Hebbian association across time makes it.
 - **No dentate plasticity.** If the code goes here instead, it comes from competitive learning on slowly changing input, a simpler mechanism than the merging of attractors that Rigotti et al. propose.
 My expectation: PFC inherits it, and dentate learning matters at least as much as CA3.
+- Added at launch: a fourth condition with all hippocampal plasticity off. If the code survives even this, it is not learned in the hippocampus at all.
