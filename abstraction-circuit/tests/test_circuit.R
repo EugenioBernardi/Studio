@@ -53,3 +53,8 @@ test_that("metaplasticity: off by default, slows code change with use, lesionabl
   old <- b$state; for (k in c("mD","mC","mI")) { expect_true(all(b$state[[k]] >= 0) && any(b$state[[k]] > 0)); old[[k]] <- old[[k]] + 1000 }
   move <- function(s, w) sum(abs(run(s, P1, 60, list(), 5)$state[[w]] - s[[w]]))
   for (w in c("Fu","Wh","Wd")) expect_lt(move(old, w), .1*move(b$state, w)) })
+test_that("sleep changes only CA3 weights, keeps their strength, and needs no trial information", {
+  s1 <- run(s0, P0, 150, list(), 4)$state; z <- sleep_replay(s1, P0, 3); ch <- names(s1)[!mapply(identical, s1, z)]
+  expect_setequal(ch, c("Wh","mC")); expect_true(all(z$Wh >= 0)); a <- matrix(s1$Wh, 400); b <- matrix(z$Wh, 400)
+  expect_true(all(diag(b)[diag(a)==0] == 0)); r <- sqrt(colSums(b^2))/sqrt(colSums(a^2)); expect_true(all(r <= 1+1e-9)); expect_gt(median(r), .8)
+  o <- run(s0, modifyList(P0, list(sleep_every=50)), 120, list(), 4); expect_equal(nrow(o$trials), 120); expect_equal(o$trials$ctx, make_schedule(120, 4)$ctx) })
