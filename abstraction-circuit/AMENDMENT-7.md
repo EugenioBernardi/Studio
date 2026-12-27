@@ -51,3 +51,20 @@ Requested by the user, to run when the lesions finish.
 - **Primary:** group-code generalization, blocked minus random training, paired by seed, in hippocampus and in PFC. Bootstrap 95% CI of the mean difference (10,000 resamples) and two-sided Wilcoxon signed-rank test, Holm-corrected over the two areas.
 - **Confirmed in an area** if the CI lies above 0, the corrected p is below 0.05, and the code after blocked training has a CI above 0.5.
 - **Secondary, descriptive:** accuracy, action and value generalization. Every seed is shown, none is excluded; missing values are reported.
+
+## Step 2 result (tuning seeds 101-104, no new seed seen)
+Group code after blocked / random training (chance 0.5):
+
+| Off during training | Hippocampus | PFC | Accuracy, blocked |
+|---|---|---|---|
+| Nothing (pilot) | 0.939 / 0.457 | 0.739 / 0.413 | 0.968 |
+| PFC plasticity | 0.935 / 0.446 | 0.828 / 0.379 | 0.981 |
+| CA3 Hebbian plasticity | 0.435 / 0.515 | 0.417 / 0.430 | 0.958 |
+| Dentate plasticity | 0.508 / 0.304 | 0.484 / 0.394 | 0.964 |
+| All hippocampal plasticity | 0.221 / 0.219 | 0.391 / 0.438 | 0.950 |
+
+- **PFC inherits the code**, as expected: it survives without PFC learning, in 4 of 4 seeds.
+- **CA3 association is necessary.** Without it no trace remains in either area. My expectation that the dentate matters at least as much is not supported: without dentate learning a smaller, inconsistent difference remains (hippocampus +0.03 to +0.40 per seed), and the code itself is at chance. Both are needed for a full code.
+- This agrees with association across time as the mechanism, as Rigotti et al. propose, but in the hippocampus, not in PFC, and with our rule, not theirs.
+- Values well below 0.5 without hippocampal plasticity mean that other groupings (here by action) dominate the code.
+- Not affected: accuracy. The code is not needed for this task.

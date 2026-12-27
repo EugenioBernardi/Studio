@@ -62,3 +62,4 @@ Tuning seeds are 101+. Confirmation seeds 1-20 are untouched until the freeze en
 | 55 | First contiguity pilot unusable: stimulus numbering bug in `R/contiguity.R` (all values missing). Fixed and rerun. | `AMENDMENT-7.md` updated. |
 | 56 | **Contiguity pilot, seeds 101-104:** group code after blocked against random training, hippocampus 0.939 / 0.457, PFC 0.739 / 0.413; 4 of 4 seeds in both. | Step 2 (source of the PFC code) written in `AMENDMENT-7.md`, then run. |
 | 57 | User asked for the contiguity confirmation on 20 new seeds. Plan and analysis script fixed first; seeds 41-60. | Queued behind the lesions. |
+| 58 | **Contiguity lesions, seeds 101-104** (`AMENDMENT-7.md`, step 2): group code survives without PFC plasticity (hippocampus 0.935, PFC 0.828), is lost without CA3 Hebbian plasticity (0.435, 0.417) and falls to chance without dentate plasticity (0.508, 0.484). | PFC inherits it. Confirmation on seeds 41-60 started 14:21 UTC, plan unchanged. |
