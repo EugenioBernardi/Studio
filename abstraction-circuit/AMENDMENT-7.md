@@ -68,3 +68,12 @@ Group code after blocked / random training (chance 0.5):
 - This agrees with association across time as the mechanism, as Rigotti et al. propose, but in the hippocampus, not in PFC, and with our rule, not theirs.
 - Values well below 0.5 without hippocampal plasticity mean that other groupings (here by action) dominate the code.
 - Not affected: accuracy. The code is not needed for this task.
+
+## Confirmation result (seeds 41-60, all 20 shown in `results/contiguity_confirm.txt`, none excluded or missing)
+| Area | Blocked | Random | Difference [95% CI] | Seeds in this direction | Holm p | Confirmed |
+|---|---|---|---|---|---|---|
+| Hippocampus | 0.954 | 0.503 | 0.451 [0.412, 0.489] | 20/20 | 3.8e-6 | yes |
+| PFC | 0.699 | 0.406 | 0.293 [0.228, 0.361] | 20/20 | 3.8e-6 | yes |
+
+Accuracy difference 0.001 [-0.002, 0.005]. The PFC code is weaker and varies more: one seed (57) is below 0.5 after blocked training.
+Confirmed: in this circuit an abstract code forms from temporal contiguity without reward relevance. The source of the code (step 2) rests on four tuning seeds and is not confirmed. To be repeated if version 2 changes before it is frozen.

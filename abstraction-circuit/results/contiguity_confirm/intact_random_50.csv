@@ -1,0 +1,2 @@
+"lesion","train","seed","steady","probe","minn","hpc.time","hpc.action","hpc.value","pfc.time","pfc.action","pfc.value"
+"intact","random",50,0.978666666666667,0.96125,519,0.58868799115852,0.611607127238469,0.299704881603012,0.455573722814843,0.740012901962428,0.304413375222729
