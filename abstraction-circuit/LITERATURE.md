@@ -74,5 +74,10 @@ Asked for by the user: check existing models before building. Source: Firecrawl 
 | Noradrenaline and acetylcholine as unexpected and expected uncertainty | Avery et al. 2012 (10.3389/fncom.2012.00005) | Abstract | Background |
 | Striatal acetylcholine and new states in reversal | Stalnaker et al. 2016 (10.1523/JNEUROSCI.0157-16.2016); Lowes et al. 2026, preprint (10.64898/2026.07.29.741321) | Abstracts | Experimental support for the second candidate |
 
-### Effect on our novelty claim
-Rigotti et al. 2010 already form hidden-context representations with local rules from the statistics of events, and infer the value of one stimulus from the other after a reversal. **Local learning of context with inference to an unseen stimulus is therefore not new.** Their model has 12 idealised populations, two stimuli and passive value prediction, with the conjunctions supplied. What may remain new here: learned action selection in a multi-area circuit with separate excitatory and inhibitory cells, geometry, and matched lesions of competing proposals. This corrects the novelty section above.
+### What this means for the paper
+Corrected after the user's comment. The aim is to test theories of how abstract thinking is implemented in the brain, not to propose a new algorithm or structure. Finding that a mechanism is already published therefore takes nothing from the contribution: published mechanisms make better instruments, because each theory is then represented by its authors' own proposal and not by our version of it. Anything we build ourselves is instrumental and must be labelled so.
+
+- **Claim:** competing theories are put in one circuit, on one task, with predictions written first and matched lesions.
+- **Not claimed:** that the circuit, its learning rules, or local learning of hidden context is new.
+- **Rigotti et al. 2010 is a theory to test, not only a tool.** It proposes that abstract context forms because events that follow each other in time are merged. It joins the list of theories, with its own predictions and its own result that would count against it.
+- The novelty section above, where it stresses the combination of model features, is replaced by this one.
