@@ -92,3 +92,9 @@ From the reports only; the papers below have not been read in full.
 - Lindsey et al. 2025, https://doi.org/10.7554/eLife.101747: three-factor striatal learning; D1 and D2 cells of the chosen action must be co-active.
 - Jaskir & Frank 2023, https://doi.org/10.7554/eLife.85107, and Collins & Frank 2014 (abstract only), https://doi.org/10.1037/a0037015: opponent actors with a Hebbian term.
 - Franklin & Frank 2015, https://doi.org/10.7554/eLife.12029: cholinergic pauses trade stability against flexibility.
+
+## Size and wiring of PFC (Amendment 12)
+- Rigotti et al. 2010, https://doi.org/10.3389/fncom.2010.00024 (via PubMed, main passages read): randomly connected mixing cells solve context problems; four per recurrent cell in their simulations; best when each responds to about half of the conditions.
+- Barak et al. 2013, https://doi.org/10.1523/JNEUROSCI.2753-12.2013 (via PubMed, abstract only): optimum near 0.1 when generalization over noise matters. Disagrees with the above.
+- Lindsay et al. 2017, https://doi.org/10.1523/JNEUROSCI.1222-17.2017 (via PubMed, abstract only): monkey PFC has more mixed selectivity than random wiring predicts; Hebbian learning closes the gap.
+- van Albada et al. 2015, https://arxiv.org/abs/1411.4770 (passages read): how to change network size and keep rates and correlations.
