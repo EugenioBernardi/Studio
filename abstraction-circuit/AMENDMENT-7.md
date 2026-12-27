@@ -1,0 +1,30 @@
+# Amendment 7: does abstraction follow time or reward?
+
+Written 27 December 2026, before any run of this test.
+
+**Theory added:** temporal contiguity (Rigotti et al. 2010, 10.1016/j.neuroimage.2010.01.047; methods read, not the whole paper). Events that follow each other are merged into one abstract state.
+**Contrast:** reward-driven accounts (meta-RL, dopamine-trained gating), where a grouping is learned because it earns reward.
+
+## Why the first idea was dropped
+Weakening the persistence of the context makes it harder to infer under every theory, so it would not single this one out.
+
+## Design
+One fixed rule throughout, so there is no hidden rule context and nothing to infer. The four stimuli are grouped as {1,4} and {2,3}. Within each group, one stimulus needs each action and one is rewarded, so the grouping predicts neither the action nor the reward.
+- **Blocked:** 50-70 trials with one group only, then the other.
+- **Random (control):** the same stimuli, all mixed.
+Afterwards both circuits are tested on the same **random** sequence with plasticity off, so recent history cannot give the group away.
+
+## Measure
+Pre-stimulus activity, sorted by the previous stimulus. A decoder separates one member of group 1 from one member of group 2, and is tested on the other two stimuli (cross-condition generalization, averaged over the four ways of choosing). 0.5 means no abstract group code. Hippocampus and PFC memory cells separately.
+Primary contrast: blocked minus random training, paired by seed.
+
+## Predictions
+| Account | Hippocampus | PFC |
+|---|---|---|
+| Temporal contiguity | higher after blocked training | higher after blocked training |
+| Reward-driven only | no difference | no difference |
+| Division of labour (time in hippocampus, reward in PFC) | higher | no difference |
+
+**Counts against contiguity in this circuit:** no difference in either area.
+**Limit:** our circuit does not contain Rigotti's own rule. Its hippocampus learns by a Hebbian rule with a slow temporal input, its PFC by a dopamine-gated rule. A null result in PFC therefore speaks about our rule. The authors' rule has to be tested as a second step.
+**Status:** pilot on tuning seeds 101-104. The confirmation is on 20 new seeds, after version 2 is frozen.

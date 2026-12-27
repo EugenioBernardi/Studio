@@ -49,3 +49,6 @@ In every version with a striatal target (`amyS`, `amyAll`, `amyAll_neg`, `amyAll
 
 Rerun: arousal scales striatal action learning and gate learning, but not the critic (`amy_critic=0`). Configurations 18-19: `amyA` (unsigned), `amyA_neg` (negative only), each with a yoked control.
 Predictions, written before these runs: the original one stands, that surprise-timed action learning harms stored mappings (timed below yoked and below ABC). If timed is at least equal to yoked, the overwriting account is wrong and the earlier harm came from the critic.
+
+### Result of the rerun
+Unsigned: surprise-timed 0.588 / 0.507 (steady / inference), random timing 0.661 / 0.621, no tagging 0.742 / 0.708. Timed is below random timing in 4 of 4 seeds, so the overwriting prediction holds without the critic confound, on tuning seeds. Negative only: 0.551 / 0.502 against 0.545 / 0.467 for random timing: both poor, no clear effect of timing.
