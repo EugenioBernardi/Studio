@@ -26,3 +26,20 @@ It knows nothing about context, stimulus or correct action. Its average is near 
 ## Control
 Yoked arousal: the same values, drawn at random from recent trials. If the yoked version does as well, timing is irrelevant and the emotional-tagging account fails.
 A mechanism is kept as a finding only if it beats both the circuit without it and its yoked control. Configurations 10-13: each switch alone, then all three.
+
+## Addition: valence (27 December 2026)
+Raised by the user: amygdala tagging is usually linked to negative value. **Written before any result of the first set was looked at.**
+
+- For: the classic evidence is aversive learning (LeDoux 2000, 10.1146/annurev.neuro.23.1.155).
+- Against a purely negative account: monkey amygdala has separate cells for positive and negative value (Paton 2006, 10.1038/nature04490); review in Janak & Tye 2015 (10.1038/nature14188, DOI check pending). Not read in full for this addition.
+
+New versions: arousal driven only by outcomes **worse** than expected (`_neg`: hippocampus, PFC reset, all targets) and, for contrast, only **better** (`amyAll_pos`). Configurations 14-17. Each is scaled by its own recent average, and each has a yoked control.
+
+Predictions:
+- Negative beats unsigned and positive for the **PFC reset**, because after training a worse-than-expected outcome is the evidence of a switch. The gain should be largest on the first new stimulus.
+- Early in training most negative outcomes are plain mistakes, so a negative-only signal may slow learning at first.
+- If positive does as well as negative, valence does not matter here; surprise does.
+
+This arousal has no unit for pain or threat: "negative" means a missed reward or a time-out, a mild form.
+
+Scaling check (one seed, trials 1,000-3,000): mean arousal 0.99-1.00 negative, 0.99-1.02 unsigned, 0.90 positive (rare large values capped at 4). The positive version therefore gets about 10% less total modulation; its yoked control shares this. All versions start low for the first 500 trials.

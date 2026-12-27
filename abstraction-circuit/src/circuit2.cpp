@@ -84,7 +84,8 @@ List circuit_run(List st,List P,IntegerVector ctx,IntegerVector stim,NumericMatr
   // metaplasticity: a cell's learning rate falls with the number of times it has already rewritten its input weights
   const double m0=getd(flags,"meta",1)>0? num(P,"m0"):0; vd mD=as<vd>(st["mD"]),mC=as<vd>(st["mC"]),mI=as<vd>(st["mI"]);
   // arousal (AMENDMENT-6): unsigned outcome surprise relative to its recent mean; diffuse, blind to context and stimulus
-  const double amH=num(P,"amy_h"),amS=num(P,"amy_s"),neR=num(P,"ne_reset"); const bool amy=amH>0||amS>0||neR>0, yoke=getd(flags,"amy_yoke",0)>0;
+  const double amH=num(P,"amy_h"),amS=num(P,"amy_s"),neR=num(P,"ne_reset"),amV=getd(P,"amy_val",0);   // amy_val: -1 only worse than expected, +1 only better, 0 both
+  const bool amy=amH>0||amS>0||neR>0, yoke=getd(flags,"amy_yoke",0)>0;
   vd am=getv(st,"am",2,1.0),aHist; Rng RA(4001ULL*seed+7); NumericVector oAr(T); auto arM=[&](double w){ return w>0? 1+w*(am[0]-1):1.0; };
   auto slowdown=[&](double m){ return m0>0? 1/(1+m/m0):1.0; };
   const bool strpl=getd(flags,"str_plastic",1)>0, gatpl=getd(flags,"gate_plastic",1)>0;
@@ -219,7 +220,7 @@ List circuit_run(List st,List P,IntegerVector ctx,IntegerVector stim,NumericMatr
       if(hebb&&hdec>0) for(auto&z:Wh) z*=(1-hdec);
       if(e==2) continue;
       double V=value(), rr=0;
-      if(e==3) rr=r; double d=rr+gam*V-Vprev; if(e==3){ dRPE=d; if(amy){ double z=std::min(4.0,std::fabs(d)/(am[1]+1e-3)); am[1]+=0.005*(std::fabs(d)-am[1]); aHist.push_back(z); int h=aHist.size(),w=std::min(h,200); am[0]= yoke? aHist[h-1-(int)(RA.U()*w)]:z; oAr[t]=am[0]; } } learn(d); Vprev=V; for(int i=0;i<nv;i++) eV[i]+=phi[i];
+      if(e==3) rr=r; double d=rr+gam*V-Vprev; if(e==3){ dRPE=d; if(amy){ double sd= amV<0? std::max(0.0,-d): amV>0? std::max(0.0,d):std::fabs(d), z=std::min(4.0,sd/(am[1]+1e-3)); am[1]+=0.005*(sd-am[1]); aHist.push_back(z); int h=aHist.size(),w=std::min(h,200); am[0]= yoke? aHist[h-1-(int)(RA.U()*w)]:z; oAr[t]=am[0]; } } learn(d); Vprev=V; for(int i=0;i<nv;i++) eV[i]+=phi[i];
       if(e==1){
         double n=1e-9; for(int i=0;i<NE;i++) fa[i]=fa[i]/5-ffi*mu[i]; for(double z:fa)n+=z*z; n=1/std::sqrt(n); double L=0; for(int i=0;i<NE;i++){fa[i]*=n; L+=(aG[i]-aN[i])*fa[i];}
         if(msn){ L=0; for(int k=0;k<NM;k++){ const double*w=&sF[NE*k]; double z=0; for(int i=0;i<NE;i++) z+=w[i]*fa[i]; if(homeo>0){ hS[k]=z-thS[k]; thS[k]+=aTh*(z-thS[k]); } else hS[k]=z; }

@@ -3,6 +3,8 @@ source("R/build2.R"); n <- 24000; dir.create("results/v2_tuning", FALSE)
 SETS <- list(ladder=list(A=list(homeo=1), B=list(nmda=1), AB=list(homeo=1,nmda=1), ABC=list(homeo=1,nmda=1,lr_p=1e-4)),
   set2=lapply(list(inhib=list(inh=5,g_hp=2), hold=list(nmda_rel=.2), gain=list(beta_s=24), inhib_gain=list(inh=5,g_hp=2,beta_s=24)), function(v) c(list(homeo=1,nmda=1,lr_p=1e-4), v)),
   amy=lapply(list(amyH=list(amy_h=1), amyS=list(amy_s=1), reset=list(ne_reset=1), amyAll=list(amy_h=1,amy_s=1,ne_reset=1)), function(v) c(list(homeo=1,nmda=1,lr_p=1e-4), v)))
+SETS$valence <- list(amyH_neg=list(amy_h=1,amy_val=-1), reset_neg=list(ne_reset=1,amy_val=-1), amyAll_neg=list(amy_h=1,amy_s=1,ne_reset=1,amy_val=-1), amyAll_pos=list(amy_h=1,amy_s=1,ne_reset=1,amy_val=1))
+SETS$valence <- lapply(SETS$valence, function(v) c(list(homeo=1,nmda=1,lr_p=1e-4), v)); SETS$valence_yoked <- lapply(SETS$valence, function(v) c(v, list(FL=list(amy_yoke=1)))); names(SETS$valence_yoked) <- paste0(names(SETS$valence), "_yoked")
 SETS$yoked <- lapply(SETS$amy, function(v) c(v, list(FL=list(amy_yoke=1)))); names(SETS$yoked) <- paste0(names(SETS$amy), "_yoked")
 L <- SETS[[commandArgs(TRUE)[1]]]; g <- expand.grid(k=names(L), s=101:104, stringsAsFactors=FALSE)
 x <- parallel::mclapply(seq_len(nrow(g)), function(z) {

@@ -21,3 +21,5 @@ test_that("arousal averages near 1, follows surprise, and the yoked control brea
   expect_equal(mean(a$arousal), 1, tolerance=.2); expect_gt(cor(a$arousal, abs(a$rpe)), .8); expect_lt(abs(cor(y$arousal, abs(y$rpe))), .15); expect_equal(mean(y$arousal), mean(a$arousal), tolerance=.2) })
 test_that("each arousal switch changes the circuit", {
   r <- go(P(homeo=1, nmda=1))$preP; for (k in c("amy_h","amy_s","ne_reset")) expect_false(isTRUE(all.equal(go(do.call(P, c(list(homeo=1, nmda=1), setNames(list(1), k))))$preP, r))) })
+test_that("negative arousal follows only worse-than-expected outcomes, positive only better", {
+  for (v in c(-1, 1)) { a <- go(P(homeo=1, nmda=1, amy_h=1, amy_val=v), 2000, list())$trials[-(1:1000),]; expect_true(all(a$arousal[a$rpe*v < 0] == 0)); expect_gt(min(a$arousal[a$rpe*v > .2]), 0); expect_equal(mean(a$arousal), 1, tolerance=.25) } })
