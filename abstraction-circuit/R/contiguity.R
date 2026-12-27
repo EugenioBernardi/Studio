@@ -11,7 +11,7 @@ g <- expand.grid(train=c("blocked","random"), s=S, stringsAsFactors=FALSE)
 r <- parallel::mclapply(seq_len(nrow(g)), function(z) { s <- g$s[z]; f <- sprintf("%s/%s_%d.csv", D, g$train[z], s); if (file.exists(f)) return()
   o <- run(circuit_init(P, s), P, n, list(), s, sched=sched1(n, s, g$train[z]=="blocked"))
   pr <- run(o$state, P, 2400, list(rec=1, slow=0, hebb=0, dg_plastic=0, sst_plastic=0), s*10+9, sched=sched1(2400, 7000+s, FALSE)); d <- pr$trials
-  t <- 101:2400; t <- t[d$correct[t-1] == 1]; p <- d$stim[t-1]; A <- list(hpc=pr$preH[t,], pfc=pr$preP[t,1:80]); w <- tail(seq_len(n), 3000)
+  t <- 101:2400; t <- t[d$correct[t-1] == 1]; p <- d$stim[t-1]-1; stopifnot(all(0:3 %in% p), all(p %in% 0:3)); saveRDS(list(preH=pr$preH[t,], preP=pr$preP[t,1:80], p=p), sprintf("build/states2/ct_%s_%d.rds", g$train[z], s)); A <- list(hpc=pr$preH[t,], pfc=pr$preP[t,1:80]); w <- tail(seq_len(n), 3000)
   v <- unlist(lapply(A, function(X) sapply(GR, function(G) ccg(X, p, G)))); write.csv(data.frame(train=g$train[z], seed=s, steady=mean(o$trials$correct[w]), probe=mean(d$correct), minn=min(table(factor(p, 0:3))), t(v)), f, row.names=FALSE) }, mc.cores=4, mc.preschedule=FALSE)
 if (any(e <- sapply(r, inherits, "try-error"))) print(r[e])
 x <- do.call(rbind, lapply(list.files(D, "csv$", full.names=TRUE), read.csv)); options(width=200); print(x, digits=3)
