@@ -25,3 +25,19 @@ Seeds 101-104, 48,000 trials, everything else as frozen in version 2. Reference:
 
 ## Confirmation, only if both gates are met
 Freeze; seeds 61-80, never used; criterion unchanged (at least 15 of 20). Reported together with the failed confirmation of version 2.
+
+## Result (27 December 2026): gate 1 FAILED, stopped
+2 of 4 seeds pass at 48,000 trials (101 and 104); 3 were needed. Gate 2 and the confirmation are not run. Seeds 61-80 stay unused.
+
+| Seed | Steady, version 3 / 2 | Inference, version 3 / 2 |
+|---|---|---|
+| 101 | 0.824 / 0.806 | 0.847 / 0.837 |
+| 102 | 0.727 / 0.826 | 0.751 / 0.834 |
+| 103 | 0.740 / 0.686 | 0.750 / 0.673 |
+| 104 | 0.913 / 0.815 | 0.890 / 0.843 |
+| Mean gain [95% CI] | 0.018 [-0.116, 0.152] | 0.013 [-0.098, 0.123] |
+
+- **P1 met in direction** (3 of 4 seeds up on both), but the gain is small and its interval is wide. The first new stimulus after a switch did not improve (up in 1 of 4).
+- **P2 met in direction:** ideal linear readout 0.834 -> 0.886, up in 3 of 4 seeds.
+- Learning was faster: at 24,000 trials 0.754 against 0.650, at 36,000 0.829 against 0.787 with 3 of 4 passing. **The endpoint was fixed at 48,000, so the 36,000 result does not count as a pass.**
+- **Accuracy wanders within a seed.** On 3,000 further trials from the final states: 0.716, 0.849, 0.879, 0.926, against 0.824, 0.727, 0.740, 0.913 in the last training stage. A pass or fail of one seed is therefore partly luck. This applies to version 2 as well and is a limitation of the criterion, not a reason to change it now.

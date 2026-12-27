@@ -1,0 +1,2 @@
+"seed","trials","steady","inference","order2","order3","order4","first","recover","inf_lo","inf_hi","learned"
+101,48000,0.823823823823824,0.846666666666667,0.77,0.89,0.88,0.245,3,0.816666666666667,0.875,1
