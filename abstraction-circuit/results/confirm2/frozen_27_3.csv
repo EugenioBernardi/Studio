@@ -1,0 +1,2 @@
+"cond","seed","trials","steady","inference","order2","order3","order4","first","recover","inf_lo","inf_hi","learned"
+"frozen",27,36000,0.64044044044044,0.613333333333333,0.565,0.655,0.62,0.385,4,0.571666666666667,0.655,0

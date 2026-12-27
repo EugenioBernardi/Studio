@@ -28,3 +28,14 @@ Main analysis on seeds that learned, because a circuit at chance cannot lose inf
 
 ## Later steps, each planned before it runs
 Lesions during training, geometry (whole context subspace against a matched control), untrained and shuffled controls, noise levels, sensitivity. Amendments 7 to 9 used these same settings, so the timing result (seeds 41-60) stands for the frozen circuit.
+
+## Result (27 December 2026): the criterion FAILED
+**6 of 20 seeds passed; 15 were needed.** Seeds 28, 29, 30, 35, 36, 37. No seed excluded.
+Final stage: steady accuracy 0.765 [0.742, 0.789], range 0.644-0.852; inference 0.760 [0.733, 0.785]; first new stimulus after a switch 0.710 [0.682, 0.736].
+What failed is the 0.80 accuracy bar: the 95% interval of inference is above 0.5 in 20 of 20 seeds.
+Mean accuracy changed by 0.011 [-0.010, 0.032] from 36,000 to 48,000 trials: little sign that more training would fix it.
+As fixed beforehand: the lesions below are shown but not used to judge the theories, and no spiking version is built on this circuit.
+
+Inference difference from intact, all 20 seeds [95% CI]: gates open -0.348 [-0.394, -0.298]; gates random -0.228 [-0.260, -0.195]; hippocampus silenced -0.351 [-0.402, -0.295]; NMDA-like current off -0.032 [-0.061, -0.003]; Hebbian plasticity off -0.004 [-0.019, 0.011]; PFC plasticity off -0.006 [-0.022, 0.009]; dopamine learning off 0.026 [0.001, 0.048]; all plasticity off 0.038 [0.017, 0.059].
+
+**Flaw in the plan:** with 6 learners the smallest possible paired rank p is 0.031, so 0.25 after Holm over 8 lesions. "Costs inference" could never be reached in the main (learners-only) analysis; its "undecided" verdicts for the gate and hippocampal lesions reflect that, not small effects. The rule was not changed after the fact. Future plans need a minimum number of learners.
