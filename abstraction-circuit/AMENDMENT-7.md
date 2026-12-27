@@ -43,3 +43,11 @@ Blocked and random training, each with one kind of plasticity off throughout tra
 - **No dentate plasticity.** If the code goes here instead, it comes from competitive learning on slowly changing input, a simpler mechanism than the merging of attractors that Rigotti et al. propose.
 My expectation: PFC inherits it, and dentate learning matters at least as much as CA3.
 - Added at launch: a fourth condition with all hippocampal plasticity off. If the code survives even this, it is not learned in the hippocampus at all.
+
+## Confirmation plan (fixed before any of these seeds was run; lesion results not yet seen)
+Requested by the user, to run when the lesions finish.
+- **Seeds 41-60**, never used. Seeds 21-40 stay reserved for the main confirmation of version 2.
+- **Circuit:** the current version 2 (ABC), same settings as the pilot, 12,000 training trials. Change from the first plan: version 2 is not frozen yet. If its settings change later, this test has to be repeated.
+- **Primary:** group-code generalization, blocked minus random training, paired by seed, in hippocampus and in PFC. Bootstrap 95% CI of the mean difference (10,000 resamples) and two-sided Wilcoxon signed-rank test, Holm-corrected over the two areas.
+- **Confirmed in an area** if the CI lies above 0, the corrected p is below 0.05, and the code after blocked training has a CI above 0.5.
+- **Secondary, descriptive:** accuracy, action and value generalization. Every seed is shown, none is excluded; missing values are reported.

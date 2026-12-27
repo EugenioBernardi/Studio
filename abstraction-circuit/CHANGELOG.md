@@ -61,3 +61,4 @@ Tuning seeds are 101+. Confirmation seeds 1-20 are untouched until the freeze en
 | 54 | `AMENDMENT-7.md` written: temporal contiguity against reward-driven grouping. | Pilot on tuning seeds; no parameter is changed, so no configuration is used. |
 | 55 | First contiguity pilot unusable: stimulus numbering bug in `R/contiguity.R` (all values missing). Fixed and rerun. | `AMENDMENT-7.md` updated. |
 | 56 | **Contiguity pilot, seeds 101-104:** group code after blocked against random training, hippocampus 0.939 / 0.457, PFC 0.739 / 0.413; 4 of 4 seeds in both. | Step 2 (source of the PFC code) written in `AMENDMENT-7.md`, then run. |
+| 57 | User asked for the contiguity confirmation on 20 new seeds. Plan and analysis script fixed first; seeds 41-60. | Queued behind the lesions. |
