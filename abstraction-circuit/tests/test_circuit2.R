@@ -16,3 +16,8 @@ test_that("PFC learning keeps Dale's law and total excitatory input", {
   p <- P(lr_p=1e-3); s0 <- circuit_init(p, 5); o <- run(s0, p, 300, list(), 5); W0 <- matrix(s0$W, 200); W <- matrix(o$state$W, 200)
   expect_false(isTRUE(all.equal(W, W0))); expect_true(all(W[,1:160] >= 0)); expect_true(all(W[,161:200] <= 0))
   expect_equal(rowSums(W[,1:160]), rowSums(W0[,1:160]), tolerance=1e-3); expect_true(all(is.finite(W))) })
+test_that("arousal averages near 1, follows surprise, and the yoked control breaks the link", {
+  p <- P(homeo=1, nmda=1, amy_h=1); a <- go(p, 1500, list())$trials[-(1:300),]; y <- go(p, 1500, list(amy_yoke=1))$trials[-(1:300),]
+  expect_equal(mean(a$arousal), 1, tolerance=.2); expect_gt(cor(a$arousal, abs(a$rpe)), .8); expect_lt(abs(cor(y$arousal, abs(y$rpe))), .15); expect_equal(mean(y$arousal), mean(a$arousal), tolerance=.2) })
+test_that("each arousal switch changes the circuit", {
+  r <- go(P(homeo=1, nmda=1))$preP; for (k in c("amy_h","amy_s","ne_reset")) expect_false(isTRUE(all.equal(go(do.call(P, c(list(homeo=1, nmda=1), setNames(list(1), k))))$preP, r))) })

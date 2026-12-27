@@ -1,0 +1,6 @@
+# Recompute context decoding from saved stages of version 2 (the first version of long.R split blocks so that one context was missing from training)
+source("R/build2.R"); eval(parse(text=grep("^dec <-", readLines("R/long.R"), value=TRUE))); P <- modifyList(P0, list(homeo=1,nmda=1,lr_p=1e-4)); g <- expand.grid(k=1:5, s=101:104)
+r <- parallel::mclapply(seq_len(nrow(g)), function(z) { k <- g$k[z]; s <- g$s[z]; pr <- run(readRDS(sprintf("build/states2/ABC_%d_%d.rds", s, k)), P, 2000, list(rec=1), s*10+9, sched=make_schedule(2000, 5000+s))
+  d <- pr$trials; u <- d$tib > 10; e <- function(X) dec(X[u,], d$ctx[u], d$block[u]); set.seed(1)
+  data.frame(seed=s, trials=k*12000, steady=mean(d$correct[u]), ctxP=e(pr$preP[,1:80]), ctxPstim=e(pr$postP[,1:160]), ctxH=e(pr$preH), shuffled=dec(pr$preP[u,1:80], sample(d$ctx[u]), d$block[u])) }, mc.cores=4, mc.preschedule=FALSE)
+x <- do.call(rbind, r); write.csv(x, "results/v2_probe_ABC.csv", row.names=FALSE); print(x, digits=3); print(aggregate(cbind(steady,ctxP,ctxPstim,ctxH,shuffled) ~ trials, x, mean), digits=3)
