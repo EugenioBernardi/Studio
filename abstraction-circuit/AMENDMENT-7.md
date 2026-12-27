@@ -28,3 +28,5 @@ Primary contrast: blocked minus random training, paired by seed.
 **Counts against contiguity in this circuit:** no difference in either area.
 **Limit:** our circuit does not contain Rigotti's own rule. Its hippocampus learns by a Hebbian rule with a slow temporal input, its PFC by a dopamine-gated rule. A null result in PFC therefore speaks about our rule. The authors' rule has to be tested as a second step.
 **Status:** pilot on tuning seeds 101-104. The confirmation is on 20 new seeds, after version 2 is frozen.
+
+**Decoder check before any result:** 300 random codes give 0.517 (SE 0.011), so chance is close to 0.5. A single random code varies widely (SD 0.19), so four pilot seeds can show only a large effect; the pilot cannot settle the question. At 1,500 training trials one stimulus was still never answered correctly, so the measure is undefined there; the pilot uses 12,000.
