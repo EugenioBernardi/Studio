@@ -1,0 +1,5 @@
+setwd(if (file.exists("R/ti.R")) "." else ".."); source("R/ti.R")
+test_that("answers and training pairs are right", { expect_equal(sum(DISP$adj), 16); expect_equal(TI_ACT[ids("BD")][DISP$left[ids("BD")]==2], 1); expect_equal(TI_ACT[ids("BD")][DISP$left[ids("BD")]==4], 0)
+  z <- ti_train_sched(3000, 1); expect_true(all(DISP$adj[z])); expect_false(any(DISP$pair[z] %in% c("EF", TI_PAIR, CROSS))) })
+test_that("the choice cannot depend on the answer key within a trial", { st <- ti_init(5); a <- ti_run(st, 7, list(rec=1), 3); T0 <- TI_ACT; TI_ACT <<- 1-TI_ACT; b <- ti_run(st, 7, list(rec=1), 3); TI_ACT <<- T0; expect_identical(a$trials$p, b$trials$p); expect_identical(a$postP, b$postP) })
+test_that("probes leave every weight unchanged", { st <- ti_run(ti_init(5), ti_train_sched(100, 5), list(), 5)$state; o <- ti_run(st, 1:30, FROZEN, 6)$state; for (k in c("W","Whp","Fu","Wh","sF","Wd","gate","critic")) expect_identical(st[[k]], o[[k]]) })

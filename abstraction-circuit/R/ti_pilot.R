@@ -1,0 +1,9 @@
+# Pilot: seeds 101-104, intact, premises and probes after 12,000 trials, then link and sham. Usage: Rscript R/ti_pilot.R 101:104 12000
+source("R/ti.R"); a <- commandArgs(TRUE); S <- eval(parse(text=a[1])); N <- as.numeric(a[2]); dir.create("results/ti_pilot", FALSE); dir.create("build/states5", FALSE)
+r <- mclapply(S, function(s) { sc <- ti_train_sched(N, s); o <- ti_run(ti_init(s), sc, list(), s); saveRDS(o$state, sprintf("build/states5/ti_%d_%d.rds", s, N), compress=FALSE)
+  k <- tapply(o$trials$correct, ceiling(seq_len(N)/2000), mean); pr <- ti_probe(o$state, s, rec=TRUE); out <- data.frame(seed=s, phase="trained", last2000=mean(tail(o$trials$correct,2000)), t(ti_score(pr$d)), alphaP=ti_alpha(pr$C,"P"), alphaH=ti_alpha(pr$C,"H"))
+  for (q in c("link","sham")) { set.seed(s); l <- ti_run(o$state, sample(ids(if (q=="link") "EF" else "BC"), 100, TRUE), list(), s+50); p <- ti_probe(l$state, s); out <- rbind(out, data.frame(seed=s, phase=q, last2000=mean(tail(l$trials$correct,50)), t(ti_score(p$d)), alphaP=NA, alphaH=NA)) }
+  write.csv(out, sprintf("results/ti_pilot/%d_%d.csv", s, N), row.names=FALSE); list(out=out, curve=round(k,2), pairs=round(tapply(pr$d$p, pr$d$pair, mean),2)) }, mc.cores=4)
+if (any(e <- sapply(r, inherits, "try-error"))) stop(r[e][[1]]); options(width=170)
+x <- do.call(rbind, lapply(r, `[[`, "out")); print(x[order(x$phase),], digits=2, row.names=FALSE); print(do.call(rbind, lapply(r, `[[`, "curve"))); print(aggregate(cbind(last2000,adj,ti,within,cross,conflict,EF) ~ phase, x, mean), digits=3)
+set.seed(1); for (k in c("additive","value")) { w <- ti_reference(k, ti_train_sched(N, 101)); set.seed(1); wl <- ti_reference(k, sample(ids("EF"),100,TRUE), w); ws <- ti_reference(k, sample(ids("BC"),100,TRUE), w); cat("reference", k, "\n"); print(round(rbind(trained=ti_score(ti_ref_probe(k,w)), link=ti_score(ti_ref_probe(k,wl)), sham=ti_score(ti_ref_probe(k,ws))),2)) }
