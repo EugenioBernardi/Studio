@@ -1,0 +1,7 @@
+"seed","lesion","measure","value"
+1,"fast_blocked","steady",0.8252
+1,"fast_blocked","inference",0.741496598639456
+1,"fast_blocked","order2",0.63265306122449
+1,"fast_blocked","order3",0.714285714285714
+1,"fast_blocked","order4",0.877551020408163
+1,"fast_blocked","first",0.26530612244898

@@ -1,0 +1,7 @@
+"seed","lesion","measure","value"
+1,"pfc_maint_off","steady",0.5008
+1,"pfc_maint_off","inference",0.543859649122807
+1,"pfc_maint_off","order2",0.452380952380952
+1,"pfc_maint_off","order3",0.578947368421053
+1,"pfc_maint_off","order4",0.617647058823529
+1,"pfc_maint_off","first",0.408163265306122

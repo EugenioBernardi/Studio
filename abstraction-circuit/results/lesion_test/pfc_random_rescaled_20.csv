@@ -1,0 +1,7 @@
+"seed","lesion","measure","value"
+20,"pfc_random_rescaled","steady",0.591164658634538
+20,"pfc_random_rescaled","inference",0.5
+20,"pfc_random_rescaled","order2",0.44
+20,"pfc_random_rescaled","order3",0.56
+20,"pfc_random_rescaled","order4",0.5
+20,"pfc_random_rescaled","first",0.48

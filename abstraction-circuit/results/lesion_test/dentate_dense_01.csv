@@ -1,0 +1,7 @@
+"seed","lesion","measure","value"
+1,"dentate_dense","steady",0.6864
+1,"dentate_dense","inference",0.63265306122449
+1,"dentate_dense","order2",0.653061224489796
+1,"dentate_dense","order3",0.591836734693878
+1,"dentate_dense","order4",0.653061224489796
+1,"dentate_dense","first",0.326530612244898

@@ -1,0 +1,7 @@
+"seed","lesion","measure","value"
+20,"interneuron_off","steady",0.57710843373494
+20,"interneuron_off","inference",0.479452054794521
+20,"interneuron_off","order2",0.42
+20,"interneuron_off","order3",0.583333333333333
+20,"interneuron_off","order4",0.4375
+20,"interneuron_off","first",0.42

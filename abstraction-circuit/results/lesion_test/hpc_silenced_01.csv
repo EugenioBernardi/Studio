@@ -1,0 +1,7 @@
+"seed","lesion","measure","value"
+1,"hpc_silenced","steady",0.6668
+1,"hpc_silenced","inference",0.585034013605442
+1,"hpc_silenced","order2",0.551020408163265
+1,"hpc_silenced","order3",0.510204081632653
+1,"hpc_silenced","order4",0.693877551020408
+1,"hpc_silenced","first",0.26530612244898

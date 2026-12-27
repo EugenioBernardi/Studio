@@ -1,0 +1,7 @@
+"seed","lesion","measure","value"
+1,"codes_frozen","steady",0.802
+1,"codes_frozen","inference",0.73469387755102
+1,"codes_frozen","order2",0.653061224489796
+1,"codes_frozen","order3",0.755102040816326
+1,"codes_frozen","order4",0.795918367346939
+1,"codes_frozen","first",0.306122448979592

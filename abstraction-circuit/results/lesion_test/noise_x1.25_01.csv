@@ -1,0 +1,7 @@
+"seed","lesion","measure","value"
+1,"noise_x1.25","steady",0.8212
+1,"noise_x1.25","inference",0.755102040816326
+1,"noise_x1.25","order2",0.693877551020408
+1,"noise_x1.25","order3",0.73469387755102
+1,"noise_x1.25","order4",0.836734693877551
+1,"noise_x1.25","first",0.346938775510204
