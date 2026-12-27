@@ -23,3 +23,20 @@ The lesion `no_nmda` set the flag `nmda=0`. In `circuit2.cpp` that does not remo
 ## Follow-up, written before running
 1. **Current truly removed** at test (`nmda=1e-9`), same states, trials and seeds. AMENDMENT-10 predicted a cost to inference.
 2. **Error cascade.** Seen first: after a chance slip (context right, right action favoured, wrong one drawn), next-trial accuracy is 0.26 lower than after a matched correct trial, and the hippocampal context is wrong far more often. Causal test: make the final choice less random at test (`beta_s` 12 -> 36). If slips cost only themselves, accuracy rises by about the lapse rate; if they cascade, by clearly more. This is a diagnosis, not a fix: a sharper choice also reduces exploration.
+
+## Results (exploratory, seeds 21-40, 3,000 trials each, settled trials)
+| Share of all trials lost to | 14 failed seeds | 6 passed seeds | Difference [95% CI] |
+|---|---|---|---|
+| Readout (hippocampus and PFC both right) | 0.103 | 0.068 | 0.035 [0.003, 0.068] |
+| Lapse (choice noise) | 0.084 | 0.048 | 0.035 [0.016, 0.055] |
+| PFC wrong | 0.039 | 0.015 | 0.024 [-0.011, 0.058] |
+| Hippocampus wrong | 0.030 | 0.027 | 0.004 [-0.008, 0.015] |
+
+- **Main bottleneck: turning context plus stimulus into a confident action.** Readout and lapses make up 0.071 of the 0.098 accuracy gap. A lapse needs a weak preference, so both point to a weak striatal drive. With context right in both areas, accuracy is only 0.82.
+- **The hippocampal context code is not the limit** (0.94 failed, 0.96 passed). PFC context during the stimulus is weaker in failed seeds (0.82 against 0.88) and tracks accuracy (rho 0.86). Seed 25 is the exception: PFC errors dominate there.
+- **Sticking: not supported.** Wrong-context runs in PFC last 1.4 trials on average.
+- **Error cascade: real after a slip, not shown to matter overall.** Sharper choices cut lapses by 0.051 but raised accuracy by only 0.027 [0.003, 0.051] (19 of 20 seeds up, seed 36 down by about 0.16); the cascade account predicted more than the lapse reduction. 11 of 20 seeds then reach 0.80 on these trials, against 7 intact: not enough.
+- **Memory current truly removed:** inference 0.768 -> 0.399, difference -0.369 [-0.418, -0.320], worse in 20 of 20. The predicted cost is present. Accuracy falls well below chance (0.26), so the circuit is pushed into systematic errors, not just left without memory. Not a theory verdict, because the learning criterion failed.
+- Replacing the current by frozen memory (the mislabelled lesion) raised PFC context decoding from 0.87-0.93 to about 0.96 but accuracy by only 0.031 [0.001, 0.060]: cleaner memory alone does not solve it.
+
+Limits: decoders are linear and trained on the circuits' own noisy trials, so "both right" may hide a context code that is present but too weak to use. The split between readout and PFC is therefore approximate.
