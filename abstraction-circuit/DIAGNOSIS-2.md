@@ -32,6 +32,7 @@ The lesion `no_nmda` set the flag `nmda=0`. In `circuit2.cpp` that does not remo
 | PFC wrong | 0.039 | 0.015 | 0.024 [-0.011, 0.058] |
 | Hippocampus wrong | 0.030 | 0.027 | 0.004 [-0.008, 0.015] |
 
+- *(Corrected in AMENDMENT-11: the weak link is the joint signal in PFC, not the striatum.)*
 - **Main bottleneck: turning context plus stimulus into a confident action.** Readout and lapses make up 0.071 of the 0.098 accuracy gap. A lapse needs a weak preference, so both point to a weak striatal drive. With context right in both areas, accuracy is only 0.82.
 - **The hippocampal context code is not the limit** (0.94 failed, 0.96 passed). PFC context during the stimulus is weaker in failed seeds (0.82 against 0.88) and tracks accuracy (rho 0.86). Seed 25 is the exception: PFC errors dominate there.
 - **Sticking: not supported.** Wrong-context runs in PFC last 1.4 trials on average.

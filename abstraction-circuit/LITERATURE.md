@@ -87,3 +87,8 @@ From the reports only; the papers below have not been read in full.
 - **Surprise and context switching:** the main design choice reported is whether surprise raises a global learning rate or moves activity into another stored context; the second protects associations that become valid again. This is a contrast between proposals that our circuit can test.
 - **Attractor switching:** He 2025 (10.1101/2025.03.13.643078), entropy of thalamic activity switches the active PFC attractor and does not change the striatal learning rate. Code not established.
 - **PFC memory:** no published model found combines 100 ms cells, NMDA-like maintenance, sparse activity, retention over many trials, fast switching and local learning.
+
+## Striatal action choice (Amendment 11; passages read, not in full)
+- Lindsey et al. 2025, https://doi.org/10.7554/eLife.101747: three-factor striatal learning; D1 and D2 cells of the chosen action must be co-active.
+- Jaskir & Frank 2023, https://doi.org/10.7554/eLife.85107, and Collins & Frank 2014 (abstract only), https://doi.org/10.1037/a0037015: opponent actors with a Hebbian term.
+- Franklin & Frank 2015, https://doi.org/10.7554/eLife.12029: cholinergic pauses trade stability against flexibility.
