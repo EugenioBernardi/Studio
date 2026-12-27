@@ -1,0 +1,11 @@
+"seed","lesion","measure","value"
+14,"mixed_matched","steady",0.915537848605578
+14,"mixed_matched","inference",0.791666666666667
+14,"mixed_matched","order2",0.6875
+14,"mixed_matched","order3",0.833333333333333
+14,"mixed_matched","order4",0.854166666666667
+14,"mixed_matched","first",0.166666666666667
+14,"mixed_matched","preP.dec_context",0.994006374722838
+14,"mixed_matched","preP.ccgp_context",0.978934330223524
+14,"mixed_matched","var_pfc",0.184020871254295
+14,"mixed_matched","var_hpc",0.0556612342106982

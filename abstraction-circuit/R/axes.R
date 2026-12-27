@@ -11,3 +11,6 @@ matched_axes <- function(X, A, seed, tries=4000) { set.seed(seed); Z <- scale(X,
     w <- sapply(seq_len(tries), function(i) { z <- rnorm(r)*l^runif(1, 0, 2); z/sqrt(sum(z^2)) }); v <- colSums(w^2*l)/tot; B <- cbind(B, e$vectors[, 1:r] %*% w[, which.min(abs(v-target[k]))]) }
   B }
 both <- function(a, b) rbind(cbind(a, matrix(0, nrow(a), ncol(b))), cbind(matrix(0, nrow(b), ncol(a)), b))   # PFC and hippocampus separately
+# leading components orthogonal to A, taken in random order until their summed variance is closest to that of A
+matched_subspace <- function(X, A, seed) { set.seed(seed); Z <- scale(X, scale=FALSE); tot <- sum(Z^2); target <- sum(var_along(X, A)); R <- Z - Z %*% A %*% t(A); e <- eigen(crossprod(R), symmetric=TRUE); v <- e$values/tot
+  best <- NULL; gap <- Inf; for (i in 1:500) { o <- sample(30); cs <- cumsum(v[o]); k <- which.min(abs(cs-target)); if (abs(cs[k]-target) < gap) { gap <- abs(cs[k]-target); best <- o[1:k] } }; e$vectors[, best, drop=FALSE] }

@@ -1,0 +1,11 @@
+"seed","lesion","measure","value"
+10,"axis_matched","steady",0.578313253012048
+10,"axis_matched","inference",0.506666666666667
+10,"axis_matched","order2",0.48
+10,"axis_matched","order3",0.52
+10,"axis_matched","order4",0.52
+10,"axis_matched","first",0.36
+10,"axis_matched","preP.dec_context",0.736685690675965
+10,"axis_matched","preP.ccgp_context",0.36572279716811
+10,"axis_matched","var_pfc",0.167751379532111
+10,"axis_matched","var_hpc",0.0454379983968949

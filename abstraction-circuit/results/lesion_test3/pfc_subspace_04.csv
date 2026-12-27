@@ -1,0 +1,11 @@
+"seed","lesion","measure","value"
+4,"pfc_subspace","steady",0.9328
+4,"pfc_subspace","inference",0.761904761904762
+4,"pfc_subspace","order2",0.510204081632653
+4,"pfc_subspace","order3",0.857142857142857
+4,"pfc_subspace","order4",0.918367346938776
+4,"pfc_subspace","first",0.204081632653061
+4,"pfc_subspace","preP.dec_context",0.998287671232877
+4,"pfc_subspace","preP.ccgp_context",0.99213634672619
+4,"pfc_subspace","var_pfc",0.400838296748277
+4,"pfc_subspace","var_hpc",20

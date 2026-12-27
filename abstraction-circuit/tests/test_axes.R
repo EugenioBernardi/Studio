@@ -7,3 +7,5 @@ test_that("removing the mixed axes leaves an additive code, and keeps the contex
   m <- cond_means(Y, stim, g); d <- m[, 1, ] - m[, 2, ]; expect_lt(max(abs(sweep(d, 2, colMeans(d)))), 1e-8); expect_gt(sqrt(sum(colMeans(d)^2)), 1) })
 test_that("matched axes are orthonormal, orthogonal to the target and carry similar variance", { X <- add + I[stim+4*(g-1), ] + N; A <- mixed_axes(X, stim, g); B <- matched_axes(X, A, 1)
   expect_lt(max(abs(crossprod(A, B))), 1e-6); expect_lt(max(abs(crossprod(B)-diag(3))), 1e-6); expect_lt(abs(sum(var_along(X, A))/sum(var_along(X, B))-1), .15) })
+test_that("matched subspace is orthogonal to the target and matches its variance", { X <- add + I[stim+4*(g-1), ] + N; A <- context_axis(X, stim, g); B <- matched_subspace(X, A, 1)
+  expect_lt(max(abs(crossprod(A, B))), 1e-6); expect_lt(abs(sum(var_along(X, B))/var_along(X, A)-1), .1) })

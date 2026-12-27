@@ -1,0 +1,11 @@
+"seed","lesion","measure","value"
+18,"pfc_context","steady",0.893659711075441
+18,"pfc_context","inference",0.793333333333333
+18,"pfc_context","order2",0.6
+18,"pfc_context","order3",0.8
+18,"pfc_context","order4",0.98
+18,"pfc_context","first",0.18
+18,"pfc_context","preP.dec_context",0.998626373626374
+18,"pfc_context","preP.ccgp_context",0.995085494533435
+18,"pfc_context","var_pfc",0.325002596537629
+18,"pfc_context","var_hpc",0

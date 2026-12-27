@@ -1,0 +1,21 @@
+pfc_context
+  steady 0.835 [0.806,0.863]
+  inference 0.768 [0.739,0.794]
+  order2 0.646 [0.608,0.683]
+  preP.dec_context 0.994 [0.990,0.997]
+  preP.ccgp_context 0.952 [0.916,0.979]
+  var_pfc 0.402 [0.345,0.456]
+  var_hpc 0.000 [0.000,0.000]
+  
+
+pfc_subspace
+  steady 0.744 [0.673,0.806]
+  inference 0.773 [0.717,0.820]
+  order2 0.646 [0.596,0.692]
+  preP.dec_context 0.979 [0.969,0.988]
+  preP.ccgp_context 0.943 [0.911,0.969]
+  var_pfc 0.355 [0.316,0.390]
+  var_hpc 21.700 [17.850,25.300]
+  
+
+diff inf -0.004 [-0.065,0.065] 14 0.8986549 steady 0.092 [0.015,0.176] 

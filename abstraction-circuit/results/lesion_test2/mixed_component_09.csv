@@ -1,0 +1,11 @@
+"seed","lesion","measure","value"
+9,"mixed_component","steady",0.9656
+9,"mixed_component","inference",0.891156462585034
+9,"mixed_component","order2",0.795918367346939
+9,"mixed_component","order3",0.918367346938776
+9,"mixed_component","order4",0.959183673469388
+9,"mixed_component","first",0.0612244897959184
+9,"mixed_component","preP.dec_context",0.998188405797101
+9,"mixed_component","preP.ccgp_context",0.996866414835165
+9,"mixed_component","var_pfc",0.13533799468973
+9,"mixed_component","var_hpc",0.152768667255108
