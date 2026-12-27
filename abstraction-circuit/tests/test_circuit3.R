@@ -1,0 +1,8 @@
+setwd(if (file.exists("R/build3.R")) "." else ".."); MIX <<- 1; source("R/build3.R")
+test_that("MIX=1 is exactly version 2", { b <- run(circuit_init(P3,5), P3, 200, list(rec=1), 5); source("R/build2.R"); a <- run(circuit_init(P3,5), P3, 200, list(rec=1), 5)
+  expect_identical(a$trials, b$trials); expect_identical(a$state$W, b$state$W); expect_identical(a$postP, b$postP) })
+MIX <<- 4; source("R/build3.R")
+test_that("a larger PFC keeps inputs per cell, Dale's law and the 80/20 split", { s <- circuit_init(P3, 5); W <- matrix(s$W, NP3); expect_equal(NE3, 400); expect_equal(NP3, 500); n <- function(j) mean(rowSums(W[,j] != 0))
+  expect_equal(n(1:80), 16, tolerance=.05); expect_equal(n(81:400), 16, tolerance=.05); expect_equal(n(401:500), 8, tolerance=.05)
+  o <- run(s, P3, 200, list(), 5); W <- matrix(o$state$W, NP3); expect_true(all(W[,1:400] >= 0)); expect_true(all(W[,401:500] <= 0)); expect_true(all(is.finite(W))) })
+test_that("context still reaches the circuit only through outcomes", { s <- circuit_init(P3, 5); g <- function(ctx) run(s, P3, 1, list(rec=1), 5, sched=list(ctx=ctx, stim=0L)); a <- g(1); b <- g(2); expect_identical(a$postP, b$postP); expect_identical(a$trials$p, b$trials$p) })
