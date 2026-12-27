@@ -1,0 +1,7 @@
+                     101  102  103  104
+EF after EF         0.50 0.93 0.80 0.93
+EF after old        0.53 0.80 0.52 0.90
+old pairs after EF  0.71 0.90 0.77 0.50
+old pairs after old 0.64 0.83 0.79 0.47
+        EF after EF        EF after old  old pairs after EF old pairs after old 
+              0.790               0.687               0.716               0.682 

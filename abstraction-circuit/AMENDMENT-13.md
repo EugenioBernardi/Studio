@@ -35,3 +35,38 @@ References, labelled as not circuits: an additive error-driven learner (expected
 
 ## Plan
 Pilot on seeds 101-104, intact circuit only, to see whether the premises are learned in 12,000 trials; if not, 24,000 (the length used for the first task), nothing else. Then a fixed plan for 20 seeds with the lesions. Tested against 0.5 or against sham, paired by seed, Holm over the primary contrasts.
+
+## Pilot, seeds 101-104 (27 December 2026)
+12,000 trials are enough: premises 0.923 (all four at least 0.86). B>D and G>I: 0.655 (0.83, 0.62, 0.48, 0.69).
+**The linking test was not valid as designed:** after 100 trials E>F itself was chosen only 0.36 of the time. In training E always lost and F always won, so the new fact first has to overturn that.
+
+**Change made after seeing this:** E>F is trained until it is learned (at least 0.80 of the last 100 trials, checked every 100 trials, at most 3,000), and sham gets the same number of trials for that seed. Fixed 100 and 500 trials stay as secondary time points. Seeds that never learn E>F are reported and cannot be counted as linking. Tried first on the same four pilot circuits.
+
+### Pilot, reread with enough probes
+The first probes were too few (8 for E>F, 16 for B>D and G>I; single probes are nearly all-or-none). Now about 120 for each key measure. Same four circuits: premises 0.855, B>D and G>I 0.645, E>F after linking 0.646 (0.51, 0.78, 0.56, 0.74), against 0.229 after sham.
+First-list items chosen across lists: trained 0.437, linked 0.435, sham 0.345. Linking to criterion also cost old knowledge (premises 0.855 to 0.684; sham 0.783). Exploratory: the new fact is not simply held as a separate context (0.79 after E>F trials, 0.69 after old pairs).
+The conjunctivity index was wrong once probe numbers differed between displays; fixed and tested before use.
+
+## Plan for 20 seeds, fixed now
+**Seeds 201-220**, never used. Version 1, frozen, nothing tuned.
+
+Training conditions, 12,000 trials each: intact; hippocampus silenced; Hebbian learning blocked; lists intermixed instead of in blocks.
+Test-time lesions of the intact circuits: hippocampus silenced; the same share of random PFC excitatory cells silenced as in the first task (20%); gates always open.
+Linking to criterion with matched sham: intact; intermixed; and intact circuits with Hebbian learning blocked during linking.
+
+**Gate:** at least 15 of 20 intact seeds with premises at or above 0.80 (last 2,000 trials). Otherwise the lesions are not used to judge the theories.
+
+**Primary contrasts** (all 20 seeds, two-sided exact sign-flip test, Holm over the 6; interval = bootstrap 95%):
+1. Intact B>D and G>I against 0.5.
+2. Linking: across-list choice, linked minus sham.
+3. Hippocampus silenced in training minus intact, B>D and G>I.
+4. Hippocampus silenced at test minus random PFC silencing, B>D and G>I.
+5. PFC conjunctivity against B>D and G>I over seeds (Spearman, permutation test; predicted negative).
+6. Linking effect, blocks minus intermixed.
+
+**Reading rules**
+- Contrast 2 counts as a test of reorganisation only in seeds whose probed E>F is above 0.5 after linking. With fewer than 10 such seeds: "not testable, the circuit cannot take in the new fact".
+- "Linking present" needs contrast 2 above zero **and** the conflict pairs above 0.5. A positive contrast 2 alone can come from sham getting worse, as in the pilot, so linked minus trained is shown beside it.
+- For 3 and 4 the premises are shown beside the inference. If premises fall too, the lesion is not specific to inference.
+- Hebbian blocking during linking is interpreted only if linking is present.
+- No effect is claimed from a non-significant result; intervals are given.
