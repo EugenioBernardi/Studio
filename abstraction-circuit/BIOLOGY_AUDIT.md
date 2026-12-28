@@ -24,7 +24,7 @@ The circuit is the instrument. An element matters here if its simplification cou
 | **Gate freezes the cell** (found later) | A closed gate slows a maintenance cell 200-fold and shrinks its noise | Memory is held by design: strongly favours activity-based memory | Bistable NMDA-like current, normal cell dynamics (version 2) |
 | **Dense maintenance activity** (found later) | About 84% of maintenance cells active at once | Geometry and capacity of the PFC code | Stronger inhibition, sparser codes |
 | **k-winners-take-all** in dentate, CA3 and striatum | Exact ranking of cells, not a circuit | Fixes sparseness by decree | Explicit inhibitory interneurons |
-| **Metaplasticity never recovers** | Plasticity declines without limit | A mature circuit may not learn a third context: stability bought at the price of flexibility | Bounded, reversible cascade or synaptic tagging |
+| **Metaplasticity never recovers** | Plasticity declines without limit | Tested in amendment 14: 12 of 20 trained circuits learned a third rule, and resetting the counters did not help | Bounded, reversible cascade or synaptic tagging |
 | **Fixed trial clock** | Gates act at phase boundaries; choice is read at the end of the stimulus | Timing is supplied by the design, not learned | Continuous gating and accumulation to threshold |
 | **Policy term (choice minus its probability)** | Needs an efference copy of choice probability at the synapse | Learning efficiency | Dopamine-dependent spike-timing rules |
 | **Symmetric dopamine** | Negative errors as strong as positive ones | Learning from errors | Rectified dips; separate D1 and D2 rules |

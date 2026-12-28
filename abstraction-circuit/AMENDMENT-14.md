@@ -39,3 +39,13 @@ Seeds that learned the original task (18 of 20); all 20 shown and also reported.
 4. B inference on conflict items minus 0.5, intact.
 5. B inference on conflict items, reopened minus intact. (Changed from steady accuracy before any real run: the script check, on an untrained circuit and the reference learner only, showed that steady accuracy does not separate inference from fast relearning.)
 Everything else is descriptive. A learner that treats every stimulus separately is run on the same schedules as a reference, not a circuit.
+
+## Result (28 December 2026)
+Full output: `results/newrules_summary.txt`. Primary contrasts, 18 seeds that learned the original task, Holm-corrected:
+1. Cross-set inference .717 [.655, .771], p = .0002. **Held.**
+2. PFC cross-set context decoding .821 [.771, .869], p < .0001. **Held.**
+3. Untaught context .223 [.159, .293], p < .0001. **Held** (taught action carried over).
+4. Third rule, conflict inference .682 [.615, .740], p = .0004. **Above 0.5, against my expectation of failure.**
+5. Reopened minus intact .021 [-.031, .072], p = .45. **Prediction of a benefit failed.**
+
+**Criterion for a third rule: MISSED**, 12 of 20 seeds (15 needed); naive 4, reopened 9. Freezing Hebbian codes improved cross-set inference by .125, against the fast-plasticity prediction; at 12,000 trials it cost rule 3 .035 and helped conflict items .108. Runs at 12,000 trials are not compared with the criterion reached at 24,000.

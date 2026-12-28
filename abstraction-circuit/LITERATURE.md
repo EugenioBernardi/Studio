@@ -48,7 +48,7 @@ Tang 2026 (10.1038/s41593-026-02491-x): the journal version could not be opened;
 Blocking:
 1. Finish the learning-time lesions, predictive-map test and sensitivity runs.
 2. Replace or justify the riskiest simplifications: cell-by-cell mean subtraction called inhibition, no PFC recurrent learning, 1 s cell time constant (`BIOLOGY_AUDIT.md`).
-3. Generalise beyond one task: at least a third context and new stimuli. Metaplasticity that never recovers may fail here.
+3. Generalise beyond one task. Done 28 December 2026 (amendment 14): context extends to new stimuli; a third rule missed its criterion (12 of 20).
 4. Compare with data, not only with other models: switch curves and error-trial geometry from Bernardi 2020.
 5. A causal geometry test that removes the whole redundant context code, with a matched control.
 6. Read the closest papers in full, above all CogLinks, Bhatia, Wang-Johnston-Fusi and Tang.

@@ -19,7 +19,7 @@ seeds_plot <- function(d, xlab, ref=.5, title=NULL, sub=NULL) { s <- d[!is.na(v)
 K <- fread("results/confirm_all.csv"); K1 <- K[cond=="frozen"][order(seed)]; LT <- fread("results/lesion_test_all.csv"); LL <- rd("results/lesion_learn"); RF <- fread("results/references/all.csv")
 V2 <- rd("results/confirm2", "^frozen"); V2 <- V2[trials==48000]; TI <- rd("results/ti_confirm", "^[^p]"); CT <- rd("results/contiguity_confirm"); MS <- rd("results/map_shift"); SE <- if (dir.exists("results/sensitivity")) rd("results/sensitivity") else data.table()
 g1 <- function(k, m) { a <- LT[lesion==k & measure==m][order(seed)]; setNames(a$value, a$seed) }
-SENS_DONE <- nrow(SE) == 140; LV <- rd("results/lesion2_test"); l2 <- function(k, m="inference") { a <- LV[lesion==k][order(seed)]; b <- LV[lesion=="intact"][order(seed)]; stopifnot(identical(a$seed, b$seed)); a[[m]] - b[[m]] }
+NRL <- rd("results/newrules", "^B_intact")[measure=="learned3", sum(value)]; SENS_DONE <- nrow(SE) == 140; LV <- rd("results/lesion2_test"); l2 <- function(k, m="inference") { a <- LV[lesion==k][order(seed)]; b <- LV[lesion=="intact"][order(seed)]; stopifnot(identical(a$seed, b$seed)); a[[m]] - b[[m]] }
 ```
 
 ## Plain statement
@@ -36,12 +36,13 @@ SENS_DONE <- nrow(SE) == 140; LV <- rd("results/lesion2_test"); l2 <- function(k
 **What they do not show**
 
 - That the circuit *uses* its abstract geometry. Removing the PFC context code did no more harm than removing a similarly large part of other activity.
+- That it grasps the rule behind the task. It applied an inferred context to stimuli learned later, but did not work out that a new stimulus must reverse too. Only `r NRL` of 20 seeds learned a third rule; 15 were required.
 - That it reasons over relations. It learned the pairs of an ordered list but inferred untrained pairs only weakly, and one new fact did not link two lists.
 - That the result survives more biological assumptions. A more realistic version passed the same criterion in only `r V2[,sum(learned)]` of 20 seeds, although every seed inferred above chance.
 - That learned gating is dispensable. The simpler circuit managed without it; the more biological one, once trained, did not.
 - That the brain works this way. A lesion that has no effect here is a statement about this circuit.
 
-"Abstraction" below means inferring a hidden context and applying it to known stimuli, and, in the last experiments, grouping by time and relational inference. Binding, prefrontal hierarchy, schemas, analogy and language were **not tested**.
+"Abstraction" below means inferring a hidden context and applying it to stimuli not yet seen in it, and, in later experiments, grouping by time, relational inference, new stimuli and a third rule. Binding, prefrontal hierarchy, schemas, analogy and language were **not tested**.
 
 ## Task
 
@@ -164,6 +165,23 @@ seeds_plot(r, "Chance of choosing the correct item", .5) + scale_x_continuous(li
 - None of the six registered contrasts was significant after correction. The control lesion of random PFC cells abolished choice altogether, so the comparison of the hippocampus with it is uninformative.
 - Exploratory: pairs with an end item, which reward history alone can solve, were better (0.73) than inner pairs (0.60). The circuit seems to track how often each item won.
 
+## New stimuli and a third rule
+
+The 20 trained simpler circuits, unchanged, met two new stimuli (E, F) and then, separately, a third rule for the four old ones (after Collins & Frank 2013). Predictions, lengths and tests were fixed beforehand; there was no tuning. Averages use the `r K1[,sum(learned)]` seeds that had learned the original task; the figure shows all 20.
+
+```{r newrules, fig.height=5}
+NR <- rd("results/newrules"); L18 <- K1[learned==1, seed]; nr <- function(k, m, s=L18) { z <- NR[cond==k & measure==m & seed %in% s][order(seed)]; setNames(z$value, z$seed) }; A20 <- 1:20
+r <- rbind(data.table(g="First new stimulus after a switch", v=nr("A2_intact","cross",A20)), data.table(g="Same, sensory and memory codes frozen", v=nr("A2_codes","cross",A20)), data.table(g="Same, dopamine-gated learning off", v=nr("A2_slow","cross",A20)), data.table(g="Context decoder: old to new stimuli, PFC", v=nr("A2_intact","pfc_cross",A20)), data.table(g="New stimuli in the context never taught", v=nr("A1","untaught",A20)), data.table(g="Third rule: inference on conflict items", v=nr("B_intact","conf_inf",A20)), data.table(g="Same, plasticity reopened", v=nr("B_reopen","conf_inf",A20)), data.table(g="Same, untrained circuit", v=nr("B_naive","conf_inf",A20)), data.table(g="Same, relearning each stimulus (not a circuit)", v=nr("B_perstim","conf_inf",A20))); r[, g := factor(g, rev(unique(g)))]
+seeds_plot(r, "Proportion correct", .5) + scale_x_continuous(limits=c(0,1))
+```
+
+- **An inferred context reaches new stimuli.** After a switch shown only by old stimuli, the first response to E or F was right `r f3(nr("A2_intact","cross"))` of the time (corrected p < 0.001). A context decoder trained on old stimuli worked on new ones in PFC, `r f3(nr("A2_intact","pfc_cross"))` (p < 0.001).
+- **The rule "everything reverses" does not.** Taught E and F in one context only, the circuit repeated the taught action in the other: `r f3(nr("A1","untaught"))` correct, below 0.5 in every seed (p < 0.001).
+- **New content needs dopamine-gated learning, not new codes.** Freezing the Hebbian codes *raised* first responses by `r f3(nr("A2_codes","cross")-nr("A2_intact","cross"))`, against our prediction. Without dopamine-gated learning they fell to `r f3(nr("A2_slow","cross"))`.
+- **Costs and limits.** Steady accuracy on the old stimuli was `r f3(nr("A2_intact","old_steady"))` with new ones present, against `r f3(K1[learned==1,steady])` before. It was as low with all plasticity off (`r f3(nr("A2_all","old_steady"))`), so overwriting is not the whole reason. An untrained circuit given the same 8,000 trials ended close behind (`r f3(nr("A2_naive","cross"))`): earlier training mainly gave a head start.
+- **Third rule: criterion missed.** `r sum(nr("B_intact","learned3",A20))` of 20 seeds learned all three rules; 15 were required. Inference on conflict items, where the majority answer is wrong, was still `r f3(nr("B_intact","conf_inf"))` (p < 0.001), against `r f3(nr("B_perstim","conf_inf"))` for a learner that relearns each stimulus. Untrained circuits given the same trials: `r sum(nr("B_naive","learned3",A20))` of 20 seeds.
+- **No sign that mature codes were the obstacle.** Resetting metaplasticity did not improve inference (`r f3(nr("B_reopen","conf_inf")-nr("B_intact","conf_inf"))`, p = 0.45) and at first cost accuracy on conflict items (`r f3(nr("B_reopen","conf_t1")-nr("B_intact","conf_t1"))` in the first sixth). This does not support our explanation, that stable codes would block a new rule.
+
 ## The more biological version
 
 Version 1 has three shortcuts that matter: closed gates almost freeze PFC memory cells, inhibition of the striatal input is a cell-by-cell subtraction, and PFC recurrence does not learn. Version 2 replaces all three.
@@ -196,12 +214,12 @@ seeds_plot(SE[, .(g, v=steady)], "Steady accuracy", .8, NULL, "Right: seeds that
 
 | Proposal | Prediction written beforehand | Result in this circuit | Reading |
 |---|---|---|---|
-| **Abstract geometry** | Context CCGP above null, falls on errors; removing the context axis hurts more than a control | First part held. Second did not survive a better matched control | Present and tracks behaviour; causal role **not shown** |
+| **Abstract geometry** | Context CCGP above null, falls on errors; removing the context axis hurts more than a control | First part held. Second did not survive a better matched control | Present, tracks behaviour and extends to new stimuli; causal role **not shown** |
 | **Mixed selectivity** | High shattering; removing the stimulus x context part hurts | Shattering high; removal no worse than control | Specific role **not shown** |
 | **Predictive map** | Hippocampal code follows transitions more than reward | Opposite, 20 of 20 seeds | Prediction **failed** |
 | **Meta-RL** | With slow learning frozen, inference persists; without dopamine it never forms | Both held | **Consistent**, but the theory's core, learned PFC recurrence, was absent; with it switched on, 14 of 20 learned |
 | **Gating** | Disrupting the gate impairs carrying context | Closed gates abolish it. Always-open gates spare it at test, and 19 of 20 seeds learn with them | Access to memory needed. Learned gating not needed in the simpler circuit, but always-open gates cost 0.35 at test in the more biological one: **unresolved** |
-| **Fast plasticity** | Blocking it at test removes inference | No change at test; 0 of 20 learn without it | Needed to **build**, not to use |
+| **Fast plasticity** | Blocking it at test removes inference | No change at test; 0 of 20 learn without it. Not needed to attach new stimuli to known contexts | Needed to **build**, not to use or extend |
 | **Grouping by time** | Groups form without reward | Confirmed on 20 seeds | **Supported** as sufficient; use not shown |
 | **Relational memory** | One new fact reorganises two lists; hippocampal lesion spares pairs, not inference | No linking; lesion did not spare pairs or lower inference | **Not supported** here |
 
@@ -209,7 +227,7 @@ Together: in this circuit, **building an abstraction and using it depend on diff
 
 ## Limitations
 
-- **Task.** Two contexts, four familiar stimuli. No third context or new stimuli.
+- **Task.** The theory tests use two contexts and four familiar stimuli. New stimuli and a third rule were tested only behaviourally, apart from one decoder, and contexts were never cued.
 - **Mismatch with recordings.** In monkeys, context stays abstract mainly in the hippocampus once the stimulus appears, and falls to chance in dorsolateral PFC (Bernardi et al. 2020). Here PFC stays abstract (CCGP `r f3(g1("intact","postP.ccgp_context"))`) and the hippocampus does not (`r f3(g1("intact","postH.ccgp_context"))`). The circuit should not be used to say which area holds the abstraction. Only published values were compared, not the recordings.
 - **Geometry of trained circuits rests on 19 seeds.** Seed 1, which did not learn, never answered one condition correctly, so its geometry could not be computed.
 - **Biology.** Rate units, fixed trial clock, exact sparseness set by ranking cells, compressed time, very dense PFC activity (about 84% of memory cells), metaplasticity that never recovers.
@@ -220,7 +238,7 @@ Together: in this circuit, **building an abstraction and using it depend on diff
 
 ## Changes made after seeing results
 
-All `r sum(grepl("^\\| *[0-9]+ *\\|", readLines("CHANGELOG.md")))` entries are in `CHANGELOG.md`; predictions are in `PREREGISTRATION.md` and `AMENDMENT-1` to `13`. The most consequential:
+All `r sum(grepl("^\\| *[0-9]+ *\\|", readLines("CHANGELOG.md")))` entries are in `CHANGELOG.md`; predictions are in `PREREGISTRATION.md` and `AMENDMENT-1` to `14`. The most consequential:
 
 1. Metaplasticity was added after tuning runs drifted, before the confirmation seeds.
 2. Random PFC perturbation and PFC recurrent plasticity were switched off during tuning.
