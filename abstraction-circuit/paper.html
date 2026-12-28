@@ -483,9 +483,10 @@ one circuit in which each proposal corresponds to a part or a property
 that can be removed, wrote the predictions first, and asked two
 questions of each: is it needed to <em>build</em> the abstraction, and
 is it needed to <em>use</em> it once built?</p>
-<p>The circuit is an instrument, not a proposal of its own. We make no
-claim that its learning rules are new. Unsuccessful predictions, and a
-more biological version that failed, are reported in full.</p>
+<p>The circuit is an instrument, not a proposal of its own. Its purpose
+is to generate hypotheses that experiments can test. We make no claim
+that its learning rules are new. Unsuccessful predictions, and a more
+biological version that failed, are reported in full.</p>
 </div>
 <div id="methods" class="section level2">
 <h2>Methods</h2>
@@ -1033,41 +1034,158 @@ disagree</td>
 </tbody>
 </table>
 <p>In one circuit, what builds an abstraction and what expresses it came
-apart (Table 2). Local plasticity, both dopaminergic and Hebbian, was
-indispensable while the hidden context was being discovered and
-dispensable afterwards. Hippocampal activity was needed at both
-stages.</p>
-<p>The experiments with new stimuli show how far this abstraction goes.
-An inferred context was applied to later-learned items, which is more
-than a set of stored associations for four stimuli. Untrained circuits
-given the same trials did about as well, however, so this shows what the
-circuit can do and not that an earlier abstraction speeds or improves
-later inference. And the relation between the contexts, that every
-action reverses, was never extracted. The circuit transfers a state and
-not a rule. They also narrow the role of fast plasticity: it was needed
-to discover the contexts, not to attach new content to them.</p>
-<p>The second message is methodological. Our circuit had an almost
-perfectly abstract prefrontal code that weakened on errors, the
-signature often taken to link geometry to behaviour. Yet a better
-matched removal showed no specific cost. It also formed abstract groups
-from timing alone, with no relevant consequence for value in 40
-circuits. Replaying related content moved some value, but little. An
-abstract format can therefore be a by-product of learning. In
-recordings, showing that a code is <em>used</em> would call for
-perturbations matched for how much activity they remove. Our own first
-control was not. Causal work is moving in this direction: in a preprint,
-disturbing the timing of CA1 inhibition altered one dimension of a
-disentangled hippocampal code and raised errors (Tang et al., 2025).
-That experiment targeted the temporal dimension and not context, and the
-link between generalisation across mazes and behaviour was a
-correlation.</p>
-<p>The third concerns modelling. In the simpler circuit, gates that
-never closed spared inference and cost some steady accuracy; in the more
-biological one they removed most of the ability to infer. Had we stopped
-at the version that worked, we would have understated the role of gating
-because of a convenient assumption about memory cells. As the second
-version failed its criterion, this is a caution and not a finding about
-gating.</p>
+apart (Table 2). A model of this kind cannot show how the brain works.
+Its use is to turn theories into experiments that could prove them
+wrong. We therefore organise the discussion around four predictions, and
+state for each what is already known (Table 3). We searched for earlier
+tests in December 2026; the search was targeted and not systematic.</p>
+<table>
+<caption><strong>Table 3.</strong> Predictions of the circuit, results
+that would count against them, and existing evidence.</caption>
+<colgroup>
+<col width="22%" />
+<col width="42%" />
+<col width="15%" />
+<col width="19%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Experiment</th>
+<th align="left">The circuit predicts</th>
+<th align="left">Would count against it</th>
+<th align="left">Already known</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left"><strong>1.</strong> In trained animals, block dopamine
+signals or hippocampal plasticity while new items are added to a known
+hidden context</td>
+<td align="left">Without hippocampal plasticity, familiar and new items
+are both spared. Without any plasticity, familiar items are spared but
+new ones are not learned. Without dopamine signals alone, new items are
+not learned and familiar ones suffer too</td>
+<td align="left">New items are learned without dopamine signals, or lost
+without hippocampal plasticity</td>
+<td align="left">Familiar items: in line, in mice. New items: we found
+no test</td>
+</tr>
+<tr class="even">
+<td align="left"><strong>2.</strong> Teach a new item in one hidden
+context only, then switch</td>
+<td align="left">The old answer is carried over, below chance. The
+context is transferred, the rule that everything reverses is not</td>
+<td align="left">Reversal of the new item at its first showing</td>
+<td align="left">People can learn a related inference, with many errors.
+We found no test with hidden contexts or in patients</td>
+</tr>
+<tr class="odd">
+<td align="left"><strong>3.</strong> Group items by time alone, then
+change the value of one</td>
+<td align="left">A group code forms, but its strength does not predict
+how far value spreads. Look-alike items do share value</td>
+<td align="left">More spread in those with a stronger group code</td>
+<td align="left">A related study in people points the other way</td>
+</tr>
+<tr class="even">
+<td align="left"><strong>4.</strong> Disturb only the abstract code,
+against a disturbance matched for the activity removed</td>
+<td align="left">Little loss specific to inference</td>
+<td align="left">Inference collapses while other performance is
+spared</td>
+<td align="left">Whole regions have been disturbed. We found no matched
+test of the code itself</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Prediction 1: attaching new content needs dopamine-gated
+learning, not hippocampal plasticity.</strong> Both forms of plasticity
+were indispensable while the hidden context was being discovered.
+Afterwards, neither was needed to apply it to familiar items. Adding new
+items separated the two (descriptive comparisons). Freezing the sensory
+and memory codes did no harm. Freezing everything left familiar items
+intact (steady accuracy 0.76 (0.72 to 0.79), against 0.74 (0.69 to 0.78)
+with all plasticity) but new ones were barely learned (0.56 (0.51 to
+0.61) against 0.76 (0.70 to 0.82)). Removing dopamine-gated learning
+alone was worse: new items were not learned (0.54 (0.51 to 0.58)) and
+accuracy on familiar ones fell as well (0.46 (0.37 to 0.55)). A likely
+reason, not tested, is that the codes kept changing while their readout
+could not follow. Experiments in mice support the part about familiar
+items. In a preprint, inhibiting dopamine neurons at the outcome, or
+CaMKII in the amygdala, impaired initial learning but largely spared
+reversal in expert animals (Lee et al., 2025). Silencing the ventral
+hippocampus impaired the experts, while inhibiting CaMKII there did not,
+and mice that lacked forebrain CaMKII from the start learned a stable
+task but not fast reversal. Hattori et al. (2023) reported a similar
+shift in orbitofrontal cortex, and silencing the ventral hippocampus
+after training impairs hidden-state inference (Mishchanchuk et al.,
+2024). This agreement is not a confirmation of our circuit, since other
+models predict it too. The test with new items would be more specific.
+For the clinic, it suggests that a general loss of plasticity and a loss
+of hippocampal activity should look different: the first should spare
+long-used rules and impair new content, the second should impair both.
+Drugs that block NMDA receptors are a poor tool here, because they may
+also disturb the persistent activity that holds the context.</p>
+<p><strong>Prediction 2: a context can be transferred without the rule
+behind it.</strong> An inferred context was applied to items learned
+later, which is more than a set of stored associations for four stimuli.
+Untrained circuits given the same trials did about as well, however, so
+this shows what the circuit can do and not that an earlier abstraction
+improves later inference. And when a new item had been taught in one
+context only, the circuit carried its answer into the other, where it
+was wrong. People may well do better. In a related task without hidden
+contexts, participants learned to infer the value of a novel, unchosen
+stimulus from the abstract contingency, but only after many errors and
+with marked individual differences (Cox &amp; Fiez, 2020). In another,
+items whose outcomes had reversed together were later treated as
+equivalent only by participants who had noticed the relation (Liljeholm
+&amp; Balleine, 2010). If people reverse the new item at once, they use
+something that this circuit lacks, such as an explicit representation of
+the rule. The test needs only behaviour, so it could be run in patients.
+Those with unilateral hippocampal sclerosis were less able than controls
+to use the structure of a reversal task (Vilà-Balló et al., 2017). Our
+circuit makes no separate prediction for frontal, hippocampal and basal
+ganglia damage.</p>
+<p><strong>Prediction 3: a group code can form without value following
+it.</strong> Closeness in time was enough to create abstract groups, yet
+a change in the value of one member did not spread to the other to a
+relevant degree, although the same test detected spread between
+look-alike items. Existing evidence in people points the other way.
+After learning a temporal community structure, participants assumed that
+members of a community share properties, and those with a more faithful
+community code in the hippocampus did so more (Pudhiyidath et al.,
+2022). Value also spreads between associated items, a bias predicted by
+hippocampal activity and by reactivation of the associated memory
+(Wimmer &amp; Shohamy, 2012). These studies are correlational. The first
+asked for explicit judgements about properties, and the second paired
+items directly, so neither repeats our test. But if value follows the
+code in people under our conditions, the circuit is wrong on this point
+and lacks a step that reads the code out. Reactivation of the partner is
+a candidate. Replay had only a small effect here, which we could not tie
+to the group code. Measuring code strength and reactivation in the same
+participants would separate the two accounts.</p>
+<p><strong>Prediction 4: an abstract code can be present without being
+used.</strong> Our circuit had an almost perfectly abstract prefrontal
+code that weakened on errors, the signature often taken to link geometry
+to behaviour. Yet a better matched removal showed no specific cost. This
+prediction rests on an exploratory analysis and is the weakest of the
+four. Causal work is moving in this direction. Ultrasound stimulation of
+the human hippocampus left no detectable inference from a learned
+relational structure, reduced learning of the structure from experience,
+and did not measurably affect learning of preferences (Pan et al.,
+2026). In a preprint, disturbing the timing of CA1 inhibition altered
+one dimension of a disentangled hippocampal code and raised errors (Tang
+et al., 2025). The first disturbed a region and not a code, and the
+second targeted the temporal dimension and not context. To show that a
+code is <em>used</em>, a perturbation must be matched for how much
+activity it removes. Our own first control was not.</p>
+<p><strong>A caution about models.</strong> In the simpler circuit,
+gates that never closed spared inference and cost some steady accuracy;
+in the more biological one they removed most of the ability to infer.
+Had we stopped at the version that worked, we would have understated the
+role of gating because of a convenient assumption about memory cells.
+The second version failed its criterion, so we derive no prediction
+about gating from it.</p>
 <div id="limitations" class="section level3">
 <h3>Limitations</h3>
 <ul>
@@ -1111,10 +1229,13 @@ at a time.</li>
 <h3>Conclusion</h3>
 <p>A circuit limited to local learning can discover a hidden context and
 apply it to stimuli it has not yet seen there, including stimuli learned
-later. Doing so required plasticity to build the abstraction and
-hippocampal activity to express it. Whether abstract geometry does
-causal work, and how a brain moves from forming abstractions to
-reasoning with them, remain open.</p>
+later. Building this abstraction required plasticity; expressing it
+required hippocampal activity; and an abstract code was no guarantee of
+use. These are statements about a model. Their value lies in the
+experiments they suggest, of which the learning of new items under
+selective loss of dopamine signals or of hippocampal plasticity, and the
+transfer of an item taught in one hidden context only, seem to us the
+most informative.</p>
 </div>
 </div>
 <div id="code-data-and-use-of-ai" class="section level2">
@@ -1157,7 +1278,7 @@ prefrontal cortex and basal ganglia. <a href="https://doi.org/10.1073/pnas.13035
 <strong>[A]</strong></li>
 <li>Lee et al. (2025). Experience shifts value updating from synaptic
 plasticity to neural dynamics. <a href="https://doi.org/10.64898/2025.11.30.691382" class="uri">https://doi.org/10.64898/2025.11.30.691382</a>
-<strong>[Q]</strong> Preprint.</li>
+<strong>[P]</strong> Preprint.</li>
 <li>Liu et al. (2021). Experience replay is associated with efficient
 nonlocal learning. <a href="https://doi.org/10.1126/science.abf1357" class="uri">https://doi.org/10.1126/science.abf1357</a>
 <strong>[P]</strong></li>
@@ -1199,6 +1320,22 @@ Formation. <a href="https://doi.org/10.1016/j.cell.2020.10.024" class="uri">http
 <li>Wimmer &amp; Shohamy (2012). Preference by Association: How Memory
 Mechanisms in the Hippocampus Bias Decisions. <a href="https://doi.org/10.1126/science.1223252" class="uri">https://doi.org/10.1126/science.1223252</a>
 <strong>[A]</strong></li>
+<li>Liljeholm &amp; Balleine (2010). Extracting Functional Equivalence
+from Reversing Contingencies. <a href="https://doi.org/10.1037/a0016484" class="uri">https://doi.org/10.1037/a0016484</a>
+<strong>[F]</strong></li>
+<li>Pudhiyidath et al. (2022). Representations of Temporal Community
+Structure in Hippocampus and Precuneus Predict Inductive Reasoning
+Decisions. <a href="https://doi.org/10.1162/jocn_a_01864" class="uri">https://doi.org/10.1162/jocn_a_01864</a>
+<strong>[P]</strong></li>
+<li>Cox &amp; Fiez (2020). Abstract inference of unchosen option values.
+<a href="https://doi.org/10.1111/ejn.14577" class="uri">https://doi.org/10.1111/ejn.14577</a>
+<strong>[A]</strong></li>
+<li>Vil&lt;U+00E0&gt;-Ball&lt;U+00F3&gt; et al. (2017). Unraveling the
+Role of the Hippocampus in Reversal Learning. <a href="https://doi.org/10.1523/JNEUROSCI.3212-16.2017" class="uri">https://doi.org/10.1523/JNEUROSCI.3212-16.2017</a>
+<strong>[A]</strong></li>
+<li>Pan et al. (2026). Causal role of human hippocampus in relational
+structure learning and inference. <a href="https://doi.org/10.1038/s41562-026-02627-w" class="uri">https://doi.org/10.1038/s41562-026-02627-w</a>
+<strong>[P]</strong></li>
 </ul>
 </div>
 

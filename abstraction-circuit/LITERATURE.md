@@ -133,3 +133,10 @@ From the reports only; the papers below have not been read in full.
 - Wimmer & Shohamy 2012, https://doi.org/10.1126/science.1223252 (abstract only): value spreads between associated items through the hippocampus.
 - Moustafa et al. 2010, https://doi.org/10.1016/j.bandc.2010.07.013 (abstract only): model of acquired equivalence in hippocampal and striatal patients.
 - Liu et al. 2021, https://doi.org/10.1126/science.abf1357 (via PubMed, main text read, not the supplement): replay of paths not taken after reward goes with nonlocal learning.
+
+## Have the predicted experiments been done? (28 December 2026)
+Targeted searches in Firecrawl's paper index, Undermind and PubMed; not systematic. Absence below means "not found".
+1. **Plasticity blocked in experts.** Largely done for familiar items: Lee et al. 2025 (preprint, 10.64898/2025.11.30.691382, passages read), Hattori et al. 2023. Adding new items to a known hidden context under such blockade: not found.
+2. **Item taught in one hidden context.** Not found. Near: Cox & Fiez 2020 (10.1111/ejn.14577, abstract), Liljeholm & Balleine 2010 (10.1037/a0016484, read in full). Patients: Vila-Ballo et al. 2017 (10.1523/JNEUROSCI.3212-16.2017, abstract).
+3. **Time-made groups and spread.** Close precedent, against the circuit: Pudhiyidath et al. 2022 (10.1162/jocn_a_01864, passages). It tested property judgements, not a change of value. Also Yu & Zhao 2018 (10.1016/j.cognition.2018.08.015, abstract), not cited.
+4. **Matched disturbance of an abstract code.** Not found. Region-level: Pan et al. 2026 (10.1038/s41562-026-02627-w, passages); Marche et al. 2026 in macaques (10.1038/s41467-025-65766-0, abstract), not cited.

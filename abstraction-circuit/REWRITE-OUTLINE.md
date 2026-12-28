@@ -69,12 +69,17 @@ Main message: *nothing in the inputs, targets or wiring gives the context away.*
 
 This order differs from the draft: new stimuli move up to 3, because they show what was learned before you ask how it is coded. Figures 3, 6 and 9 can go to the supplement.
 
-## Discussion (5 paragraphs)
-1. **Answer.** The three claims, in plain words.
-2. **Building against expressing.** Agreement with Hattori 2023, Lee 2025 (preprint) and Mishchanchuk 2024. Your clinical reading belongs here: the model suggests that damage before and after learning should look different. Label it as a prediction.
-3. **Code against use.** What recordings can and cannot show; what a proper test needs (perturbations matched for the activity removed). Admit that your first control was not matched.
-4. **Shortcuts.** The gating disagreement, and why the failed version is worth reporting.
-5. **Limits and what would change your mind.**
+## Discussion (built around four testable predictions)
+Frame: the model generates hypotheses; each prediction comes with what would count against it and what is already known. Strongest and most open first.
+
+| # | Prediction | Already known | How open |
+|---|---|---|---|
+| 1 | In trained animals, blocking hippocampal plasticity spares familiar and new items; blocking all plasticity spares familiar items but not new ones; blocking dopamine signals alone harms both | Familiar items: in line in mice (Lee 2025, preprint; Hattori 2023; Mishchanchuk 2024) | **New items: open** |
+| 2 | An item taught in one hidden context is answered wrongly after a switch: 0.22 correct | People can learn a related inference with many errors (Cox & Fiez 2020), or notice linked items (Liljeholm & Balleine 2010) | **Open** with hidden contexts and in patients. Behaviour only |
+| 3 | A time-made group code does not predict how far value spreads | **Points against the model:** a more faithful hippocampal community code went with more property inference (Pudhiyidath 2022); value spreads by reactivation (Wimmer & Shohamy 2012) | Partly done. Open for implicit value change |
+| 4 | Disturbing only the abstract code costs little inference | Regions disturbed, not codes (Pan 2026; Tang 2025, preprint) | Open, but rests on an exploratory result |
+
+Then: a caution about models (gating), limits, conclusion. Never call these experiments "new": the search was targeted, not systematic.
 
 # What reviewers are likely to attack
 
