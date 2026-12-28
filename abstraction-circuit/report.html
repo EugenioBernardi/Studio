@@ -2005,7 +2005,17 @@ not enough to reason with it.</p>
 <h2>Limitations</h2>
 <ul>
 <li><strong>Task.</strong> Two contexts, four familiar stimuli. No third
-context, new stimuli or comparison with recorded neurons.</li>
+context or new stimuli.</li>
+<li><strong>Mismatch with recordings.</strong> In monkeys, context stays
+abstract mainly in the hippocampus once the stimulus appears, and falls
+to chance in dorsolateral PFC (Bernardi et al. 2020). Here PFC stays
+abstract (CCGP 0.98 (0.97 to 0.98)) and the hippocampus does not (0.13
+(0.13 to 0.13)). The circuit should not be used to say which area holds
+the abstraction. Only published values were compared, not the
+recordings.</li>
+<li><strong>Geometry of trained circuits rests on 19 seeds.</strong>
+Seed 1, which did not learn, never answered one condition correctly, so
+its geometry could not be computed.</li>
 <li><strong>Biology.</strong> Rate units, fixed trial clock, exact
 sparseness set by ranking cells, compressed time, very dense PFC
 activity (about 84% of memory cells), metaplasticity that never
@@ -2025,7 +2035,7 @@ runs diverge. Conclusions rest on seeds.</li>
 </div>
 <div id="changes-made-after-seeing-results" class="section level2">
 <h2>Changes made after seeing results</h2>
-<p>All 79 entries are in <code>CHANGELOG.md</code>; predictions are in
+<p>All 80 entries are in <code>CHANGELOG.md</code>; predictions are in
 <code>PREREGISTRATION.md</code> and <code>AMENDMENT-1</code> to
 <code>13</code>. The most consequential:</p>
 <ol style="list-style-type: decimal">
@@ -2047,20 +2057,21 @@ the pilot showed that 100 trials did not teach the new fact.</li>
 </div>
 <div id="references" class="section level2">
 <h2>References</h2>
-<p>Marks: <strong>[P]</strong> relevant passages read;
-<strong>[A]</strong> abstract or search summary only. <strong>No paper
-here was read in full.</strong></p>
+<p>Marks: <strong>[F]</strong> main text read, supplement not;
+<strong>[P]</strong> relevant passages read; <strong>[Q]</strong> full
+text queried through a literature tool, not read directly;
+<strong>[A]</strong> abstract or search summary only.</p>
 <ul>
 <li>Barak et al. (2013). The Sparseness of Mixed Selectivity Neurons
 Controls the Generalization-Discrimination Trade-Off. <a href="https://doi.org/10.1523/JNEUROSCI.2753-12.2013" class="uri">https://doi.org/10.1523/JNEUROSCI.2753-12.2013</a>
 <strong>[A]</strong></li>
 <li>Bernardi et al. (2020). The Geometry of Abstraction in the
 Hippocampus and Prefrontal Cortex. <a href="https://doi.org/10.1016/j.cell.2020.09.031" class="uri">https://doi.org/10.1016/j.cell.2020.09.031</a>
-<strong>[P]</strong></li>
+<strong>[F]</strong></li>
 <li>Bhatia et al. (2026). Structure learning and context inference
 emerge from next-state prediction in a cerebellar-medial temporal lobe
 circuit. <a href="https://doi.org/10.64898/2026.11.14.765964" class="uri">https://doi.org/10.64898/2026.11.14.765964</a>
-<strong>[A]</strong> Preprint.</li>
+<strong>[Q]</strong> Preprint.</li>
 <li>Collins &amp; Frank (2013). Cognitive control over learning:
 Creating, clustering, and generalizing task-set structure. <a href="https://doi.org/10.1037/a0030852" class="uri">https://doi.org/10.1037/a0030852</a>
 <strong>[A]</strong></li>
@@ -2079,7 +2090,7 @@ learning. <a href="https://doi.org/10.7554/eLife.12029" class="uri">https://doi.
 <strong>[A]</strong></li>
 <li>Hattori et al. (2023). Meta-reinforcement learning via orbitofrontal
 cortex. <a href="https://doi.org/10.1038/s41593-023-01485-3" class="uri">https://doi.org/10.1038/s41593-023-01485-3</a>
-<strong>[A]</strong></li>
+<strong>[P]</strong></li>
 <li>Koscik &amp; Tranel (2012). The Human Ventromedial Prefrontal Cortex
 Is Critical for Transitive Inference. <a href="https://doi.org/10.1162/jocn_a_00203" class="uri">https://doi.org/10.1162/jocn_a_00203</a>
 <strong>[A]</strong></li>
@@ -2088,7 +2099,7 @@ prefrontal cortex and basal ganglia. <a href="https://doi.org/10.1073/pnas.13035
 <strong>[A]</strong></li>
 <li>Lee et al. (2025). Experience shifts value updating from synaptic
 plasticity to neural dynamics. <a href="https://doi.org/10.64898/2025.11.30.691382" class="uri">https://doi.org/10.64898/2025.11.30.691382</a>
-<strong>[P]</strong> Preprint.</li>
+<strong>[Q]</strong> Preprint.</li>
 <li>Lindsay et al. (2017). Hebbian Learning in a Random Network Captures
 Selectivity Properties of the Prefrontal Cortex. <a href="https://doi.org/10.1523/JNEUROSCI.1222-17.2017" class="uri">https://doi.org/10.1523/JNEUROSCI.1222-17.2017</a>
 <strong>[A]</strong></li>
@@ -2106,29 +2117,39 @@ and fast knowledge reassembly in plastic neural networks. <a href="https://doi.o
 <strong>[P]</strong></li>
 <li>Mishchanchuk et al. (2024). Hidden state inference requires abstract
 contextual representations in the ventral hippocampus. <a href="https://doi.org/10.1126/science.adq5874" class="uri">https://doi.org/10.1126/science.adq5874</a>
-<strong>[A]</strong></li>
+<strong>[F]</strong></li>
 <li>O’Reilly &amp; Frank (2006). Making working memory work: a
 computational model of learning in the prefrontal cortex and basal
 ganglia. <a href="https://doi.org/10.1162/089976606775093909" class="uri">https://doi.org/10.1162/089976606775093909</a>
 <strong>[A]</strong></li>
+<li>Rigotti et al. (2010). Attractor concretion as a mechanism for the
+formation of context representations. <a href="https://doi.org/10.1016/j.neuroimage.2010.01.047" class="uri">https://doi.org/10.1016/j.neuroimage.2010.01.047</a>
+<strong>[P]</strong></li>
 <li>Rigotti et al. (2010). Internal representation of task rules by
 recurrent dynamics: the importance of the diversity of neural responses.
 <a href="https://doi.org/10.3389/fncom.2010.00024" class="uri">https://doi.org/10.3389/fncom.2010.00024</a>
-<strong>[P]</strong></li>
-<li>Rigotti et al. (2010). Attractor concretion as a mechanism for the
-formation of context representations. <a href="https://doi.org/10.1016/j.neuroimage.2010.01.047" class="uri">https://doi.org/10.1016/j.neuroimage.2010.01.047</a>
 <strong>[P]</strong></li>
 <li>Rigotti et al. (2013). The importance of mixed selectivity in
 complex cognitive tasks. <a href="https://doi.org/10.1038/nature12160" class="uri">https://doi.org/10.1038/nature12160</a>
 <strong>[A]</strong></li>
 <li>Stachenfeld et al. (2017). The hippocampus as a predictive map. <a href="https://doi.org/10.1038/nn.4650" class="uri">https://doi.org/10.1038/nn.4650</a>
 <strong>[A]</strong></li>
+<li>Tang et al. (2025). A hippocampal population code for rapid
+generalization. <a href="https://doi.org/10.1101/2025.03.15.643456" class="uri">https://doi.org/10.1101/2025.03.15.643456</a>
+<strong>[P]</strong> Preprint.</li>
+<li>Tang et al. (2026). Circuit mechanisms for disentangled
+representations and generalization in the hippocampus. <a href="https://doi.org/10.1038/s41593-026-02491-x" class="uri">https://doi.org/10.1038/s41593-026-02491-x</a>
+<strong>[A]</strong></li>
 <li>Wang et al. (2018). Prefrontal cortex as a meta-reinforcement
 learning system. <a href="https://doi.org/10.1038/s41593-018-0147-8" class="uri">https://doi.org/10.1038/s41593-018-0147-8</a>
 <strong>[A]</strong></li>
 <li>Wang et al. (2025). The neural basis for uncertainty processing in
 hierarchical decision making. <a href="https://doi.org/10.1038/s41467-025-63994-y" class="uri">https://doi.org/10.1038/s41467-025-63994-y</a>
-<strong>[A]</strong></li>
+<strong>[P]</strong></li>
+<li>Wang, Johnston &amp; Fusi (2026). High-dimensional hippocampus
+representation facilitates learning of low-dimensional abstract
+representation and supports generalization. <a href="https://doi.org/10.64898/2026.10.24.761577" class="uri">https://doi.org/10.64898/2026.10.24.761577</a>
+<strong>[Q]</strong> Preprint.</li>
 <li>Whittington et al. (2020). The Tolman-Eichenbaum Machine: Unifying
 Space and Relational Memory through Generalization in the Hippocampal
 Formation. <a href="https://doi.org/10.1016/j.cell.2020.10.024" class="uri">https://doi.org/10.1016/j.cell.2020.10.024</a>

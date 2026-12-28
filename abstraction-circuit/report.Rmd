@@ -209,7 +209,9 @@ Together: in this circuit, **building an abstraction and using it depend on diff
 
 ## Limitations
 
-- **Task.** Two contexts, four familiar stimuli. No third context, new stimuli or comparison with recorded neurons.
+- **Task.** Two contexts, four familiar stimuli. No third context or new stimuli.
+- **Mismatch with recordings.** In monkeys, context stays abstract mainly in the hippocampus once the stimulus appears, and falls to chance in dorsolateral PFC (Bernardi et al. 2020). Here PFC stays abstract (CCGP `r f3(g1("intact","postP.ccgp_context"))`) and the hippocampus does not (`r f3(g1("intact","postH.ccgp_context"))`). The circuit should not be used to say which area holds the abstraction. Only published values were compared, not the recordings.
+- **Geometry of trained circuits rests on 19 seeds.** Seed 1, which did not learn, never answered one condition correctly, so its geometry could not be computed.
 - **Biology.** Rate units, fixed trial clock, exact sparseness set by ranking cells, compressed time, very dense PFC activity (about 84% of memory cells), metaplasticity that never recovers.
 - **Null results** come with intervals. They do not show that an effect is zero.
 - **Weak control.** In the relational task, half of PFC excitatory cells were silenced as the control, which was too severe.
@@ -229,7 +231,7 @@ All `r sum(grepl("^\\| *[0-9]+ *\\|", readLines("CHANGELOG.md")))` entries are i
 
 ## References
 
-Marks: **[P]** relevant passages read; **[A]** abstract or search summary only. **No paper here was read in full.**
+Marks: **[F]** main text read, supplement not; **[P]** relevant passages read; **[Q]** full text queried through a literature tool, not read directly; **[A]** abstract or search summary only.
 
 ```{r refs, results="asis"}
 R <- fread("references.csv", encoding="UTF-8"); R[, title := sub("[.]$", "", title)]; cat(sprintf("- %s (%d). %s. <https://doi.org/%s> **[%s]**%s\n", R$authors, R$year, R$title, R$doi, R$read, ifelse(R$preprint==1," Preprint.","")), sep="")

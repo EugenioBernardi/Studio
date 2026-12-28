@@ -35,7 +35,7 @@ The circuit is somewhat better than the animals, so it is not a quantitative fit
 | He 2025 (P, 10.1101/2025.03.13.643078 [Q]) | Basal ganglia-thalamus-cortex, hidden state | Hippocampus, geometry, unseen-stimulus test |
 | Liu & Wang 2024 (10.1038/s41467-024-50501-y [A]) | E/I cell types, uncued switching, subspaces | Local learning |
 
-Tang 2026 (10.1038/s41593-026-02491-x), on hippocampal circuit mechanisms for disentangled codes, could not be opened. It must be read before any novelty claim.
+Tang 2026 (10.1038/s41593-026-02491-x): the journal version could not be opened; its 2025 preprint was (see the source check below).
 
 ## What looks new, and what doesn't
 - **Probably new:** the combination. No model found has local learning only, several areas, hidden-context inference to unseen stimuli, CCGP, and lesions with matched controls.
@@ -53,13 +53,31 @@ Blocking:
 5. A causal geometry test that removes the whole redundant context code, with a matched control.
 6. Read the closest papers in full, above all CogLinks, Bhatia, Wang-Johnston-Fusi and Tang.
 
-Venues, author pays nothing (requirement set by the user; fees checked 27 December 2026):
-- **Neurons, Behavior, Data Analysis, and Theory (NBDT)**: best fit. Computational neuroscience, open access, no fees (DOAJ), still publishing (latest article November 2026). Small journal.
-- **Journal of Computational Neuroscience** (Springer): free on the subscription route; decline the open-access option. A preprint keeps the work readable.
-- **Preprint** on bioRxiv or arXiv first.
+Venues, author pays nothing (requirement set by the user; rules rechecked 28 December 2026). No acceptance rate was found for any of them:
+- **PCI Neuroscience, then Peer Community Journal**: best fit. Free for authors and readers. AI-assisted text and code allowed if checked and disclosed; AI-generated illustrations are not. Needs a preprint DOI and code with a permanent DOI. Small: 17 recommended preprints listed since 2021, few of them models, so finding a recommender is the main risk.
+- **Journal of Computational Neuroscience** (Springer): free on the subscription route; decline open access. Its own guidelines page could not be opened; check the AI policy before submitting.
+- **Neurons, Behavior, Data Analysis, and Theory (NBDT)**: free, but **will not review papers that appear AI-written or in significant part AI-generated**. Earlier recommendation withdrawn. Ask an editor first, even after rewriting, because code and analyses were AI-assisted too.
+- **Preprint**: bioRxiv asks for an institutional affiliation; arXiv is the alternative.
 
 Ruled out: PLOS Computational Biology (about $3,000 per article; fee assistance exists but isn't guaranteed), Neural Computation (non-refundable submission fee since May 2025).
 eNeuro not checked.
+
+## Key sources checked against our claims (28 December 2026)
+This section supersedes the reading marks above.
+
+| Source | Read | What it changes |
+|---|---|---|
+| Bernardi 2020 (10.1016/j.cell.2020.09.031) | Main text | Says itself that inference does not require an abstract format. Error-trial pattern agrees with ours. **Disagrees on areas:** after stimulus onset context stays abstract mainly in hippocampus and is at chance in DLPFC; ours is the reverse. A frame cued context on 10% of trials. Data on request |
+| Mishchanchuk 2024 (10.1126/science.adq5874) | Main text | vCA1 lesions after training impair hidden-state inference: supports the hippocampal result. Small groups. vCA1 context code abstract, unlike ours |
+| Hattori 2023 (10.1038/s41593-023-01485-3) | Passages | OFC plasticity needed for learning across sessions, not for expert performance; OFC activity needed. **Our build/use split is therefore not new** |
+| Lee 2025 (P, 10.64898/2025.11.30.691382) | Queried | Same split, plus ventral hippocampus needed in experts |
+| CogLinks 2025 (10.1038/s41467-025-63994-y) | Main text, not methods | Local learning of hidden contexts, but two context populations and separate networks per context are built in; no unseen-stimulus test, geometry or hippocampus |
+| Bhatia 2026 (P, 10.64898/2026.11.14.765964) | Queried | Same task; backpropagation; inference persists with frozen weights; no removal of the context code |
+| Wang, Johnston & Fusi 2026 (P, 10.64898/2026.10.24.761577) | Queried | High-dimensional hippocampus, abstract PFC, as in our circuit; gradient descent, no hidden uncued context |
+| Rigotti 2010 (10.1016/j.neuroimage.2010.01.047) | Passages | Already learns contexts locally and infers one stimulus's value from another's. Mechanism not new, and we do not claim it |
+| Tang 2025 preprint (10.1101/2025.03.15.643456) of Tang 2026 (10.1038/s41593-026-02491-x) | Results and discussion passages; journal version abstract only | Disentangled CA1 code generalises across mazes; disturbing inhibition raises errors, but this targets its temporal dimension. No test of a matched removal of context |
+
+**What remains ours:** several proposals removed one at a time from one locally learning circuit, while learning and after; an abstract code whose matched removal costs nothing detectable; a gating conclusion that reverses with more realistic memory cells; negative results reported in full.
 
 ## Published mechanisms to reuse (27 December 2026)
 

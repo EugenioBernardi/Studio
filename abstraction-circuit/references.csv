@@ -1,28 +1,31 @@
 authors,year,title,doi,read,preprint
 Barak et al.,2013,The Sparseness of Mixed Selectivity Neurons Controls the Generalization-Discrimination Trade-Off,10.1523/JNEUROSCI.2753-12.2013,A,0
-Bernardi et al.,2020,The Geometry of Abstraction in the Hippocampus and Prefrontal Cortex,10.1016/j.cell.2020.09.031,P,0
-Bhatia et al.,2026,Structure learning and context inference emerge from next-state prediction in a cerebellar-medial temporal lobe circuit,10.64898/2026.11.14.765964,A,1
+Bernardi et al.,2020,The Geometry of Abstraction in the Hippocampus and Prefrontal Cortex,10.1016/j.cell.2020.09.031,F,0
+Bhatia et al.,2026,Structure learning and context inference emerge from next-state prediction in a cerebellar-medial temporal lobe circuit,10.64898/2026.11.14.765964,Q,1
 Collins & Frank,2013,"Cognitive control over learning: Creating, clustering, and generalizing task-set structure.",10.1037/a0030852,A,0
 Frank & Badre,2011,Mechanisms of Hierarchical Reinforcement Learning in Corticostriatal Circuits 1: Computational Analysis,10.1093/cercor/bhr114,A,0
 Frank et al.,2003,"Transitivity, flexibility, conjunctive representations, and the hippocampus. II. A computational analysis",10.1002/hipo.10084,A,0
 Franklin & Frank,2015,A cholinergic feedback circuit to regulate striatal population uncertainty and optimize reinforcement learning,10.7554/eLife.12029,P,0
 Fusi et al.,2005,Cascade Models of Synaptically Stored Memories,10.1016/j.neuron.2005.02.001,A,0
-Hattori et al.,2023,Meta-reinforcement learning via orbitofrontal cortex,10.1038/s41593-023-01485-3,A,0
+Hattori et al.,2023,Meta-reinforcement learning via orbitofrontal cortex,10.1038/s41593-023-01485-3,P,0
 Koscik & Tranel,2012,The Human Ventromedial Prefrontal Cortex Is Critical for Transitive Inference,10.1162/jocn_a_00203,A,0
 Kriete et al.,2013,Indirection and symbol-like processing in the prefrontal cortex and basal ganglia,10.1073/pnas.1303547110,A,0
-Lee et al.,2025,Experience shifts value updating from synaptic plasticity to neural dynamics,10.64898/2025.11.30.691382,P,1
+Lee et al.,2025,Experience shifts value updating from synaptic plasticity to neural dynamics,10.64898/2025.11.30.691382,Q,1
 Lindsay et al.,2017,Hebbian Learning in a Random Network Captures Selectivity Properties of the Prefrontal Cortex,10.1523/JNEUROSCI.1222-17.2017,A,0
 Lindsey et al.,2025,Dynamics of striatal action selection and reinforcement learning,10.7554/eLife.101747,P,0
 Lippl et al.,2024,A mathematical theory of relational generalization in transitive inference,10.1073/pnas.2314511121,P,0
 Liu et al.,2021,Experience replay is associated with efficient nonlocal learning,10.1126/science.abf1357,P,0
 Miconi & Kay,2025,Neural mechanisms of relational learning and fast knowledge reassembly in plastic neural networks,10.1038/s41593-024-01852-8,P,0
-Mishchanchuk et al.,2024,Hidden state inference requires abstract contextual representations in the ventral hippocampus,10.1126/science.adq5874,A,0
+Mishchanchuk et al.,2024,Hidden state inference requires abstract contextual representations in the ventral hippocampus,10.1126/science.adq5874,F,0
 O'Reilly & Frank,2006,Making working memory work: a computational model of learning in the prefrontal cortex and basal ganglia,10.1162/089976606775093909,A,0
-Rigotti et al.,2010,Internal representation of task rules by recurrent dynamics: the importance of the diversity of neural responses,10.3389/fncom.2010.00024,P,0
 Rigotti et al.,2010,Attractor concretion as a mechanism for the formation of context representations,10.1016/j.neuroimage.2010.01.047,P,0
+Rigotti et al.,2010,Internal representation of task rules by recurrent dynamics: the importance of the diversity of neural responses,10.3389/fncom.2010.00024,P,0
 Rigotti et al.,2013,The importance of mixed selectivity in complex cognitive tasks,10.1038/nature12160,A,0
 Stachenfeld et al.,2017,The hippocampus as a predictive map,10.1038/nn.4650,A,0
+Tang et al.,2025,A hippocampal population code for rapid generalization,10.1101/2025.03.15.643456,P,1
+Tang et al.,2026,Circuit mechanisms for disentangled representations and generalization in the hippocampus,10.1038/s41593-026-02491-x,A,0
 Wang et al.,2018,Prefrontal cortex as a meta-reinforcement learning system,10.1038/s41593-018-0147-8,A,0
-Wang et al.,2025,The neural basis for uncertainty processing in hierarchical decision making,10.1038/s41467-025-63994-y,A,0
+Wang et al.,2025,The neural basis for uncertainty processing in hierarchical decision making,10.1038/s41467-025-63994-y,P,0
+"Wang, Johnston & Fusi",2026,High-dimensional hippocampus representation facilitates learning of low-dimensional abstract representation and supports generalization,10.64898/2026.10.24.761577,Q,1
 Whittington et al.,2020,The Tolman-Eichenbaum Machine: Unifying Space and Relational Memory through Generalization in the Hippocampal Formation,10.1016/j.cell.2020.10.024,A,0
 Wimmer & Shohamy,2012,Preference by Association: How Memory Mechanisms in the Hippocampus Bias Decisions,10.1126/science.1223252,A,0
