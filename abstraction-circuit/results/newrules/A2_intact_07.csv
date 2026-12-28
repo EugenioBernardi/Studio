@@ -1,0 +1,13 @@
+"cond","seed","measure","value"
+"A2_intact",7,"new_steady",0.665760869565217
+"A2_intact",7,"old_steady",0.681578947368421
+"A2_intact",7,"cross",0.594594594594595
+"A2_intact",7,"cross_tib",4.89189189189189
+"A2_intact",7,"cross_n",37
+"A2_intact",7,"cross_old",0.486486486486487
+"A2_intact",7,"new_early",0.553082191780822
+"A2_intact",7,"old_early",0.65819209039548
+"A2_intact",7,"pfc_cross",0.654012602132669
+"A2_intact",7,"hpc_cross",0.5
+"A2_intact",7,"pfc_within",0.683836142454716
+"A2_intact",7,"hpc_within",0.524038839840738

@@ -1,0 +1,9 @@
+"cond","seed","measure","value"
+"A2_slow",8,"new_steady",0.551813471502591
+"A2_slow",8,"old_steady",0.724974200206398
+"A2_slow",8,"cross",0.675
+"A2_slow",8,"cross_tib",5.725
+"A2_slow",8,"cross_n",40
+"A2_slow",8,"cross_old",0.775
+"A2_slow",8,"new_early",0.559233449477352
+"A2_slow",8,"old_early",0.725105189340813
