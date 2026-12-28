@@ -36,6 +36,7 @@ for (d in names(J)) { j <- J[[d]]; D <- file.path("journals", d); dir.create(D, 
   stopifnot(n >= 150, n <= 250, length(j$key) >= 4, length(j$key) <= 6, !length(missing), length(j$hl) == 0 || (length(j$hl) %in% 3:5 && all(nchar(j$hl) <= 85)))
   B <- sub("^##", "#", BODY); if (sp) B <- gsub("(the )?Supplementary Methods", "Online Resource 1", B)                            # one heading level up; Springer's name for supplements
   i <- grep("^# Results", B); B <- append(B, c("## Use of AI tools", "", AI, ""), i-1)                                    # Springer asks for this in Methods; harmless elsewhere
+  k <- grep("Would count against it", B, fixed=TRUE); stopifnot(length(k)==1); B[k+1] <- paste0("|", paste(paste0(":", strrep("-", c(26,30,24,24))), collapse="|"), "|")   # even column widths for Table 3
   B <- sub("^(!\\[.*\\]\\([^)]*\\)).*$", "\\1{width=6in}", B)
   top <- c(paste("%", j$title), "", if (d != "2-cognitive-neurodynamics") WHO, "# Abstract {-}", "", j$abs, "", paste0("**Keywords:** ", paste(j$key, collapse="; ")), "")
   decl <- switch(substr(d, 1, 1),
