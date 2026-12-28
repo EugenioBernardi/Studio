@@ -1,0 +1,37 @@
+1. STEADY ACCURACY after training, change from intact (paper reports inference only)
+  gate_open        -0.090 [-0.118, -0.066] n=20 p=0.00000 worse in 20
+  gate_random      -0.125 [-0.153, -0.099] n=20 p=0.00000 worse in 20
+  gate_closed      -0.379 [-0.407, -0.350] n=20 p=0.00000 worse in 20
+  hpc_silenced     -0.361 [-0.387, -0.331] n=20 p=0.00000 worse in 20
+  theta_off        -0.318 [-0.347, -0.287] n=20 p=0.00000 worse in 20
+  all_frozen       -0.014 [-0.027, -0.000] n=20 p=0.06704 worse in 12
+  fast_blocked     -0.002 [-0.013, 0.009] n=20 p=0.71524 worse in 11
+  slow_frozen      -0.041 [-0.081, -0.011] n=20 p=0.00803 worse in 13
+  codes_frozen     -0.003 [-0.014, 0.008] n=20 p=0.61825 worse in 11
+  pfc_random_off   -0.126 [-0.160, -0.099] n=20 p=0.00000 worse in 20
+  biological gates_open     -0.272 [-0.306, -0.240] n=20
+  biological gates_random   -0.227 [-0.260, -0.195] n=20
+  biological no_hippocampus -0.369 [-0.434, -0.309] n=20
+  biological no_plasticity  0.000 [-0.012, 0.011] n=20
+2. NEW STIMULI AND THIRD RULE, trained minus untrained circuits on the same trials
+  A2  cross      18 learners trained 0.717 untrained 0.678  diff 0.038 [-0.038, 0.114] n=18 p=0.3533
+  A2  cross      all 20      trained 0.710 untrained 0.662  diff 0.048 [-0.022, 0.117] n=20 p=0.2070
+  A2  new_early  18 learners trained 0.677 untrained 0.543  diff 0.134 [0.092, 0.174] n=18 p=0.0000
+  A2  new_early  all 20      trained 0.666 untrained 0.541  diff 0.125 [0.086, 0.163] n=20 p=0.0000
+  A2  new_steady 18 learners trained 0.759 untrained 0.727  diff 0.032 [-0.027, 0.087] n=18 p=0.2975
+  A2  new_steady all 20      trained 0.756 untrained 0.714  diff 0.043 [-0.013, 0.095] n=20 p=0.1445
+  A2  old_steady 18 learners trained 0.737 untrained 0.703  diff 0.034 [-0.023, 0.086] n=18 p=0.2591
+  A2  old_steady all 20      trained 0.736 untrained 0.698  diff 0.038 [-0.015, 0.087] n=20 p=0.1651
+  B   conf_inf   18 learners trained 0.682 untrained 0.587  diff 0.095 [0.001, 0.186] n=18 p=0.0686
+  B   conf_inf   all 20      trained 0.673 untrained 0.583  diff 0.090 [0.004, 0.173] n=20 p=0.0565
+  B   learned3   18 learners trained 0.611 untrained 0.222  diff 0.389 [0.056, 0.667] n=18 p=0.0654
+  B   learned3   all 20      trained 0.600 untrained 0.200  diff 0.400 [0.100, 0.700] n=20 p=0.0386
+3. AXIS REMOVAL, every version run
+   lesion_test axis_context {'inference': np.float64(0.512), 'steady': np.float64(0.626)} n 19
+   lesion_test axis_random {'inference': np.float64(0.708), 'steady': np.float64(0.756)} n 20
+   lesion_test2 axis_context {'inference': np.float64(0.515), 'steady': np.float64(0.629)} n 20
+   lesion_test2 axis_matched {'inference': np.float64(0.627), 'steady': np.float64(0.684)} n 20
+   lesion_test2 mixed_component {'inference': np.float64(0.817), 'steady': np.float64(0.874)} n 20
+   lesion_test2 mixed_matched {'inference': np.float64(0.811), 'steady': np.float64(0.876)} n 20
+   lesion_test3 pfc_context {'inference': np.float64(0.768), 'steady': np.float64(0.835)} n 20
+   lesion_test3 pfc_subspace {'inference': np.float64(0.773), 'steady': np.float64(0.744)} n 20

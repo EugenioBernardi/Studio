@@ -1,0 +1,88 @@
+SIMPLER learned 18 steady 0.894 [0.868, 0.917] n=20 inference all 0.831 [0.804, 0.852] n=20 inference in learners only 0.846 [0.833, 0.859] n=18
+  per order [np.float64(0.669), np.float64(0.885), np.float64(0.939)]
+BIOLOGICAL learned 6 0.765 [0.741, 0.789] n=20 0.760 [0.732, 0.785] n=20
+
+LESIONS AFTER TRAINING, simpler: inference, change, p uncorrected | steady accuracy
+  all_frozen         0.848  -0.003 [-0.020, 0.015] n=20  p=0.7666 | 0.918
+  axis_context       0.512  -0.344 [-0.374, -0.310] n=19  p=0.0000 | 0.626
+  axis_random        0.708  -0.143 [-0.195, -0.092] n=20  p=0.0000 | 0.756
+  both_blocked       0.850  -0.001 [-0.021, 0.019] n=20  p=0.9361 | 0.910
+  codes_frozen       0.855  0.004 [-0.007, 0.017] n=20  p=0.5033 | 0.928
+  dentate_dense      0.554  -0.297 [-0.324, -0.268] n=20  p=0.0000 | 0.628
+  fast_blocked       0.844  -0.007 [-0.022, 0.008] n=20  p=0.4245 | 0.929
+  gate_closed        0.385  -0.466 [-0.494, -0.440] n=20  p=0.0000 | 0.553
+  gate_open          0.849  -0.002 [-0.045, 0.037] n=20  p=0.9109 | 0.841
+  gate_random        0.802  -0.049 [-0.079, -0.018] n=20  p=0.0065 | 0.807
+  hpc_silenced       0.489  -0.362 [-0.400, -0.321] n=20  p=0.0000 | 0.570
+  interneuron_off    0.638  -0.213 [-0.263, -0.165] n=20  p=0.0000 | 0.846
+  noise_x1.25        0.826  -0.025 [-0.044, -0.007] n=20  p=0.0167 | 0.869
+  noise_x1.5         0.680  -0.171 [-0.203, -0.139] n=20  p=0.0000 | 0.714
+  noise_x2           0.495  -0.356 [-0.383, -0.326] n=20  p=0.0000 | 0.554
+  pfc_input_off      0.573  -0.278 [-0.311, -0.246] n=20  p=0.0000 | 0.672
+  pfc_maint_off      0.595  -0.256 [-0.305, -0.211] n=20  p=0.0000 | 0.489
+  pfc_random_off     0.722  -0.129 [-0.167, -0.097] n=20  p=0.0000 | 0.805
+  pfc_random_rescaled 0.609  -0.242 [-0.279, -0.206] n=20  p=0.0000 | 0.715
+  slow_frozen        0.844  -0.007 [-0.028, 0.013] n=20  p=0.4955 | 0.890
+  theta_off          0.559  -0.292 [-0.329, -0.256] n=20  p=0.0000 | 0.613
+  untrained          0.491  -0.360 [-0.384, -0.334] n=20  p=0.0000 | 0.432
+  intact inference 0.851 steady 0.931
+
+LESIONS DURING TRAINING: learned / steady / inference
+  dentate_fixed      13/20  0.81 0.75
+  dopamine_blocked    0/20  0.44 0.48
+  full_reversal      18/20  0.90 0.82
+  gate_closed         0/20  0.63 0.38
+  gate_open          19/20  0.86 0.87
+  gate_random        17/20  0.84 0.84
+  hebb_blocked        0/20  0.60 0.54
+  hpc_silenced        0/20  0.63 0.55
+  interneuron_fixed  20/20  0.91 0.83
+  linear_striatum    12/20  0.80 0.77
+  pfc_plastic_on     14/20  0.82 0.79
+  theta_off           0/20  0.71 0.65
+
+BIOLOGICAL lesions after training
+  gates_open         -0.348 [-0.395, -0.298] n=20
+  gates_random       -0.228 [-0.260, -0.195] n=20
+  no_dopamine        0.026 [0.001, 0.048] n=20
+  no_hebbian         -0.004 [-0.019, 0.011] n=20
+  no_hippocampus     -0.351 [-0.402, -0.295] n=20
+  no_nmda            -0.032 [-0.061, -0.002] n=20
+  no_pfc_plasticity  -0.006 [-0.022, 0.009] n=20
+  no_plasticity      0.038 [0.017, 0.059] n=20
+
+VALUE SPREAD
+  none grouped-mixed     0.031 [-0.023, 0.082] n=40 p=0.26349
+  stable grouped-mixed   -0.020 [-0.048, 0.011] n=40 p=0.20362
+  replay grouped-mixed   0.051 [-0.009, 0.108] n=40 p=0.10464
+  real-shuffled          0.042 [0.023, 0.062] n=40 p=0.00006
+    Holm real-shuffled 0.0003
+    Holm replay grouped-mixed 0.3139
+    Holm stable grouped-mixed 0.4072
+    Holm none grouped-mixed 0.4072
+  direct 0.708 [0.677, 0.739] n=40  hpc code 0.942 [0.938, 0.947] n=40  pfc code 0.562 [0.503, 0.623] n=40
+  across seeds: r(code, spread) = -0.23
+
+PREDICTIVE MAP
+  areas {'H', 'P'} changes {'noise', 'transitions', 'reward'}
+   H {'noise': np.float64(0.03), 'transitions': np.float64(0.051), 'reward': np.float64(0.17)}
+   P {'noise': np.float64(0.093), 'transitions': np.float64(0.091), 'reward': np.float64(0.284)}
+
+GROUPING
+   hpc.time 0.954 [0.947, 0.960] n=20 difference 0.451 [0.411, 0.489] n=20 p=0.000002 20
+   pfc.time 0.699 [0.643, 0.758] n=20 difference 0.293 [0.228, 0.360] n=20 p=0.000002 20
+
+NEW RULES
+   A1 {'old': np.float64(0.74), 'taught': np.float64(0.96), 'untaught': np.float64(0.22)}
+   A2_all {'cross': np.float64(0.58), 'cross_n': np.float64(38.65), 'cross_old': np.float64(0.72), 'cross_tib': np.float64(4.9), 'new_early': np.float64(0.56), 'new_steady': np.float64(0.55), 'old_early': np.float64(0.74), 'old_steady': np.float64(0.75)}
+   A2_codes {'cross': np.float64(0.83), 'cross_n': np.float64(37.75), 'cross_old': np.float64(0.71), 'cross_tib': np.float64(4.59), 'new_early': np.float64(0.69), 'new_steady': np.float64(0.82), 'old_early': np.float64(0.76), 'old_steady': np.float64(0.82)}
+   A2_intact {'cross': np.float64(0.71), 'cross_n': np.float64(38.3), 'cross_old': np.float64(0.64), 'cross_tib': np.float64(5.09), 'hpc_cross': np.float64(0.5), 'hpc_within': np.float64(0.55), 'new_early': np.float64(0.67), 'new_steady': np.float64(0.76), 'old_early': np.float64(0.74), 'old_steady': np.float64(0.74), 'pfc_cross': np.float64(0.83), 'pfc_within': np.float64(0.8)}
+   A2_naive {'cross': np.float64(0.66), 'cross_n': np.float64(38.6), 'cross_old': np.float64(0.61), 'cross_tib': np.float64(4.96), 'new_early': np.float64(0.54), 'new_steady': np.float64(0.71), 'old_early': np.float64(0.44), 'old_steady': np.float64(0.7)}
+   A2_perstim {'cross': np.float64(0.02), 'cross_n': np.float64(36.15), 'cross_old': np.float64(0.05), 'cross_tib': np.float64(6.71), 'new_early': np.float64(0.66), 'new_steady': np.float64(0.73), 'old_early': np.float64(0.69), 'old_steady': np.float64(0.78)}
+   A2_slow {'cross': np.float64(0.53), 'cross_n': np.float64(41.85), 'cross_old': np.float64(0.62), 'cross_tib': np.float64(6.4), 'new_early': np.float64(0.54), 'new_steady': np.float64(0.53), 'old_early': np.float64(0.67), 'old_steady': np.float64(0.47)}
+   B_codes {'at12_conf': np.float64(0.79), 'at12_rule3': np.float64(0.73), 'conf_hi': np.float64(0.82), 'conf_inf': np.float64(0.72), 'conf_lo': np.float64(0.62), 'conf_steady': np.float64(0.79), 'conf_t1': np.float64(0.82), 'conf_t2': np.float64(0.78), 'conf_t3': np.float64(0.76), 'conf_t4': np.float64(0.79), 'conf_t5': np.float64(0.77), 'conf_t6': np.float64(0.81), 'inf3': np.float64(0.62), 'inference': np.float64(0.76), 'learned3': np.float64(0.0), 'rule1': np.float64(0.91), 'rule2': np.float64(0.83), 'rule3': np.float64(0.73), 'rule3_t1': np.float64(0.5), 'rule3_t2': np.float64(0.67), 'rule3_t3': np.float64(0.7), 'rule3_t4': np.float64(0.71), 'rule3_t5': np.float64(0.73), 'rule3_t6': np.float64(0.73)}
+   B_intact {'at12_conf': np.float64(0.69), 'at12_rule3': np.float64(0.77), 'conf_hi': np.float64(0.75), 'conf_inf': np.float64(0.67), 'conf_lo': np.float64(0.6), 'conf_steady': np.float64(0.76), 'conf_t1': np.float64(0.72), 'conf_t2': np.float64(0.69), 'conf_t3': np.float64(0.69), 'conf_t4': np.float64(0.71), 'conf_t5': np.float64(0.76), 'conf_t6': np.float64(0.78), 'inf3': np.float64(0.81), 'inference': np.float64(0.8), 'learned3': np.float64(0.6), 'rule1': np.float64(0.88), 'rule2': np.float64(0.8), 'rule3': np.float64(0.83), 'rule3_t1': np.float64(0.62), 'rule3_t2': np.float64(0.73), 'rule3_t3': np.float64(0.77), 'rule3_t4': np.float64(0.78), 'rule3_t5': np.float64(0.81), 'rule3_t6': np.float64(0.85)}
+   B_naive {'at12_conf': np.float64(0.58), 'at12_rule3': np.float64(0.79), 'conf_hi': np.float64(0.67), 'conf_inf': np.float64(0.58), 'conf_lo': np.float64(0.52), 'conf_steady': np.float64(0.67), 'conf_t1': np.float64(0.37), 'conf_t2': np.float64(0.49), 'conf_t3': np.float64(0.58), 'conf_t4': np.float64(0.61), 'conf_t5': np.float64(0.66), 'conf_t6': np.float64(0.69), 'inf3': np.float64(0.82), 'inference': np.float64(0.77), 'learned3': np.float64(0.2), 'rule1': np.float64(0.78), 'rule2': np.float64(0.78), 'rule3': np.float64(0.82), 'rule3_t1': np.float64(0.68), 'rule3_t2': np.float64(0.79), 'rule3_t3': np.float64(0.79), 'rule3_t4': np.float64(0.82), 'rule3_t5': np.float64(0.81), 'rule3_t6': np.float64(0.83)}
+   B_perstim {'at12_conf': np.float64(0.86), 'at12_rule3': np.float64(0.91), 'conf_hi': np.float64(0.06), 'conf_inf': np.float64(0.03), 'conf_lo': np.float64(0.01), 'conf_steady': np.float64(0.85), 'conf_t1': np.float64(0.86), 'conf_t2': np.float64(0.85), 'conf_t3': np.float64(0.86), 'conf_t4': np.float64(0.85), 'conf_t5': np.float64(0.85), 'conf_t6': np.float64(0.85), 'inf3': np.float64(0.52), 'inference': np.float64(0.35), 'learned3': np.float64(0.0), 'rule1': np.float64(0.88), 'rule2': np.float64(0.88), 'rule3': np.float64(0.91), 'rule3_t1': np.float64(0.91), 'rule3_t2': np.float64(0.91), 'rule3_t3': np.float64(0.91), 'rule3_t4': np.float64(0.91), 'rule3_t5': np.float64(0.91), 'rule3_t6': np.float64(0.91)}
+   B_reopen {'at12_conf': np.float64(0.71), 'at12_rule3': np.float64(0.81), 'conf_hi': np.float64(0.77), 'conf_inf': np.float64(0.69), 'conf_lo': np.float64(0.62), 'conf_steady': np.float64(0.75), 'conf_t1': np.float64(0.52), 'conf_t2': np.float64(0.63), 'conf_t3': np.float64(0.72), 'conf_t4': np.float64(0.73), 'conf_t5': np.float64(0.76), 'conf_t6': np.float64(0.76), 'inf3': np.float64(0.82), 'inference': np.float64(0.8), 'learned3': np.float64(0.45), 'rule1': np.float64(0.86), 'rule2': np.float64(0.82), 'rule3': np.float64(0.85), 'rule3_t1': np.float64(0.65), 'rule3_t2': np.float64(0.79), 'rule3_t3': np.float64(0.81), 'rule3_t4': np.float64(0.82), 'rule3_t5': np.float64(0.84), 'rule3_t6': np.float64(0.86)}
+   B_slow {'at12_conf': np.float64(0.45), 'at12_rule3': np.float64(0.3), 'conf_hi': np.float64(0.62), 'conf_inf': np.float64(0.51), 'conf_lo': np.float64(0.4), 'conf_steady': np.float64(0.45), 'conf_t1': np.float64(0.72), 'conf_t2': np.float64(0.54), 'conf_t3': np.float64(0.48), 'conf_t4': np.float64(0.46), 'conf_t5': np.float64(0.45), 'conf_t6': np.float64(0.45), 'inf3': np.float64(0.49), 'inference': np.float64(0.54), 'learned3': np.float64(0.0), 'rule1': np.float64(0.44), 'rule2': np.float64(0.47), 'rule3': np.float64(0.3), 'rule3_t1': np.float64(0.32), 'rule3_t2': np.float64(0.28), 'rule3_t3': np.float64(0.26), 'rule3_t4': np.float64(0.29), 'rule3_t5': np.float64(0.3), 'rule3_t6': np.float64(0.29)}

@@ -1566,9 +1566,10 @@ from reward (20 of 20 new seeds).</li>
 PFC context code did no more harm than removing a similarly large part
 of other activity.</li>
 <li>That it grasps the rule behind the task. It applied an inferred
-context to stimuli learned later, but did not work out that a new
-stimulus must reverse too. Only 12 of 20 seeds learned a third rule; 15
-were required.</li>
+context to stimuli learned later, though no more accurately than
+untrained circuits given the same trials, and did not work out that a
+new stimulus must reverse too. Only 12 of 20 seeds learned a third rule;
+15 were required.</li>
 <li>That it reasons over relations. It learned the pairs of an ordered
 list but inferred untrained pairs only weakly, and one new fact did not
 link two lists.</li>
@@ -1765,16 +1766,18 @@ abstraction.</em></p>
 <caption>Test-time contrasts fixed before the 20-seed results were seen.
 Exact sign-flip test, Holm over nine.</caption>
 <colgroup>
-<col width="51%" />
-<col width="28%" />
-<col width="11%" />
-<col width="7%" />
+<col width="34%" />
+<col width="19%" />
+<col width="23%" />
+<col width="17%" />
+<col width="5%" />
 </colgroup>
 <thead>
 <tr class="header">
 <th align="left">Contrast</th>
 <th align="left">Change in inference (95% CI)</th>
-<th align="left">Seeds lower</th>
+<th align="left">Change in steady accuracy (95% CI)</th>
+<th align="left">Seeds with lower inference</th>
 <th align="left">Holm p</th>
 </tr>
 </thead>
@@ -1782,6 +1785,7 @@ Exact sign-flip test, Holm over nine.</caption>
 <tr class="odd">
 <td align="left">Context axis removed against matched axis</td>
 <td align="left">-0.11 (-0.17 to -0.05)</td>
+<td align="left">-0.06 (-0.11 to 0.00)</td>
 <td align="left">15/20</td>
 <td align="left">0.009</td>
 </tr>
@@ -1789,48 +1793,56 @@ Exact sign-flip test, Holm over nine.</caption>
 <td align="left">Stimulus x context part removed against matched
 part</td>
 <td align="left">0.01 (-0.02 to 0.04)</td>
+<td align="left">0.00 (-0.03 to 0.03)</td>
 <td align="left">9/20</td>
 <td align="left">1.000</td>
 </tr>
 <tr class="odd">
 <td align="left">Dopamine-gated learning off</td>
 <td align="left">-0.01 (-0.03 to 0.01)</td>
+<td align="left">-0.04 (-0.08 to -0.01)</td>
 <td align="left">9/20</td>
 <td align="left">1.000</td>
 </tr>
 <tr class="even">
 <td align="left">Hebbian learning off</td>
 <td align="left">-0.01 (-0.02 to 0.01)</td>
+<td align="left">0.00 (-0.01 to 0.01)</td>
 <td align="left">10/20</td>
 <td align="left">1.000</td>
 </tr>
 <tr class="odd">
 <td align="left">Gates always open</td>
 <td align="left">0.00 (-0.04 to 0.04)</td>
+<td align="left">-0.09 (-0.12 to -0.07)</td>
 <td align="left">8/20</td>
 <td align="left">1.000</td>
 </tr>
 <tr class="even">
 <td align="left">Gates always closed</td>
 <td align="left">-0.47 (-0.49 to -0.44)</td>
+<td align="left">-0.38 (-0.41 to -0.35)</td>
 <td align="left">20/20</td>
 <td align="left">&lt; 0.001</td>
 </tr>
 <tr class="odd">
 <td align="left">Gates random</td>
 <td align="left">-0.05 (-0.08 to -0.02)</td>
+<td align="left">-0.12 (-0.15 to -0.10)</td>
 <td align="left">15/20</td>
 <td align="left">0.032</td>
 </tr>
 <tr class="even">
 <td align="left">Hippocampus against random PFC cells</td>
 <td align="left">-0.23 (-0.27 to -0.19)</td>
+<td align="left">-0.24 (-0.28 to -0.19)</td>
 <td align="left">20/20</td>
 <td align="left">&lt; 0.001</td>
 </tr>
 <tr class="odd">
 <td align="left">Theta phases off</td>
 <td align="left">-0.29 (-0.33 to -0.26)</td>
+<td align="left">-0.32 (-0.35 to -0.29)</td>
 <td align="left">20/20</td>
 <td align="left">&lt; 0.001</td>
 </tr>
@@ -1966,8 +1978,8 @@ random -0.23 (-0.26 to -0.19), hippocampus silenced -0.35 (-0.40 to
 -0.29), Hebbian learning off 0.00 (-0.02 to 0.01), all learning off 0.04
 (0.02 to 0.06). So the hippocampal and plasticity findings look alike in
 both versions, while <strong>the gating finding does not</strong>:
-always-open gates were harmless in the simpler circuit and very costly
-here.</p>
+always-open gates cost only steady accuracy in the simpler circuit, and
+inference as well here.</p>
 <p><strong>Consequence.</strong> The theory tests rest on the simpler
 circuit. In particular, its near-frozen memory may exaggerate how well
 activity alone, without plasticity, supports inference.</p>
@@ -2035,11 +2047,13 @@ recurrence, was absent; with it switched on, 14 of 20 learned</td>
 <tr class="odd">
 <td><strong>Gating</strong></td>
 <td>Disrupting the gate impairs carrying context</td>
-<td>Closed gates abolish it. Always-open gates spare it at test, and 19
-of 20 seeds learn with them</td>
-<td>Access to memory needed. Learned gating not needed in the simpler
-circuit, but always-open gates cost 0.35 at test in the more biological
-one: <strong>unresolved</strong></td>
+<td>Closed gates abolish it. Always-open gates spare inference at test
+but lower steady accuracy (-0.09 (-0.12 to -0.07)), and 19 of 20 seeds
+learn with them</td>
+<td>Access to memory needed. In the simpler circuit learned gating is
+not needed for inference but improves steady accuracy; in the more
+biological one always-open gates cost inference 0.35 at test:
+<strong>unresolved</strong></td>
 </tr>
 <tr class="even">
 <td><strong>Fast plasticity</strong></td>
@@ -2104,7 +2118,7 @@ runs diverge. Conclusions rest on seeds.</li>
 </div>
 <div id="changes-made-after-seeing-results" class="section level2">
 <h2>Changes made after seeing results</h2>
-<p>All 82 entries are in <code>CHANGELOG.md</code>; predictions are in
+<p>All 83 entries are in <code>CHANGELOG.md</code>; predictions are in
 <code>PREREGISTRATION.md</code> and <code>AMENDMENT-1</code> to
 <code>15</code>. The most consequential:</p>
 <ol style="list-style-type: decimal">
