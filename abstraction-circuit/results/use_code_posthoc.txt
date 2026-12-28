@@ -1,0 +1,5 @@
+mixed: replay - shuffled                       0.020 [0.001, 0.040] positive 28/40 p 0.044
+(replay - shuffled): grouped - mixed           0.022 [-0.003, 0.048] positive 27/40 p 0.087
+grouped, replay: transfer                      0.044 [-0.005, 0.093] positive 24/40 p 0.077
+mixed: replay - none                           0.010 [-0.008, 0.029] positive 24/40 p 0.257
+(replay - none): grouped - mixed               0.020 [-0.005, 0.044] positive 28/40 p 0.108

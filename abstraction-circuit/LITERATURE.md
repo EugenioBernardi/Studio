@@ -122,7 +122,7 @@ From the reports only; the papers below have not been read in full.
 - Miconi & Kay 2025, https://doi.org/10.1038/s41593-024-01852-8 (preprint passages read): list linking in trained plastic networks through reinstatement of absent items.
 - Abstracts only: Frank et al. 2003, https://doi.org/10.1002/hipo.10084; Van der Jeugd et al. 2009, https://doi.org/10.1037/a0013990; Koscik & Tranel 2012, https://doi.org/10.1162/jocn_a_00203; Jensen et al. 2019, https://doi.org/10.1126/sciadv.aaw2089; Nelli et al. 2023, https://doi.org/10.1016/j.neuron.2023.02.014; Basile et al. 2020, https://doi.org/10.1126/sciadv.aaz0484; Sotelo-Parrilla et al. 2025, https://doi.org/10.1002/hipo.70007.
 
-## Value transfer and replay (Amendments 8 and 9)
+## Value transfer and replay (Amendments 8, 9 and 15)
 - Wimmer & Shohamy 2012, https://doi.org/10.1126/science.1223252 (abstract only): value spreads between associated items through the hippocampus.
 - Moustafa et al. 2010, https://doi.org/10.1016/j.bandc.2010.07.013 (abstract only): model of acquired equivalence in hippocampal and striatal patients.
 - Liu et al. 2021, https://doi.org/10.1126/science.abf1357 (via PubMed, main text read, not the supplement): replay of paths not taken after reward goes with nonlocal learning.

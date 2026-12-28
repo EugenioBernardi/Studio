@@ -1,0 +1,29 @@
+PRIMARY
+                       contrast    mean       lo      hi     sd  n positive       p   holm                       reading
+1:      1 none: grouped - mixed  0.0307 -0.02353 0.08202 0.1708 40       28 0.26209 0.4060 not used to a relevant degree
+2:    2 stable: grouped - mixed -0.0195 -0.04831 0.00986 0.0954 40       14 0.20302 0.4060 not used to a relevant degree
+3:    3 replay: grouped - mixed  0.0506 -0.00886 0.10861 0.1922 40       28 0.10423 0.3127                     undecided
+4: 4 grouped: replay - shuffled  0.0424  0.02357 0.06219 0.0628 40       31 0.00015 0.0006                  used, weakly
+
+SECONDARY, descriptive, uncorrected
+                         contrast    mean       lo      hi     sd  n positive       p
+1: stable+replay: grouped - mixed  0.0280  0.00109 0.05616 0.0884 40       27 0.05108
+2:         grouped: stable - none -0.0263 -0.05966 0.00914 0.1124 40       14 0.14887
+3:         grouped: replay - none  0.0303  0.01208 0.04926 0.0610 40       29 0.00255
+4:        grouped, none: transfer  0.0140 -0.02681 0.05566 0.1350 40       21 0.51992
+5:          mixed, none: transfer -0.0167 -0.07095 0.03724 0.1776 40       18 0.55260
+
+Checks: means by arm
+      train           arm transfer direct accuracy hpc_code pfc_code base_acc
+ 1: blocked          none  0.01396  0.708    0.934    0.942    0.562    0.955
+ 2: blocked        replay  0.04423  0.756    0.935    0.942    0.562    0.955
+ 3: blocked      shuffled  0.00188  0.732    0.935    0.942    0.562    0.955
+ 4: blocked        stable -0.01231  0.713    0.950    0.942    0.562    0.955
+ 5: blocked stable_replay  0.03866  0.776    0.950    0.942    0.562    0.955
+ 6:  random          none -0.01672  0.754    0.941    0.526    0.523    0.956
+ 7:  random        replay -0.00636  0.770    0.943    0.526    0.523    0.956
+ 8:  random      shuffled -0.02652  0.760    0.940    0.526    0.523    0.956
+ 9:  random        stable  0.00724  0.708    0.954    0.526    0.523    0.956
+10:  random stable_replay  0.01064  0.721    0.952    0.526    0.523    0.956
+transfer vs hpc_code across seeds: rho -0.17, p 0.30
+transfer vs pfc_code across seeds: rho 0.29, p 0.07

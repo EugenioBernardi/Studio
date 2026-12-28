@@ -18,6 +18,8 @@ rd <- function(d, p="csv$") rbindlist(lapply(list.files(d, p, full.names=TRUE), 
 seeds_plot <- function(d, xlab, ref=.5, title=NULL, sub=NULL) { s <- d[!is.na(v), ci(v), by=g]; ggplot(d, aes(v, g)) + geom_vline(xintercept=ref, colour="#9a9a9a", linetype="22", linewidth=.4) + geom_point(position=position_jitter(height=.16, width=0, seed=1), colour="#b5b5b5", size=1.5, alpha=.8) + geom_errorbarh(data=s, aes(xmin=lo, xmax=hi, y=g), inherit.aes=FALSE, height=0, linewidth=1, colour=BL) + geom_point(data=s, aes(m, g), size=3.2, colour=BL) + labs(x=xlab, y=NULL, title=title, subtitle=sub) }
 K <- fread("results/confirm_all.csv"); K1 <- K[cond=="frozen"][order(seed)]; LT <- fread("results/lesion_test_all.csv"); LL <- rd("results/lesion_learn"); RF <- fread("results/references/all.csv")
 V2 <- rd("results/confirm2", "^frozen"); V2 <- V2[trials==48000]; TI <- rd("results/ti_confirm", "^[^p]"); CT <- rd("results/contiguity_confirm"); MS <- rd("results/map_shift"); SE <- if (dir.exists("results/sensitivity")) rd("results/sensitivity") else data.table()
+UC <- rd("results/use_code"); uc <- function(m, tr, k="transfer") { z <- UC[arm==m & train==tr][order(seed)]; setNames(z[[k]], z$seed) }
+ud <- list(a=uc("none","blocked")-uc("none","random"), b=uc("stable","blocked")-uc("stable","random"), c=uc("replay","blocked")-uc("replay","random"), d=uc("replay","blocked")-uc("shuffled","blocked"), m=uc("replay","random")-uc("shuffled","random"))
 g1 <- function(k, m) { a <- LT[lesion==k & measure==m][order(seed)]; setNames(a$value, a$seed) }
 NRL <- rd("results/newrules", "^B_intact")[measure=="learned3", sum(value)]; SENS_DONE <- nrow(SE) == 140; LV <- rd("results/lesion2_test"); l2 <- function(k, m="inference") { a <- LV[lesion==k][order(seed)]; b <- LV[lesion=="intact"][order(seed)]; stopifnot(identical(a$seed, b$seed)); a[[m]] - b[[m]] }
 ```
@@ -149,7 +151,20 @@ q <- melt(CT, id.vars=c("train","seed"), measure.vars=c("hpc.time","pfc.time"));
 seeds_plot(q[, .(g, v=value)], "Generalization of the group code (CCGP)", .5) + scale_x_continuous(limits=c(.2,1))
 ```
 
-**Is the code used?** Not shown. When one stimulus lost its reward, the value of its partner did not follow (spread 0.01 after grouped and -0.05 after mixed training, four pilot seeds, direct change about 0.78). Replay recalled the right partner but did not reliably spread value either. Four seeds cannot exclude a small effect.
+### Is the code used?
+
+After grouping, one stimulus lost its reward. If the group code is used, its partner, which was not shown, should lose value too. Forty new seeds, plan fixed beforehand; a spread within 0.10 either way (shaded) counts as too small to matter, against a direct change of `r f3(uc("none","blocked","direct"))`.
+
+```{r usecode, fig.height=3.3}
+ug <- c("Circuit as it is: grouped - mixed","Hippocampus kept stable: grouped - mixed","With replay: grouped - mixed","After grouping: real - shuffled replay")
+r <- rbindlist(lapply(1:4, function(i) data.table(g=ug[i], v=ud[[i]]))); r[, g := factor(g, rev(ug))]
+p <- seeds_plot(r, "Difference in value spread to the partner (reward units)", 0); p$layers <- c(annotate("rect", xmin=-.1, xmax=.1, ymin=-Inf, ymax=Inf, fill="#f1f1f1"), p$layers); p
+```
+
+- **Not to a relevant degree in the circuit as it is.** Grouping added `r f3(ud$a)` to the spread, although the hippocampal group code was strong during the stimulus (`r f3(uc("none","blocked","hpc_code"))`). Keeping the hippocampus stable did not help (`r f3(ud$b)`), against our prediction.
+- **With replay, undecided** (`r f3(ud$c)`).
+- **What is replayed matters, a little.** Real replay beat shuffled replay by `r f3(ud$d)` (corrected p < 0.001), about 6% of the direct effect. This is not proof that value follows the *group* code: a smaller difference also appeared after mixed training (`r f3(ud$m)`, exploratory).
+- **Limit.** This is the value the circuit assigns, not its choices.
 
 ## Relational reasoning
 
@@ -220,7 +235,7 @@ seeds_plot(SE[, .(g, v=steady)], "Steady accuracy", .8, NULL, "Right: seeds that
 | **Meta-RL** | With slow learning frozen, inference persists; without dopamine it never forms | Both held | **Consistent**, but the theory's core, learned PFC recurrence, was absent; with it switched on, 14 of 20 learned |
 | **Gating** | Disrupting the gate impairs carrying context | Closed gates abolish it. Always-open gates spare it at test, and 19 of 20 seeds learn with them | Access to memory needed. Learned gating not needed in the simpler circuit, but always-open gates cost 0.35 at test in the more biological one: **unresolved** |
 | **Fast plasticity** | Blocking it at test removes inference | No change at test; 0 of 20 learn without it. Not needed to attach new stimuli to known contexts | Needed to **build**, not to use or extend |
-| **Grouping by time** | Groups form without reward | Confirmed on 20 seeds | **Supported** as sufficient; use not shown |
+| **Grouping by time** | Groups form without reward | Confirmed on 20 seeds | **Supported** as sufficient; code not used to a relevant degree without replay (40 seeds) |
 | **Relational memory** | One new fact reorganises two lists; hippocampal lesion spares pairs, not inference | No linking; lesion did not spare pairs or lower inference | **Not supported** here |
 
 Together: in this circuit, **building an abstraction and using it depend on different things**, and having an abstract code was not enough to reason with it.
@@ -228,7 +243,7 @@ Together: in this circuit, **building an abstraction and using it depend on diff
 ## Limitations
 
 - **Task.** The theory tests use two contexts and four familiar stimuli. New stimuli and a third rule were tested only behaviourally, apart from one decoder, and contexts were never cued.
-- **Mismatch with recordings.** In monkeys, context stays abstract mainly in the hippocampus once the stimulus appears, and falls to chance in dorsolateral PFC (Bernardi et al. 2020). Here PFC stays abstract (CCGP `r f3(g1("intact","postP.ccgp_context"))`) and the hippocampus does not (`r f3(g1("intact","postH.ccgp_context"))`). The circuit should not be used to say which area holds the abstraction. Only published values were compared, not the recordings.
+- **Mismatch with recordings.** In monkeys, context stays abstract mainly in the hippocampus once the stimulus appears, and falls to chance in dorsolateral PFC (Bernardi et al. 2020). Here PFC stays abstract (CCGP `r f3(g1("intact","postP.ccgp_context"))`) and the hippocampus does not (`r f3(g1("intact","postH.ccgp_context"))`). The circuit should not be used to say which area holds the abstraction. Only published values were compared; the recordings were not reanalysed.
 - **Geometry of trained circuits rests on 19 seeds.** Seed 1, which did not learn, never answered one condition correctly, so its geometry could not be computed.
 - **Biology.** Rate units, fixed trial clock, exact sparseness set by ranking cells, compressed time, very dense PFC activity (about 84% of memory cells), metaplasticity that never recovers.
 - **Null results** come with intervals. They do not show that an effect is zero.
@@ -238,7 +253,7 @@ Together: in this circuit, **building an abstraction and using it depend on diff
 
 ## Changes made after seeing results
 
-All `r sum(grepl("^\\| *[0-9]+ *\\|", readLines("CHANGELOG.md")))` entries are in `CHANGELOG.md`; predictions are in `PREREGISTRATION.md` and `AMENDMENT-1` to `14`. The most consequential:
+All `r sum(grepl("^\\| *[0-9]+ *\\|", readLines("CHANGELOG.md")))` entries are in `CHANGELOG.md`; predictions are in `PREREGISTRATION.md` and `AMENDMENT-1` to `15`. The most consequential:
 
 1. Metaplasticity was added after tuning runs drifted, before the confirmation seeds.
 2. Random PFC perturbation and PFC recurrent plasticity were switched off during tuning.

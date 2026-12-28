@@ -43,3 +43,19 @@ Contrast 1 speaks to the circuit as it is. Contrasts 2 to 4 ask what would let t
 
 **My expectation:** 1 below 0.10; 2 small and positive; 3 small and positive; 4 undecided.
 **Limit:** this measures the value the circuit assigns, not its choices, and in one circuit.
+
+## Result (28 December 2026)
+80 of 80 runs finished; no seed excluded; the analysis was run once, after the last file.
+
+| Contrast | Mean [95% CI] | Seeds above 0 | Holm p | Reading (fixed rule) |
+|---|---|---|---|---|
+| 1 none: grouped - mixed | 0.031 [-0.024, 0.082] | 28/40 | 0.41 | Not used to a relevant degree |
+| 2 stable: grouped - mixed | -0.019 [-0.048, 0.010] | 14/40 | 0.41 | Not used to a relevant degree |
+| 3 replay: grouped - mixed | 0.051 [-0.009, 0.109] | 28/40 | 0.31 | Undecided |
+| 4 grouped: replay - shuffled | 0.042 [0.024, 0.062] | 31/40 | 0.0006 | Used, but weakly |
+
+Checks passed: direct effect 0.71 to 0.78 in every arm; hippocampal group code during the stimulus 0.94 after grouped and 0.53 after mixed training. The PFC group code during the stimulus was weak (0.56 against 0.52).
+
+**Against the predictions.** 1 as expected. 2 wrong: the pilot's hint that a stable hippocampus lets value spread did not hold. 3 undecided, expected small and positive. 4 clearer than expected, but about 6% of the direct effect.
+
+**Caution on contrast 4.** The fixed label "used, but weakly" says that the *content* of replay matters. It does not show that value travels along the *group code*. Exploratory, after the result (`R/use_code_posthoc.R`): after mixed training replay also beat shuffled replay slightly (0.020 [0.001, 0.040]), and the difference between trainings was not established (0.022 [-0.003, 0.048]). With contrast 3 undecided, dependence on the group code remains open.
