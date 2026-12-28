@@ -1,0 +1,2 @@
+"param","value","frozen","seed","steady","inference","order2","order3","order4","first","recover","inf_lo","inf_hi","learned"
+"lr_g",0.05,0.1,4,0.911055900621118,0.85625,0.70625,0.90625,0.95625,0.25,5,0.81875,0.891666666666667,1

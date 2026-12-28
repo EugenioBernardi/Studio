@@ -1,0 +1,208 @@
+---
+title: "What a locally learning brain circuit needs to build an abstraction, and what it needs to use one"
+subtitle: "Manuscript draft. Not peer reviewed. Author names, affiliations, funding and acknowledgements to be added."
+output:
+  html_document: {theme: flatly, self_contained: true, df_print: kable}
+  word_document: default
+---
+
+```{r setup2, include=FALSE}
+# Same data and figure code as report.Rmd, so the two cannot drift apart
+.l <- readLines("report.Rmd", encoding="UTF-8"); .h <- grep("^```\\{r ", .l); .e <- sapply(.h, function(i) i + which(.l[-seq_len(i)] == "```")[1])
+CH <- setNames(Map(function(a, b) .l[(a+1):(b-1)], .h, .e), sub("^```\\{r ([A-Za-z0-9_]+).*", "\\1", .l[.h]))
+draw <- function(k) eval(parse(text=CH[[k]]), globalenv())
+invisible(draw("setup")); knitr::opts_chunk$set(echo=FALSE, warning=FALSE, message=FALSE, fig.width=8, dpi=200, out.width="100%")
+ti <- function(k, m) TI[cond==k][order(seed)][[m]]; lc <- function(k) LL[lesion==k, sum(learned)]
+capture.output(draw("contrasts")) -> .z; HP <- setNames(p, sapply(C, `[`, 1)); pv <- function(k) ifelse(HP[[k]]<.001, "p < 0.001", sprintf("p = %.3f", HP[[k]]))
+dl <- function(k, ref="intact") { a <- g1(k,"inference"); f3(a - g1(ref,"inference")[names(a)]) }
+```
+
+<style>caption {color:#444 !important;}</style>
+
+## Abstract
+
+Several theories propose how the brain forms and uses abstract knowledge, but they are usually tested in separate models and tasks. We placed eight proposals in one circuit and wrote down beforehand what each predicted. The circuit combines a recurrent prefrontal cortex with separate excitatory and inhibitory cells, a sparse hippocampus-like memory, basal ganglia gates and dopamine-gated plasticity. It learns only with local rules. In a serial reversal task with two hidden contexts, `r K1[,sum(learned)]` of 20 independently initialised circuits learned to infer the context from outcomes, and were right on `r K1[,round(100*mean(inference))]`% of stimuli not yet seen since the switch. Blocking dopamine-gated or Hebbian plasticity during training prevented learning in every circuit; blocking all plasticity after training cost nothing measurable. Prefrontal activity carried the context in an abstract format that weakened on errors, but removing it harmed behaviour no more than a better matched removal of other activity. The hippocampal code followed reward rather than transitions, opposite to our prediction from the predictive map. Closeness in time alone produced abstract groups, yet we found no evidence that value or relational knowledge travelled along such groups. A version with fewer biological shortcuts met the learning criterion in only `r V2[,sum(learned)]` of 20 circuits and disagreed with the simpler one about gating. In this circuit, then, building an abstraction and using it have different requirements, and the presence of an abstract code is weak evidence that it is used.
+
+## Introduction
+
+After a rule changes, an animal that has understood the task need not relearn every case. One surprising outcome can reveal the new context, and behaviour can change for stimuli not yet met in it. This is an elementary form of abstraction: a hidden variable is inferred and applied beyond the evidence that revealed it.
+
+There are several proposals for how the brain does this. One concerns the *format* of neural codes: monkey hippocampus and prefrontal cortex represent context so that a decoder trained on some conditions generalises to others (Bernardi et al., 2020). A related one stresses *mixed selectivity*, which gives readouts access to many combinations of variables (Rigotti et al., 2013). Others concern *mechanism*: a hippocampal predictive map (Stachenfeld et al., 2017); slow, dopamine-driven learning that shapes prefrontal dynamics until these can adapt by themselves, or meta-reinforcement learning (Wang et al., 2018); basal ganglia gating of prefrontal working memory (O'Reilly & Frank, 2006); fast plasticity that reassembles stored knowledge (Miconi & Kay, 2025); merging of events that follow each other in time (Rigotti et al., 2010, on attractor concretion); and hippocampal relational memory (Frank et al., 2003).
+
+These proposals are not mutually exclusive, and each is usually supported by its own model on its own task. That makes it hard to know which ingredients are needed when all are present. We therefore built one circuit in which each proposal corresponds to a part or a property that can be removed, wrote the predictions first, and asked two questions of each: is it needed to *build* the abstraction, and is it needed to *use* it once built?
+
+The circuit is an instrument, not a proposal of its own. We make no claim that its learning rules are new. Unsuccessful predictions, and a more biological version that failed, are reported in full.
+
+## Methods
+
+### Task
+
+The task follows Bernardi et al. (2020). Four stimuli appear in random order in one of two hidden contexts, which switch without warning every 50 to 70 trials. The correct action reverses for all four stimuli, and the reward for two of them. Each trial has fixation (400 ms), stimulus (500 ms), action (300 ms), outcome (300 ms) and delay (500 ms). A correct response gives reward (1) or nothing (0), depending on stimulus and context; an error gives a time-out signal (-0.5). An error on an unrewarded stimulus is followed by the same stimulus. Context enters the simulation only to decide the outcome of a response: it is in no input, target or connection.
+
+*Inference* is accuracy the first time each remaining stimulus appears after the first post-switch trial, repeats excluded. A learner that relearns each stimulus separately scores far below 0.5. *Steady accuracy* is accuracy from trial 11 of a block. Both use the last 40% of training blocks. A circuit *learned* if steady accuracy reached 0.80 and the interval for inference lay above 0.5; the circuit as a whole passed if at least 15 of 20 seeds learned. These criteria were fixed before any simulation.
+
+### Circuit
+
+```{r fig1, fig.height=5, fig.cap="**Figure 1.** The circuit. The bar-ended line is inhibitory. Prefrontal recurrence, the weak prefrontal input to the hippocampus, the task input to the gates and the action of dopamine on every slow synapse are not drawn."}
+draw("circuit")
+```
+
+**Prefrontal cortex (PFC).** 160 excitatory and 40 inhibitory rate units, 20% connected, obey Dale's law. Activity follows
+
+$$\tau_i \dot{x}_i = \gamma_i(t)\Big(-x_i + b + \sum_j W_{ij} r_j + \sum_k W^{in}_{ik} u_k + \sum_h W^{hp}_{ih} r^{H}_h\Big) + \text{noise}, \qquad r_i = [\tanh x_i]_+ .$$
+
+Eighty excitatory cells are *maintenance* cells in four groups, each with its own gate ($\gamma$ = 1 when open and 0.005 when closed; $\tau$ = 1 s). The other 80 *mixing* cells have no gate ($\tau$ = 100 ms). Maintenance cells drive dendrite-targeting inhibition that scales the stimulus input of the mixing cells; its synapses change by a Hebbian covariance rule. PFC recurrent connections do not learn. Activity is never reset between trials.
+
+**Hippocampus-like module.** A dentate layer (800 cells, 2% active) drives a CA3 layer (400 cells, 5% active) with recurrent Hebbian synapses:
+
+$$\Delta w_{ij} = \frac{\eta\, r_i}{1 + m_i/m_0}\,\big(\bar{r}_j - \langle \bar{r}_j\rangle - w_{ij}\big).$$
+
+Here $\bar r_j$ is a 10 s trace of presynaptic activity and $m_i$ counts how much cell $i$ has already rewritten its own input. This *metaplasticity* makes busy cells progressively less plastic. A 5 Hz theta cycle alternates an input half, in which synapses change, with a recurrent half, in which CA3 recalls and projects to PFC maintenance cells.
+
+**Basal ganglia.** A striatal layer (400 cells, 10% active, Go and NoGo cells for each action) reads PFC and chooses the action. Separate Go and NoGo weights open or close each memory gate once per trial phase.
+
+**Dopamine.** A linear critic on PFC and hippocampal activity supplies one scalar prediction error, $\delta = r + 0.9V' - V$. It multiplies the eligibility trace of every striatal, gate and critic synapse. There is no backpropagation anywhere in the circuit.
+
+```{r params}
+knitr::kable(data.table(Parameter=c("Training","CA3 learning rate","CA3 active cells","Metaplasticity constant","PFC maintenance time constant","PFC inhibition (relative)","Striatal, gate and critic learning rates","Input and PFC noise"), Value=c(paste(format(N <- 24000, big.mark=","), "trials"), "0.01","20 of 400","1","1 s","2","0.1, 0.1, 0.05","0.3, 0.03")), caption="**Table 1.** Main parameters of the simpler circuit. The full set is in the code.")
+```
+
+### Tuning and confirmation
+
+Parameters were chosen on four tuning seeds, then frozen and tested on 20 new ones. During tuning, hippocampal codes kept drifting under the striatum that read them; metaplasticity was added for this reason. PFC recurrent plasticity was switched off because it destabilised learning. Thalamic, cerebellar, sleep-replay and amygdala-like mechanisms were also built, did not improve learning on the tuning seeds, and were dropped.
+
+### The more biological version
+
+The circuit above has three shortcuts that bear on the theories: closed gates almost freeze maintenance cells, the input to the striatum is centred cell by cell, and PFC recurrence does not learn. In the second version, maintenance relies on an NMDA-like current in ordinary 100 ms cells, cells adapt their own thresholds, and PFC recurrence learns by a local dopamine-gated rule. It was trained for 48,000 trials on 20 further seeds under the same criterion.
+
+### Lesions and representational measures
+
+Each part was silenced or blocked separately, throughout training or only after it. Decoding, cross-condition generalisation (CCGP) and shattering dimensionality were computed from activity before and during the stimulus, with shuffled labels and a random-geometry null as controls. To test whether an abstract code is used, the activity axes that carried context were removed after training and compared with removal of other axes.
+
+### Statistics
+
+The unit of analysis is the seed. We report means with 95% bootstrap intervals and show every seed. Planned contrasts use exact sign-flip tests with Holm correction within each family. Predictions and analysis plans were committed to the project repository before the runs they concern; they were not placed on a public registry. Analyses added later are called exploratory. Every change made after seeing results is logged with the code.
+
+## Results
+
+### The circuit learns to infer a hidden context
+
+`r K1[,sum(learned)]` of 20 seeds learned (Figure 2). Steady accuracy was `r f3(K1$steady)` and inference `r f3(K1$inference)`. A learner that treats each stimulus separately reached only `r RF[reference=="per_stimulus", sprintf("%.2f", mean(inference))]` on inference, despite similar steady accuracy (`r RF[reference=="per_stimulus", sprintf("%.2f", mean(steady))]`). With metaplasticity removed, `r K[cond=="no_meta",sum(learned)]` of 20 seeds learned.
+
+Inference was not immediate. The first new stimulus after a switch was answered correctly `r K1[,round(100*mean(order2))]`% of the time, the second `r K1[,round(100*mean(order3))]`% and the third `r K1[,round(100*mean(order4))]`%. Values read by eye from Bernardi et al. (2020, Figure 1C) are about 55%, 73% and 87%, so the monkeys also improved over several stimuli. This is a rough comparison, not a fit.
+
+```{r fig2, fig.height=6, fig.cap="**Figure 2.** Learning. Grey: seeds. Blue: mean and 95% interval. The three references are not circuit models; the recurrent network (RNN) was trained with backpropagation."}
+draw("learn")
+```
+
+The result did not depend on one tuned setting. When each of seven parameters was lowered or raised, `r SE[, sum(learned), by=.(param,value)][, min(V1)]` to `r SE[, sum(learned), by=.(param,value)][, max(V1)]` of 10 seeds learned, against `r K1[seed<=10, sum(learned)]` of the same 10 at the frozen setting (Figure 3).
+
+```{r fig3, fig.height=5.6, fig.cap="**Figure 3.** Sensitivity. One parameter changed at a time, seeds 1 to 10, trained from scratch. Right: seeds that learned."}
+draw("sens")
+```
+
+### Building needs plasticity; using does not
+
+No seed learned when dopamine-gated plasticity, Hebbian plasticity, the hippocampus, theta phases or gate opening was removed throughout training (0 of 20 in each case; Figure 4). Once the circuit had learned, the picture changed. Silencing the hippocampus or the theta phases still brought inference down to `r sprintf("%.2f and %.2f", mean(g1("hpc_silenced","inference")), mean(g1("theta_off","inference")))`, close to chance, but freezing dopamine-gated synapses (change `r dl("slow_frozen")`), Hebbian synapses (`r dl("fast_blocked")`) or all synapses together (`r dl("all_frozen")`) had no measurable cost.
+
+This matches one half of the meta-reinforcement learning account: slow learning builds the ability, and activity then carries it. It is not a full test, because the account places that learning in PFC recurrence, which was fixed here. It counts against our prediction from fast plasticity, namely that expert inference would depend on it. A recent preprint reports a similar shift in animals, from plasticity-dependent to activity-dependent value updating with experience (Lee et al., 2025).
+
+```{r fig4, fig.height=8.2, fig.cap="**Figure 4.** Silencing each part after training (top) and throughout training (bottom). Learning-time lesions are descriptive."}
+draw("lesions")
+```
+
+### Gating: access to memory is needed, a learned policy is unresolved
+
+Gates that never opened abolished inference (change `r dl("gate_closed")`, `r pv("gate_closed")`). Gates that were always open did not affect it (`r dl("gate_open")`), and `r lc("gate_open")` of 20 seeds learned with gates open throughout; `r lc("gate_random")` learned with random gates, although random gates introduced after training had a small cost (`r dl("gate_random")`, `r pv("gate_random")`). In this circuit, a learned policy for *when* to open the gates was therefore not necessary. The more biological version did not agree, as described below.
+
+### An abstract format is present, but its use is not shown
+
+Before the stimulus, context CCGP in PFC was `r f3(g1("intact","preP.ccgp_context"))`, against `r f3(g1("intact","preP.null_context"))` for random geometry (Figure 5). In the hippocampus it was `r f3(g1("intact","preH.ccgp_context"))`, although context could be decoded there almost perfectly. On error trials PFC CCGP fell from `r f3(g1("intact","errP.ccgp_correct"))` to `r f3(g1("intact","errP.ccgp_error"))`, and decoding from `r f3(g1("intact","errP.dec_correct"))` to `r f3(g1("intact","errP.dec_error"))`. The geometry account predicts this pattern. Action and value also generalised in the untrained circuit, so those two scores are not evidence of learning.
+
+```{r fig5, fig.height=4.2, fig.cap="**Figure 5.** Cross-condition generalisation before the stimulus, in trained and untrained circuits."}
+draw("geom")
+```
+
+Correlation with behaviour is not use. Removing the context axes lowered inference more than removing the planned control axes did (`r dl("axis_context","axis_matched")`, `r pv("axis_context")`). That control was flawed: the context axes carried `r round(100*mean(g1("axis_context","var_pfc")))`% of PFC variance and the control axes `r round(100*mean(g1("axis_matched","var_pfc")))`%. In an exploratory comparison within PFC with better matching, the difference was `r {x <- rd("results/lesion_test3"); w <- if ("measure" %in% names(x)) dcast(x[measure=="inference"], seed~lesion, value.var="value") else dcast(x, seed~lesion, value.var="inference"); f3(w$pfc_context-w$pfc_subspace)}`. The interval is wide enough to leave a moderate effect open. Removing the part of PFC activity specific to stimulus-context combinations was no worse than its matched control either (`r dl("mixed_component","mixed_matched")`), so we found no specific role for mixed selectivity.
+
+### The hippocampal code follows reward more than transitions
+
+We expected a predictive map to change more when transitions between states change than when only reward does. The opposite held in all 20 seeds (Figure 6). Two cautions apply. Predictive representations depend on policy, and changing the reward also changed behaviour. The result therefore counts against our prediction, and against this hippocampal module being a pure transition map, rather than against the theory as a whole.
+
+```{r fig6, fig.height=2.7, fig.cap="**Figure 6.** Change of the hippocampal code after new noise, new transitions or new reward."}
+draw("map")
+```
+
+### Closeness in time is enough to form abstract groups
+
+We next showed stimuli in groups that shared nothing but closeness in time, using the tuned settings of the more biological version on 20 new seeds. Neither action nor reward depended on the group. A generalising group code appeared in the hippocampus and, more weakly, in PFC, but not when the same stimuli were fully mixed (Figure 7). All three planned criteria were met in both areas. This supports temporal merging as *sufficient* for an abstract code. CA3 was designed to associate events over time, so it does not show that the brain relies on this route.
+
+```{r fig7, fig.height=3.1, fig.cap="**Figure 7.** Generalisation of the group code when groups differ only in time."}
+draw("cont")
+```
+
+We found no sign that the code was used. In a pilot with four seeds, when one stimulus lost its reward its own value changed by 0.78 but its partner's by 0.01. Adding replay of paths not taken, modelled on Liu et al. (2021), recalled the right partner but did not reliably spread value. Four seeds cannot exclude a modest effect.
+
+### Relational inference is weak at best
+
+Finally, the unchanged simpler circuit learned two ordered lists from neighbouring pairs (A>B>C>D>E and F>G>H>I>J) on 20 new seeds. All seeds learned the trained pairs (`r sprintf("%.2f", mean(ti("intact","last2000")))` correct late in training, `r f3(ti("intact","adj"))` when probed afterwards without learning). Untrained inner pairs, which reward history alone cannot solve, were at `r f3(ti("intact","ti"))`, not significant after correction (p = 0.064). One new fact (E>F) did not link the lists (`r f3(ti("link","cross")-ti("link_sham","cross"))` against control training). None of the six planned contrasts was significant (Figure 8). The comparison with a prefrontal control lesion was uninformative, because that lesion abolished choice.
+
+In an exploratory check, untrained pairs containing an end item were easier (0.73) than inner pairs (0.60). This suggests that the circuit tracked how often each item had won and not a shared order. Networks that do link lists reinstate absent items (Miconi & Kay, 2025), which our circuit does not do in this task.
+
+```{r fig8, fig.height=4.2, fig.cap="**Figure 8.** Relational task: chance of choosing the correct item."}
+draw("ti")
+```
+
+### A more biological version fails the criterion
+
+With the three shortcuts replaced, `r V2[,sum(learned)]` of 20 seeds learned, and 15 were required (Figure 9). Every seed inferred above chance (`r f3(V2$inference)`), but steady accuracy stopped at `r f3(V2$steady)`. In an exploratory analysis, the hippocampus usually held the correct context, while PFC carried a weak signal for "this stimulus in this context". Published striatal mechanisms tested offline, and a larger PFC, did not solve this, and we stopped after the agreed number of attempts.
+
+```{r fig9, fig.height=2.7, fig.cap="**Figure 9.** Steady accuracy of the two versions. Dashed: criterion."}
+draw("v2")
+```
+
+Because this version failed, its lesions are descriptive. Two patterns recurred: inference depended on the hippocampus (`r f3(l2("no_hippocampus"))`) and not on continued plasticity (all learning off: `r f3(l2("no_plasticity"))`). One did not: always-open gates, harmless in the simpler circuit, reduced inference by `r sprintf("%.2f", -mean(l2("gates_open")))` here, and random gates by `r sprintf("%.2f", -mean(l2("gates_random")))`. A likely reason, which we have not tested, is that ordinary cells lose their memory to incoming stimuli when gates stay open, whereas the slow cells of the simpler circuit do not.
+
+## Discussion
+
+```{r verdict}
+knitr::kable(data.table(
+ Proposal=c("Abstract geometry","Mixed selectivity","Predictive map","Meta-reinforcement learning","Gating","Fast plasticity","Grouping by time","Relational memory"),
+ `Needed to build?`=c("Not tested","Not tested","Not tested","Dopamine-gated learning: yes","Gate opening: yes. Learned policy: no","Yes","Sufficient; need not tested","Not shown"),
+ `Needed to use?`=c("Not shown","Not shown","Prediction failed","No further learning needed; PFC learning untested","Gate opening: yes. Learned policy: the two versions disagree","No","Not shown","Not shown")), caption="**Table 2.** Each proposal in this circuit. Entries describe the model and not the brain.")
+```
+
+In one circuit, what builds an abstraction and what expresses it came apart (Table 2). Local plasticity, both dopaminergic and Hebbian, was indispensable while the hidden context was being discovered and dispensable afterwards. Hippocampal activity was needed at both stages.
+
+The second message is methodological. Our circuit had an almost perfectly abstract prefrontal code that weakened on errors, the signature often taken to link geometry to behaviour. Yet a better matched removal showed no specific cost. It also formed abstract groups from timing alone without any detectable consequence for value. An abstract format can therefore be a by-product of learning. In recordings, showing that a code is *used* would call for perturbations matched for how much activity they remove. Our own first control was not.
+
+The third concerns modelling. The simpler circuit supported the conclusion that learned gating is unnecessary; the more biological one, after training, depended on when its gates opened. Had we stopped at the version that worked, we would have reported a conclusion that rests on a convenient assumption about memory cells.
+
+### Limitations
+
+- **Scope.** The main task tests inference of a hidden context with two contexts and four familiar stimuli. There was no third context and no new stimulus. Binding of content to roles (Kriete et al., 2013), prefrontal hierarchy (Frank & Badre, 2011), learned relational structure (Whittington et al., 2020), schemas, analogy and language were not tested. The results concern an elementary form of abstraction, not abstract reasoning in general.
+- **The main theory tests rest on the simpler circuit.** Its near-frozen memory may exaggerate how well activity alone supports inference.
+- **PFC recurrence did not learn** in that circuit, which limits any conclusion about meta-reinforcement learning.
+- **Null results** come with intervals and do not show that an effect is absent. The value-transfer and replay tests used four seeds only.
+- **Biology.** Units are rates, trials follow a fixed clock, sparseness is set by ranking cells, prefrontal activity is far denser than in cortex, and metaplasticity never recovers, so a mature circuit may fail to learn a new context.
+- **No recordings.** Behaviour was compared with monkeys only approximately, and activity not at all.
+- **Tuning.** The circuit was tuned for the context task and not for the relational one, and sensitivity was tested one parameter at a time.
+
+### Conclusion
+
+A circuit limited to local learning can discover a hidden context and apply it to stimuli it has not yet seen there. Doing so required plasticity to build the abstraction and hippocampal activity to express it. Whether abstract geometry does causal work, and how a brain moves from forming abstractions to reasoning with them, remain open.
+
+## Code, data and use of AI
+
+All code, plans, per-seed results and the log of changes are in the project repository (link to be added on release). Code, simulations and this draft were produced with an AI coding assistant under the author's direction. The author must check the analysis and text, and takes responsibility for them, before submission.
+
+## References
+
+*Draft marks, to be removed before submission: **[P]** relevant passages read; **[A]** abstract or search summary only. No source has yet been read in full.*
+
+```{r refs, results="asis"}
+R <- fread("references.csv", encoding="UTF-8"); body <- paste(readLines("paper.Rmd", encoding="UTF-8"), collapse=" ")
+R <- R[mapply(function(a, y) grepl(paste0(a, ",? \\(?", y), body), authors, year)]; R[, title := sub("[.]$", "", title)]
+if (sum(R$authors=="Rigotti et al." & R$year==2010) > 1) R <- R[!(doi=="10.3389/fncom.2010.00024")]
+cat(sprintf("- %s (%d). %s. <https://doi.org/%s> **[%s]**%s\n", R$authors, R$year, R$title, R$doi, R$read, ifelse(R$preprint==1," Preprint.","")), sep="")
+```

@@ -13,13 +13,13 @@ suppressMessages({library(data.table); library(ggplot2); library(patchwork)})
 INK <- "#191919"; MUT <- "#666666"; BL <- "#257de0"; OR <- "#f47230"; AQ <- "#00b894"
 theme_set(theme_minimal(base_size=12) + theme(text=element_text(colour=INK), axis.text=element_text(colour=MUT), axis.title=element_text(colour=MUT), panel.grid.minor=element_blank(), panel.grid.major=element_line(colour="#ececec", linewidth=.3), plot.title=element_text(size=12.5, face="bold"), plot.subtitle=element_text(size=10.5, colour=MUT), plot.title.position="plot", legend.position="top", legend.justification="left", strip.text=element_text(hjust=0, colour=INK, size=11)))
 ci <- function(x) { x <- x[!is.na(x)]; set.seed(1); q <- quantile(replicate(5000, mean(sample(x, replace=TRUE))), c(.025,.975), names=FALSE); list(m=mean(x), lo=q[1], hi=q[2], n=length(x)) }
-f3 <- function(x) { a <- ci(x); sprintf("%.2f (%.2f to %.2f)", a$m, a$lo, a$hi) }
+f3 <- function(x) { a <- ci(x); z <- function(v) sprintf("%.2f", round(v, 2) + 0); sprintf("%s (%s to %s)", z(a$m), z(a$lo), z(a$hi)) }
 rd <- function(d, p="csv$") rbindlist(lapply(list.files(d, p, full.names=TRUE), fread), fill=TRUE)
 seeds_plot <- function(d, xlab, ref=.5, title=NULL, sub=NULL) { s <- d[!is.na(v), ci(v), by=g]; ggplot(d, aes(v, g)) + geom_vline(xintercept=ref, colour="#9a9a9a", linetype="22", linewidth=.4) + geom_point(position=position_jitter(height=.16, width=0, seed=1), colour="#b5b5b5", size=1.5, alpha=.8) + geom_errorbarh(data=s, aes(xmin=lo, xmax=hi, y=g), inherit.aes=FALSE, height=0, linewidth=1, colour=BL) + geom_point(data=s, aes(m, g), size=3.2, colour=BL) + labs(x=xlab, y=NULL, title=title, subtitle=sub) }
 K <- fread("results/confirm_all.csv"); K1 <- K[cond=="frozen"][order(seed)]; LT <- fread("results/lesion_test_all.csv"); LL <- rd("results/lesion_learn"); RF <- fread("results/references/all.csv")
 V2 <- rd("results/confirm2", "^frozen"); V2 <- V2[trials==48000]; TI <- rd("results/ti_confirm", "^[^p]"); CT <- rd("results/contiguity_confirm"); MS <- rd("results/map_shift"); SE <- if (dir.exists("results/sensitivity")) rd("results/sensitivity") else data.table()
 g1 <- function(k, m) { a <- LT[lesion==k & measure==m][order(seed)]; setNames(a$value, a$seed) }
-SENS_DONE <- nrow(SE) == 140
+SENS_DONE <- nrow(SE) == 140; LV <- rd("results/lesion2_test"); l2 <- function(k, m="inference") { a <- LV[lesion==k][order(seed)]; b <- LV[lesion=="intact"][order(seed)]; stopifnot(identical(a$seed, b$seed)); a[[m]] - b[[m]] }
 ```
 
 ## Plain statement
@@ -38,6 +38,7 @@ SENS_DONE <- nrow(SE) == 140
 - That the circuit *uses* its abstract geometry. Removing the PFC context code did no more harm than removing a similarly large part of other activity.
 - That it reasons over relations. It learned the pairs of an ordered list but inferred untrained pairs only weakly, and one new fact did not link two lists.
 - That the result survives more biological assumptions. A more realistic version passed the same criterion in only `r V2[,sum(learned)]` of 20 seeds, although every seed inferred above chance.
+- That learned gating is dispensable. The simpler circuit managed without it; the more biological one, once trained, did not.
 - That the brain works this way. A lesion that has no effect here is a statement about this circuit.
 
 "Abstraction" below means inferring a hidden context and applying it to known stimuli, and, in the last experiments, grouping by time and relational inference. Binding, prefrontal hierarchy, schemas, analogy and language were **not tested**.
@@ -53,15 +54,16 @@ Serial reversal after Bernardi et al. (2020). Four stimuli, two hidden contexts,
 ## Circuit
 
 ```{r circuit, fig.height=5.2}
-b <- data.table(x=c(1.1,4.7,4.7,8.7,8.7,4.7), y=c(3.2,5,1.5,3.9,1.5,3.25), w=c(1.5,3,3,2.5,2.5,3), h=c(1.1,1.25,1.25,1.25,1.05,1.05), t=c("Input","Hippocampus-like module","Prefrontal cortex","Basal ganglia","Dopamine","Interneurons"),
- s=c("stimulus, own action,\noutcome","sparse dentate code (2%), CA3 (400 cells)\nfast Hebbian learning, theta phases","160 excitatory, 40 inhibitory cells\nDale's law, 20% connected","Go and NoGo pools choose the\naction and open memory gates","one prediction error\nfrom a learned critic","dendritic inhibition of the\nstimulus input to PFC"))
-e <- data.table(x=c(1.85,1.85,4.7,4.7,6.2,6.2,7.45,8.7), y=c(3.5,2.9,4.375,2.725,5,1.9,3.45,2.025), X=c(3.2,3.2,4.7,4.7,7.45,7.45,6.2,8.7), Y=c(4.8,1.8,3.775,2.125,4.3,3.5,1.65,3.275), k=c("input","input","input","input","input","input","gate","da"))
-ggplot() + geom_segment(data=e[k!="gate"], aes(x=x,y=y,xend=X,yend=Y), arrow=arrow(length=unit(.16,"cm"), type="closed"), colour="#7a7a7a", linewidth=.5) + geom_segment(data=e[k=="gate"], aes(x=x,y=y,xend=X,yend=Y), arrow=arrow(length=unit(.16,"cm"), type="closed"), colour=OR, linewidth=.8) +
- geom_tile(data=b, aes(x,y,width=w,height=h), fill="white", colour="#8a8a8a", linewidth=.5) + geom_text(data=b, aes(x,y+h*.27,label=t), fontface="bold", size=3.7, colour=INK) + geom_text(data=b, aes(x,y-h*.16,label=s), size=2.9, colour=MUT, lineheight=.95) +
- annotate("text", x=6.95, y=2.2, label="gates", size=3.2, colour=INK, angle=0, hjust=0) + annotate("text", x=8.85, y=2.65, label="gates plasticity", size=3.2, colour=INK, hjust=0) + coord_cartesian(xlim=c(.2,10.3), ylim=c(.8,5.8)) + theme_void()
+b <- data.table(x=c(1.1,4.7,4.7,4.7,8.9,8.9), y=c(3.9,5,2.9,.95,2.9,5), w=c(1.7,3.2,3.2,3.2,2.7,2.7), h=c(1.1,1.2,1.2,1.05,1.2,1.2), t=c("Input","Hippocampus-like module","Prefrontal cortex","Interneurons","Basal ganglia","Dopamine"),
+ s=c("stimulus, own action,\noutcome","sparse dentate code (2%), CA3 (400 cells)\nfast Hebbian learning, theta phases","160 excitatory, 40 inhibitory cells\nDale's law, 20% connected","dendritic inhibition of the\nstimulus input to PFC","Go and NoGo pools choose the\naction and open memory gates","one prediction error\nfrom a learned critic"))
+e <- data.table(x=c(1.95,1.95,4.7,4.4,5.0,6.3,7.55,6.3,6.3,8.9), y=c(4.15,3.65,4.4,2.3,1.475,3.1,2.7,5,3.4,4.4), X=c(3.1,3.1,4.7,4.4,5.0,7.55,6.3,7.55,7.55,8.9), Y=c(4.8,3.1,3.5,1.475,2.22,3.1,2.7,5,4.6,3.5), k=c("in","in","in","in","inh","in","gate","in","in","da"))
+ar <- arrow(length=unit(.16,"cm"), type="closed")
+ggplot() + geom_segment(data=e[!k %in% c("gate","inh")], aes(x=x,y=y,xend=X,yend=Y), arrow=ar, colour="#7a7a7a", linewidth=.5) + geom_segment(data=e[k=="inh"], aes(x=x,y=y,xend=X,yend=Y), arrow=arrow(length=unit(.14,"cm"), angle=90), colour="#7a7a7a", linewidth=.5) + geom_segment(data=e[k=="gate"], aes(x=x,y=y,xend=X,yend=Y), arrow=ar, colour=OR, linewidth=.8) +
+ geom_tile(data=b, aes(x,y,width=w,height=h), fill="white", colour="#8a8a8a", linewidth=.5) + geom_text(data=b, aes(x,y+h*.27,label=t), fontface="bold", size=3.7, colour=INK) + geom_text(data=b, aes(x,y-h*.16,label=s), size=2.8, colour=MUT, lineheight=.95) +
+ annotate("text", x=6.93, y=2.48, label="gates", size=3.2, colour=INK) + annotate("text", x=9.05, y=3.95, label="gates plasticity", size=3.2, colour=INK, hjust=0) + annotate("text", x=5.12, y=1.9, label="inhibits", size=3.2, colour=INK, hjust=0) + coord_cartesian(xlim=c(.2,10.6), ylim=c(.4,5.7)) + theme_void()
 ```
 
-*Simplified: PFC recurrence, the hippocampal input from PFC and dopamine's effect on every slow synapse are not drawn. No backpropagation. Slow synapses change through eligibility traces and one scalar prediction error; hippocampal synapses change through a Hebbian rule with a decaying trace. Each hippocampal cell and interneuron becomes less plastic the more it has rewritten its own synapses (metaplasticity).*
+*Simplified: PFC recurrence, the weak input from PFC to the hippocampus, the task input to the gates and dopamine's effect on every slow synapse are not drawn. No backpropagation. Slow synapses change through eligibility traces and one scalar prediction error; hippocampal synapses change through a Hebbian rule with a decaying trace. Each hippocampal cell and interneuron becomes less plastic the more it has rewritten its own synapses (metaplasticity).*
 
 Metaplasticity was added during tuning, because hippocampal codes kept drifting under the striatum that read them. On the 20 confirmation seeds, `r K1[,sum(learned)]` learned with it and `r K[cond=="no_meta",sum(learned)]` without it.
 
@@ -173,6 +175,8 @@ seeds_plot(d, "Steady accuracy", .8, NULL, "Dashed: 0.80 criterion") + scale_x_c
 
 It **failed**: `r V2[,sum(learned)]` of 20 seeds, 15 needed. Every seed still inferred above chance (`r V2[,f3(inference)]`). Exploratory analysis placed the loss mainly between PFC and action: PFC often knew the context but carried a weak signal for "this stimulus in this context". Three published striatal mechanisms, tested offline, and a larger PFC did not solve it, and repairs were stopped as agreed. No spiking version was built on it.
 
+**Lesions in this version (descriptive).** Because the circuit failed its criterion, these cannot judge the theories, but one of them disagrees with the simpler circuit. Change in inference after training, all 20 seeds: gates always open `r f3(l2("gates_open"))`, gates random `r f3(l2("gates_random"))`, hippocampus silenced `r f3(l2("no_hippocampus"))`, Hebbian learning off `r f3(l2("no_hebbian"))`, all learning off `r f3(l2("no_plasticity"))`. So the hippocampal and plasticity findings look alike in both versions, while **the gating finding does not**: always-open gates were harmless in the simpler circuit and very costly here.
+
 **Consequence.** The theory tests rest on the simpler circuit. In particular, its near-frozen memory may exaggerate how well activity alone, without plasticity, supports inference.
 
 ## Sensitivity
@@ -180,11 +184,13 @@ It **failed**: `r V2[,sum(learned)]` of 20 seeds, 15 needed. Every seed still in
 ```{r sens, fig.height=6, eval=nrow(SE)>0}
 SE[, lab := c(m0="Metaplasticity",eta_h="CA3 learning rate",k_h="CA3 active cells",tau_gated="PFC persistence (ms)",lr_s="Striatal learning rate",lr_g="Gate learning rate",inh="PFC inhibition")[param]]
 SE[, g := factor(paste0(lab, " = ", value, " (frozen ", frozen, ")"))]; SE[, g := factor(g, rev(levels(g)))]
-ln <- SE[, .(t=paste0(sum(learned),"/",.N)), by=g]
+ln <- SE[, .(t=paste0(sum(learned),"/",.N), t2=sum(learned)), by=g]
 seeds_plot(SE[, .(g, v=steady)], "Steady accuracy", .8, NULL, "Right: seeds that learned. Dashed: 0.80 criterion. Seeds 1-10, trained from scratch") + geom_text(data=ln, aes(x=1.03, y=g, label=t), size=3.2, colour=INK, hjust=0) + scale_x_continuous(limits=c(.4,1.1), breaks=seq(.4,1,.2))
 ```
 
-`r if (!SENS_DONE) sprintf("**Incomplete: %d of 140 runs finished when this was rendered.**", nrow(SE)) else sprintf("With the frozen settings, %d of the same 10 seeds learned.", K1[seed<=10, sum(learned)])`
+`r if (!SENS_DONE) sprintf("**Incomplete: %d of 140 runs finished when this was rendered.**", nrow(SE)) else sprintf("**The result does not depend on one tuned setting.** Lowering or raising each of seven parameters left %d to %d of 10 seeds learning, against %d of the same 10 with the frozen settings. No change moved mean steady accuracy by more than %.2f. The frozen values are not the best ones: stronger PFC inhibition and slower learning did slightly better. The worst single run (%.2f) had PFC persistence doubled.", min(ln$t2), max(ln$t2), K1[seed<=10, sum(learned)], SE[, abs(mean(steady)-K1[seed<=10, mean(steady)]), by=g][, max(V1)], SE[, min(steady)])`
+
+*Limits: parameters were changed one at a time, by a factor of 1.3 to 3.3 either way, with 10 seeds each. Joint changes were not tested, and intervals are wide enough to hide modest effects.*
 
 ## Verdict by theory
 
@@ -194,7 +200,7 @@ seeds_plot(SE[, .(g, v=steady)], "Steady accuracy", .8, NULL, "Right: seeds that
 | **Mixed selectivity** | High shattering; removing the stimulus x context part hurts | Shattering high; removal no worse than control | Specific role **not shown** |
 | **Predictive map** | Hippocampal code follows transitions more than reward | Opposite, 20 of 20 seeds | Prediction **failed** |
 | **Meta-RL** | With slow learning frozen, inference persists; without dopamine it never forms | Both held | **Consistent**, but the theory's core, learned PFC recurrence, was absent; with it switched on, 14 of 20 learned |
-| **Gating** | Disrupting the gate impairs carrying context | Closed gates abolish it. Always-open gates spare it at test, and 19 of 20 seeds learn with them | Access to memory needed; **learned gating not needed** |
+| **Gating** | Disrupting the gate impairs carrying context | Closed gates abolish it. Always-open gates spare it at test, and 19 of 20 seeds learn with them | Access to memory needed. Learned gating not needed in the simpler circuit, but always-open gates cost 0.35 at test in the more biological one: **unresolved** |
 | **Fast plasticity** | Blocking it at test removes inference | No change at test; 0 of 20 learn without it | Needed to **build**, not to use |
 | **Grouping by time** | Groups form without reward | Confirmed on 20 seeds | **Supported** as sufficient; use not shown |
 | **Relational memory** | One new fact reorganises two lists; hippocampal lesion spares pairs, not inference | No linking; lesion did not spare pairs or lower inference | **Not supported** here |

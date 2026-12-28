@@ -1,0 +1,2 @@
+"param","value","frozen","seed","steady","inference","order2","order3","order4","first","recover","inf_lo","inf_hi","learned"
+"tau_gated",2000,1000,8,0.881228416378885,0.810416666666667,0.64375,0.8375,0.95,0.28125,6,0.770833333333333,0.845833333333333,1
