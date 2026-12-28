@@ -59,6 +59,13 @@ Venues, author pays nothing (requirement set by the user; rules rechecked 28 Dec
 - **Neurons, Behavior, Data Analysis, and Theory (NBDT)**: free, but **will not review papers that appear AI-written or in significant part AI-generated**. Earlier recommendation withdrawn. Ask an editor first, even after rewriting, because code and analyses were AI-assisted too.
 - **Preprint**: bioRxiv asks for an institutional affiliation; arXiv is the alternative.
 
+**Higher-impact options, checked 28 December 2026** (the author found the 1.4 impact factor of the Journal of Computational Neuroscience too low):
+- **Neural Networks** (Elsevier), new first choice. Impact factor 7.2; no fee on the subscription route; scope names cognitive modelling and computational neuroscience, with Neuroscience and Cognitive Science sections; median 9 days to first decision, 78 to decision after review; abstract up to 250 words; AI use must be declared; preprints allowed (journal page and author guide read). Risk: mostly machine learning; a PubMed search found 17 papers since 2024 naming prefrontal cortex, hippocampus or basal ganglia with a model or circuit.
+- **Cognitive Neurodynamics** (Springer), second. Impact factor 3.9 to 4.5 on third-party sites; hybrid, so a subscription route should exist. Publisher pages were down (503): confirm scope, fees and AI rules.
+- **Hippocampus** (Wiley): author guide says no page charges. Weak fit, since our hippocampal code disagrees with recordings.
+- **Journal of Cognitive Neuroscience** (MIT Press): impact factor about 3.0 (third party); author charges not confirmed.
+- **Progress in Neurobiology** (Elsevier): impact factor 4.6, free route, but purely theoretical studies are out of scope.
+
 Ruled out: PLOS Computational Biology (about $3,000 per article; fee assistance exists but isn't guaranteed), Neural Computation (non-refundable submission fee since May 2025).
 eNeuro not checked.
 

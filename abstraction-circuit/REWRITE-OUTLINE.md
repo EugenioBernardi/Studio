@@ -23,9 +23,21 @@ Possible titles:
 
 Everything else supports, limits or qualifies these. If a paragraph serves none of them, move it to the supplement.
 
+# Target journal
+
+**First choice: *Neural Networks*, section "Neuroscience".** Free on the subscription route. Second: *Cognitive Neurodynamics* (confirm its rules). Third: *Journal of Computational Neuroscience*.
+
+What this changes in the text:
+
+- Readers know networks better than brains: explain each theory in one plain sentence.
+- Put more weight on claims 2 and 3. "A decodable, abstract representation is not evidence that a network uses it" matters to anyone who analyses networks.
+- State what local learning achieves next to the backpropagation reference.
+- Abstract up to 250 words; 3 to 5 highlights of at most 85 characters each; numbered sections.
+- An AI declaration goes before the reference list.
+
 # Section by section
 
-## Abstract (about 200 words; the draft has about 280)
+## Abstract (at most 250 words; the draft has about 280)
 Problem, one circuit, task, claims 1 to 3, one sentence of limits. Keep four numbers: 18 of 20, 83%, 0 of 20, 40 circuits. Include the failure: 6 of 20.
 
 ## Introduction (4 paragraphs)
@@ -97,7 +109,7 @@ This order differs from the draft: new stimuli move up to 3, because they show w
 - [ ] Redraw the circuit figure.
 - [ ] Remove the [F], [P], [Q] and [A] marks from the references.
 - [ ] Public repository and a code DOI, with the plans and the log of changes.
-- [ ] Check the journal's own rules on abstract length, format and AI use. **Its page was unavailable when I tried (28 December 2026).**
+- [ ] Recheck the journal's author guide on the day you submit (*Neural Networks* read on 28 December 2026).
 - [ ] Decline open access at acceptance: the subscription route is the free one.
 - [ ] State how AI was used. Rewriting the text yourself does not remove this: the code, simulations and first draft were made with it.
 - [ ] Ask one person who builds such models to read claims 2 and 3.
