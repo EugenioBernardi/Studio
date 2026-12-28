@@ -113,6 +113,8 @@ where $I_i$ is the bracket of section 2 without $-x_i$. $S$ keeps a cell active 
 
 **Training** lasted 48,000 trials for the context task and 12,000 for grouping by time.
 
+**Look-alike partners** (positive control only). Before training, each of the 40 sensory channels of stimulus 4 is copied from stimulus 1, and of stimulus 3 from stimulus 2, with probability 0.5 or 0.8. The route split repeats the test from the same state with the hippocampal weights of the critic set to zero; with learning off this leaves choices unchanged, and the difference is the hippocampal part.
+
 **Replay** (value-spread test only). At outcome CA3 runs for 8 steps on its recurrent synapses, starting from its current state, with cells active during the stimulus suppressed by an adaptation that decays by 0.8 per step. The mean replayed pattern, scaled like the critic's input, receives the same critic update as a real one. *Shuffled* replay permutes it across cells.
 
 # 9. Representational measures

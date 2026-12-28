@@ -31,3 +31,22 @@ Contrast 1 clearly passes (0.3 or more); 2 smaller, above 0; 3 above 0 but small
 ## Script check (before commit; tuning seed 101, 600 training trials instead of 12,000)
 Seen: spread 0.44 at q 0.8 and 0.25 at q 0.5 with this very short training, after which these circuits still chose poorly. Fully trained saved circuits gave 0.04 (grouped) and 0.07 (mixed), as in the pilot. My expectation above was written before this. Changed because of the check: an approximate route split from recorded activity was replaced by the exact one.
 Second check, exact split, 200 training trials: hippocampal part of the spread 0.18 at q 0.8, -0.02 in the saved grouped circuit of seed 101. That grouped circuit already had fairly similar hippocampal patterns for partners (0.55, on a scale where 1 is identical), so my expectation of *low* pattern similarity may be wrong. It is left as written.
+
+## Result (28 December 2026)
+120 of 120 runs finished; no seed excluded; the analysis was run once. A separate Python recalculation agrees (`review/recompute_control.txt`). Replayed saved circuits reproduced the stored spread exactly.
+
+| Contrast | Mean [95% CI] | Seeds above 0 | Holm p |
+|---|---|---|---|
+| 1 total, q 0.8 - 0 | 0.317 [0.217, 0.421] | 19/20 | 0.00002 |
+| 2 total, q 0.5 - 0 | 0.232 [0.149, 0.317] | 19/20 | 0.00009 |
+| 3 hippocampal part, q 0.8 - 0 | 0.076 [0.041, 0.109] | 18/20 | 0.0006 |
+
+**Reading by the fixed rules: the test is sensitive, and the hippocampal route can carry spread.** The claim stays.
+
+Checks: direct effect 0.71 to 0.75 in every condition. Accuracy fell with likeness (0.94, 0.90, 0.73), as expected when look-alike partners need different actions; spread was already clear at 0.90.
+
+Descriptive: PFC part 0.240 [0.146, 0.337] at q 0.8; hippocampal part at q 0.5 -0.004 [-0.019, 0.012]; grouped minus mixed, hippocampal part -0.010 [-0.019, -0.001].
+
+**Against my expectation.** 1 to 3 as expected. The explanation I offered was wrong: grouped partners had *more* similar mean hippocampal patterns (0.60) than look-alike ones (-0.03), yet did not share value.
+
+**Caution.** Even strong likeness moved only 0.076 through the hippocampus, below the 0.10 taken as relevant. For a hippocampal code, the overall threshold is therefore lenient. The better evidence is the route itself: none of the change reached the partner after grouping. That comparison is descriptive.

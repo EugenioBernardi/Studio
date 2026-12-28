@@ -1,0 +1,21 @@
+PRIMARY
+                       contrast   mean     lo    hi  n positive        p     holm
+1:            1 total, q .8 - 0 0.3166 0.2170 0.421 20       19 7.63e-06 2.29e-05
+2:            2 total, q .5 - 0 0.2315 0.1485 0.317 20       19 4.58e-05 9.16e-05
+3: 3 hippocampal part, q .8 - 0 0.0763 0.0407 0.109 20       18 6.33e-04 6.33e-04
+Test: SENSITIVE | hippocampal route: CAN carry spread 
+
+SECONDARY, descriptive
+                            contrast     mean      lo        hi  n positive
+1:        hippocampal part, q .5 - 0 -0.00354 -0.0190  0.011653 20        8
+2:                PFC part, q .8 - 0  0.24028  0.1462  0.336993 20       18
+3:            grouped - mixed, total  0.03068 -0.0235  0.082016 40       28
+4: grouped - mixed, hippocampal part -0.00967 -0.0188 -0.000542 40       14
+5:         grouped - mixed, PFC part  0.04034 -0.0143  0.093869 40       28
+      kind  N transfer direct transfer_pfc direct_pfc transfer_hpc direct_hpc accuracy sensory_cor sim_hpc sim_pfc hpc_code pfc_code
+1: blocked 40    0.014   0.71        0.018       0.29      -0.0045       0.41     0.93       0.016   0.600   -0.23     0.94     0.56
+2:  look50 20    0.238   0.71        0.231       0.33       0.0076       0.39     0.90       0.540  -0.330    0.10     0.50     0.83
+3:  look80 20    0.323   0.71        0.236       0.40       0.0875       0.31     0.73       0.815  -0.034    0.48     0.64     0.98
+4:  random 40   -0.017   0.75       -0.022       0.33       0.0052       0.42     0.94       0.016  -0.322   -0.30     0.53     0.52
+
+Replay of saved circuits against stored spread: n 80, largest difference 0 (direct 0), correlation 1.0000

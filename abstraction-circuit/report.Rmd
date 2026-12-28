@@ -21,6 +21,8 @@ V2 <- rd("results/confirm2", "^frozen"); V2 <- V2[trials==48000]; TI <- rd("resu
 UC <- rd("results/use_code"); uc <- function(m, tr, k="transfer") { z <- UC[arm==m & train==tr][order(seed)]; setNames(z[[k]], z$seed) }
 ud <- list(a=uc("none","blocked")-uc("none","random"), b=uc("stable","blocked")-uc("stable","random"), c=uc("replay","blocked")-uc("replay","random"), d=uc("replay","blocked")-uc("shuffled","blocked"), m=uc("replay","random")-uc("shuffled","random"))
 g1 <- function(k, m) { a <- LT[lesion==k & measure==m][order(seed)]; setNames(a$value, a$seed) }
+LA <- rd("results/lookalike"); lv <- function(k, m="transfer", s=61:80) { z <- LA[kind==k & seed %in% s][order(seed)]; setNames(z[[m]], z$seed) }
+la <- list(q8=lv("look80")-lv("random"), q5=lv("look50")-lv("random"), h8=lv("look80","transfer_hpc")-lv("random","transfer_hpc"), p8=lv("look80","transfer_pfc")-lv("random","transfer_pfc"), hg=lv("blocked","transfer_hpc",61:100)-lv("random","transfer_hpc",61:100))
 NRL <- rd("results/newrules", "^B_intact")[measure=="learned3", sum(value)]; SENS_DONE <- nrow(SE) == 140; LV <- rd("results/lesion2_test"); l2 <- function(k, m="inference") { a <- LV[lesion==k][order(seed)]; b <- LV[lesion=="intact"][order(seed)]; stopifnot(identical(a$seed, b$seed)); a[[m]] - b[[m]] }
 ```
 
@@ -155,15 +157,18 @@ seeds_plot(q[, .(g, v=value)], "Generalization of the group code (CCGP)", .5) + 
 
 After grouping, one stimulus lost its reward. If the group code is used, its partner, which was not shown, should lose value too. Forty new seeds, plan fixed beforehand; a spread within 0.10 either way (shaded) counts as too small to matter, against a direct change of `r f3(uc("none","blocked","direct"))`.
 
-```{r usecode, fig.height=3.3}
-ug <- c("Circuit as it is: grouped - mixed","Hippocampus kept stable: grouped - mixed","With replay: grouped - mixed","After grouping: real - shuffled replay")
-r <- rbindlist(lapply(1:4, function(i) data.table(g=ug[i], v=ud[[i]]))); r[, g := factor(g, rev(ug))]
+```{r usecode, fig.height=4.2}
+ug <- c("Circuit as it is: grouped - mixed","Hippocampus kept stable: grouped - mixed","With replay: grouped - mixed","After grouping: real - shuffled replay","Control: partners half alike - unlike","Control: partners 80% alike - unlike")
+r <- rbindlist(lapply(1:6, function(i) data.table(g=ug[i], v=list(ud$a,ud$b,ud$c,ud$d,la$q5,la$q8)[[i]]))); r[, g := factor(g, rev(ug))]
 p <- seeds_plot(r, "Difference in value spread to the partner (reward units)", 0); p$layers <- c(annotate("rect", xmin=-.1, xmax=.1, ymin=-Inf, ymax=Inf, fill="#f1f1f1"), p$layers); p
 ```
 
 - **Not to a relevant degree in the circuit as it is.** Grouping added `r f3(ud$a)` to the spread, although the hippocampal group code was strong during the stimulus (`r f3(uc("none","blocked","hpc_code"))`). Keeping the hippocampus stable did not help (`r f3(ud$b)`), against our prediction.
 - **With replay, undecided** (`r f3(ud$c)`).
 - **What is replayed matters, a little.** Real replay beat shuffled replay by `r f3(ud$d)` (corrected p < 0.001), about 6% of the direct effect. This is not proof that value follows the *group* code: a smaller difference also appeared after mixed training (`r f3(ud$m)`, exploratory).
+- **The test can detect spread.** In a positive control, partners that looked alike shared value: `r f3(la$q8)` more than unlike partners when 80% of their features were copied, `r f3(la$q5)` when half were (20 of the same seeds, plan fixed beforehand, corrected p < 0.001 for both).
+- **Most of that spread went through PFC.** The hippocampal share was `r f3(la$h8)` at 80% likeness (corrected p < 0.001) and absent at half likeness. So the hippocampal route can carry value between stimuli, but only weakly. After grouping in time, it carried none towards the partner (`r f3(la$hg)`, descriptive).
+- **Not explained.** We expected grouped partners to have dissimilar average hippocampal patterns. They were in fact more similar (`r sprintf("%.2f", mean(lv("blocked","sim_hpc",61:100)))`, where 1 is identical) than look-alike partners (`r sprintf("%.2f", mean(lv("look80","sim_hpc")))`), and still did not share value.
 - **Limit.** This is the value the circuit assigns, not its choices.
 
 ## Relational reasoning

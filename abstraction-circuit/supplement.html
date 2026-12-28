@@ -738,6 +738,13 @@ cell’s summed excitatory and summed hippocampal inputs are restored to
 their initial values.</p>
 <p><strong>Training</strong> lasted 48,000 trials for the context task
 and 12,000 for grouping by time.</p>
+<p><strong>Look-alike partners</strong> (positive control only). Before
+training, each of the 40 sensory channels of stimulus 4 is copied from
+stimulus 1, and of stimulus 3 from stimulus 2, with probability 0.5 or
+0.8. The route split repeats the test from the same state with the
+hippocampal weights of the critic set to zero; with learning off this
+leaves choices unchanged, and the difference is the hippocampal
+part.</p>
 <p><strong>Replay</strong> (value-spread test only). At outcome CA3 runs
 for 8 steps on its recurrent synapses, starting from its current state,
 with cells active during the stimulus suppressed by an adaptation that

@@ -1,0 +1,6 @@
+total .8-0: 0.317 [0.216, 0.418] above 0: 19/20 p~0.00002
+total .5-0: 0.232 [0.148, 0.316] above 0: 19/20 p~0.00004
+hpc .8-0: 0.076 [0.041, 0.110] above 0: 18/20 p~0.00082
+hpc grouped-mixed: -0.010 [-0.019, -0.000] above 0: 14/40 p~0.05002
+hpc look80 - grouped, seeds 61-80 (exploratory): 0.098 [0.060, 0.137] above 0: 18/20 p~0.00018
+largest |total - (pfc+hpc)| 9.818534874028728e-16

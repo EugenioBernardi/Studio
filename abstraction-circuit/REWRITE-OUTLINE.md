@@ -18,7 +18,7 @@ Possible titles:
 | Claim | Best evidence | Strength |
 |---|---|---|
 | **1. Plasticity builds the abstraction; activity expresses it** | Simpler: 0 of 20 learned without dopamine-gated or Hebbian plasticity. After training, freezing all plasticity changed inference by 0.00 (-0.02 to 0.01) | Strong in this model; agrees with mouse data, so not new |
-| **2. An abstract code can exist without being used** | Biological: strong group code (0.94), but value spread only 0.03 (-0.02 to 0.08), 40 seeds. Simpler: better matched removal of the context axis cost 0.00 (-0.06 to 0.07) | First part firm for value; second part exploratory and leaves room for a moderate effect |
+| **2. An abstract code can exist without being used** | Biological: strong group code (0.94), but value spread only 0.03 (-0.02 to 0.08), 40 seeds. Simpler: better matched removal of the context axis cost 0.00 (-0.06 to 0.07) | First part firm for value, and the test is sensitive: look-alike partners shared 0.32 (0.22 to 0.42). But most of that went through PFC, and the hippocampal route carried only 0.08 (0.04 to 0.11). Second part exploratory and leaves room for a moderate effect |
 | **3. Modelling shortcuts can change the verdict on a theory** | Always-open gates after training changed inference by 0.00 (-0.04 to 0.04) in the simpler circuit and -0.35 in the biological one. They cost steady accuracy in both (-0.09 and -0.27) | **Weak**: the circuits differ in degree, and the second failed its criterion |
 
 Everything else supports, limits or qualifies these. If a paragraph serves none of them, move it to the supplement.
@@ -63,7 +63,7 @@ Main message: *nothing in the inputs, targets or wiring gives the context away.*
 | 3 | What it abstracts is a state, not a rule | Context reaches new stimuli; "everything reverses" is never worked out | New stimuli 0.72 (0.66 to 0.77); untaught context 0.22 (0.16 to 0.29); third rule 12/20, 15 needed; conflict items 0.68 (0.62 to 0.74). **Always add:** untrained circuits given the same trials reached 0.68 on new stimuli and 0.59 on conflict items | 10 |
 | 4 | The code is abstract, and falls on errors | The usual signature is present | PFC CCGP 0.99; errors 1.00 to 0.92; new stimuli 0.82 (0.77 to 0.87) | 5 |
 | 5 | Removing it has no specific cost | Signature is not use | Planned: -0.11 (-0.17 to -0.05), flawed control. Better matched: 0.00 (-0.06 to 0.07) | - |
-| 6 | Timing alone builds a code that value ignores | The clearest case of an unused code | Hippocampus 0.94; stimulus itself 0.71; partner 0.03 (-0.02 to 0.08); real vs shuffled replay 0.04 (0.02 to 0.06) | 7, 8 |
+| 6 | Timing alone builds a code that value ignores | The clearest case of an unused code | Hippocampus 0.94; stimulus itself 0.71; partner 0.03 (-0.02 to 0.08); look-alike partners 0.32 (0.22 to 0.42), hippocampal share 0.08; real vs shuffled replay 0.04 (0.02 to 0.06) | 7, 8 |
 | 7 | A more biological circuit fails, and disagrees on gating | Shortcuts can decide the verdict | 6/20; inference 0.76 (0.73 to 0.79); open gates -0.35 | 11 |
 | 8 | Two theories that fared badly (short) | Report, do not dwell | Predictive map: reward changed the code more than transitions, 20/20. Relational: 0.60 (0.53 to 0.66), corrected p = 0.064 | 6, 9 |
 
@@ -82,6 +82,7 @@ This order differs from the draft: new stimuli move up to 3, because they show w
 |---|---|---|
 | "Your biological circuit failed, so why trust the simple one?" | **Strong** | Concede it. Building and expressing agreed in both; gating did not, and you say so |
 | "The two tests of code use come from different circuits and different codes" | **Strong** | True. The value test concerns a group code in the biological circuit, the removal test a context code in the simpler one. Never merge them into one result |
+| "Your test could not have found spread" | Medium | It could: look-alike partners shared 0.32. Concede that the hippocampal route alone carried 0.08 at most, below the 0.10 threshold, and that why value ignores the group code is unexplained |
 | "Value is not behaviour" | **Strong** | True. Choices were not tested, because group members need different actions |
 | "The hippocampus does the opposite of the monkey's" | **Strong** | State it in Results, not only in the limits. No claim about which area holds the abstraction |
 | "Of course it needs plasticity to learn" | Medium | The finding is the other half: no cost afterwards, with inference intact |
