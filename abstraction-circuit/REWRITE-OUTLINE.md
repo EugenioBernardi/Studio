@@ -25,7 +25,7 @@ Everything else supports, limits or qualifies these. If a paragraph serves none 
 
 # Target journal
 
-**First choice: *Neural Networks*, section "Neuroscience".** Free on the subscription route. Second: *Cognitive Neurodynamics* (confirm its rules). Third: *Journal of Computational Neuroscience*.
+**First choice: *Neural Networks*, section "Neuroscience".** Free on the subscription route. Second: *Cognitive Neurodynamics*. Third: *Journal of Computational Neuroscience*. Ready packs for all three are in `journals/`.
 
 What this changes in the text:
 

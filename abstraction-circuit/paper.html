@@ -532,22 +532,23 @@ groups, each with its own gate (<span class="math inline">\(\gamma\)</span> = 1 
 closed; <span class="math inline">\(\tau\)</span> = 1 s). The other 80
 <em>mixing</em> cells have no gate (<span class="math inline">\(\tau\)</span> = 100 ms). Maintenance cells drive
 dendrite-targeting inhibition that scales the stimulus input of the
-mixing cells; its synapses change by a Hebbian covariance rule. PFC
-recurrent connections do not learn. Activity is never reset between
-trials.</p>
-<p><strong>Hippocampus-like module.</strong> A dentate layer (800 cells,
-2% active) drives a CA3 layer (400 cells, 5% active) with recurrent
-Hebbian synapses:</p>
+mixing cells; its synapses change by a Hebbian covariance rule. Neither
+PFC recurrent connections nor the hippocampal input to PFC learn.
+Activity is never reset between trials.</p>
+<p><strong>Hippocampus-like module.</strong> Its input is a decaying
+trace of the last stimulus, action and outcome, plus weak input from
+PFC; it never receives the context. A dentate layer (800 cells, 2%
+active) drives a CA3 layer (400 cells, 5% active) with recurrent Hebbian
+synapses:</p>
 <p><span class="math display">\[\Delta w_{ij} = \frac{\eta\, r_i}{1 +
 m_i/m_0}\,\big(\bar{r}_j - \langle \bar{r}_j\rangle -
 w_{ij}\big).\]</span></p>
-<p>Here <span class="math inline">\(\bar r_j\)</span> is a 10 s trace of
-presynaptic activity and <span class="math inline">\(m_i\)</span> counts
-how much cell <span class="math inline">\(i\)</span> has already
-rewritten its own input. This <em>metaplasticity</em> makes busy cells
-progressively less plastic. A 5 Hz theta cycle alternates an input half,
-in which synapses change, with a recurrent half, in which CA3 recalls
-and projects to PFC maintenance cells.</p>
+<p>Here <span class="math inline">\(\bar r_j\)</span> is a decaying
+trace of presynaptic activity (about 20 s, or ten trials) and <span class="math inline">\(m_i\)</span> counts how much cell <span class="math inline">\(i\)</span> has already rewritten its own input.
+This <em>metaplasticity</em> makes busy cells progressively less
+plastic. A 5 Hz theta cycle alternates an input half, in which synapses
+change, with a recurrent half, in which CA3 recalls and projects to PFC
+maintenance cells.</p>
 <p><strong>Basal ganglia.</strong> A striatal layer (400 cells, 10%
 active, Go and NoGo cells for each action) reads PFC and chooses the
 action. Separate Go and NoGo weights open or close each memory gate once
@@ -558,7 +559,8 @@ the eligibility trace of every striatal, gate and critic synapse. There
 is no backpropagation anywhere in the circuit.</p>
 <table>
 <caption><strong>Table 1.</strong> Main parameters of the simpler
-circuit. The full set is in the code.</caption>
+circuit. All equations and parameters are in the Supplementary
+Methods.</caption>
 <thead>
 <tr class="header">
 <th align="left">Parameter</th>

@@ -29,7 +29,7 @@ The circuit is the instrument. An element matters here if its simplification cou
 | **Policy term (choice minus its probability)** | Needs an efference copy of choice probability at the synapse | Learning efficiency | Dopamine-dependent spike-timing rules |
 | **Symmetric dopamine** | Negative errors as strong as positive ones | Learning from errors | Rectified dips; separate D1 and D2 rules |
 | **Rates, not spikes; no conduction delays** | No synchrony, bursts or true oscillation | Proposals based on timing or synchrony are untested | Stage 2 (LIF) |
-| **Compressed time** | 2 s trials, 24,000 of them; hippocampal trace of 10 s | Comparison with animal learning speed | Realistic delays, fewer trials |
+| **Compressed time** | 2 s trials, 24,000 of them; hippocampal trace of about 20 s of task time (10 s constant, advancing only in half of each theta cycle) | Comparison with animal learning speed | Realistic delays, fewer trials |
 
 Missing areas: orbitofrontal and parietal cortex, CA1, entorhinal grid code, amygdala, acetylcholine, noradrenaline.
 Thalamus, cerebellum and sleep replay were built and tested but did not help this circuit. That is not evidence against their role in the brain.

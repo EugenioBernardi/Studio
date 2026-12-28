@@ -53,20 +53,20 @@ draw("circuit")
 
 $$\tau_i \dot{x}_i = \gamma_i(t)\Big(-x_i + b + \sum_j W_{ij} r_j + \sum_k W^{in}_{ik} u_k + \sum_h W^{hp}_{ih} r^{H}_h\Big) + \text{noise}, \qquad r_i = [\tanh x_i]_+ .$$
 
-Eighty excitatory cells are *maintenance* cells in four groups, each with its own gate ($\gamma$ = 1 when open and 0.005 when closed; $\tau$ = 1 s). The other 80 *mixing* cells have no gate ($\tau$ = 100 ms). Maintenance cells drive dendrite-targeting inhibition that scales the stimulus input of the mixing cells; its synapses change by a Hebbian covariance rule. PFC recurrent connections do not learn. Activity is never reset between trials.
+Eighty excitatory cells are *maintenance* cells in four groups, each with its own gate ($\gamma$ = 1 when open and 0.005 when closed; $\tau$ = 1 s). The other 80 *mixing* cells have no gate ($\tau$ = 100 ms). Maintenance cells drive dendrite-targeting inhibition that scales the stimulus input of the mixing cells; its synapses change by a Hebbian covariance rule. Neither PFC recurrent connections nor the hippocampal input to PFC learn. Activity is never reset between trials.
 
-**Hippocampus-like module.** A dentate layer (800 cells, 2% active) drives a CA3 layer (400 cells, 5% active) with recurrent Hebbian synapses:
+**Hippocampus-like module.** Its input is a decaying trace of the last stimulus, action and outcome, plus weak input from PFC; it never receives the context. A dentate layer (800 cells, 2% active) drives a CA3 layer (400 cells, 5% active) with recurrent Hebbian synapses:
 
 $$\Delta w_{ij} = \frac{\eta\, r_i}{1 + m_i/m_0}\,\big(\bar{r}_j - \langle \bar{r}_j\rangle - w_{ij}\big).$$
 
-Here $\bar r_j$ is a 10 s trace of presynaptic activity and $m_i$ counts how much cell $i$ has already rewritten its own input. This *metaplasticity* makes busy cells progressively less plastic. A 5 Hz theta cycle alternates an input half, in which synapses change, with a recurrent half, in which CA3 recalls and projects to PFC maintenance cells.
+Here $\bar r_j$ is a decaying trace of presynaptic activity (about 20 s, or ten trials) and $m_i$ counts how much cell $i$ has already rewritten its own input. This *metaplasticity* makes busy cells progressively less plastic. A 5 Hz theta cycle alternates an input half, in which synapses change, with a recurrent half, in which CA3 recalls and projects to PFC maintenance cells.
 
 **Basal ganglia.** A striatal layer (400 cells, 10% active, Go and NoGo cells for each action) reads PFC and chooses the action. Separate Go and NoGo weights open or close each memory gate once per trial phase.
 
 **Dopamine.** A linear critic on PFC and hippocampal activity supplies one scalar prediction error, $\delta = r + 0.9V' - V$. It multiplies the eligibility trace of every striatal, gate and critic synapse. There is no backpropagation anywhere in the circuit.
 
 ```{r params}
-knitr::kable(data.table(Parameter=c("Training","CA3 learning rate","CA3 active cells","Metaplasticity constant","PFC maintenance time constant","PFC inhibition (relative)","Striatal, gate and critic learning rates","Input and PFC noise"), Value=c(paste(format(N <- 24000, big.mark=","), "trials"), "0.01","20 of 400","1","1 s","2","0.1, 0.1, 0.05","0.3, 0.03")), caption="**Table 1.** Main parameters of the simpler circuit. The full set is in the code.")
+knitr::kable(data.table(Parameter=c("Training","CA3 learning rate","CA3 active cells","Metaplasticity constant","PFC maintenance time constant","PFC inhibition (relative)","Striatal, gate and critic learning rates","Input and PFC noise"), Value=c(paste(format(N <- 24000, big.mark=","), "trials"), "0.01","20 of 400","1","1 s","2","0.1, 0.1, 0.05","0.3, 0.03")), caption="**Table 1.** Main parameters of the simpler circuit. All equations and parameters are in the Supplementary Methods.")
 ```
 
 ### Tuning and confirmation

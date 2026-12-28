@@ -1,0 +1,126 @@
+---
+title: "Supplementary Methods: equations and parameters"
+output:
+  html_document: {self_contained: true, toc: true}
+  word_document: default
+---
+
+```{r setup, include=FALSE}
+library(data.table); knitr::opts_chunk$set(echo=FALSE)
+# Values are read from the frozen files, not typed. Only the parameter lists are evaluated, so nothing is simulated.
+grab <- function(f, n) { for (e in as.list(parse(f))) if (is.call(e) && identical(e[[1]], as.name("<-")) && identical(e[[2]], as.name(n))) return(e[[3]]); stop(n) }
+P0 <- eval(grab("R/task.R", "P0")); PF <- eval(grab("R/frozen.R", "PF")); P0 <- eval(grab("R/build2.R", "P0")); P2 <- eval(grab("R/frozen2.R", "P2"))
+tab <- function(k, d, P=PF) knitr::kable(data.table(Symbol=names(k), Meaning=d, Value=sapply(P[unname(k)], function(v) format(v, scientific=FALSE, drop0trailing=TRUE)), `Name in code`=unname(k)))
+```
+
+These equations were written from the code (`src/circuit.cpp`, `src/circuit2.cpp`); where text and code disagree, the code is right. Sections 1 to 7 describe the simpler circuit, section 8 what differs in the more biological one.
+
+**Conventions.** Euler steps of $\Delta t$ = 20 ms. $[z]_+=\max(z,0)$, $\sigma(z)=1/(1+e^{-z})$, $\xi$ is standard normal noise drawn at each step. Random weights $|\mathcal N|$ are absolute values of standard normal numbers.
+
+# 1. Task and inputs
+
+A trial has 100 steps: fixation 20, stimulus 25, action 15, outcome 15, delay 25. The input $u$ has 45 channels: 40 sensory, one for fixation, two for the circuit's own action (on during action and outcome), one for reward and one for time-out (both during outcome). Each stimulus switches on each sensory channel with probability 0.3, drawn once per seed. Sensory channels carry noise at every step, $u_j \leftarrow [u_j+\sigma_{in}\xi]_+$.
+
+Context is used in one place, to decide the outcome of a response. Rewards are 1 (correct, rewarded), 0 (correct, unrewarded) and -0.5 (error). An error on an unrewarded stimulus is followed by the same stimulus.
+
+# 2. Prefrontal cortex
+
+200 units: 80 maintenance (M) and 80 mixing (X) excitatory cells, 40 inhibitory (I). Each connection exists with probability 0.2. With $K_E=32$ and $K_I=8$ the mean numbers of inputs, excitatory weights have mean $g/\sqrt{K_E}$ and inhibitory weights $-2\,g K_E/(K_I\sqrt{K_E})$, both multiplied by a log-normal factor of mean 1 (s.d. of the log 0.5). Weights from M to X and I cells are multiplied by 0.3. The sign of a presynaptic cell never changes.
+
+$$x_i \leftarrow x_i + \frac{\Delta t}{\tau_i}\gamma_i\Big(-x_i + b + \sum_j W_{ij}r_j + s_i\!\!\sum_{k\in sens}\!\! W^{in}_{ik}u_k + \sum_{k\notin sens}\! W^{in}_{ik}u_k + 2\,\Theta\sum_h W^{hp}_{ih}r^H_h\Big) + \sigma_p\sqrt{\gamma_i}\,\xi$$
+
+$$r_i=[\tanh x_i]_+$$
+
+- $\tau$ = 1 s for M cells, 100 ms for the others. $\gamma_i$ is the state of the cell's gate for M cells (1 open, 0.005 closed) and 1 otherwise.
+- $\Theta$ = 1 in the recurrent half of theta and 0 in the input half (section 3).
+- $W^{in}$ (probability 0.2) is $3|\mathcal N|$, times 0.35 for sensory channels. $W^{hp}$ (probability 0.1) is $3|\mathcal N|$ and reaches M cells only.
+- $W$, $W^{in}$ and $W^{hp}$ are fixed: **neither prefrontal recurrence nor the hippocampal input to PFC learns in this circuit.**
+
+**Dendritic inhibition** scales the sensory input of X cells ($s_i=1$ for the others). Each X cell has one interneuron unit driven by M cells through weights $D\ge0$ (probability 0.2):
+
+$$y_i=\frac{\sum_j D_{ij}r_j-\bar z_i}{\sqrt{v_i+10^{-4}}},\qquad s_i=\frac{2}{1+e^{2y_i}},$$
+
+with running mean $\bar z_i$ and variance $v_i$ (rate $2\cdot10^{-4}$ per step). Every fifth step $\Delta D_{ij}=\frac{\eta_D}{1+m_i/m_0}\,\mathrm{clip}(y_i,-3,3)\,(r_j-\mu_j)$ for existing connections, with $\mu_j$ a running mean of $r_j$. At the start of each trial phase the weights of each interneuron are rescaled to norm 4.
+
+# 3. Hippocampus-like module
+
+**Entorhinal traces.** Each input channel leaves a trace $e_j \leftarrow e_j + 0.3\,z_j(1-e_j) - e_j\Delta t/1\,\mathrm{s}$, with $z_j$ the input rescaled from [0.6, 1] to [0, 1]. Traces are weighted (sensory 0.5, fixation 0.3, own action 1, outcome 1) and divided by their joint norm, giving $\hat e_j$. **The module therefore receives the last stimulus, action and outcome directly.** It never receives the context.
+
+**Theta.** A 200 ms cycle: 100 ms *input half* (recurrence off, plasticity on), 100 ms *recurrent half* (dentate input off, plasticity off, output to PFC on). The theta lesion replaces both by their average.
+
+**Dentate layer** (800 cells):
+
+$$x^D_i \leftarrow x^D_i+\tfrac12\Big(-x^D_i+\big(\textstyle\sum_j F_{ij}\hat e_j+0.005\sum_k G_{ik}r_k\big)(1+\sigma_D\xi)\Big)$$
+
+$F$ starts as $0.3|\mathcal N|$ (probability 0.5); $G$, from prefrontal excitatory cells, is $|\mathcal N|$ (probability 0.1) and fixed. The 16 cells with the largest $x^D_i-\theta^D_i$ are active, with rates scaled to a maximum of 1. In the input half active cells learn, $\Delta F_{ij}=q_i(\hat e_j-F_{ij})$ with $q_i=\frac{\eta_F r^D_i}{1+m_i/m_0}$, and thresholds equalise use: $\Delta\theta^D_i=\frac{5\cdot10^{-4}}{1+m_i/m_0}(a_i-0.02)$, where $a_i$ is 1 for active cells.
+
+**CA3** (400 cells):
+
+$$x^H_i=\Big[-\theta^H_i+10\,\frac{\sum_j B_{ij}r^D_j}{\sum_j r^D_j}\Big]_{input\ half}+\Big[5\,\frac{\sum_j w_{ij}r^H_j}{\max_{i'}\sum_j w_{i'j}r^H_j+0.005}\Big]_{recurrent\ half}+0.02\,\xi$$
+
+$B$ is $|\mathcal N|$ (probability 0.05, fixed). The 20 most active cells keep their activity, scaled to a maximum of 1. In the input half:
+
+$$\Delta w_{ij}=q_i\big(\bar r_j-\langle\bar r_j\rangle-w_{ij}\big),\quad w_{ij}\ge0,\quad q_i=\frac{\eta_H r^H_i}{1+m_i/m_0},\qquad \Delta\theta^H_i=\frac{3\cdot10^{-4}}{1+m_i/m_0}(a_i-0.05).$$
+
+$\bar r_j$ is a trace of presynaptic activity with a time constant of 10 s and $\langle\bar r_j\rangle$ its long-run mean (1000 s). **Both advance only in the input half**, so in task time the constants are about 20 s (ten trials) and 2000 s.
+
+**Metaplasticity.** For dentate and CA3 cells $m_i$ is the sum of all past $q_i$; for interneurons it is the summed absolute change of the weights divided by their total. It never decays, so a cell becomes less plastic the more it has already changed.
+
+# 4. Gates on prefrontal memory
+
+M cells form four groups of 20, each with one gate, set once at the start of each trial phase. With $f$ the vector of mean-subtracted excitatory prefrontal rates and task inputs, scaled to unit norm,
+
+$$p_q=\sigma\big(4\textstyle\sum_i (G^{Go}_{iq}-G^{No}_{iq})f_i\big),\qquad \text{open with probability } p_q,\qquad e_{iq}\mathrel{+}=(\mathrm{open}_q-p_q)f_i .$$
+
+# 5. Striatum and choice
+
+400 cells: Go and NoGo cells for each of the two actions. Each prefrontal excitatory cell contacts a striatal cell with probability 0.5 ($A\ge0$). The input $f$ is the excitatory rate averaged over the last 100 ms of the stimulus, minus its running mean, scaled to unit norm. The 40 cells with the largest positive drive $h_k=\sum_i A_{ik}f_i$ stay active. With $\epsilon_k=+1$ for cells that favour action 1 and $-1$ for the others,
+
+$$p(\text{action 1})=\sigma\Big(\frac{12}{\sqrt{40}}\sum_k\epsilon_k h_k\Big),\qquad e_{ik}=(a-p)\,\epsilon_k f_i\ \text{ for active cells.}$$
+
+# 6. Dopamine
+
+The critic is linear, $V=\sum_i(v^+_i-v^-_i)\phi_i$, on mean-subtracted prefrontal excitatory and CA3 rates; each set is scaled to norm $1/\sqrt2$. At the end of fixation, stimulus, outcome and delay,
+
+$$\delta=r+0.9\,V-V_{previous},$$
+
+with $r$ non-zero only at outcome. The same scalar multiplies every trace: $\Delta A=0.1\,\delta e$, $\Delta G^{Go}=-\Delta G^{No}=0.1\,\delta e$, $\Delta v^+=-\Delta v^-=0.05\,\delta e$, with all weights kept non-negative. Traces are then multiplied by $0.9\times0.8$.
+
+# 7. Parameters of the simpler circuit
+
+```{r}
+tab(c(`$g$`="g",`$b$`="bias",`$\\sigma_p$`="sig_p",`$\\sigma_{in}$`="sig_in",`$\\tau$ (M), ms`="tau_gated",`$\\tau$ (others), ms`="tau",`$\\gamma$ closed`="g_closed",`$\\eta_D$`="eta_sst",`$\\eta_F$`="eta_dg",`$\\eta_H$`="eta_h",`$m_0$`="m0",`$\\sigma_D$`="sig_dg",`active dentate cells`="k_dg",`active CA3 cells`="k_h",`trace, ms`="tau_tr",`long-run mean, ms`="tau_bar",`active striatal cells`="k_msn",`striatal rate`="lr_s",`gate rate`="lr_g",`critic rate`="lr_v",`$\\mu$ rate per step`="a_mu"),
+ c("excitatory gain in PFC","tonic input","noise in PFC","sensory noise","time constant of maintenance cells","time constant of other cells","leak through a closed gate","learning rate, interneurons","learning rate, dentate","learning rate, CA3","metaplasticity constant","multiplicative noise, dentate","of 800","of 400","presynaptic trace (input halves only)","mean of the trace (input halves only)","of 400","learning rate","learning rate","learning rate","running means of rates"))
+```
+
+Training lasted 24,000 trials.
+
+# 8. The more biological circuit
+
+Everything else is unchanged.
+
+**No subtraction of input means.** In sections 4 to 6, prefrontal and CA3 rates enter without subtracting $\mu$. Instead each striatal cell, each gate and the critic subtracts the running mean of its *own* summed input (rate `r P2$a_thr` per update), a homeostatic threshold. After each update the total input weight of a striatal cell is restored to its initial value.
+
+**Memory by an NMDA-like current.** M cells have the same 100 ms time constant as other cells, and a closed gate shuts out input without freezing the cell:
+
+$$x_i\leftarrow x_i+\frac{\Delta t}{100\,\mathrm{ms}}\big(-x_i+\gamma_i I_i+(1-0.5\gamma_i)S_i\big)+\sigma_p\xi$$
+
+$$S_i\leftarrow S_i+0.2\big(\sigma((r_i-0.4)/0.05)-S_i\big),$$
+
+where $I_i$ is the bracket of section 2 without $-x_i$. $S$ keeps a cell active once its rate exceeds about 0.4; opening the gate halves it, so that new input can overwrite the memory.
+
+**Prefrontal connections learn,** including the hippocampal input. After Miconi (2017), traces accumulate $r_j\,(x_i-\bar x_i)^3$, with $\bar x_i\leftarrow(\bar x_i+x_i)/2$. Weights change by $\frac{10^{-4}}{1+m_i/m_0}\,\mathrm{clip}(\delta,-1,1)\,e_{ij}$, keep their sign, and stay within fixed bounds. After each update a cell's summed excitatory and summed hippocampal inputs are restored to their initial values.
+
+**Training** lasted 48,000 trials for the context task and 12,000 for grouping by time.
+
+**Replay** (value-spread test only). At outcome CA3 runs for 8 steps on its recurrent synapses, starting from its current state, with cells active during the stimulus suppressed by an adaptation that decays by 0.8 per step. The mean replayed pattern, scaled like the critic's input, receives the same critic update as a real one. *Shuffled* replay permutes it across cells.
+
+# 9. Representational measures
+
+**Conditions:** 4 stimuli by 2 contexts, giving 35 balanced splits. **Decoder:** ridge-regularised linear classifier ($\lambda$ = 0.5) on up to 100 principal components of standardised activity, with equal trials per condition (15 to 80) and four folds; no block is in both training and test sets. **CCGP:** trained on three conditions from each side and tested on the held-out pair, averaged over all pairs. **Shattering:** mean decoding over the 35 splits. **Random geometry:** cell identities permuted separately within each condition. **Group code** (grouping by time): a diagonal linear decoder trained on one member of each group and tested on the other two stimuli.
+
+**Windows:** before the stimulus, mean over fixation; during it, 200 to 500 ms after onset, before the choice.
+
+# Reference
+
+Miconi, T. (2017). Biologically plausible learning in recurrent neural networks reproduces neural dynamics observed during cognitive tasks. eLife, 6. <https://doi.org/10.7554/eLife.20899>
