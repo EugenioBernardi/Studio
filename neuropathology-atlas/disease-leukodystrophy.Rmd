@@ -219,12 +219,17 @@ grid(
 
 ```{r}
 P("PF-hdlsbx-3", "Biopsy. Panels C and D: myelin and axons look normal. Panel E: spheroids are already frequent. Panels M and N: a trick for finding faint pigment. Invert the colours of an unstained section, and the yellow-brown pigment turns blue.")
+P("PF-alspstage-1", "Read down each column. Stage I: myelin and axons look normal. Stage II: myelin protein (MBP) and axons are still dense, but the first swollen axons appear on APP (arrows). Stage III: axons thin out and spheroids are common. Stage IV: little is left.")
+P("PF-alspiron-3", "Microglia are magenta and iron is brown-black. Panel G: dark, iron-filled cells where myelin is being lost. Panel H: the cells round the vessel are magenta (arrows), so they hold little iron. Panel F: magenta clusters in the cortex on both sides.")
 P("PF-alspmg-1", "Panels b and c: brown cells are microglia with normal markers. Read across from control to late disease: they thin out. Panel g: the CD163-positive cells are macrophages.")
 ```
 
 - **Spheroids come before myelin loss.** They can lie in white matter that still looks normal [@alspbiopsy2016; @leukoclass2017].
 - **Staging:** four stages follow the loss of axons. Microglia change from stage to stage, and increase before axons are lost [@alspstage2017].
+- **Are microglia up or down at the start? Studies differ.** In five brains with a proven *CSF1R* variant they were already **fewer** in white matter that looked normal: 74 per mm² in the temporal lobe and 33 in the occipital lobe, against 128 and 137 in controls [@alspiron2026]. That study used post-mortem regions as stand-ins for time.
 - **The microglia are fewer, smaller and patchy,** with thin, knotted arms [@alspmicro2016; @alspmg2022].
+- **The pigmented cells also hold iron.** Iron-positive cells rose from 5 per mm² in normal-looking white matter to 56 where myelin was going [@alspiron2026]. The iron probably comes from dying myelin and oligodendrocytes, not from blood, because the cells next to vessels held least.
+- **No sign of repair:** no remyelinating cells were seen at any stage [@alspiron2026].
 - **In life:** change of personality, dementia, gait disorder, parkinsonism, usually in the third to fifth decade [@leukoclass2017]. On MRI, lesions can stay bright on diffusion imaging, which has led to a diagnosis of vasculitis [@alspbiopsy2016]. Tiny calcifications on CT are a clue [@alspct2014].
 - ***CSF1R* negative? Test *AARS2*.** It explained five such cases, with onset between 15 and 44 [@aars2016]. Ask about ovarian failure in women.
 
@@ -244,7 +249,7 @@ P("PF-alspmg-1", "Panels b and c: brown cells are microglia with normal markers.
 | What is in the macrophages? | PAS. Frozen section with toluidine blue or acid cresyl violet for sulfatide |
 | Are there spheroids? | Neurofilament, amyloid precursor protein |
 | What are the astrocytes doing? | GFAP. Alpha-B-crystallin or p62 for Rosenthal fibres |
-| Is there pigment? | PAS, Ziehl-Neelsen, or an unstained section |
+| Is there pigment? | PAS, Ziehl-Neelsen, or an unstained section. Perls for iron |
 
 **The gene test or the enzyme test makes the diagnosis,** not the biopsy. Pathology now matters most when genetics gives no answer or an unclear variant.
 
@@ -292,7 +297,7 @@ P("PF-alspmg-1", "Panels b and c: brown cells are microglia with normal markers.
 
 ## Gaps on this page
 
-- **Not reviewed by a neuropathologist.** Of the 24 papers cited, five were searched in full text. The other 19 were read only as abstracts.
+- **Not reviewed by a neuropathologist.** Of the 25 papers cited, six were searched or read in full text. The other 19 were read only as abstracts.
 - **Old cases:** most WashU captions do not give a gene result. One WashU Krabbe case is a dog and is not shown here.
 - **Some plates come from single patients,** including the two Krabbe brains.
 - **The WashU ALSP images** come from cases filed as neuroaxonal leukodystrophy. Their captions give no *CSF1R* result.

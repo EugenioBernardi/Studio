@@ -175,6 +175,7 @@ P("PF-svdcadwm-1", "Top: the whole section on a myelin stain. Middle, left to ri
 |---|---|---|
 | **CADASIL** | *NOTCH3*, dominant | PAS-positive granules, GOM |
 | **CARASIL** | *HTRA1*, recessive | Muscle loss, split elastic lamina, a wide rather than narrow lumen. **No GOM.** Baldness and back disease in life |
+| **HTRA1 disease, one copy** | *HTRA1*, dominant | Severe muscle loss, split elastic lamina, many swollen astrocytes. See below |
 | ***COL4A1* and *COL4A2* disease** | Dominant | Deep haemorrhage, often young. Muscle loss and fibrosis |
 | **RVCL** | *TREX1*, dominant | Retina, brain and other organs |
 | **CARASAL** | *CTSA*, dominant | White matter loss out of proportion to the vessel change [@bugiani2016] |
@@ -183,6 +184,28 @@ P("PF-svdcadwm-1", "Top: the whole section on a myelin stain. Middle, left to ri
 Unless marked, the vessel changes come from one review [@arteriolar2023]. Two sisters with CARASIL had strokes before 40 without hypertension, and severe arteriosclerosis at autopsy [@yanagawa2002].
 
 **Two of these may share a mechanism.** In CADASIL vessels, the HTRA1 enzyme is trapped in the Notch3 deposits, and the proteins it normally breaks down pile up [@zellner2018].
+
+### CADASIL against dominant HTRA1 disease
+
+One faulty copy of *HTRA1* is enough to cause a dominant disease. In a Japanese brain bank, gene tests in 40 people with severe arteriolosclerosis found three with CADASIL and three with this [@htrasvd2026].
+
+```{r}
+P("PF-htra-4", "HRSVD is the dominant HTRA1 disease. Row A, muscle in brown: the HTRA1 vessel has only broken wisps left, while two tiny vessels beside it keep theirs (arrow). Row C: the CADASIL capillary has the thickest wall. The coloured squares are a map of severity in that block, red worst.")
+P("PF-htra-5", "Blocks of brain made transparent, with vessel muscle in green. Control: branches of every size. CADASIL: an empty area where small branches should be (dashed oval). HRSVD: ghost-like large trunks (arrowheads) among well-stained small vessels.")
+```
+
+| | CADASIL | Dominant HTRA1 disease |
+|---|---|---|
+| **Muscle loss is worst in** | Side branches | Main branches |
+| **Myelin and axon loss** | Worst of the three groups | Milder |
+| **Astrocytes** | Dense scarring | Many swollen, broken ones (clasmatodendrocytes) |
+
+- **Sporadic disease** also favoured side branches, but less severely [@htrasvd2026].
+- **More muscle loss did not mean more white matter loss.** So reduced flow through the main branches cannot be the whole story [@htrasvd2026].
+- **On MRI,** two of the three with HTRA1 disease had arc-shaped bright signal in the middle cerebellar peduncles, a sign known from CARASIL. One had bright anterior temporal white matter, so that sign is not unique to CADASIL [@htrasvd2026].
+- **Very few brains:** three per inherited disease, and only two per group for the transparent blocks. The authors call the branch comparison exploratory.
+
+### COL4A1 disease
 
 ```{r}
 P("PF-svdcol-8", "COL4A1 disease. Panel B: a cortical vessel with severe muscle loss and a fibrous outer coat. Panel C: a milder change at the age of 30, in someone who had a brain haemorrhage.")
@@ -260,7 +283,7 @@ grid(
 
 ## Gaps on this page
 
-- **Not reviewed by a neuropathologist.** Of the 22 papers cited, seven were searched in full text. The other 15 were read only as abstracts.
+- **Not reviewed by a neuropathologist.** Of the 23 papers cited, eight were searched or read in full text. The other 15 were read only as abstracts.
 - **The key plate of four wall changes is small,** at 800 pixels. No larger open copy was found.
 - **No images** of CARASIL, RVCL, CARASAL, Fabry disease or venous collagenosis.
 - **Uncited points are standard teaching:** the *NOTCH3* mechanism, the genes in the table, the stains, the mimics and some clinical features.

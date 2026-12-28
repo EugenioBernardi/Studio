@@ -20,6 +20,18 @@ Recent open-access papers listed in PubMed that change or add to what this atlas
 
 ## December 2026
 
+### CADASIL and HTRA1 disease strip muscle from different branches
+
+```{r}
+P("PF-htra-5", "Vessel muscle in green. CADASIL: small branches are missing (dashed oval). HRSVD, the dominant HTRA1 disease: the large trunks are faint (arrowheads) while small vessels still stain.")
+```
+
+**Finding:** in transparent blocks of frontal lobe, muscle loss was worst in side branches in CADASIL and in main branches in dominant *HTRA1* disease. White matter damage was worse in CADASIL, although *HTRA1* disease had lost more muscle [@htrasvd2026].
+
+**Caution:** three brains per inherited disease, and two per group for the 3D work. Hundreds of vessels were compared, but they came from those few brains, so the p-values look stronger than they are.
+
+**Where it goes:** [small vessel disease](disease-svd.html#cadasil-against-dominant-htra1-disease).
+
 ### Inflamed amyloid vessels as a model for ARIA
 
 **Finding:** in 84 biopsies, CAA-related inflammation meant severe vessel amyloid, CD8 T cells inside the vessel wall and signs of amyloid being cleared. *APOE* ε4/ε4 was found in 7 of 19 inflamed cases and 1 of 30 others [@caari2026].
@@ -49,6 +61,18 @@ P("PF-ataxrna-7", "Part a, CD68: compare the control row with SCA1, 2 and 6. The
 **Caution:** between one and four brains per gene. RNA changes do not show which came first, the immune response or the cell loss.
 
 **Where it goes:** [spinocerebellar ataxias](disease-sca.html).
+
+### Iron builds up as microglia fail in *CSF1R* disease
+
+```{r}
+P("PF-alspiron-3", "Microglia are magenta and iron is brown-black. Panel G: dark, iron-filled cells where myelin is being lost. Panel H: the cells round the vessel (arrows) hold little iron.")
+```
+
+**Finding:** in five autopsies, microglia were already reduced in white matter that looked normal. Iron-laden cells rose about tenfold as damage advanced, and no remyelinating cells were seen [@alspiron2026].
+
+**Caution:** five brains and no significance tests for the cell counts. Regions stand in for time. The authors suggest iron-sensitive MRI as a marker, but nobody has tested it.
+
+**Where it goes:** [leukodystrophies](disease-leukodystrophy.html#alsp-the-adult-one-to-remember). An earlier staging study found microglia **increasing** first, so the page shows both.
 
 ### How common is CTE without contact sport?
 
