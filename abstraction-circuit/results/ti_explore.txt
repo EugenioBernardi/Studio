@@ -1,0 +1,17 @@
+Each inner pair, intact
+       2.5% 97.5% 
+0.547 0.461 0.634 
+       2.5% 97.5% 
+0.650 0.551 0.747 
+
+Within-list pairs with an end item (win history suffices) against without
+intact  end 0.734 0.7 0.766  inner 0.599 0.534 0.66 
+hpc_silenced  end 0.782 0.752 0.811  inner 0.635 0.579 0.687 
+hebb_blocked  end 0.786 0.758 0.812  inner 0.569 0.509 0.629 
+intermixed  end 0.749 0.714 0.783  inner 0.572 0.501 0.643 
+
+Across lists: chance of choosing the item with the better rank inside its own list, unequal ranks
+intact  with an end item 0.7 0.664 0.733  inner only 0.571 0.526 0.617 
+hpc_silenced  with an end item 0.75 0.72 0.781  inner only 0.567 0.508 0.623 
+hebb_blocked  with an end item 0.73 0.703 0.758  inner only 0.57 0.531 0.61 
+intermixed  with an end item 0.728 0.7 0.758  inner only 0.587 0.541 0.632 

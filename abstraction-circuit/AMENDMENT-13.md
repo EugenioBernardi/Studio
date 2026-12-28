@@ -70,3 +70,25 @@ Linking to criterion with matched sham: intact; intermixed; and intact circuits 
 - For 3 and 4 the premises are shown beside the inference. If premises fall too, the lesion is not specific to inference.
 - Hebbian blocking during linking is interpreted only if linking is present.
 - No effect is claimed from a non-significant result; intervals are given.
+
+## Result (28 December 2026, seeds 201-220)
+Gate passed: 20 of 20 learned the premises (0.94). **None of the six primary contrasts is significant after correction.** Full table: `results/ti_confirm.txt`.
+
+| Contrast | Mean [95% CI] | p | Holm |
+|---|---|---|---|
+| 1. B>D, G>I minus 0.5 | 0.099 [0.034, 0.160] | 0.011 | 0.064 |
+| 2. Linked minus sham, across lists | -0.015 [-0.071, 0.039] | 0.59 | 0.72 |
+| 3. Hippocampus silenced in training, B>D | 0.036 [-0.013, 0.086] | 0.18 | 0.72 |
+| 4. Hippocampus minus random PFC at test, B>D | 0.103 [0.011, 0.189] | 0.044 | 0.22 |
+| 5. PFC conjunctivity against B>D, rho | 0.313 | 0.18 | 0.72 |
+| 6. Linking, blocks minus intermixed | 0.032 [-0.011, 0.076] | 0.18 | 0.72 |
+
+Reading, by the rules above:
+- **Linking was testable (17 of 20 seeds took in E>F) and absent.** In those seeds linked minus sham is -0.012 [-0.074, 0.048]; conflict pairs 0.400 [0.350, 0.445], below 0.5. The interval still allows a small effect. Hebbian blocking during linking is not interpreted, because linking is absent.
+- **Contrast 4 is not informative.** The random PFC lesion abolished choice altogether (premises 0.52), so its lower B>D is not specific. Beside intact, the hippocampal lesion left B>D unchanged (0.007 [-0.044, 0.058]) and cost premises 0.072: the opposite of what relational memory predicts.
+- **Hippocampus or Hebbian learning blocked in training:** premises stay above 0.90 and B>D does not fall reliably. This version of the circuit does not need its hippocampus for this task.
+- **Conjunctivity is low (0.14) and yet B>D is weak;** the sign of the correlation is opposite to the prediction, not significant.
+
+Exploratory (`results/ti_explore.txt`): inference is 0.73 [0.70, 0.77] for untrained pairs with an end item, where win history suffices, against 0.60 [0.53, 0.66] for the inner pairs. Across lists the circuit prefers the item with the better place in its own list (0.70 with an end item, 0.57 without). Both fit choice by each item's reward history more than a shared relational order.
+
+Limits: one task length; the circuit was set up for another task and not tuned for this one; linking also damaged the premises (0.87 to 0.70), so a link could be masked by interference.

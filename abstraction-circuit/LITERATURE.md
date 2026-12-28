@@ -98,3 +98,8 @@ From the reports only; the papers below have not been read in full.
 - Barak et al. 2013, https://doi.org/10.1523/JNEUROSCI.2753-12.2013 (via PubMed, abstract only): optimum near 0.1 when generalization over noise matters. Disagrees with the above.
 - Lindsay et al. 2017, https://doi.org/10.1523/JNEUROSCI.1222-17.2017 (via PubMed, abstract only): monkey PFC has more mixed selectivity than random wiring predicts; Hebbian learning closes the gap.
 - van Albada et al. 2015, https://arxiv.org/abs/1411.4770 (passages read): how to change network size and keep rates and correlations.
+
+## Relational reasoning (Amendment 13)
+- Lippl et al. 2024, https://doi.org/10.1073/pnas.2314511121 (via PubMed, main passages read): transitive inference follows from additive codes and simple learning; conjunctive codes impair it.
+- Miconi & Kay 2025, https://doi.org/10.1038/s41593-024-01852-8 (preprint passages read): list linking in trained plastic networks through reinstatement of absent items.
+- Abstracts only: Frank et al. 2003, https://doi.org/10.1002/hipo.10084; Van der Jeugd et al. 2009, https://doi.org/10.1037/a0013990; Koscik & Tranel 2012, https://doi.org/10.1162/jocn_a_00203; Jensen et al. 2019, https://doi.org/10.1126/sciadv.aaw2089; Nelli et al. 2023, https://doi.org/10.1016/j.neuron.2023.02.014; Basile et al. 2020, https://doi.org/10.1126/sciadv.aaz0484; Sotelo-Parrilla et al. 2025, https://doi.org/10.1002/hipo.70007.
