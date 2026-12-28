@@ -83,7 +83,7 @@ Each part was silenced or blocked separately, throughout training or only after 
 
 ### Statistics
 
-The unit of analysis is the seed. We report means with 95% bootstrap intervals and show every seed. Planned contrasts use exact sign-flip tests with Holm correction within each family. Predictions and analysis plans were committed to the project repository before the runs they concern; they were not placed on a public registry. Analyses added later are called exploratory. Every change made after seeing results is logged with the code.
+The unit of analysis is the seed. We report means with 95% bootstrap intervals and show every seed. Planned contrasts use sign-flip tests with Holm correction within each family, exact for up to 18 seeds and in the main lesion and relational analyses, and with 100,000 random flips otherwise. Predictions and analysis plans were committed to the project repository before the runs they concern; they were not placed on a public registry. Analyses added later are called exploratory. Every change made after seeing results is logged with the code.
 
 ## Results
 
