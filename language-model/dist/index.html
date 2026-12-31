@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Language in the brain</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Literata:opsz,wght@7..72,500;7..72,600&display=swap">
+<style>
+:root { color-scheme: light; --bg:#fff; --ink:#1b1f24; --muted:#59626d; --rule:#d9dde2; --soft:#f4f5f7; --tissue:#faf9f7; --sulcus:#e4e1dc; --deep:#cfcac2;
+  --dorsal:#1f6fb5; --ventral:#c4501b; --loop:#2f8a5b; --input:#6b7480; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme=light]) { color-scheme: dark; --bg:#14171b; --ink:#e8eaed; --muted:#a3acb7; --rule:#343a42; --soft:#1d2126; --tissue:#1b1f24; --sulcus:#2b3037; --deep:#3b424b;
+  --dorsal:#4b97dc; --ventral:#dd6b35; --loop:#35a06c; --input:#8d97a3; } }
+:root[data-theme=dark] { color-scheme: dark; --bg:#14171b; --ink:#e8eaed; --muted:#a3acb7; --rule:#343a42; --soft:#1d2126; --tissue:#1b1f24; --sulcus:#2b3037; --deep:#3b424b;
+  --dorsal:#4b97dc; --ventral:#dd6b35; --loop:#35a06c; --input:#8d97a3; }
+.s-dorsal { --c:var(--dorsal) } .s-ventral { --c:var(--ventral) } .s-loop { --c:var(--loop) } .s-input { --c:var(--input) }
+* { box-sizing: border-box; }
+html { scroll-padding-top: 12px; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.55 Inter, system-ui, sans-serif; }
+main, header { max-width: 1288px; margin: 0 auto; padding: 0 24px; }
+header { padding-top: 28px; display: flex; gap: 24px; justify-content: space-between; align-items: start; }
+h1, h2, h3 { font-family: Literata, Georgia, serif; font-weight: 600; line-height: 1.2; margin: 0; text-wrap: balance; }
+h1 { font-size: 34px; } h2 { font-size: 25px; } h3 { font-size: 20px; }
+h4 { font-size: 15px; font-weight: 600; margin: 16px 0 4px; }
+p { margin: 8px 0; max-width: 74ch; }
+section { border-top: 1px solid var(--rule); margin-top: 36px; padding-top: 24px; }
+section.first { border: 0; margin-top: 12px; padding-top: 0; }
+a { color: inherit; text-underline-offset: 2px; text-decoration-color: var(--muted); }
+.muted, .depth, .small { color: var(--muted); } .small { font-size: 14px; }
+.depth { font-size: 14px; white-space: nowrap; } .depth::before { content: "["; } .depth::after { content: "]"; }
+.cite { white-space: nowrap; }
+button, select { font: inherit; color: inherit; background: var(--bg); border: 1px solid var(--rule); border-radius: 6px; padding: 6px 11px; min-height: 36px; cursor: pointer; max-width: 100%; }
+button:hover, select:hover { border-color: var(--muted); }
+button[aria-pressed=true] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+:focus-visible { outline: 2px solid var(--dorsal); outline-offset: 2px; }
+.row { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; margin: 12px 0; }
+.row label { display: flex; gap: 8px; align-items: center; min-width: 0; }
+.seg { display: inline-flex; flex-wrap: wrap; } .seg button { border-radius: 0; margin-left: -1px; } .seg button:first-child { border-radius: 6px 0 0 6px; margin: 0; } .seg button:last-child { border-radius: 0 6px 6px 0; }
+.scroll { overflow-x: auto; max-width: 100%; }
+#plate { display: block; width: 1240px; height: 706px; }
+#plate text { font-size: 14.5px; fill: var(--ink); }
+#plate .vtitle { font-family: Literata, Georgia, serif; font-size: 16px; }
+#plate .orient { fill: var(--muted); font-size: 14px; }
+.outline { fill: var(--tissue); stroke: var(--muted); stroke-width: 1.3; vector-effect: non-scaling-stroke; }
+.wall { fill: var(--bg); stroke: var(--rule); vector-effect: non-scaling-stroke; }
+.sulci { fill: var(--sulcus); } .deep { fill: var(--deep); }
+.label { paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round; font-weight: 500; }
+.node, .tract { cursor: pointer; outline: none; } .halo { pointer-events: none; opacity: 0; } .node .hit { fill: transparent; }
+.disc { fill: var(--bg); stroke: var(--c); stroke-width: 2; } .buried .disc { stroke-dasharray: 3.5 2.6; } .core { fill: var(--c); opacity: 0; }
+.cross, .half { stroke: var(--ink); stroke-width: 2.6; display: none; } .full .cross, .part .half { display: inline; } .full .disc, .part .disc { stroke: var(--ink); }
+.node.sel .disc, .node:focus-visible .disc { stroke-width: 3.6; } .node.sel .label { font-weight: 600; }
+.tract path { fill: none; stroke: var(--c); stroke-linecap: round; } .tract .hit { stroke: transparent; stroke-width: 14; pointer-events: stroke; }
+.tract .base { stroke-width: 2; opacity: .42; } .tract:hover .base, .tract.sel .base, .tract:focus-visible .base { stroke-width: 3.4; opacity: .95; }
+.tract .flow { stroke-width: 4; stroke-dasharray: 9 11; opacity: 0; pointer-events: none; }
+.tract.full .base { stroke: var(--muted); stroke-dasharray: 2 7; opacity: 1; } .tract.part .base { stroke-dasharray: 9 6; opacity: .8; }
+.lesioning .node, .lesioning .tract { cursor: crosshair; }
+.chip { display: inline-flex; gap: 7px; align-items: center; padding: 3px 10px; min-height: 32px; font-size: 14px; } .chip i, .kicker i, .key i { width: 14px; height: 4px; border-radius: 2px; background: var(--c); flex: none; }
+.chip.sel { border-color: var(--ink); } .chip.full { text-decoration: line-through; } .chip.part { border-style: dashed; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 8px 0; }
+.key { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 14px; color: var(--muted); margin: 8px 0; } .key span { display: inline-flex; gap: 7px; align-items: center; }
+.key b { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--muted); flex: none; } .key b.dash { border-style: dashed; } .key b.on { background: var(--muted); } .key b.sm { width: 9px; height: 9px; } .key b.tiny { width: 5px; height: 5px; background: var(--muted); }
+#preset { width: 205px; }
+#scrub { flex: 1 1 220px; min-width: 120px; accent-color: var(--ink); } #clock { min-width: 66px; text-align: right; font-variant-numeric: tabular-nums; } #stage { min-height: 24px; }
+.two { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 40px; align-items: start; } .two.even { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .two > * { min-width: 0; }
+svg text.tick { font-size: 14px; fill: var(--muted); } svg text.lane { font-size: 14px; fill: var(--ink); }
+.band { fill: var(--soft); opacity: .55; } .band.odd { opacity: 1; } .grid { stroke: var(--rule); } .grid.zero { stroke: var(--muted); }
+.fillarea { fill: var(--c); opacity: .2; } .trace { fill: none; stroke: var(--c); stroke-width: 2; } .ghost { fill: none; stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 3 3; }
+.pk { stroke: var(--c); stroke-width: 2; fill: var(--bg); } .pk.reported { fill: var(--c); } .pk.assumed { r: 1.5px; }
+.mark { stroke: var(--ink); stroke-dasharray: 5 4; } #cursor { stroke: var(--ink); stroke-width: 2; } #laneHit { cursor: ew-resize; touch-action: pan-y; }
+.series { fill: none; stroke: var(--dorsal); stroke-width: 2; } .series.quiet { stroke: var(--muted); } .dot { fill: var(--ink); stroke: var(--bg); stroke-width: 2; } .dot.open { fill: var(--bg); stroke: var(--ink); } .cross-x { stroke: var(--muted); }
+#tip { position: fixed; z-index: 9; max-width: 300px; background: var(--ink); color: var(--bg); padding: 7px 10px; border-radius: 6px; font-size: 14px; pointer-events: none; }
+#stageKey { list-style: none; padding: 0; margin: 6px 0; display: flex; flex-wrap: wrap; gap: 2px 18px; font-size: 14px; } #stageKey span { color: var(--muted); }
+#card { border-left: 1px solid var(--rule); padding-left: 24px; } .kicker { display: flex; gap: 8px; align-items: center; color: var(--muted); font-size: 14px; margin: 0 0 4px; }
+dl { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 3px 12px; margin: 12px 0; } dt { color: var(--muted); } dd { margin: 0; }
+.ev { padding-left: 18px; margin: 4px 0; } .ev li { margin: 6px 0; max-width: 74ch; }
+table { border-collapse: collapse; font-size: 14px; margin: 8px 0; } th, td { text-align: left; padding: 5px 14px 5px 0; border-bottom: 1px solid var(--rule); vertical-align: top; } th { font-weight: 600; } .n { font-variant-numeric: tabular-nums; }
+.bar { display: grid; grid-template-columns: 158px minmax(0, 1fr) 34px; gap: 12px; align-items: center; margin: 8px 0; } .track { height: 12px; background: var(--soft); border-radius: 0 4px 4px 0; } .track div { height: 100%; background: var(--input); border-radius: 0 4px 4px 0; }
+#syndrome { font-family: Literata, Georgia, serif; font-size: 22px; font-weight: 600; margin: 4px 0; }
+.note { border-left: 3px solid var(--ink); padding-left: 14px; }
+.eq { font-family: Literata, Georgia, serif; font-size: 17px; line-height: 1.8; overflow-x: auto; margin: 10px 0; } .eq div { white-space: nowrap; }
+.slider { display: grid; grid-template-columns: minmax(0, 230px) minmax(90px, 1fr) 72px; gap: 12px; align-items: center; margin: 7px 0; } .slider input { width: 100%; accent-color: var(--ink); } .slider output { font-variant-numeric: tabular-nums; text-align: right; }
+.ctitle { font-weight: 600; margin: 16px 0 2px; }
+summary { cursor: pointer; } details { margin: 8px 0; } #refs { padding-left: 0; list-style: none; } #refs > li { margin: 14px 0; } #refs > li:target { background: var(--soft); outline: 8px solid var(--soft); } #refs p { margin: 0; max-width: 100ch; overflow-wrap: anywhere; } #refs summary { font-size: 14px; color: var(--muted); } #refs details { margin: 2px 0; }
+[hidden] { display: none !important; }
+@media (max-width: 860px) { main, header { padding-left: 16px; padding-right: 16px; } .two, .two.even { grid-template-columns: minmax(0, 1fr); gap: 24px; } #card { border-left: 0; padding-left: 0; } h1 { font-size: 28px; } .slider { grid-template-columns: minmax(0, 1fr) 72px; } .slider span { grid-column: 1 / -1; } .slider { row-gap: 2px; } .bar { grid-template-columns: 128px minmax(0, 1fr) 30px; } }
+</style>
+</head>
+<body>
+<header><div><h1>Language in the brain</h1>
+<p>A working schematic of the language network for neurology residents and researchers. Run a task, watch the areas become active at published latencies, then lesion the network and see which abilities fall. Every evidence line links to its paper and says how closely the paper was checked.</p></div>
+<button type="button" id="theme">Light / dark</button></header>
+<main>
+<section class="first" id="plate-section">
+  <div class="row">
+    <label>Task <select id="task"></select></label>
+    <label>Stimulus <select id="stim"></select></label>
+    <label>Lesion <select id="preset"></select></label>
+    <button type="button" class="clear">Clear lesion</button>
+    <div class="seg" id="mode" role="group" aria-label="What a click does"><button type="button" data-m="read" aria-pressed="true">Click to read</button><button type="button" data-m="lesion" aria-pressed="false">Click to lesion</button></div>
+  </div>
+  <div class="scroll" tabindex="0" role="region" aria-label="Brain plate"><svg id="plate" viewBox="0 0 1240 706"></svg></div>
+  <div class="row"><button type="button" id="play">Play</button><input type="range" id="scrub" min="0" max="1000" step="1" value="0" aria-label="Time in the task"><span id="clock">0 ms</span>
+    <label>Speed <select id="speed"><option value="5">5 times slower</option><option value="10">10 times slower</option><option value="20">20 times slower</option></select></label></div>
+  <p id="stage"></p><p id="lesionLine" class="muted"></p>
+  <div class="key"><span class="s-dorsal"><i></i>dorsal stream</span><span class="s-ventral"><i></i>ventral stream</span><span class="s-loop"><i></i>subcortical loops</span><span class="s-input"><i></i>sensory input</span><span><b></b>on the surface shown</span><span><b class="dash"></b>buried or deep, projected onto the view</span></div>
+  <div class="chips" id="tractList" aria-label="Tracts"></div>
+  <p class="small">Outlines and sulci are drawn from the fsaverage surface. Tract courses, the cerebellum and the deep nuclei are schematic. The colours follow the dual-stream framework (<a class="cite" href="#ref-hickok2007">Hickok 2007</a>); assigning each area to one stream is a simplification.</p>
+</section>
+<section id="time"><div class="two"><div>
+  <h2>Time course</h2><p id="prompt"></p><div id="lanes"></div><ol id="stageKey"></ol>
+  <div class="key"><span><b class="on sm"></b>peak time reported in a paper</span><span><b class="sm"></b>derived from reported values</span><span><b class="tiny"></b>assumed, only the order is motivated</span></div>
+  <p class="small">The width and height of each bump are illustrative. Dashed grey traces show the intact network when a lesion is present. Drag across the panel to move the cursor.</p>
+  <div id="taskNote"></div>
+  <details><summary>All events with their timing source</summary><div class="scroll" id="events"></div></details>
+</div><aside id="card" aria-live="polite"></aside></div></section>
+<section id="lesion"><h2>Lesion lab</h2>
+  <p class="note"><b>The lesion weights are a hand-set teaching heuristic. They are not fitted to patients</b> and must not be used to predict a patient's deficit. The papers cited on each card motivate which abilities a part affects, not how much.</p>
+  <div class="chips" id="presets"></div><p id="presetNote" class="small"></p>
+  <div class="chips"><span>Current lesions:</span> <span class="chips" id="lesionList"></span> <button type="button" class="clear">Clear lesion</button></div>
+  <div class="two even"><div>
+    <p class="muted" style="margin-bottom:0">Classified as</p><p id="syndrome"></p><p id="why"></p>
+    <h4>Profile, 10 = intact</h4><div id="profile"></div>
+    <p class="small">Score = 10 × Π(1 − w · lesion) over all lesions. Fluency is rounded to a whole number, as in the source table.</p>
+  </div><div>
+    <h4 style="margin-top:0">What the network can still do</h4><div class="scroll" id="outputs"></div>
+    <p class="small">Read from the task graph, separately from the profile: the best surviving route counts within a group of alternatives, and groups multiply. For speech tasks the output is the drive to face sensorimotor cortex.</p>
+  </div></div>
+  <details><summary>Classification rules</summary><p>The aphasia type is the row whose four ranges contain the scores. Fluency 0–4 is treated as nonfluent and 5–10 as fluent; the printed table also allows 5 for two nonfluent types. A profile counts as non-aphasic when fluency is at least 5, comprehension and repetition at least 7 and naming above 9. Two rules are ours and have no published cut-off: a planning score below 5 is labelled apraxia of speech, and a reading score below 5 in a non-aphasic profile is labelled pure alexia.</p><div class="scroll" id="kp"></div><div id="classEv"></div></details>
+  <details><summary>All weights</summary><div class="scroll" id="weights"></div></details>
+</section>
+<section id="labs"><h2>Quantitative labs</h2>
+  <h3 style="margin-top:20px">Speech adaptation to altered feedback</h3>
+  <p>A speaker says a word while the first formant they hear is shifted. Feedback control corrects within the trial; feedforward learning carries part of the correction to the next. The simulation is the SimpleDIVA model.</p>
+  <div class="two even"><div>
+    <div class="chips" id="divaPresets"></div><div id="divaSliders"></div>
+    <div class="row"><label>Schedule <select id="divaPlan"><option value="abrupt">abrupt, 90 trials</option><option value="gradual">30-trial ramp, then 60 trials</option></select></label></div>
+    <div class="eq"><div>F(n) = FF(n) + ΔA(n) + ΔS(n)</div><div>ΔA(n) = α<sub>A</sub> · [T − (FF(n) + shift(n))]</div><div>ΔS(n) = α<sub>S</sub> · [T − FF(n)]</div><div>FF(n + 1) = FF(n) + λ · [ΔA(n) + ΔS(n)]</div></div>
+    <p class="small">F, produced formant; FF, feedforward command; T, target. Equations from <a class="cite" href="#ref-kearney2020">Kearney 2020</a>.</p>
+  </div><div>
+    <p class="ctitle" style="margin-top:0">Change in produced first formant, against the shift (Hz)</p><div id="divaChart"></div>
+    <div class="key" id="divaKey"><span><b class="on sm"></b>published mean, controls</span><span><b class="sm"></b>published mean, cerebellar degeneration</span></div>
+    <div class="scroll" id="divaOut"></div>
+  </div></div>
+  <p>For the control and cerebellar presets, α<sub>A</sub> was set from the published within-trial response, and α<sub>S</sub> and λ were then fitted to the two adaptation values. Three numbers fix three parameters, so the match describes the data and does not test the model. In patients α<sub>S</sub> is poorly constrained. Applying SimpleDIVA to these data is our extension; Parrell and colleagues did not use it.</p>
+  <div id="divaEv"></div>
+
+  <h3 style="margin-top:36px">Speech-motor rhythm</h3>
+  <p>Speech-motor cortex as a neural oscillator driven by the syllable rhythm of heard speech. It responds most strongly near its natural frequency.</p>
+  <div class="two even"><div>
+    <div class="chips" id="oscPresets"><button type="button" data-tau="47">τ = 47 ms, matches the published peak</button><button type="button" data-tau="60">τ = 60 ms, as printed</button></div><div id="oscSliders"></div>
+    <div class="eq"><div>τ · dE/dt = −E + S(ρ<sub>E</sub> + cE − aI + kA(t))</div><div>τ · dI/dt = −I + S(ρ<sub>I</sub> + bE − dI)</div><div>motor signal = E − I,  A(t) = 0.5 · sin(2πft)</div></div>
+    <p class="small">a = b = c = 10, d = 2, ρ<sub>E</sub> = −1.5, ρ<sub>I</sub> = −3.2, k = 0.5, from <a class="cite" href="#ref-assaneo2018">Assaneo 2018</a>. The paper does not state S. With the usual logistic function, S(x) = 1/(1 + e<sup>−x</sup>), the printed τ of 60 ms peaks near 3.5 per second, so the default here is 47 ms, chosen to recover the published peak.</p>
+    <div id="oscOut"></div><div class="scroll" id="oscMeg"></div>
+    <p class="small">Measured values are auditory-motor phase locking above baseline, read by eye from Fig. 3B. The two rows are different quantities; compare only where they peak. The model declines gradually and does not reproduce the absence of synchrony at 5.5 per second and above.</p>
+  </div><div>
+    <p class="ctitle" style="margin-top:0">Auditory input</p><div id="oscAudio"></div><p class="ctitle">Motor signal, E − I</p><div id="oscMotor"></div><p class="ctitle">Response amplitude by syllable rate</p><div id="oscCurve"></div>
+  </div></div>
+  <div id="oscEv"></div>
+</section>
+<section id="sources"><h2>Sources</h2><p id="refCount"></p>
+  <p class="small">“Full text” means that the passages behind each claim were located and quoted from the full text by a literature tool; the papers were not read cover to cover. Card headings such as location and role are short summaries; the evidence lines carry the citations.</p>
+  <ul id="refs"></ul></section>
+<p class="small" style="margin:36px 0">For teaching. Not a clinical tool.</p>
+</main>
+<div id="tip" role="status" hidden></div>
+<script>
+/* Language network model. Pure functions and data only: no DOM, no I/O.
+ *
+ * What is sourced and what is not
+ *  - Evidence lines and stage times point to claims in refs/refs.json ("key.claim").
+ *  - Every activity bump carries a timing basis:
+ *      reported  the peak (or onset) is a value given in the cited paper
+ *      derived   computed from cited values (the `how` field says how)
+ *      assumed   only the order is motivated; the exact time is hand-set
+ *  - Bump widths and amplitudes, route efficiencies and lesion weights are hand-set
+ *    for teaching. They are not fitted to patients. The UI says so.
+ */
+
+// ---------------------------------------------------------------- anatomy
+// pos = [y, z] in mm. Lateral/medial cortical positions are Desikan-Killiany
+// centroids on fsaverage or published coordinates (see `at`), nudged inside the
+// same gyrus where labels would collide.
+const NODES = {
+  hg: { name: 'Heschl\'s gyrus', short: 'Heschl', ba: 'BA 41/42', view: 'latL', pos: [-22.7, 7.3], buried: true, stream: 'input',
+    side: 'left (its right homologue is not modelled separately)', where: 'On the superior temporal plane, hidden inside the Sylvian fissure.', at: 'atlas centroid, transverse temporal gyrus',
+    role: 'Primary auditory cortex.', ev: ['hamilton2021.latency', 'hamilton2021.hg', 'hamilton2021.ablation', 'rogalsky2015.hg'],
+    damage: 'In this model a lesion here slightly lowers comprehension and repetition; the posterior superior temporal gyrus keeps its own input, following the ablation case.' },
+  stg: { name: 'Posterior superior temporal gyrus', short: 'pSTG', ba: 'BA 22', view: 'latL', pos: [-36, 2], stream: 'ventral',
+    side: 'left', where: 'Lateral surface below the posterior Sylvian fissure; part of what is usually called Wernicke\'s area.', at: 'posterior part of the superior temporal label',
+    role: 'Speech sound analysis; also linked to word-form retrieval and verbal short-term memory.', ev: ['flinker2015.stg', 'hamilton2021.stg', 'leff2009.stm', 'binder2017.phon'],
+    damage: 'Papers disagree. The classical view links damage here to impaired comprehension; Binder argues that focal damage gives phonemic errors with preserved word comprehension.' },
+  spt: { name: 'Area Spt (posterior planum temporale)', short: 'Spt', ba: 'near BA 22/40', view: 'latL', pos: [-42, 21], buried: true, stream: 'dorsal',
+    side: 'left', where: 'At the parietal-temporal junction, deep in the posterior end of the Sylvian fissure.', at: 'MNI -51, -42, 21 (Buchsbaum 2011; Rogalsky 2015)',
+    role: 'Links speech sounds with articulatory plans.', ev: ['hickok2009.spt', 'buchsbaum2011.overlap', 'rogalsky2015.spt', 'rogalsky2015.wm'],
+    damage: 'Associated with poor repetition and with conduction aphasia.' },
+  smg: { name: 'Supramarginal gyrus', short: 'Supramarginal', ba: 'BA 40', view: 'latL', pos: [-37, 37], stream: 'dorsal',
+    side: 'left', where: 'Inferior parietal lobe, around the end of the Sylvian fissure.', at: 'atlas label, supramarginal gyrus',
+    role: 'Phonological stage of the dorsal route.', ev: ['schwartz2012.phon', 'rogalsky2015.hg', 'fridriksson2018.hubs', 'catani2005.indirect'],
+    damage: 'Associated with phonological errors in naming and with poor repetition.' },
+  ag: { name: 'Angular gyrus', short: 'Angular', ba: 'BA 39', view: 'latL', pos: [-67.7, 28.1], stream: 'ventral',
+    side: 'left', where: 'Posterior inferior parietal lobe, around the end of the superior temporal sulcus.', at: 'atlas centroid, inferior parietal label',
+    role: 'Part of the semantic network; contributes to sentence comprehension.', ev: ['dronkers2004.five', 'binder2009.net', 'yourganov2015.wernicke', 'fridriksson2018.hubs'],
+    damage: 'Associated with impaired sentence comprehension.' },
+  mtg: { name: 'Middle temporal gyrus (mid to posterior)', short: 'Middle temporal', ba: 'BA 21/37', view: 'latL', pos: [-46, -9], stream: 'ventral',
+    side: 'left', where: 'Lateral temporal lobe below the superior temporal sulcus.', at: 'posterior half of the middle temporal label',
+    role: 'Word meaning and lexical selection.', ev: ['dronkers2004.five', 'dronkers2004.mtg', 'indefrey2011.lemma', 'boatman2000.sites'],
+    damage: 'Associated with impaired comprehension, including at the word level.' },
+  atl: { name: 'Anterior temporal lobe', short: 'Anterior temporal', ba: 'BA 38/20/21', view: 'latL', pos: [4, -28], stream: 'ventral',
+    side: 'left', where: 'Temporal pole and adjacent anterior temporal cortex.', at: 'atlas label, temporal pole and anterior middle temporal gyrus',
+    role: 'Links concepts with words.', ev: ['schwartz2009.sem', 'mesulam2015.atl', 'halgren2002.cascade', 'ralph2017.csc'],
+    damage: 'Associated with semantic naming errors after stroke and with loss of single-word comprehension in primary progressive aphasia.' },
+  ifgop: { name: 'Inferior frontal gyrus, pars opercularis', short: 'Pars opercularis', ba: 'BA 44', view: 'latL', pos: [14.6, 13], stream: 'dorsal',
+    side: 'left', where: 'Posterior part of Broca\'s area, in front of the precentral sulcus.', at: 'atlas centroid, pars opercularis',
+    role: 'Sequencing and phonological stages before articulation.', ev: ['flinker2015.broca', 'sahin2009.steps', 'mohr1978.small', 'gajardo2021.aaf'],
+    damage: 'A lesion confined to Broca\'s area does not cause lasting Broca\'s aphasia in these studies. Hillis 2004 links it to apraxia of speech in acute stroke.' },
+  ifgtri: { name: 'Inferior frontal gyrus, pars triangularis and orbitalis', short: 'Pars triangularis / orbitalis', ba: 'BA 45/47', view: 'latL', pos: [33, -3], stream: 'ventral',
+    side: 'left', where: 'Anterior and ventral inferior frontal gyrus.', at: 'between the atlas centroids of the two labels',
+    role: 'Frontal end of the ventral route.', ev: ['dronkers2004.five', 'woolnough2022.freq', 'duffau2005.frontal', 'amunts1999.borders'],
+    damage: 'BA 47 lesions were associated with impaired sentence comprehension.' },
+  prcg: { name: 'Precentral gyrus, speech planning', short: 'Precentral', ba: 'BA 6/4', view: 'latL', pos: [-3, 41], stream: 'dorsal',
+    side: 'left', where: 'Middle to ventral precentral gyrus, between the hand and face representations.', at: 'middle of the precentral label',
+    role: 'Planning of speech movements.', ev: ['itabashi2016.prcg', 'silva2022.mid', 'tate2014.arrest', 'schwartz2012.phon'],
+    damage: 'Associated with apraxia of speech.' },
+  vsmc: { name: 'Orofacial sensorimotor cortex', short: 'Face sensorimotor', ba: 'BA 4/3', view: 'latL', pos: [-12, 23], stream: 'dorsal',
+    side: 'left shown; both sides control the articulators', where: 'Ventral pre- and postcentral gyri, around the lower central sulcus.', at: 'ventral part of the precentral and postcentral labels',
+    role: 'Controls lips, jaw, tongue and larynx.', ev: ['bouchard2013.soma', 'bouchard2013.lead', 'flinker2015.motor', 'basilakos2015.motor'],
+    damage: 'Associated, with neighbouring premotor cortex, with errors specific to apraxia of speech.' },
+  ains: { name: 'Anterior insula', short: 'Insula', ba: 'insular cortex', view: 'latL', pos: [4, 0], buried: true, stream: 'dorsal',
+    side: 'left', where: 'Under the frontal and temporal opercula.', at: 'superior part of the insula label',
+    role: 'Its part in speech planning is disputed.', ev: ['dronkers1996.insula', 'hillis2004.noinsula', 'itabashi2016.bias', 'bohland2006.basic'],
+    damage: 'Papers disagree. Dronkers 1996 found it damaged in every patient with apraxia of speech; Hillis 2004 found no association in acute stroke and pointed to the inferior frontal gyrus.' },
+  occ: { name: 'Left visual cortex', short: 'L visual', ba: 'BA 17/18/19', view: 'latL', pos: [-88, -1], stream: 'input',
+    side: 'left', where: 'Occipital lobe.', at: 'atlas centroid, lateral occipital cortex',
+    role: 'Early visual analysis of the right visual field.', ev: ['tarkiainen1999.early', 'cohen2000.early', 'damasio1983.lesion'],
+    damage: 'Together with interruption of the callosal route, it cuts visual input to the word form area and gives pure alexia.' },
+  rocc: { name: 'Right visual cortex', short: 'R visual', ba: 'BA 17/18/19', view: 'latR', pos: [-86, 0], stream: 'input',
+    side: 'right', where: 'Occipital lobe.', at: 'atlas centroid, lateral occipital cortex',
+    role: 'Early visual analysis of the left visual field; reaches the left word form area through the splenium.', ev: ['cohen2000.early', 'cohen2000.callosum'],
+    damage: 'Not a cause of alexia in this model while the left visual cortex is intact.' },
+  vot: { name: 'Visual word form area / mid-fusiform cortex', short: 'Word form area', ba: 'BA 37', view: 'latL', pos: [-55, -25], buried: true, stream: 'ventral',
+    side: 'left', where: 'On the ventral surface, in and beside the occipitotemporal sulcus; shown here projected onto the lateral view.', at: 'MNI -46, -52, -20 (Thesen 2012)',
+    role: 'Recognition of written words.', ev: ['cohen2000.vwfa', 'thesen2012.timing', 'woolnough2021.back', 'gaillard2006.lesion'],
+    damage: 'A small resection caused a marked reading deficit in one patient, with other visual recognition intact.' },
+  ips: { name: 'Intraparietal sulcus', short: 'Intraparietal', ba: 'BA 7/40', view: 'latL', pos: [-59, 48], stream: 'dorsal',
+    side: 'left', where: 'Between the superior and inferior parietal lobes.', at: 'border of the superior and inferior parietal labels',
+    role: 'Sublexical reading, letter string to sound.', ev: ['woolnough2022.routes', 'woolnough2022.freq', 'bohland2006.complex'],
+    damage: 'Predicted by the two-route account to affect pseudoword reading most. This is an inference from recordings, not a lesion result.' },
+  sma: { name: 'Supplementary and pre-supplementary motor areas', short: 'SMA', ba: 'BA 6 (medial)', view: 'medL', pos: [4, 58], stream: 'dorsal',
+    side: 'left', where: 'Medial surface of the superior frontal gyrus.', at: 'medial superior frontal label, anterior to the paracentral lobule',
+    role: 'Starting and sequencing speech.', ev: ['krainik2003.sma', 'alario2006.grad', 'bohland2006.complex', 'catani2012.fat'],
+    damage: 'Reduced spontaneous speech, up to mutism, usually transient after surgery.' },
+  bg: { name: 'Basal ganglia (caudate and putamen)', short: 'Basal ganglia', ba: 'subcortical', view: 'medL', pos: [8, 3], buried: true, stream: 'loop',
+    side: 'left', where: 'Deep to the insula; projected onto the medial view.', at: 'schematic',
+    role: 'Part of the network for producing syllable sequences.', ev: ['bohland2006.basic', 'bohland2006.complex', 'freedman1984.deep', 'yourganov2015.global'],
+    damage: 'Extension of a frontal lesion into the caudate and putamen may add a comprehension deficit; the putamen was among the predictors of global aphasia.' },
+  thal: { name: 'Thalamus', short: 'Thalamus', ba: 'subcortical', view: 'medL', pos: [-17, 6], buried: true, stream: 'loop',
+    side: 'left', where: 'Beside the third ventricle; projected onto the medial view.', at: 'schematic',
+    role: 'Relay in the corticostriatal and cerebellar loops for speech.', ev: ['fritsch2022.profile', 'fritsch2022.nuclei', 'fritsch2022.freq', 'indefrey2011.motor'],
+    damage: 'Usually mild lexical-semantic difficulty with repetition often intact.' },
+  cb: { name: 'Cerebellum', short: 'Cerebellum', ba: 'cerebellar cortex and nuclei', view: 'medL', pos: [-61, -34], stream: 'loop',
+    side: 'mainly right for language', where: 'Posterior fossa. Drawn schematically below the medial view.', at: 'schematic',
+    role: 'Predictive (feedforward) control of speech; its part in language is debated.', ev: ['marien2014.right', 'marien2014.open', 'parrell2017.adapt', 'bohland2006.basic'],
+    damage: 'Cerebellar degeneration reduces speech adaptation and increases reliance on feedback. See the adaptation lab.' },
+  rstg: { name: 'Right superior temporal gyrus', short: 'Right STG', ba: 'BA 22', view: 'latR', pos: [-26, 1], stream: 'ventral',
+    side: 'right', where: 'Lateral temporal lobe of the right hemisphere.', at: 'atlas centroid, superior temporal gyrus',
+    role: 'Speech perception is modelled as partly bilateral.', ev: ['hickok2007.bilateral', 'cogan2014.bilat', 'tourville2008.areas'],
+    damage: 'Alone it has little effect here. Together with the left it removes auditory input to the ventral route.' },
+};
+
+// Paths are drawn in the view named by `view`; pts are [y, z] mm control points.
+// ends.a -> ends.b is the drawing direction, used to animate flow.
+const TRACTS = {
+  afl: { name: 'Arcuate fasciculus, long segment', short: 'Arcuate, long', view: 'latL', stream: 'dorsal', a: ['stg'], b: ['ifgop'],
+    pts: [[-36, 2], [-58, 8], [-60, 29], [-36, 29], [-16, 32], [6, 32], [14.6, 13]], links: 'Posterior superior temporal gyrus to pars opercularis and premotor cortex.',
+    role: 'Direct dorsal route from sound to articulation.', ev: ['catani2005.long', 'saur2008.dorsal', 'mandonnet2007.af', 'buchsbaum2011.af'],
+    damage: 'Associated with phonological errors and poor repetition. Whether tract damage is needed for conduction aphasia is disputed.' },
+  afa: { name: 'Arcuate fasciculus, anterior segment', short: 'Arcuate, anterior', view: 'latL', stream: 'dorsal', a: ['smg', 'spt', 'ips'], b: ['ifgop', 'prcg'],
+    pts: [[-37, 37], [-26, 52], [-12, 52], [-3, 41], [6, 33], [14, 25], [14.6, 13]], links: 'Inferior parietal lobe to Broca\'s territory and precentral gyrus.',
+    role: 'Indirect dorsal route, anterior part.', ev: ['catani2005.indirect', 'gajardo2021.aaf', 'gajardo2021.caveat', 'yourganov2015.broca'],
+    damage: 'Associated with lasting impairment of speech production.' },
+  afp: { name: 'Arcuate fasciculus, posterior segment', short: 'Arcuate, posterior', view: 'latL', stream: 'dorsal', a: ['mtg', 'stg'], b: ['smg', 'ag'],
+    pts: [[-46, -9], [-62, -8], [-66, 14], [-56, 28], [-50, 35], [-44, 38], [-37, 37]], links: 'Posterior temporal lobe to inferior parietal lobe.',
+    role: 'Indirect dorsal route, posterior part.', ev: ['catani2005.indirect', 'yourganov2015.conduction', 'turken2011.paths'],
+    damage: 'One of the areas most predictive of conduction aphasia.' },
+  ifof: { name: 'Inferior fronto-occipital fasciculus / extreme capsule', short: 'IFOF', view: 'latL', stream: 'ventral', a: ['vot', 'mtg', 'occ'], b: ['ifgtri', 'ifgop'],
+    pts: [[-88, -1], [-70, -16], [-56, -14], [-46, -13], [-26, -17], [8, -14], [33, -3]], links: 'Occipital and posterior temporal cortex to ventral frontal cortex.',
+    role: 'Main ventral route between temporal and frontal lobes.', ev: ['duffau2005.ventral', 'mandonnet2007.ifof', 'saur2008.ventral', 'turken2011.paths'],
+    damage: 'Stimulation causes semantic paraphasias. Which bundle carries this route is unsettled: Saur 2008 names the extreme capsule.' },
+  uf: { name: 'Uncinate fasciculus', short: 'Uncinate', view: 'latL', stream: 'ventral', a: ['atl'], b: ['ifgtri'],
+    pts: [[4, -28], [12, -24], [14, -12], [20, -10], [26, -9], [30, -7], [33, -3]], links: 'Anterior temporal lobe to ventral frontal cortex.',
+    role: 'Short ventral route; related to retrieval of names.', ev: ['papagno2011.naming', 'papagno2011.concept', 'catani2013.uf', 'turken2011.uf'],
+    damage: 'Removal was followed by lasting difficulty naming famous faces and objects.' },
+  ilf: { name: 'Inferior longitudinal fasciculus', short: 'ILF', view: 'latL', stream: 'ventral', a: ['occ'], b: ['vot', 'atl'],
+    pts: [[-88, -1], [-80, -18], [-68, -25], [-55, -25], [-40, -29], [-16, -36], [4, -28]], links: 'Occipital cortex along the ventral temporal lobe to the temporal pole.',
+    role: 'Carries visual input to the word form area.', ev: ['epelbaum2008.ilf', 'epelbaum2008.links', 'mandonnet2007.ilf'],
+    damage: 'Papers disagree. Its degeneration was linked to pure alexia in one patient; in another series, stimulating it or partly removing it left no lasting language deficit.' },
+  fat: { name: 'Frontal aslant tract', short: 'Frontal aslant', view: 'latL', stream: 'dorsal', a: ['ifgop'], b: ['sma'], toEdge: true,
+    pts: [[14.6, 13], [20, 28], [20, 42], [14, 56], [12, 62], [11, 66], [10, 71]], links: 'Pars opercularis to the supplementary and pre-supplementary motor areas.',
+    role: 'Links speech initiation with inferior frontal cortex.', ev: ['catani2012.fat', 'catani2013.fluency', 'freedman1984.tcma'],
+    damage: 'Associated with reduced verbal fluency; disconnection of the supplementary motor area is the proposed basis of transcortical motor aphasia.' },
+  spl: { name: 'Splenium of the corpus callosum', short: 'Splenium', view: 'cross', stream: 'ventral', a: ['rocc'], b: ['vot'],
+    links: 'Right visual cortex to the left word form area.',
+    role: 'Brings words seen in the left visual field to the left hemisphere.', ev: ['cohen2000.callosum', 'damasio1983.lesion'],
+    damage: 'Alone it affects reading in the left visual field. With a left occipital lesion it gives pure alexia.' },
+  cst: { name: 'Frontostriatal loop', short: 'Frontostriatal loop', view: 'medL', stream: 'loop', a: ['sma', 'ifgop', 'bg'], b: ['bg', 'thal', 'prcg', 'vsmc'],
+    pts: [[4, 58], [24, 44], [26, 20], [8, 3], [2, -6], [-8, -4], [-17, 6]], links: 'Medial and inferior frontal cortex, basal ganglia and thalamus.',
+    role: 'Loop engaged by complex syllable sequences.', ev: ['bohland2006.complex', 'freedman1984.deep'],
+    damage: 'Modelled as reduced fluency. The weight is a teaching assumption.' },
+  cbt: { name: 'Cerebello-thalamo-cortical loop', short: 'Cerebellar loop', view: 'medL', stream: 'loop', a: ['cb'], b: ['thal', 'vsmc', 'prcg', 'sma'],
+    pts: [[-61, -34], [-40, -28], [-24, -16], [-17, 6], [-18, 24], [-10, 40], [4, 58]], links: 'Right cerebellum, crossing to left thalamus and frontal cortex.',
+    role: 'Feedforward control of speech movements.', ev: ['marien2014.right', 'parrell2017.adapt', 'parrell2017.wash'],
+    damage: 'Modelled as reduced articulatory planning. See the adaptation lab.' },
+};
+
+// ---------------------------------------------------------------- tasks
+// Event: node, on/pk/off in ms, amp, basis, src (claim), how, deps.
+// deps = list of groups; within a group the best route counts (max), groups multiply.
+// Route: { from: event id, via: [tract ids], eff: 0..1 } or { floor: 0..1 } (what remains without the group).
+// Efficiencies and floors are hand-set. vsmc keeps a floor of 0.2 without the precentral
+// planning area, because apraxia of speech distorts speech rather than abolishing it.
+const ev = (id, node, on, pk, off, amp, basis, src, deps = [], how = '') => ({ id, node, on, pk, off, amp, basis, src, deps, how });
+const r = (from, via = [], eff = 1) => ({ from, via, eff });
+const floor = v => ({ floor: v });
+
+const TASKS = {
+  naming: {
+    name: 'Picture naming', prompt: 'See a picture, say its name.', output: 'vsmcA', outputName: 'spoken name',
+    stimuli: { short: 'short word (3 phonemes)', long: 'longer word (6 phonemes)' },
+    build(stim) {
+      const syl = 20 * (stim === 'short' ? 3 : 6), T = 1000, art = 600; // 20 ms per phoneme (Indefrey 2011)
+      return { T, zero: 'picture appears',
+        stages: [
+          { name: 'Conceptual preparation', t0: 0, t1: 200, src: 'indefrey2011.lemma' },
+          { name: 'Lemma retrieval', t0: 200, t1: 275, src: 'indefrey2011.lemma' },
+          { name: 'Word-form retrieval', t0: 275, t1: 355, src: 'indefrey2011.form' },
+          { name: 'Syllabification', t0: 355, t1: 355 + syl, src: 'indefrey2011.syll' },
+          { name: 'Phonetic encoding', t0: 355 + syl, t1: art, src: 'indefrey2011.artic' },
+          { name: 'Articulation', t0: art, t1: T, src: 'indefrey2011.artic' }],
+        marks: [{ t: art, name: 'speech onset', src: 'indefrey2011.artic' }],
+        note: 'Naming latency is fixed at the 600 ms assumed by Indefrey. Word length changes only the syllabification stage, at 20 ms per phoneme; the paper\'s own example ends it at 455 ms.',
+        events: [
+          ev('occ', 'occ', 50, 100, 300, 1, 'derived', 'tarkiainen1999.early', [], 'Latency measured with letter strings, applied here to pictures.'),
+          ev('rocc', 'rocc', 50, 100, 300, 1, 'derived', 'tarkiainen1999.early', [], 'Latency measured with letter strings, applied here to pictures.'),
+          ev('vot', 'vot', 100, 150, 330, .55, 'assumed', null, [[r('occ'), r('rocc', ['spl'])]], 'Object recognition; time set to follow early visual cortex.'),
+          ev('atl', 'atl', 120, 185, 420, .8, 'assumed', 'schwartz2009.sem', [[r('occ'), r('rocc')]], 'Placed inside the conceptual stage. Either visual cortex is enough, because patients with pure alexia rarely have visual agnosia.'),
+          ev('mtg', 'mtg', 170, 237, 420, 1, 'derived', 'indefrey2011.lemma', [[r('atl'), r('vot', [], .5)]], 'Middle of the estimated 200-275 ms window; the median reported peak is 190 ms.'),
+          ev('stg', 'stg', 275, 320, 480, .9, 'reported', 'indefrey2011.form', [[r('mtg')]]),
+          ev('mtg2', 'mtg', 275, 360, 500, .7, 'reported', 'indefrey2011.form', [[r('mtg')]]),
+          ev('smg', 'smg', 320, 410, 560, .6, 'assumed', 'schwartz2012.phon', [[r('stg', ['afp'])]], 'Placed between word-form retrieval and syllabification.'),
+          ev('ifgop', 'ifgop', 355, 500, 640, .9, 'reported', 'indefrey2011.syll', [[r('stg', ['afl']), r('smg', ['afa'], .9)]]),
+          ev('sma', 'sma', 380, 480, 700, .7, 'assumed', 'alario2006.grad', [], 'Preparatory activity before speech.'),
+          ev('bg', 'bg', 400, 510, 720, .6, 'assumed', 'bohland2006.basic', [], 'Preparatory activity before speech.'),
+          ev('cb', 'cb', 420, 540, 850, .6, 'assumed', 'indefrey2011.motor', [], 'Preparatory activity before speech.'),
+          ev('thal', 'thal', 420, 530, 760, .55, 'assumed', 'indefrey2011.motor', [], 'Preparatory activity before speech.'),
+          ev('ains', 'ains', 430, 540, 720, .5, 'assumed', 'bohland2006.basic', [[r('ifgop'), floor(.3)]], 'Preparatory activity before speech; its role is disputed.'),
+          ev('prcg', 'prcg', 440, 528, 720, .9, 'derived', 'indefrey2011.artic', [[r('ifgop'), r('smg', ['afa'], .85)], [r('sma', ['fat']), floor(.45)]], 'Middle of the 455-600 ms phonetic encoding window.'),
+          ev('vsmcA', 'vsmc', 455, 600, 900, 1, 'reported', 'indefrey2011.artic', [[r('prcg'), floor(.2)], [r('cb', ['cbt']), floor(.8)], [r('bg', ['cst']), floor(.8)]]),
+          ev('hgS', 'hg', 640, 680, 950, .5, 'derived', 'hamilton2021.latency', [[r('vsmcA')]], 'Hearing one\'s own voice: speech onset plus auditory latency.'),
+          ev('stgS', 'stg', 640, 690, 950, .5, 'derived', 'woolnough2022.stg', [[r('vsmcA')]], 'Hearing one\'s own voice: speech onset plus auditory latency.'),
+          ev('rstgS', 'rstg', 640, 690, 950, .5, 'derived', 'woolnough2022.stg', [[r('vsmcA')]], 'Hearing one\'s own voice: speech onset plus auditory latency.')] };
+    } },
+
+  repetition: {
+    name: 'Auditory word repetition', prompt: 'Hear a word, say it back.', output: 'vsmcA', outputName: 'repeated word',
+    stimuli: { word: 'real word', pseudo: 'pseudoword' },
+    build(stim) {
+      const word = stim === 'word', rt = word ? 953 : 1054, T = 1500;
+      const lex = word ? [r('mtg', ['ifof'], .45)] : [];
+      return { T, zero: 'word starts',
+        stages: [
+          { name: 'Speech sound analysis', t0: 39, t1: 240, src: 'flinker2015.stg' },
+          { name: 'Sound-to-articulation mapping', t0: 240, t1: 581, src: 'flinker2015.broca' },
+          { name: 'Motor preparation', t0: 581, t1: rt, src: 'flinker2015.lags' },
+          { name: 'Articulation', t0: rt, t1: T, src: 'flinker2015.rt' }],
+        marks: [{ t: 340, name: 'Broca\'s area peak', src: 'flinker2015.broca' }, { t: rt, name: 'speech onset', src: 'flinker2015.rt' }],
+        note: word ? 'Real words can also use a weaker route through meaning. Its efficiency (45%) is hand-set.' : 'Pseudowords have no route through meaning, so they depend on the dorsal stream.',
+        events: [
+          ev('hg', 'hg', 60, 110, 420, .9, 'derived', 'hamilton2021.latency', [], 'Onset 60-80 ms read from a figure; the peak is hand-set after it.'),
+          ev('stg', 'stg', 39, 180, 480, 1, 'derived', 'flinker2015.lags', [], 'Broca peak (340 ms) minus the 160 ms lag. No dependency on Heschl\'s gyrus, following Hamilton 2021.'),
+          ev('rstg', 'rstg', 39, 180, 480, .8, 'assumed', 'cogan2014.bilat', [], 'Same time as the left side.'),
+          ev('spt', 'spt', 160, 265, 560, .85, 'assumed', 'hickok2009.spt', [[r('stg'), r('rstg', [], .4)]], 'Placed between the temporal and frontal peaks.'),
+          ev('smg', 'smg', 190, 300, 600, .5, 'assumed', 'rogalsky2015.hg', [[r('stg', ['afp']), r('spt')]], 'Placed between the temporal and frontal peaks.'),
+          ...(word ? [ev('mtg', 'mtg', 180, 300, 560, .6, 'assumed', 'hickok2007.streams', [[r('stg'), r('rstg', [], .8)]], 'Meaning route, real words only.')] : []),
+          ev('ifgop', 'ifgop', 240, 340, 620, 1, 'reported', 'flinker2015.broca', [[r('stg', ['afl'], .6), r('spt', ['afa']), ...lex]]),
+          ev('sma', 'sma', rt - 480, rt - 220, rt + 80, .6, 'assumed', 'alario2006.grad', [], 'Preparatory activity before speech.'),
+          ev('bg', 'bg', rt - 420, rt - 160, rt + 120, .55, 'assumed', 'bohland2006.basic', [], 'Preparatory activity before speech.'),
+          ev('thal', 'thal', rt - 400, rt - 130, rt + 150, .5, 'assumed', 'bohland2006.basic', [], 'Preparatory activity before speech.'),
+          ev('cb', 'cb', rt - 380, rt - 100, rt + 260, .55, 'assumed', 'bohland2006.basic', [], 'Preparatory activity before speech.'),
+          ev('ains', 'ains', rt - 420, rt - 150, rt + 120, .45, 'assumed', 'bohland2006.basic', [[r('ifgop'), floor(.3)]], 'Preparatory activity before speech; its role is disputed.'),
+          ev('prcg', 'prcg', 400, 581, rt + 120, .9, 'derived', 'flinker2015.lags', [[r('ifgop'), r('spt', ['afa'], .85)]], 'Broca peak (340 ms) plus the 241 ms lag to motor cortex.'),
+          ev('vsmcA', 'vsmc', rt - 300, rt, rt + 380, 1, 'derived', 'flinker2015.motor', [[r('prcg'), floor(.2)], [r('cb', ['cbt']), floor(.8)], [r('bg', ['cst']), floor(.8)]], 'Centred on the mean response time.'),
+          ev('hgS', 'hg', rt + 40, rt + 80, rt + 400, .5, 'derived', 'hamilton2021.latency', [[r('vsmcA')]], 'Hearing one\'s own voice: speech onset plus auditory latency.'),
+          ev('stgS', 'stg', rt + 40, rt + 90, rt + 400, .5, 'derived', 'woolnough2022.stg', [[r('vsmcA')]], 'Hearing one\'s own voice: speech onset plus auditory latency.'),
+          ev('rstgS', 'rstg', rt + 40, rt + 90, rt + 400, .5, 'derived', 'woolnough2022.stg', [[r('vsmcA')]], 'Hearing one\'s own voice: speech onset plus auditory latency.')] };
+    } },
+
+  reading: {
+    name: 'Reading aloud', prompt: 'See a written word, read it out.', output: 'vsmcA', outputName: 'word read aloud',
+    stimuli: { regular: 'regular word (e.g. mint)', exception: 'exception word (e.g. pint)', pseudo: 'pseudoword (e.g. nint)' },
+    build(stim) {
+      const rt = { regular: 734, exception: 738, pseudo: 911 }[stim], T = 1300;
+      const lex = r('vot', ['ifof']), sub = r('pcs');
+      const conv = [stim === 'exception' ? [lex] : stim === 'pseudo' ? [sub] : [lex, sub]];
+      return { T, zero: 'word appears',
+        stages: [
+          { name: 'Early vision', t0: 50, t1: 150, src: 'tarkiainen1999.early' },
+          { name: 'Letter and word recognition', t0: 150, t1: 300, src: 'thesen2012.timing' },
+          { name: 'Lexical and sublexical routes', t0: 300, t1: 500, src: 'woolnough2022.routes' },
+          { name: 'Motor preparation', t0: 500, t1: rt, src: 'woolnough2022.rt' },
+          { name: 'Articulation', t0: rt, t1: T, src: 'woolnough2022.rt' }],
+        marks: [{ t: 160, name: 'letters', src: 'thesen2012.timing' }, { t: 225, name: 'words', src: 'thesen2012.timing' }, { t: rt, name: 'speech onset', src: 'woolnough2022.rt' }],
+        note: { regular: 'Either route can support a regular word.', exception: 'Exception words need the lexical route in this model.', pseudo: 'Pseudowords need the sublexical route in this model.' }[stim] + ' The authors describe parallel routes; making them strictly necessary is a simplification.',
+        events: [
+          ev('occ', 'occ', 50, 100, 330, 1, 'reported', 'tarkiainen1999.early'),
+          ev('rocc', 'rocc', 50, 100, 330, 1, 'reported', 'tarkiainen1999.early'),
+          stim === 'pseudo'
+            ? ev('vot', 'vot', 110, 160, 520, .9, 'reported', 'thesen2012.timing', [[r('occ', ['ilf']), r('rocc', ['spl', 'ilf'])]])
+            : ev('vot', 'vot', 130, 225, 480, 1, 'reported', 'thesen2012.timing', [[r('occ', ['ilf']), r('rocc', ['spl', 'ilf'])]]),
+          ev('ips', 'ips', 170, stim === 'pseudo' ? 500 : 425, 700, stim === 'pseudo' ? .9 : .6, 'derived', 'woolnough2022.freq', [[r('vot')]], 'Frequency effects from about 425 ms for words; later for pseudowords, whose effects were strongest at 500-700 ms.'),
+          ev('pcs', 'prcg', 200, 320, 520, .6, 'assumed', 'woolnough2022.pcs', [[r('ips', ['afa'])]], 'Active before the inferior frontal gyrus; exact time hand-set.'),
+          ev('ifgop', 'ifgop', 260, 390, 640, .7, 'assumed', 'woolnough2022.order', conv, 'Posterior before anterior inferior frontal gyrus.'),
+          ev('ifgtri', 'ifgtri', 300, 425, 660, .8, 'reported', 'woolnough2022.freq', conv),
+          ev('sma', 'sma', rt - 350, rt - 150, rt + 80, .55, 'assumed', 'alario2006.grad', [], 'Preparatory activity before speech.'),
+          ev('bg', 'bg', rt - 320, rt - 120, rt + 120, .5, 'assumed', 'bohland2006.basic', [], 'Preparatory activity before speech.'),
+          ev('thal', 'thal', rt - 300, rt - 100, rt + 140, .5, 'assumed', 'bohland2006.basic', [], 'Preparatory activity before speech.'),
+          ev('cb', 'cb', rt - 280, rt - 80, rt + 250, .55, 'assumed', 'bohland2006.basic', [], 'Preparatory activity before speech.'),
+          ev('ains', 'ains', rt - 300, rt - 110, rt + 100, .4, 'assumed', 'bohland2006.basic', [[r('ifgop'), floor(.3)]], 'Preparatory activity before speech; its role is disputed.'),
+          ev('prcg', 'prcg', rt - 300, rt - 120, rt + 120, .9, 'assumed', 'silva2022.mid', [[r('ifgtri'), r('ifgop')]], 'Speech planning just before onset.'),
+          ev('vsmcA', 'vsmc', rt - 220, rt, rt + 380, 1, 'derived', 'woolnough2022.rt', [[r('prcg'), floor(.2)], [r('cb', ['cbt']), floor(.8)], [r('bg', ['cst']), floor(.8)]], 'Centred on the mean response time.'),
+          ev('hgS', 'hg', rt + 40, rt + 80, rt + 370, .5, 'derived', 'hamilton2021.latency', [[r('vsmcA')]], 'Hearing one\'s own voice: speech onset plus auditory latency.'),
+          ev('stgS', 'stg', rt + 40, rt + 90, rt + 370, .5, 'derived', 'woolnough2022.stg', [[r('vsmcA')]], 'Hearing one\'s own voice: speech onset plus auditory latency.'),
+          ev('rstgS', 'rstg', rt + 40, rt + 90, rt + 370, .5, 'derived', 'woolnough2022.stg', [[r('vsmcA')]], 'Hearing one\'s own voice: speech onset plus auditory latency.')] };
+    } },
+
+  sentence: {
+    name: 'Sentence comprehension', prompt: 'Hear a sentence. Time runs from the critical word.', output: 'ifgtri', outputName: 'integration with the sentence',
+    stimuli: { congruous: 'expected word', semantic: 'semantic anomaly', syntactic: 'syntactic anomaly' },
+    build(stim) {
+      const a = stim === 'semantic' ? 1 : .5, how = 'Order and times from a study of written sentences, applied here to speech.';
+      return { T: 1000, zero: 'critical word starts',
+        stages: [
+          { name: 'Speech sound analysis', t0: 39, t1: 250, src: 'hamilton2021.latency' },
+          { name: 'Access to meaning (N400 window)', t0: 250, t1: 500, src: 'kutas2011.spread' },
+          { name: stim === 'syntactic' ? 'Syntactic reanalysis (P600 window)' : 'Later integration', t0: 500, t1: 800, src: 'osterhout1993.p600' }],
+        marks: [{ t: 450, name: 'N400m peak', src: 'halgren2002.peak' }, ...(stim === 'syntactic' ? [{ t: 500, name: 'P600 window', src: 'osterhout1993.p600' }] : [])],
+        note: 'The amplitude difference between expected and anomalous words is qualitative: anomalous words are drawn at twice the size.',
+        events: [
+          ev('hg', 'hg', 60, 110, 420, .9, 'derived', 'hamilton2021.latency', [], 'Onset 60-80 ms read from a figure; the peak is hand-set after it.'),
+          ev('stg', 'stg', 60, 130, 380, .9, 'derived', 'hamilton2021.latency', [], 'Onset 60-80 ms read from a figure; the peak is hand-set after it.'),
+          ev('rstg', 'rstg', 60, 130, 380, .8, 'assumed', 'hickok2007.bilateral', [], 'Same time as the left side.'),
+          ev('stgN', 'stg', 250, 330, 560, a * .8, 'derived', 'halgren2002.cascade', [[r('stg')]], how + ' The value reported is the onset, 250 ms.'),
+          ev('mtg', 'mtg', 250, 365, 620, a, 'derived', 'kutas2011.spread', [[r('stg'), r('rstg', [], .8)]], how),
+          ev('atl', 'atl', 270, 400, 640, a, 'derived', 'halgren2002.cascade', [[r('mtg')]], how + ' The value reported is the onset, 270 ms.'),
+          ev('ifgop', 'ifgop', 300, 420, 640, a * .8, 'derived', 'halgren2002.cascade', [[r('stgN', ['afl']), r('ifgtri', [], .7)]], how + ' The value reported is the onset, 300 ms.'),
+          ev('ag', 'ag', 300, 430, 660, a * .8, 'assumed', 'dronkers2004.five', [[r('mtg', ['afp']), r('stgN')]], 'Known from lesions to matter; its time is hand-set.'),
+          ev('ifgtri', 'ifgtri', 370, 450, 700, a, 'derived', 'halgren2002.cascade', [[r('mtg', ['ifof']), r('atl', ['uf'], .8)]], how + ' Onset 370 ms, peak set to the N400m peak.'),
+          ...(stim === 'syntactic' ? [ev('stgP', 'stg', 400, 650, 900, .9, 'derived', 'osterhout1993.p600', [[r('stg')], [r('ifgop'), r('ifgtri')]], 'Middle of the 500-800 ms window. The temporal source follows one localisation study and is uncertain.')] : [])]
+          .sort((x, y) => ['hg', 'stg', 'rstg', 'stgN', 'mtg', 'atl', 'ifgtri', 'ifgop', 'ag', 'stgP'].indexOf(x.id) - ['hg', 'stg', 'rstg', 'stgN', 'mtg', 'atl', 'ifgtri', 'ifgop', 'ag', 'stgP'].indexOf(y.id)) };
+    } },
+};
+
+const timelineCache = {};
+function timeline(task, stim) {
+  const k = task + '/' + stim;
+  if (!timelineCache[k]) {
+    if (!TASKS[task] || !(stim in TASKS[task].stimuli)) throw new Error('unknown task or stimulus: ' + k);
+    timelineCache[k] = TASKS[task].build(stim);
+  }
+  return timelineCache[k];
+}
+
+// ---------------------------------------------------------------- gain propagation
+/** lesion: { id: 0..1 } over nodes and tracts. Returns { eventId: gain 0..1 }. Events are listed in dependency order. */
+function gains(tl, lesion = {}) {
+  const g = {}, intact = id => 1 - Math.min(1, Math.max(0, lesion[id] || 0));
+  for (const e of tl.events) {
+    let x = intact(e.node);
+    for (const group of e.deps) {
+      x *= Math.max(...group.map(a => 'floor' in a ? a.floor
+        : a.eff * g[a.from] * a.via.reduce((p, t) => p * intact(t), 1)));
+    }
+    g[e.id] = x;
+  }
+  // Report gains relative to the intact network, so intact = 1 for every event.
+  return g;
+}
+const intactCache = new Map();
+function relativeGains(tl, lesion = {}) {
+  if (!intactCache.has(tl)) intactCache.set(tl, gains(tl, {}));
+  const g0 = intactCache.get(tl), g = gains(tl, lesion), out = {};
+  for (const k in g) out[k] = g0[k] ? g[k] / g0[k] : 0;
+  return out;
+}
+
+/** Smooth rise from `on` to `pk`, decay to about 5% by `off`. Shape is illustrative. */
+function bump(e, t) {
+  const s = t < e.pk ? (e.pk - e.on) / 2.45 : (e.off - e.pk) / 2.45;
+  const v = Math.exp(-((t - e.pk) ** 2) / (2 * s * s));
+  return v < .02 ? 0 : v;
+}
+function activity(tl, g, node, t) {
+  let a = 0;
+  for (const e of tl.events) if (e.node === node) a += e.amp * g[e.id] * bump(e, t);
+  return Math.min(1, a);
+}
+/** Active tracts at time t: { tract: { level, dir } }. Dir +1 runs a -> b. */
+function flows(tl, g, lesion, t) {
+  const by = Object.fromEntries(tl.events.map(e => [e.id, e])), out = {};
+  for (const e of tl.events) for (const group of e.deps) for (const a of group) {
+    if (!a.via || !a.via.length) continue;
+    const s = by[a.from], mid = (s.pk + e.pk) / 2, w = Math.max(45, (e.pk - s.pk) / 2);
+    const level = g[a.from] * s.amp * Math.exp(-((t - mid) ** 2) / (2 * w * w));
+    for (const id of a.via) {
+      const l = level * (1 - (lesion[id] || 0));
+      if (l > .05 && l > (out[id]?.level || 0)) out[id] = { level: Math.min(1, l), dir: TRACTS[id].b.includes(e.node) || !TRACTS[id].b.includes(s.node) ? 1 : -1 };
+    }
+  }
+  return out;
+}
+const stageAt = (tl, t) => tl.stages.find(s => t >= s.t0 && t < s.t1) || null;
+
+// ---------------------------------------------------------------- lesion profile
+// Hand-set teaching weights (0..1): how much a full lesion of each part lowers each
+// domain. NOT fitted to patients. Directions follow the evidence lines above.
+const DOMAINS = {
+  fluency: 'Fluency', comprehension: 'Comprehension', repetition: 'Repetition',
+  naming: 'Naming', planning: 'Articulatory planning', reading: 'Reading',
+};
+const WEIGHTS = {
+  hg:     { comprehension: .2, repetition: .25 },
+  stg:    { comprehension: .35, repetition: .45, naming: .3 },
+  spt:    { repetition: .55, naming: .15 },
+  smg:    { repetition: .35, naming: .2, reading: .1 },
+  ag:     { comprehension: .3, naming: .2, reading: .3 },
+  mtg:    { comprehension: .5, naming: .45, reading: .15 },
+  atl:    { comprehension: .2, naming: .35 },
+  ifgop:  { fluency: .35, repetition: .15, naming: .08, planning: .55 },
+  ifgtri: { fluency: .2, comprehension: .25, naming: .3 },
+  prcg:   { fluency: .2, repetition: .15, naming: .05, planning: .7 },
+  vsmc:   { fluency: .15, planning: .35 },
+  ains:   { fluency: .15, repetition: .05, naming: .05, planning: .35 },
+  occ:    { reading: .45 },
+  rocc:   {},
+  vot:    { reading: .75, naming: .05 },
+  ips:    { reading: .3 },
+  sma:    { fluency: .45, naming: .1 },
+  bg:     { fluency: .2, comprehension: .1, naming: .1 },
+  thal:   { fluency: .15, comprehension: .1, naming: .25 },
+  cb:     { fluency: .05, planning: .2 },
+  rstg:   { comprehension: .1 },
+  afl:    { fluency: .15, repetition: .4, naming: .15 },
+  afa:    { fluency: .35, repetition: .25, naming: .1 },
+  afp:    { comprehension: .1, repetition: .35, naming: .1 },
+  ifof:   { comprehension: .3, naming: .2 },
+  uf:     { comprehension: .05, naming: .2 },
+  ilf:    { comprehension: .1, naming: .05, reading: .55 },
+  fat:    { fluency: .4, naming: .15 },
+  spl:    { reading: .6 },
+  cst:    { fluency: .2 },
+  cbt:    { planning: .15 },
+};
+/** Deficit per domain: 1 - product over lesions of (1 - weight x lesion). */
+function profile(lesion = {}) {
+  const out = {};
+  for (const d in DOMAINS) {
+    let keep = 1;
+    for (const id in lesion) keep *= 1 - (WEIGHTS[id]?.[d] || 0) * lesion[id];
+    out[d] = 1 - keep;
+  }
+  return out;
+}
+
+// Kertesz & Poole 1974, Table II: raw score ranges on 0-10 scales, copied as printed.
+const KP1974 = [
+  { id: 'global', name: 'Global aphasia', fluency: [0, 4], comprehension: [0, 3.9], repetition: [0, 4.9], naming: [0, 6] },
+  { id: 'broca', name: 'Broca\'s aphasia', fluency: [0, 4], comprehension: [4, 10], repetition: [0, 7.9], naming: [0, 8] },
+  { id: 'isolation', name: 'Isolation aphasia', fluency: [0, 5], comprehension: [0, 4], repetition: [5, 10], naming: [0, 6] },
+  { id: 'tcm', name: 'Transcortical motor aphasia', fluency: [0, 5], comprehension: [5, 10], repetition: [8, 10], naming: [0, 8] },
+  { id: 'wernicke', name: 'Wernicke\'s aphasia', fluency: [5, 10], comprehension: [0, 6.9], repetition: [0, 7.9], naming: [0, 7] },
+  { id: 'tcs', name: 'Transcortical sensory aphasia', fluency: [5, 10], comprehension: [0, 6.9], repetition: [8, 10], naming: [0, 9] },
+  { id: 'conduction', name: 'Conduction aphasia', fluency: [5, 10], comprehension: [7, 10], repetition: [0, 6.9], naming: [0, 9] },
+  { id: 'anomic', name: 'Anomic aphasia', fluency: [5, 10], comprehension: [7, 10], repetition: [7, 10], naming: [0, 9] },
+];
+// Claims shown beside the classifier, the labs and the sentence task.
+const EXTRA_EV = {
+  classifier: ['kertesz1974.table', 'landrigan2021.orth', 'landrigan2021.pred'],
+  diva: ['kearney2020.model', 'kearney2020.max', 'parrell2017.adapt', 'parrell2017.wash', 'parrell2017.comp', 'tourville2008.comp'],
+  oscillator: ['assaneo2018.rate', 'assaneo2018.model', 'assaneo2019.groups', 'assaneo2019.wm'],
+  naming: ['indefrey2011.caveat'], repetition: ['flinker2015.broca', 'saur2008.dorsal'],
+  reading: ['woolnough2022.routes', 'woolnough2021.back'], sentence: ['kutas2011.window', 'halgren2002.right', 'gonda2020.source'],
+};
+const PLANNING_CUT = 5, READING_CUT = 5; // teaching thresholds, no published counterpart
+
+function scores(lesion) {
+  const p = profile(lesion), s = {};
+  for (const d in p) s[d] = d === 'fluency' ? Math.round(10 * (1 - p[d])) : Math.round(100 * (1 - p[d])) / 10;
+  return s;
+}
+/** Table II for the aphasia type, then two extra teaching rules for speech planning and reading.
+ *  The printed table lets fluency 5 count as either side; here 5 is treated as fluent. */
+function classify(lesion = {}) {
+  const s = scores(lesion), langs = ['comprehension', 'repetition', 'naming'];
+  const row = KP1974.find(k => (s.fluency <= 4 ? k.fluency[0] === 0 : k.fluency[0] === 5) && s.fluency >= k.fluency[0] && s.fluency <= k.fluency[1]
+    && langs.every(d => s[d] >= k[d][0] && s[d] <= k[d][1]));
+  const nonaphasic = s.fluency >= 5 && s.comprehension >= 7 && s.repetition >= 7 && s.naming > 9;
+  const aos = s.planning < PLANNING_CUT, alexia = s.reading < READING_CUT;
+  let id, name;
+  if (row) { id = row.id; name = row.name + (aos ? ' with apraxia of speech' : ''); }
+  else if (!nonaphasic) { id = 'unclassified'; name = 'Unclassified: outside the printed ranges'; }
+  else if (aos) { id = 'aos'; name = 'Apraxia of speech without aphasia'; }
+  else if (alexia) { id = 'alexia'; name = 'Pure alexia'; }
+  else { id = 'none'; name = Object.keys(lesion).some(k => lesion[k] > 0) ? 'No syndrome by these rules' : 'Intact'; }
+  return { id, name, scores: s, row: row || null, aos, alexia };
+}
+
+const full = ids => Object.fromEntries(ids.split(' ').map(k => [k, 1]));
+const PRESETS = {
+  broca:      { name: 'Broca\'s aphasia', expect: 'broca', lesion: full('ifgop ifgtri prcg ains afa'), src: ['mohr1978.large', 'yourganov2015.broca'], note: 'A large frontal opercular lesion with the anterior arcuate segment.' },
+  brocaArea:  { name: 'Lesion limited to Broca\'s area', expect: 'aos', lesion: full('ifgop'), src: ['mohr1978.small', 'ochfeld2010.acute', 'hillis2004.ifg'], note: 'Gives a speech planning disorder here, not Broca\'s aphasia.' },
+  wernicke:   { name: 'Wernicke\'s aphasia', expect: 'wernicke', lesion: full('stg mtg ag hg afp'), src: ['yourganov2015.wernicke', 'mesulam2015.wm'], note: 'Cortex and the white matter beneath it.' },
+  conduction: { name: 'Conduction aphasia', expect: 'conduction', lesion: full('spt smg afp'), src: ['buchsbaum2011.overlap', 'yourganov2015.conduction'], note: 'Temporoparietal junction. The arcuate long segment is spared on purpose.' },
+  global:     { name: 'Global aphasia', expect: 'global', lesion: full('ifgop ifgtri prcg vsmc ains stg mtg spt smg ag atl bg afl afa afp'), src: ['yourganov2015.global'], note: 'A large left middle cerebral artery territory lesion.' },
+  tcm:        { name: 'Transcortical motor aphasia', expect: 'tcm', lesion: full('sma fat'), src: ['freedman1984.tcma', 'krainik2003.sma'], note: 'Disconnects the supplementary motor area from inferior frontal cortex.' },
+  tcs:        { name: 'Transcortical sensory aphasia', expect: 'tcs', lesion: full('mtg ifof ilf'), src: ['alexander1989.wm', 'boatman2000.sites'], note: 'Temporo-occipital cortex and white matter, with the dorsal route spared.' },
+  aos:        { name: 'Apraxia of speech', expect: 'aos', lesion: full('prcg'), src: ['itabashi2016.prcg', 'silva2022.mid'], note: 'Precentral gyrus alone.' },
+  alexia:     { name: 'Pure alexia', expect: 'alexia', lesion: full('occ spl'), src: ['damasio1983.lesion', 'cohen2000.callosum'], note: 'Left visual cortex and the splenium: neither visual field reaches the word form area.' },
+  anomic:     { name: 'Anomia after anterior temporal resection', expect: 'anomic', lesion: full('atl uf'), src: ['papagno2011.naming', 'schwartz2009.sem'], note: 'Lesion studies found no single site for anomic aphasia (Yourganov 2015).' },
+};
+
+// ---------------------------------------------------------------- lab 1: SimpleDIVA
+// Kearney et al. 2020, Eqs. 1-4. Everything is a deviation from the target (F1_T = 0).
+/** pert: perturbation per trial or block. Returns produced deviation and feedforward command per trial. */
+function simpleDiva({ aA, aS, lambda, pert }) {
+  let ff = 0; const produced = [], feedforward = [];
+  for (const p of pert) {
+    const fb = aA * (0 - (ff + p)) + aS * (0 - ff);
+    produced.push(ff + fb); feedforward.push(ff);
+    ff += lambda * fb;
+  }
+  return { produced, feedforward };
+}
+const maxCompensation = ({ aA, aS }) => aA + aS > 0 ? aA / (aA + aS) : 0;
+const repeat = (n, v) => Array(n).fill(v);
+const rampTo = (n, v) => Array.from({ length: n }, (_, i) => v * (i + 1) / n);
+const schedule = ([base, ramp, hold, after], size) => [...repeat(base, 0), ...rampTo(ramp, size), ...repeat(hold, size), ...repeat(after, 0)];
+const mean = a => a.reduce((x, y) => x + y, 0) / a.length;
+
+const PARRELL_PHASES = [30, 0, 90, 50]; // abrupt condition: baseline, ramp, hold, washout trials
+/** The paper's probes: last 10 trials of the hold, first 10 trials after it. */
+function adaptationProbes(par, phases = PARRELL_PHASES, size = -150) {
+  const { produced } = simpleDiva({ ...par, pert: schedule(phases, size) }), end = phases[0] + phases[1] + phases[2];
+  return { late: mean(produced.slice(end - 10, end)), washout: mean(produced.slice(end, end + 10)), single: par.aA * -size };
+}
+// Controls and patients: aA from the within-trial compensation read off Fig. 3b
+// (4 and 12 Hz for a -150 Hz shift); aS and lambda fitted to the two published
+// probes by grid search. Three values, three parameters: a description, not a test.
+// In patients aS is poorly constrained (0.145 and 0.31 fit about equally well).
+const DIVA_PRESETS = {
+  control:  { name: 'Healthy controls (Parrell 2017)', aA: .0267, aS: .088, lambda: .595, src: 'parrell2017.adapt' },
+  ataxia:   { name: 'Cerebellar degeneration (Parrell 2017)', aA: .08, aS: .145, lambda: .003, src: 'parrell2017.adapt' },
+  kearney:  { name: 'Joint fit to several datasets (Kearney 2020)', aA: .18, aS: .29, lambda: .14, src: 'kearney2020.f1' },
+};
+// Published SimpleDIVA fits, used to check this implementation (phases in 3-trial blocks; Ballard in trials).
+const KEARNEY_SIMS = [
+  { name: 'Haenchen/Scott, F1', aA: .23, aS: .17, lambda: .09, phases: [19, 1, 20, 20], published: 31.6, tol: 5 },
+  { name: 'Ballard, F1', aA: .33, aS: .48, lambda: .27, phases: [73, 59, 115, 40], published: 36.5, tol: 5 },
+  { name: 'Daliri, F1', aA: .10, aS: 0, lambda: .10, phases: [6, 6, 12, 6], published: 21.3, tol: 5 },
+  { name: 'Chao/Daliri gradual, F1', aA: .19, aS: .38, lambda: .08, phases: [15, 15, 15, 15], published: 24.2, tol: 5 },
+  { name: 'Chao/Daliri sudden, F1', aA: .16, aS: .21, lambda: .07, phases: [15, 0, 30, 15], published: 23.7, tol: 5 },
+  { name: 'Abur, voice pitch', aA: .93, aS: 0, lambda: .02, phases: [7, 20, 13, 13], published: 85.25, tol: 10 },
+];
+function holdCompensation({ aA, aS, lambda, phases }) {
+  const { produced } = simpleDiva({ aA, aS, lambda, pert: schedule(phases, 100) }), s = phases[0] + phases[1];
+  return -mean(produced.slice(s, s + phases[2]));
+}
+
+// ---------------------------------------------------------------- lab 2: Wilson-Cowan speech-motor oscillator
+// Assaneo & Poeppel 2018, Eqs. 1-4 with their a, b, c, d, rho and k. The paper does not
+// give the sigmoid. With the usual logistic S(x) = 1/(1+exp(-x)) their tau of 60 ms peaks
+// near 3.5 Hz, so tau is set to 47 ms here to recover the published peak at 4.5 Hz.
+const WC = { a: 10, b: 10, c: 10, d: 2, rhoE: -1.5, rhoI: -3.2, k: .5, tau: 47, drive: .5 };
+const RATES = [2.5, 3.5, 4.5, 5.5, 6.5];
+// Mean auditory-motor PLV change from baseline (%), read by eye from Fig. 3B of the paper.
+const MEG_PLV = [2, 3, 5, 2, 1];
+const sigmoid = x => 1 / (1 + Math.exp(-x));
+/** RK4 integration. Drive on from t = 1 s. Returns samples every dt seconds. */
+function oscillator(rate, par = {}, T = 4, dt = .002) {
+  const { a, b, c, d, rhoE, rhoI, k, tau, drive } = { ...WC, ...par }, ts = tau / 1000;
+  const A = t => t >= 1 ? drive * Math.sin(2 * Math.PI * rate * (t - 1)) : 0;
+  const f = (E, I, x) => [(-E + sigmoid(rhoE + c * E - a * I + k * x)) / ts, (-I + sigmoid(rhoI + b * E - d * I)) / ts];
+  let E = .03, I = .05; const t = [], motor = [], audio = [];
+  for (let i = 0; i < T / dt; i++) {
+    const s = i * dt; t.push(s); motor.push(E - I); audio.push(A(s));
+    const k1 = f(E, I, A(s)), k2 = f(E + dt / 2 * k1[0], I + dt / 2 * k1[1], A(s + dt / 2)),
+      k3 = f(E + dt / 2 * k2[0], I + dt / 2 * k2[1], A(s + dt / 2)), k4 = f(E + dt * k3[0], I + dt * k3[1], A(s + dt));
+    E += dt / 6 * (k1[0] + 2 * k2[0] + 2 * k3[0] + k4[0]); I += dt / 6 * (k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1]);
+  }
+  return { t, motor, audio };
+}
+/** Steady-state half peak-to-peak amplitude of E - I at the driven rate. */
+function responseAmplitude(rate, par = {}) {
+  const { motor } = oscillator(rate, par, 4, .004), x = motor.slice(Math.floor(motor.length * .6));
+  return (Math.max(...x) - Math.min(...x)) / 2;
+}
+function resonance(par = {}, lo = 1.5, hi = 9, step = .25) {
+  const out = [];
+  for (let f = lo; f <= hi + 1e-9; f += step) out.push([Math.round(f * 100) / 100, responseAmplitude(f, par)]);
+  return out;
+}
+
+const LanguageModel = { NODES, TRACTS, TASKS, timeline, gains, relativeGains, bump, activity, flows, stageAt,
+  DOMAINS, WEIGHTS, profile, scores, classify, KP1974, PRESETS, PLANNING_CUT, READING_CUT, EXTRA_EV,
+  simpleDiva, maxCompensation, schedule, adaptationProbes, DIVA_PRESETS, KEARNEY_SIMS, holdCompensation, PARRELL_PHASES,
+  WC, RATES, MEG_PLV, oscillator, responseAmplitude, resonance };
+if (typeof module !== 'undefined') module.exports = LanguageModel;
+
+const ANATOMY = {"source":"fsaverage pial surface, den-41k, TemplateFlow","views":{"latL":{"x0":-71.9841537475586,"y0":-81.15062713623047,"horiz":-1,"w":179.6,"h":132.4,"outline":"M76.0 129.4L74.2 129.5L72.8 129.3L69.8 128.0L66.8 127.4L61.4 125.4L56.8 124.7L55.8 124.2L54.6 123.5L53.2 122.3L52.2 121.2L51.2 119.9L50.5 118.4L49.8 115.8L49.7 110.6L49.4 110.0L48.6 110.0L45.2 111.2L43.6 111.6L40.6 111.9L35.8 111.8L33.6 111.4L25.8 109.0L23.8 108.9L21.6 109.0L17.4 108.5L15.4 107.6L11.9 105.0L10.8 103.8L9.5 102.0L8.5 98.4L8.0 97.0L5.2 92.4L3.7 89.2L3.2 87.4L3.1 86.2L3.2 84.4L4.4 80.0L4.5 79.0L4.4 77.2L3.4 74.0L3.1 72.2L3.2 69.4L3.8 65.8L4.8 63.6L6.5 60.8L7.9 57.2L13.0 46.8L15.6 43.0L20.3 37.8L26.6 31.9L30.4 28.7L36.2 25.3L43.4 21.4L53.4 15.2L57.4 13.3L61.0 12.1L65.2 10.3L71.2 8.6L73.2 8.3L75.8 8.5L78.6 8.3L82.2 8.5L83.2 8.3L90.8 4.6L93.4 3.8L95.6 3.7L97.4 4.0L99.0 4.5L101.6 5.8L102.2 6.0L102.8 5.7L104.0 4.6L104.8 4.0L107.2 3.3L108.4 3.1L111.6 3.1L113.6 3.4L120.3 6.0L122.6 7.1L124.0 8.0L125.6 9.3L128.4 13.1L130.8 13.5L132.4 14.0L135.0 15.8L138.0 17.0L140.8 18.8L142.1 20.4L143.8 23.6L145.7 26.6L148.9 30.2L150.8 33.9L152.8 35.5L155.6 38.8L159.0 41.4L160.2 42.6L160.7 43.6L161.1 44.8L161.1 47.4L161.4 48.4L164.6 51.8L167.0 55.6L168.9 58.2L169.5 59.4L171.0 63.0L172.9 65.8L173.6 67.4L175.7 74.6L176.6 80.8L176.5 85.8L176.0 88.2L174.4 92.0L173.4 95.8L172.8 97.4L171.6 99.6L171.0 100.2L170.4 100.6L169.4 100.8L168.2 100.8L164.6 99.8L161.6 100.4L157.8 100.9L156.8 100.8L155.4 100.4L152.8 98.4L151.8 98.2L151.0 98.5L147.9 100.6L146.0 101.3L138.0 102.6L132.6 104.5L129.8 105.2L127.0 105.5L123.4 105.2L120.4 105.9L119.0 106.6L116.4 109.5L114.4 110.8L112.6 111.6L110.2 112.4L106.2 113.3L103.4 114.2L99.4 115.8L93.6 118.6L91.2 120.2L84.6 125.5L79.2 128.4L77.6 129.1Z","sulci":"M95.6 20.5L95.2 20.6L94.9 20.4L94.7 19.6L94.5 15.4L94.6 14.4L95.0 13.7L96.2 12.6L97.2 12.4L98.4 12.5L101.2 13.5L101.8 15.4L101.0 16.8L99.7 18.0ZM95.0 52.8L92.8 52.8L91.2 51.7L90.9 51.0L90.7 50.0L90.8 48.0L91.0 47.2L92.6 44.0L94.0 41.7L96.7 39.6L96.9 38.4L96.7 34.6L97.0 34.0L98.4 33.0L99.2 32.9L100.4 32.2L102.6 30.6L104.4 30.2L105.2 30.3L106.2 29.9L107.6 28.0L108.0 27.2L108.1 26.4L107.2 23.8L106.9 19.0L106.4 15.2L106.4 15.0L107.6 14.2L108.8 14.2L109.6 14.7L110.4 14.9L111.6 15.6L114.6 18.0L115.6 18.6L117.0 19.1L118.6 19.4L118.8 19.6L118.4 22.0L118.8 23.0L118.8 23.4L116.8 26.4L116.3 27.6L117.0 30.0L117.7 31.6L118.0 31.9L118.8 32.0L120.2 31.0L121.8 30.2L123.4 28.3L127.6 27.3L129.8 26.1L131.6 25.8L133.0 26.4L133.8 27.2L135.2 30.0L135.4 30.1L136.8 29.5L137.6 30.0L140.0 33.3L140.1 33.8L139.9 34.0L134.4 36.6L132.0 39.2L131.2 39.5L129.8 39.2L122.4 36.2L118.0 35.1L113.6 34.9L111.6 35.4L109.0 37.0L107.4 38.4L104.5 43.4L102.0 45.9L100.6 48.3L99.6 49.2L97.1 50.6L96.2 52.4ZM16.4 84.5L16.2 84.0L15.7 83.4L15.2 81.4L15.6 80.0L16.3 79.4L16.3 78.4L14.9 76.2L14.8 74.0L15.0 73.5L15.8 73.0L16.2 72.2L17.2 71.2L17.0 69.6L17.6 68.5L17.7 67.0L18.9 65.2L18.8 63.4L19.3 61.4L20.2 60.6L20.2 60.0L20.6 59.5L21.0 58.4L21.9 57.2L23.0 55.2L24.0 54.4L24.3 53.6L25.9 52.4L26.3 51.8L26.6 51.6L27.8 51.5L28.3 50.8L29.3 50.2L29.9 49.4L29.9 49.2L29.2 48.8L26.6 48.1L26.4 48.0L26.4 47.6L27.9 44.6L28.6 44.1L29.6 42.7L31.2 41.1L34.6 38.4L35.4 38.2L36.0 37.7L39.6 36.0L44.3 32.6L48.4 30.0L49.6 29.9L50.2 29.5L51.2 29.9L53.1 29.4L54.0 28.6L54.4 27.4L55.2 26.2L59.2 23.6L64.7 21.2L65.6 21.2L66.4 20.7L67.4 20.6L68.4 20.0L69.5 19.6L70.3 18.8L71.2 18.5L73.2 18.2L74.8 18.3L77.6 18.9L78.6 18.8L79.0 18.6L79.8 17.4L80.4 17.0L82.8 16.8L85.0 16.2L85.0 16.6L84.6 17.4L83.2 19.2L81.4 20.8L80.3 22.6L79.4 26.6L79.7 31.8L79.2 32.6L74.8 33.7L71.7 33.8L71.3 33.4L70.9 32.2L70.6 29.8L69.4 27.5L68.6 26.5L66.8 25.2L65.4 24.9L63.6 24.9L62.2 25.2L60.6 25.9L59.0 26.9L57.0 28.6L54.7 30.0L50.0 32.0L47.0 34.5L45.1 37.2L44.0 39.6L43.3 40.6L42.6 41.2L41.0 41.7L39.6 42.6L38.1 44.0L37.2 45.2L37.2 45.6L38.1 46.2L40.8 46.1L41.4 46.4L41.9 47.2L42.5 49.4L42.6 50.6L42.3 51.2L41.7 51.6L40.8 51.9L38.2 51.9L34.4 52.4L32.6 53.2L30.0 55.9L28.1 58.6L26.3 60.6L25.2 62.3L23.8 63.4L22.0 64.1L21.3 64.8L19.9 69.0L20.2 71.0L21.3 74.2L21.3 75.8L20.5 77.6L18.7 79.4L17.8 82.7L17.2 83.7ZM79.4 64.2L78.0 64.2L76.8 63.6L75.5 62.2L75.0 61.2L74.4 57.2L75.2 51.4L75.8 49.6L79.4 44.2L81.4 40.2L82.3 39.0L84.2 37.4L84.2 35.4L82.9 29.0L83.1 27.2L83.5 26.2L84.6 24.8L86.0 24.0L86.6 23.9L88.6 24.1L89.6 24.6L89.9 25.0L89.5 27.6L89.7 30.8L90.3 34.2L90.1 36.0L89.4 37.6L86.3 40.8L84.7 43.0L82.3 47.8L80.7 53.8L80.7 56.4L81.2 60.0L81.2 62.4L81.0 63.1L80.6 63.8ZM31.0 85.8L29.6 86.0L28.6 85.7L28.0 85.2L26.9 83.4L26.8 82.2L27.0 80.7L28.5 78.8L29.0 77.6L28.9 76.4L28.5 75.0L27.4 73.2L27.0 70.4L26.7 69.6L26.5 67.6L26.8 66.4L28.2 65.2L29.9 64.6L32.9 62.2L34.0 61.6L35.2 61.4L37.8 61.3L40.6 61.6L41.4 61.4L41.9 60.8L42.2 59.6L42.6 57.0L43.5 55.4L44.4 54.7L46.4 53.8L47.2 53.2L49.6 50.2L52.0 48.1L53.2 45.7L55.8 43.6L56.6 43.2L58.2 41.4L58.6 40.5L60.4 39.4L60.9 38.8L61.8 38.2L62.4 37.2L64.0 35.5L66.4 34.5L67.8 34.5L68.2 35.2L68.7 37.0L69.5 38.4L70.6 39.4L72.0 39.9L73.2 40.6L73.8 41.3L74.0 42.0L73.6 43.6L73.2 44.4L72.1 45.6L70.6 46.8L68.8 48.6L67.4 50.6L66.3 53.2L66.0 56.2L66.4 59.2L66.4 61.6L67.4 69.0L67.1 72.4L66.8 73.4L66.0 73.8L63.2 73.9L62.6 73.6L61.3 72.4L60.5 70.6L58.5 64.4L58.4 62.6L59.0 59.6L59.0 59.0L58.2 58.3L56.6 58.4L55.1 59.2L52.8 61.1L51.2 62.2L50.4 62.5L48.4 62.7L47.6 63.2L47.1 64.0L46.4 67.3L45.2 69.5L44.0 70.3L41.4 71.0L40.2 71.6L39.2 72.6L37.8 74.5L32.5 79.4L32.3 80.2L33.0 82.4L32.9 83.6L32.4 84.7L31.5 85.6ZM72.4 107.6L71.2 107.6L70.3 107.0L70.1 106.2L70.5 104.6L71.0 103.3L71.6 102.7L71.8 102.0L72.4 101.4L73.5 98.8L74.0 98.2L74.2 97.6L74.9 97.2L75.2 96.4L75.8 95.6L76.0 94.6L76.6 94.0L76.7 93.2L77.4 91.6L77.8 91.2L78.5 91.0L79.1 90.0L80.2 89.8L80.6 89.2L81.2 89.0L83.6 89.6L84.8 88.8L85.4 88.0L88.0 85.6L89.6 84.6L90.8 84.3L93.0 84.4L96.2 84.1L99.4 82.6L102.2 81.8L107.2 77.3L113.6 74.4L114.4 73.6L115.6 71.6L117.0 70.0L120.0 67.9L122.8 66.2L124.2 64.8L125.6 62.8L126.2 61.6L126.4 57.6L125.9 56.8L124.3 55.8L124.0 55.2L123.7 52.6L123.3 50.6L122.0 47.5L121.9 46.8L122.2 46.3L122.8 46.0L123.8 46.1L127.2 47.0L128.2 47.8L128.6 49.0L128.5 51.2L128.2 52.7L127.1 55.8L127.1 56.4L127.2 56.5L129.4 55.0L130.8 53.5L136.2 45.6L136.8 44.9L137.5 44.6L138.2 44.6L140.8 45.7L141.9 46.4L142.4 47.4L142.5 48.6L141.6 53.6L140.1 57.4L140.1 58.6L140.6 60.2L141.0 60.6L141.4 60.4L143.2 58.2L144.2 57.4L145.8 57.4L146.3 57.8L146.5 58.6L146.4 59.6L145.9 61.4L145.4 64.6L145.1 70.0L144.6 71.1L143.1 72.8L142.9 73.8L143.3 74.4L143.9 74.8L147.2 75.6L149.1 76.8L150.0 77.8L150.9 79.8L150.9 81.4L149.8 83.6L149.9 85.0L149.4 85.6L147.4 86.4L143.6 86.5L143.0 86.8L143.8 87.8L146.7 90.2L147.2 91.2L146.9 92.4L144.8 93.7L143.3 94.4L141.8 94.8L139.2 95.1L136.0 96.2L134.6 96.5L133.0 97.0L131.2 98.2L129.8 98.9L127.6 99.4L129.4 95.9L131.0 93.4L131.7 91.6L133.6 89.2L134.4 87.6L135.0 87.1L137.0 86.0L137.4 85.6L135.0 83.4L133.0 82.1L132.4 81.4L132.1 80.6L131.8 78.8L132.2 77.4L133.4 75.4L135.6 72.9L136.2 71.6L136.0 70.8L135.2 70.2L134.4 70.0L132.9 70.0L132.3 70.2L132.0 70.5L131.0 73.0L130.5 73.8L127.2 77.4L125.7 78.4L120.0 80.7L118.2 82.4L115.6 84.2L114.5 85.4L111.6 89.9L109.8 91.6L106.9 93.0L104.4 93.8L102.8 94.0L100.4 93.8L99.2 93.9L94.2 95.6L91.0 96.3L89.2 97.2L86.5 99.0L81.7 103.0L78.8 105.8L77.2 106.6ZM55.0 98.9L53.8 98.9L52.4 98.8L51.2 98.3L50.6 97.9L48.0 95.0L43.6 88.6L43.0 88.6L42.6 89.1L41.8 89.3L41.2 89.8L40.2 89.9L39.2 89.6L38.8 89.0L38.7 87.4L39.1 86.0L41.6 82.5L43.4 78.0L44.4 76.4L45.0 75.8L47.6 74.8L50.5 72.8L51.4 72.0L52.8 70.2L53.6 69.9L54.2 70.0L54.8 70.3L55.8 71.5L57.3 75.8L59.1 79.0L61.4 80.8L63.2 81.3L64.2 81.3L65.2 81.1L67.2 79.9L69.8 77.6L71.8 76.2L73.5 75.4L75.8 74.9L77.8 74.1L78.7 73.4L80.2 71.6L83.2 69.3L84.8 67.5L85.8 66.7L87.0 66.4L88.8 66.7L89.8 66.2L90.5 65.4L90.1 63.4L90.4 61.4L91.0 60.2L92.0 59.4L93.6 59.1L94.8 59.4L96.8 60.9L98.9 63.0L99.6 63.4L101.0 63.6L103.3 63.2L103.6 62.8L103.3 61.6L103.4 60.4L104.3 58.2L107.1 53.6L107.7 51.4L109.8 48.6L111.1 47.6L112.4 47.3L114.0 47.7L115.0 48.1L116.4 49.3L118.7 51.8L120.4 55.1L120.8 56.2L120.9 57.6L120.4 59.7L118.6 62.4L117.5 63.4L111.8 67.2L107.6 70.8L103.2 73.0L100.6 73.9L99.4 74.5L93.6 79.0L92.1 79.6L91.2 79.8L90.4 79.6L90.0 79.0L90.3 78.2L91.0 77.3L94.0 75.2L95.1 74.2L95.0 74.0L88.0 76.6L85.8 77.9L81.0 80.1L73.8 84.5L71.0 86.6L70.4 86.8L69.8 85.6L69.6 84.4L68.6 83.9L66.4 84.5L65.6 85.0L64.0 85.7L60.2 85.7L59.0 86.0L57.8 86.0L56.7 86.4L56.9 87.2L58.7 89.2L59.4 90.6L59.5 91.2L59.3 92.6L59.4 93.8L59.3 95.4L59.0 96.2L57.8 97.6L56.0 98.7ZM161.6 68.2L160.6 68.2L159.3 67.0L157.6 63.4L157.0 58.4L157.0 58.2L157.8 57.6L158.4 56.5L159.5 57.4L160.6 59.1L163.4 61.5L165.0 64.6L165.1 66.0L164.6 67.2L164.0 67.6ZM162.8 87.2L162.0 87.3L161.0 87.0L159.6 85.8L158.6 84.6L158.2 83.8L157.8 80.8L156.8 78.4L154.7 75.4L150.0 70.6L148.9 69.0L148.7 67.8L148.9 67.0L149.2 66.6L150.0 66.3L151.0 66.4L152.2 67.0L153.1 67.8L154.2 69.7L155.2 70.9L156.2 71.9L157.2 72.4L158.4 72.5L161.6 72.1L165.5 73.2L167.2 74.1L168.3 76.6L168.9 78.8L167.4 82.1L166.0 82.4L164.8 82.4L163.8 83.0L163.9 84.0L164.3 85.4L164.3 86.0L164.0 86.5ZM122.8 90.1L121.8 89.8L121.2 89.0L121.4 88.2L122.3 87.4L124.8 86.5L126.4 86.9L126.8 87.2L126.8 87.4L126.2 88.2L125.1 89.2ZM117.0 95.6L114.6 95.7L114.2 95.6L114.1 95.0L114.7 93.4L115.8 92.2L117.0 91.6L117.8 91.5L119.2 92.0L119.4 92.4L119.3 93.8L118.4 94.4L117.4 95.4ZM43.2 101.2L42.0 101.0L40.2 100.9L39.2 101.1L38.4 101.0L36.6 101.2L35.6 100.8L31.4 100.7L30.4 100.0L29.6 100.3L28.8 99.4L27.6 99.2L25.2 98.3L24.4 97.4L22.2 95.6L22.0 95.0L21.1 94.0L21.1 93.8L21.8 93.7L25.8 94.0L30.2 95.7L33.4 96.3L36.2 96.5L41.4 96.4L41.7 96.6L42.4 98.0L43.4 99.0L45.5 100.4L45.2 100.7ZM96.4 107.0L95.6 107.2L94.8 106.9L94.0 107.0L92.6 106.0L92.8 103.8L93.5 102.4L94.8 101.5L97.6 100.7L99.5 99.6L100.8 99.1L105.4 99.2L107.8 98.7L109.6 98.7L110.7 99.0L111.6 99.8L111.9 100.6L111.6 101.2L110.6 101.8L110.2 102.4L109.2 102.7L108.6 103.3L107.6 103.5L104.6 104.8L103.0 105.2L101.6 106.0L100.0 106.2L98.4 106.9ZM76.6 115.0L75.5 115.0L75.3 114.8L75.2 114.4L77.3 112.0L78.8 110.8L85.1 107.0L86.8 106.3L88.0 106.2L89.1 106.6L90.1 107.4L90.1 108.0L89.6 109.2L87.7 111.4L85.8 112.6L85.0 112.7L83.0 114.3L80.8 114.9L77.6 114.8Z","deep":"M98.2 49.2L97.0 49.4L96.0 49.1L95.2 48.4L95.0 47.6L95.6 45.4L97.4 43.1L98.0 39.2L98.4 38.4L99.2 37.8L100.0 37.7L101.0 37.2L102.6 35.1L103.4 34.6L104.8 34.1L105.6 34.4L106.6 34.2L107.2 33.5L108.0 31.7L109.0 30.4L111.0 29.6L111.0 29.4L109.6 27.6L108.2 25.0L107.9 23.4L108.1 22.0L109.2 21.4L110.0 21.9L113.6 22.7L116.3 23.6L116.4 24.4L115.6 27.0L114.2 28.8L112.8 29.8L114.4 31.2L115.4 34.4L114.8 34.6L113.4 34.6L111.4 35.2L107.8 37.7L106.9 38.6L104.4 43.2L102.0 45.6L100.4 48.0L99.6 48.6ZM75.4 33.4L74.2 33.5L73.1 33.2L69.4 26.4L70.4 25.5L71.6 25.0L73.2 23.6L74.8 23.2L76.2 23.1L77.2 23.3L79.3 23.4L79.4 24.4L79.0 26.8L79.3 32.2L78.8 32.6ZM86.0 40.6L85.6 40.6L85.6 39.2L84.7 34.2L84.7 31.0L85.1 29.6L85.8 28.4L87.2 27.8L88.6 28.2L89.0 28.5L90.1 34.8L89.8 36.3L89.3 37.4L87.4 39.5ZM131.2 39.0L129.7 38.8L126.4 37.6L122.6 35.9L119.9 35.2L119.5 34.8L120.5 33.8L122.3 33.4L123.8 32.2L125.2 32.3L128.8 33.7L129.8 34.5L131.5 37.2L131.7 38.4L131.5 38.8ZM66.6 68.8L65.8 68.8L64.4 67.8L62.4 64.6L61.7 62.6L61.4 60.4L61.0 59.6L60.2 58.8L58.8 58.1L58.0 57.9L56.4 58.2L55.0 58.9L52.4 60.8L50.6 61.4L48.6 61.7L47.0 61.7L45.9 61.2L45.2 60.0L45.2 59.0L45.5 57.6L45.7 57.2L48.6 54.7L52.0 51.2L54.5 49.8L55.4 48.8L55.8 47.6L57.0 46.6L60.5 45.8L61.4 44.1L64.3 41.8L64.8 40.7L65.6 40.1L66.6 39.9L67.6 40.3L69.4 41.7L72.4 42.8L73.0 43.3L73.1 43.6L72.8 44.4L72.4 45.0L70.3 46.8L67.8 49.6L67.0 51.0L66.1 53.0L65.9 54.6L65.8 56.4L66.1 59.2L66.2 63.8L66.8 67.2ZM80.4 60.7L79.8 60.8L79.2 60.5L78.1 59.2L77.7 57.2L77.6 55.2L77.7 52.8L78.4 51.0L79.2 49.4L81.2 46.7L83.2 44.4L83.2 45.0L82.5 46.4L81.9 48.2L80.5 53.6L80.4 56.4L80.8 59.8ZM33.0 48.0L32.8 48.0L32.8 47.6L33.4 46.5L34.8 45.2L35.8 44.8L35.8 45.6L35.3 47.0L34.4 47.6ZM79.4 104.0L79.0 104.0L77.6 103.2L77.6 102.6L78.1 100.8L78.8 100.2L79.0 99.6L79.8 98.8L80.2 97.7L81.2 97.2L82.1 96.4L83.4 95.8L85.3 93.4L86.8 90.8L89.7 88.0L91.6 86.6L97.6 84.9L104.0 82.6L106.6 80.6L108.2 79.6L111.1 77.2L114.8 75.3L115.7 74.4L117.5 72.0L119.5 68.8L120.7 67.8L123.0 66.4L124.4 64.9L126.4 61.8L126.8 59.0L127.2 57.8L128.1 56.6L129.8 55.2L131.0 53.8L133.4 50.6L134.6 49.4L135.2 49.2L137.0 49.7L137.7 50.2L138.2 51.4L138.3 52.8L137.9 54.6L137.1 56.6L137.0 57.6L138.0 60.4L138.0 64.0L138.2 64.7L138.6 64.9L140.2 64.4L141.4 64.7L141.8 65.2L142.3 66.6L142.5 67.8L142.2 69.4L141.6 70.3L139.3 72.2L139.0 73.0L139.0 73.4L140.2 75.0L141.2 75.8L142.6 76.2L145.0 76.4L145.8 76.8L146.6 78.2L146.6 79.4L146.4 79.9L143.2 82.5L141.0 83.7L140.0 83.8L138.6 83.7L137.0 83.3L136.0 82.8L133.0 80.7L132.6 80.0L132.4 78.6L132.6 77.6L133.4 76.2L136.3 73.0L136.7 71.8L136.5 70.8L135.6 69.7L134.6 69.2L130.8 69.4L129.9 70.2L128.3 73.2L127.4 74.4L123.8 77.1L120.2 78.4L119.0 79.3L116.7 82.4L114.0 84.6L112.3 87.6L110.6 89.3L109.0 90.5L106.6 91.7L104.4 92.5L102.2 93.1L99.2 93.5L94.6 95.2L90.8 96.1L87.2 98.1L80.2 103.7ZM81.2 77.8L80.6 77.8L79.2 77.1L77.8 75.7L77.5 75.0L79.0 73.6L80.4 71.8L83.4 69.4L85.4 67.2L86.8 66.6L88.4 67.0L89.2 66.9L90.4 66.2L91.8 65.0L92.6 64.2L93.4 62.8L93.1 61.4L93.3 60.4L93.6 60.0L94.2 59.8L94.6 59.9L96.4 60.8L98.9 63.2L99.6 63.6L100.8 63.8L104.2 63.6L105.2 63.2L105.6 62.6L104.9 58.4L105.4 57.0L106.4 55.7L109.2 53.5L113.0 50.9L114.2 50.6L115.2 50.8L116.2 51.3L118.3 53.4L118.9 54.6L119.3 56.6L119.1 58.2L118.6 59.4L115.4 63.2L113.0 65.8L107.6 70.6L103.0 72.8L100.8 73.4L100.2 73.3L100.2 71.4L100.0 71.1L99.6 71.2L92.6 74.5L87.6 76.3L86.6 76.9L85.9 77.0L85.8 76.0L85.6 75.7L85.4 75.8L84.6 76.0L83.4 76.9ZM34.4 75.2L33.6 75.4L32.9 74.8L32.2 72.2L32.9 68.8L34.4 66.4L36.1 64.8L39.0 63.8L40.0 63.8L42.2 64.1L43.6 64.4L44.2 64.8L44.8 66.2L44.6 66.9L44.1 67.6L41.0 69.8L36.4 74.1ZM52.6 94.6L50.4 94.6L49.2 94.1L47.7 93.2L45.4 90.5L43.6 87.3L42.8 86.4L42.4 86.2L41.4 86.6L41.0 86.9L40.0 87.2L39.4 87.0L39.3 86.6L40.0 85.0L41.8 82.4L43.6 78.2L44.8 76.2L45.6 75.6L47.6 75.0L51.2 72.7L53.4 72.2L55.0 72.9L56.0 73.9L58.7 79.0L61.2 81.4L60.6 81.8L58.2 81.7L54.8 81.2L53.4 81.6L53.1 82.0L52.2 83.8L52.2 84.6L52.8 85.6L55.2 87.6L55.7 88.4L55.7 89.0L55.4 90.8L54.6 93.2L53.8 94.1ZM158.8 81.6L158.4 81.2L157.7 79.4L156.0 76.4L156.0 75.8L159.0 75.5L160.8 75.8L162.4 76.7L163.3 77.8L163.4 78.2L163.0 79.4L162.2 79.7L161.4 80.3L160.6 80.4L159.8 81.2ZM132.4 92.0L132.5 91.6L134.8 88.0L136.4 87.0L138.0 86.5L138.8 86.5L140.3 87.0L141.4 88.0L141.7 89.4L140.6 90.1L139.0 90.7L137.8 91.0L136.4 90.9L134.8 91.2Z"},"medL":{"x0":-107.6920166015625,"y0":-81.15062713623047,"horiz":1,"w":179.6,"h":132.4,"outline":"M106.2 129.4L104.2 129.5L102.6 129.2L98.4 127.4L94.8 125.3L89.0 120.5L86.2 118.7L79.8 115.6L77.0 114.4L74.0 113.5L70.0 112.6L66.0 111.1L64.0 110.0L60.9 106.8L60.0 106.2L59.2 105.8L56.2 105.2L54.0 105.5L52.0 105.5L49.0 105.1L41.8 102.7L33.2 101.2L31.4 100.4L28.6 98.4L27.8 98.2L27.0 98.4L24.4 100.3L22.8 100.8L21.8 100.9L18.0 100.4L15.2 99.8L14.4 99.9L12.8 100.6L11.6 100.8L10.6 100.9L9.4 100.6L8.7 100.2L8.1 99.6L6.8 97.2L5.4 92.4L3.8 88.4L3.4 86.8L3.1 84.2L3.1 80.0L3.9 74.6L6.0 67.6L6.7 66.0L8.6 63.1L10.9 58.0L12.7 55.6L15.2 51.6L18.4 48.2L18.5 47.6L18.6 44.8L18.9 43.6L19.4 42.7L21.0 41.2L24.3 38.6L27.0 35.4L28.8 34.0L30.8 30.2L34.0 26.5L36.1 23.2L37.7 20.2L39.0 18.7L41.8 16.9L44.6 15.8L47.2 14.0L49.0 13.5L51.2 13.1L51.6 12.7L53.2 10.4L54.3 9.2L55.4 8.2L57.4 6.9L65.6 3.6L68.0 3.1L71.2 3.1L72.4 3.3L74.2 3.7L75.2 4.2L75.8 4.6L76.8 5.7L77.4 6.0L78.0 5.9L80.0 4.8L82.4 3.9L83.8 3.7L86.0 3.8L88.8 4.6L91.6 5.9L95.0 7.7L96.6 8.4L97.6 8.5L101.0 8.3L104.0 8.5L106.6 8.4L108.4 8.6L114.8 10.4L118.6 12.0L122.4 13.3L125.2 14.6L131.8 18.5L136.0 21.2L142.8 24.9L149.1 28.6L151.8 30.8L156.2 34.7L159.7 38.2L164.2 43.2L165.6 45.1L167.0 47.4L171.6 57.0L173.0 60.6L175.0 63.8L175.8 65.8L176.4 68.6L176.6 71.8L176.3 74.0L175.2 77.4L175.1 78.8L175.2 79.8L176.1 82.6L176.6 85.0L176.4 87.4L175.9 89.4L174.6 92.2L173.9 93.6L172.2 96.0L171.5 97.4L170.2 102.0L169.2 103.4L167.7 105.0L164.6 107.4L162.4 108.4L158.2 109.0L155.4 108.9L153.6 109.1L151.8 109.5L146.6 111.2L144.0 111.8L139.2 111.9L136.2 111.7L134.0 111.1L131.0 110.0L130.4 110.0L130.1 110.2L130.0 110.6L130.1 114.4L129.6 117.2L128.4 120.0L127.0 121.8L126.2 122.6L124.4 123.9L123.0 124.6L121.2 125.0L118.2 125.4L113.2 127.3L109.8 128.0L107.4 129.1Z","sulci":"M141.2 99.2L140.8 99.3L140.2 99.0L139.4 99.3L138.6 98.8L137.8 99.1L137.0 98.7L136.2 98.9L135.4 98.4L134.6 98.4L132.6 97.3L131.7 96.4L131.5 95.0L130.9 94.2L129.1 92.4L128.6 91.4L128.3 89.8L128.6 88.0L129.6 87.0L132.6 86.0L133.6 86.0L134.6 85.7L135.6 85.8L137.6 85.4L139.2 84.2L140.2 84.0L142.2 81.9L143.1 80.2L143.6 79.6L145.8 79.0L146.3 78.6L147.0 78.4L147.4 77.8L147.5 74.4L147.3 72.2L146.4 68.9L144.2 65.8L142.2 63.8L139.2 61.2L137.6 60.6L136.4 60.6L136.0 60.8L136.3 62.2L137.0 62.8L137.6 63.8L139.6 65.6L140.4 66.1L140.8 66.6L141.7 69.0L142.1 69.6L142.0 70.2L142.3 71.2L142.0 71.5L141.0 71.0L137.1 67.2L129.8 61.5L125.0 58.1L119.0 54.7L114.0 52.4L110.6 51.3L106.0 50.5L101.2 50.2L95.8 50.8L85.4 53.2L82.0 53.7L76.0 54.1L72.2 55.1L68.8 56.4L65.6 58.2L63.1 60.2L60.8 62.8L60.2 63.3L60.0 63.1L60.0 62.2L60.5 60.4L61.3 58.8L62.9 56.6L63.8 55.5L64.8 54.7L68.6 53.0L74.8 51.3L81.0 50.2L90.2 49.1L99.6 48.2L103.8 48.1L106.0 48.3L117.8 51.0L119.4 51.7L124.4 54.6L127.6 56.3L128.2 56.4L129.0 57.1L132.4 58.8L132.8 58.6L132.4 57.8L131.4 57.2L130.6 55.8L127.2 53.1L123.2 50.4L120.8 49.0L116.0 46.7L113.8 45.2L107.9 42.4L106.2 41.8L102.2 41.0L99.8 40.8L94.8 42.1L93.2 42.3L91.6 42.3L89.6 42.0L85.2 40.8L83.2 40.5L80.2 40.8L79.8 41.0L78.4 42.2L77.8 42.4L77.2 42.2L75.7 41.2L73.1 39.8L71.7 39.2L69.0 38.5L67.8 38.4L67.2 38.6L67.5 39.0L71.0 41.4L71.6 41.7L72.8 42.8L73.3 43.6L74.2 44.2L75.0 45.8L74.8 46.8L74.1 47.8L72.0 48.8L63.6 50.4L59.2 51.8L58.0 52.4L57.0 53.3L56.5 54.6L56.1 59.8L55.9 60.8L55.0 62.1L54.2 62.5L53.8 62.5L52.0 61.0L51.2 60.7L50.4 59.8L49.6 58.2L47.9 53.6L46.9 51.8L46.8 51.0L47.0 49.8L48.4 47.4L49.4 43.6L49.8 43.3L51.2 42.8L51.8 42.2L51.0 41.6L49.1 40.6L48.3 39.6L47.7 38.4L47.4 37.0L46.8 33.0L46.9 32.0L47.4 30.8L49.0 29.4L49.6 29.2L50.4 29.3L51.8 30.0L52.7 31.2L54.2 36.0L54.6 36.7L55.0 37.0L55.4 36.8L55.8 36.2L56.7 33.4L57.2 31.4L57.8 30.6L58.4 30.4L59.0 30.6L59.8 31.4L60.6 32.8L61.0 32.9L60.9 32.0L58.8 24.2L58.6 20.8L58.7 19.6L59.0 18.6L59.5 17.8L60.8 16.6L61.4 15.7L63.0 14.6L64.0 14.3L64.4 14.6L64.8 15.2L67.3 21.2L69.4 24.8L70.2 25.7L75.2 29.9L77.0 31.1L78.0 31.3L79.6 31.0L80.8 30.4L81.4 29.8L81.6 29.0L80.8 27.6L80.4 26.4L80.5 25.2L81.8 22.2L83.4 20.2L84.6 19.7L85.6 19.6L86.6 21.2L86.6 24.0L85.5 28.8L85.5 29.8L86.7 31.4L87.4 31.9L88.0 32.1L89.6 31.9L91.8 30.8L93.2 30.4L96.0 30.2L101.0 30.3L102.4 30.1L105.6 27.8L107.8 26.6L109.8 23.6L111.4 22.6L112.0 22.5L114.4 23.8L115.2 25.0L116.1 27.0L117.4 28.0L118.0 28.1L119.8 27.3L121.2 27.4L122.9 28.2L125.1 29.8L126.0 31.0L126.4 31.9L127.0 34.8L127.6 36.3L128.3 37.0L130.4 38.4L134.0 42.8L135.4 44.0L136.2 44.2L137.2 43.6L137.5 42.4L137.7 40.6L138.0 40.2L139.2 40.0L140.6 40.2L140.9 40.4L141.2 41.0L142.4 41.4L142.8 42.4L143.8 43.2L143.8 44.0L144.4 44.6L144.6 45.6L145.3 46.6L145.0 48.0L142.7 48.6L143.4 50.5L144.6 52.2L146.6 54.4L148.0 55.0L151.4 55.5L153.2 56.4L153.4 57.2L153.9 58.0L154.6 60.4L155.3 61.8L157.5 64.6L158.2 65.8L158.5 67.2L158.7 70.0L158.9 70.8L158.8 71.8L159.4 72.1L161.4 71.9L163.0 72.7L164.4 74.5L164.6 75.6L164.5 77.8L164.0 79.8L163.4 81.2L161.6 83.4L161.1 84.6L161.2 85.8L161.0 86.3L159.1 88.6L155.3 92.2L154.5 93.2L152.6 94.8L148.6 96.8L148.0 97.2L147.3 97.4L146.6 98.0L145.8 98.0L145.2 98.5L144.4 98.4L143.6 99.0L143.0 98.8L142.4 99.2L141.6 99.0ZM96.6 26.6L95.6 26.4L94.2 25.5L93.9 24.0L94.2 23.0L95.6 21.9L97.4 21.3L99.8 21.3L101.3 22.0L101.5 22.6L101.5 23.6L100.3 25.4L98.4 26.4ZM62.0 87.8L60.6 87.8L59.2 87.3L57.0 85.8L53.6 84.0L51.2 82.2L46.0 79.7L41.2 77.0L38.8 76.2L36.2 75.8L33.0 75.8L30.4 76.3L29.2 76.3L28.2 76.5L25.4 78.2L21.1 81.8L18.1 83.6L16.2 84.2L13.4 85.8L12.4 85.9L12.1 85.6L11.5 83.6L11.7 81.2L11.5 78.6L11.2 77.6L11.6 76.0L12.2 75.3L13.0 75.2L16.0 76.0L16.8 76.1L17.4 75.9L18.0 75.2L19.0 72.8L20.6 71.1L22.2 70.0L24.4 69.5L25.6 69.4L35.0 69.8L35.7 70.0L36.5 70.6L38.5 73.6L39.0 73.8L39.6 73.4L40.0 69.6L39.8 67.7L39.0 66.8L36.4 64.8L33.8 61.6L30.2 58.4L29.6 57.2L28.7 53.6L26.0 49.0L25.7 48.0L25.8 47.5L27.2 46.2L30.6 44.7L33.3 41.8L34.0 41.5L34.4 41.5L36.0 43.3L36.6 45.2L38.7 50.0L39.6 53.2L40.6 55.8L41.3 57.2L44.5 61.0L45.5 62.8L46.3 64.4L47.3 67.4L48.5 69.4L49.1 71.0L51.4 72.7L54.4 73.9L55.5 74.8L59.4 79.6L62.8 84.8L63.2 85.6L63.4 86.8L62.5 87.6ZM105.2 77.2L104.6 77.2L104.2 76.8L103.4 75.5L103.2 74.7L102.6 74.1L102.3 73.4L100.6 72.0L100.2 71.3L99.2 70.8L98.6 70.3L97.0 69.6L94.0 68.9L93.7 68.6L93.8 68.2L96.4 67.4L98.0 67.2L99.6 67.4L101.2 67.9L103.6 69.3L105.0 70.3L106.3 71.4L107.2 72.6L107.5 74.0L107.5 75.0L107.2 75.6L106.0 76.9ZM102.0 112.0L101.2 112.2L100.0 111.8L98.8 111.2L96.4 109.5L91.0 107.3L87.0 104.7L83.2 101.5L75.9 94.6L70.4 88.8L65.3 81.4L64.0 78.6L63.9 77.8L64.2 77.2L64.8 77.0L68.4 76.7L71.4 75.3L73.0 74.1L73.8 73.2L75.0 70.6L75.6 69.8L77.8 68.3L79.5 67.8L81.8 67.6L86.4 68.2L87.2 68.6L87.2 69.0L86.6 69.7L83.6 71.4L80.0 72.9L77.2 74.4L74.8 76.0L73.2 77.8L72.4 79.4L72.3 80.6L72.8 83.1L74.0 85.4L75.6 87.2L81.0 90.9L81.8 91.7L82.4 92.8L83.6 98.2L84.2 99.6L85.6 100.9L87.2 101.6L89.2 102.0L90.2 102.1L92.4 101.4L94.0 100.2L97.6 96.3L99.6 95.3L100.4 95.3L101.2 95.5L105.0 97.5L107.0 97.9L107.6 97.8L108.1 97.4L108.8 95.7L109.5 95.0L110.6 94.5L111.5 94.8L111.6 95.3L109.8 96.3L108.7 97.8L108.1 99.8L107.5 103.8L106.8 105.2L105.6 106.8L104.3 110.0L103.3 111.4ZM144.2 88.4L146.7 87.0L149.0 84.8L149.9 82.6L149.9 81.8L149.6 81.3L149.2 81.3L148.2 81.8L146.8 84.2L145.8 85.4L145.2 85.8L144.9 86.4L144.2 86.9L143.4 88.2L143.6 88.4ZM98.6 118.7L97.8 118.5L93.9 116.4L93.0 115.7L90.4 114.5L87.0 112.3L80.6 109.3L76.0 107.6L75.8 107.4L77.0 107.2L77.5 106.8L76.3 106.0L74.4 105.2L70.6 103.2L63.6 98.7L58.6 96.3L56.6 95.8L54.4 95.4L50.2 95.2L45.0 95.5L43.2 95.9L41.4 95.8L40.0 95.6L39.2 95.3L35.0 94.3L34.4 94.4L33.4 94.3L32.4 95.0L31.8 95.0L28.5 93.8L28.2 93.6L28.3 93.4L30.2 90.8L28.2 89.4L27.2 89.4L26.6 88.7L25.4 88.6L24.8 87.6L24.3 87.2L24.6 86.0L26.6 84.2L27.4 83.9L27.8 84.0L29.2 85.6L30.7 89.0L31.6 90.4L34.6 92.0L36.8 92.5L43.2 92.5L44.2 92.2L44.6 91.8L43.9 91.2L40.4 90.0L39.4 89.8L37.8 89.1L36.4 88.3L35.7 87.6L35.3 86.2L35.7 84.6L36.6 83.7L37.6 83.3L39.2 83.6L41.0 84.1L43.1 85.8L46.8 86.7L50.2 87.8L57.6 89.6L63.8 90.5L66.8 91.5L68.6 92.8L72.8 98.1L75.0 100.0L80.6 105.8L83.6 108.2L87.4 110.6L90.2 112.3L94.8 114.5L97.4 115.6L97.8 116.0L98.7 117.8L98.8 118.4ZM113.6 109.4L112.6 109.5L112.0 109.2L111.0 107.8L110.4 106.4L110.2 105.0L110.3 102.6L111.2 99.4L111.6 99.0L111.9 99.2L112.5 100.4L112.7 101.2L113.2 101.8L113.3 102.6L114.2 104.2L114.2 104.8L114.5 105.6L114.7 107.8Z","deep":"M151.2 77.8L150.0 77.7L149.0 77.2L148.6 76.7L148.2 75.4L147.8 72.0L146.9 68.8L145.4 66.4L142.8 63.3L136.9 58.0L120.0 46.7L116.4 44.9L112.2 43.4L108.2 41.7L106.4 41.1L101.2 40.0L99.6 39.9L98.4 40.1L93.6 41.7L91.6 41.9L89.8 41.6L83.6 40.1L79.0 40.2L77.2 40.5L75.4 40.4L71.6 38.8L69.2 38.1L67.0 37.7L65.6 36.9L64.2 35.8L63.0 34.4L62.1 32.8L61.1 30.4L60.1 26.6L60.2 24.9L60.8 23.5L61.9 21.8L63.4 20.0L64.2 19.5L65.6 19.4L66.0 19.8L67.0 21.7L68.6 25.8L70.0 27.9L71.2 28.8L73.0 29.9L76.4 32.9L78.0 33.7L78.6 33.7L82.0 33.0L83.2 33.1L84.4 33.3L87.4 34.6L88.4 34.6L89.2 34.4L91.5 33.0L93.0 32.4L95.2 31.9L96.8 31.9L101.8 33.7L106.0 34.6L107.4 34.6L110.2 35.2L113.2 36.9L115.2 37.8L116.0 37.8L118.6 37.1L119.8 37.1L120.8 37.5L124.4 40.3L129.4 43.8L132.7 47.0L136.2 49.9L141.6 52.6L145.1 56.2L151.0 60.7L152.3 62.4L154.5 66.2L155.3 68.0L155.6 69.4L155.3 71.8L154.2 74.4L153.0 76.6L152.0 77.5ZM53.6 54.6L53.0 54.6L51.8 53.9L51.2 52.7L50.8 51.2L51.1 49.2L52.2 46.3L55.2 44.2L56.0 41.6L57.6 39.3L58.4 38.5L59.2 38.4L60.6 39.0L64.6 41.3L67.6 43.4L69.2 44.2L70.2 45.2L70.5 45.8L70.4 46.6L69.1 48.0L67.1 48.8L63.2 49.9L58.2 51.7ZM59.0 85.6L57.8 85.6L54.3 84.0L51.2 81.9L46.2 79.6L41.4 76.9L37.8 75.9L36.4 75.6L33.2 75.6L30.2 76.0L28.4 75.3L27.2 75.1L26.2 75.5L24.5 76.4L22.6 78.5L21.2 78.9L20.6 78.7L20.3 78.0L20.2 77.0L21.0 73.0L21.9 71.0L22.4 70.6L23.3 70.2L24.8 69.8L26.2 69.7L34.4 70.2L34.8 70.4L36.4 72.2L38.4 74.0L39.0 74.2L39.4 74.1L40.1 73.2L40.7 68.6L40.5 67.4L39.8 66.6L36.6 64.6L34.0 61.4L31.0 58.6L30.7 58.0L30.5 56.4L29.0 52.4L29.2 50.8L29.6 50.3L30.6 49.8L32.4 49.3L33.8 49.2L37.0 48.3L37.4 48.4L38.4 50.3L39.3 53.4L40.7 56.6L44.3 61.2L46.0 64.4L47.1 67.4L48.2 69.6L48.2 70.0L47.4 71.4L47.4 71.8L47.8 72.0L49.8 72.2L52.8 73.8L53.7 74.4L55.2 76.2L56.4 77.8L59.6 83.8L59.5 85.2ZM143.6 94.2L143.2 94.4L141.6 93.8L141.4 93.4L141.6 92.8L142.6 91.8L145.0 89.8L149.7 85.2L151.1 83.0L152.9 79.0L153.7 77.8L155.8 76.6L157.0 76.2L158.4 76.4L159.6 77.4L159.9 79.0L159.4 80.2L158.8 80.8L157.4 83.0L157.0 84.6L157.1 85.2L156.8 86.0L156.8 86.8L155.5 88.8L153.0 90.5L149.6 92.5L146.2 93.8L145.4 93.9L144.8 94.2L144.0 94.1ZM99.4 110.4L98.2 110.2L96.6 109.2L91.2 107.0L87.2 104.4L83.4 101.2L76.0 94.4L70.5 88.6L66.2 82.4L65.7 81.4L65.5 80.6L65.7 79.6L66.3 78.8L67.5 77.8L68.8 77.2L70.0 76.9L70.6 77.2L71.4 79.0L72.3 83.0L73.6 85.6L75.2 87.6L77.8 89.8L81.8 92.2L82.2 93.0L83.5 98.4L83.9 99.4L84.4 100.2L86.0 101.3L87.2 101.8L89.4 102.3L90.6 102.2L91.6 101.9L93.8 100.7L96.2 98.2L98.0 96.6L99.8 95.9L100.8 96.2L100.7 97.4L100.8 99.6L101.2 100.6L102.2 101.6L102.7 103.2L102.9 105.8L102.9 107.4L102.5 108.4L101.8 109.3L100.8 110.0ZM76.4 102.8L75.2 102.3L74.0 102.1L69.6 100.6L60.6 95.5L57.8 94.2L54.4 93.5L51.2 93.3L50.2 93.0L48.8 93.1L47.8 92.8L46.8 92.9L46.2 92.6L46.1 92.4L49.6 88.7L50.2 88.5L52.6 88.8L57.6 89.9L61.6 90.4L65.2 91.2L66.8 91.8L68.0 92.8L71.8 97.6L75.8 101.6L76.5 102.6Z","wall":"M112.8 116.7L111.4 115.4L110.8 114.0L109.4 112.9L108.2 112.9L107.0 112.3L105.8 112.7L102.6 111.2L100.8 108.8L99.0 107.1L93.2 106.0L91.0 105.3L90.0 105.3L89.0 104.0L87.6 103.7L85.7 101.6L83.7 100.4L82.4 98.3L81.0 97.7L80.1 96.8L78.4 96.7L78.0 96.5L76.1 93.8L73.7 91.8L72.7 89.4L70.5 87.2L69.6 85.0L69.0 84.6L67.4 84.6L67.3 83.2L65.8 80.6L63.6 79.1L61.3 78.4L60.4 74.8L59.3 71.8L59.9 66.4L62.2 61.0L65.0 57.7L70.0 54.9L75.0 53.3L98.8 49.5L102.4 49.3L106.0 49.5L114.8 51.2L121.8 54.5L130.4 59.6L140.8 68.0L141.9 69.6L143.6 75.8L143.1 80.0L142.0 82.8L140.2 84.3L135.0 86.0L133.2 87.6L129.2 89.4L128.5 90.6L128.5 92.8L126.8 93.7L125.8 96.2L125.0 96.8L124.0 97.0L122.2 98.5L119.8 98.5L118.1 99.4L117.8 100.6L118.8 102.6L118.4 103.3L116.4 104.3L114.4 101.5L113.8 101.1L113.3 101.2L113.1 102.2L113.3 103.4L115.5 106.0L117.1 109.6L116.8 110.4L116.2 111.0L114.6 111.2L113.2 111.8L112.7 113.6L113.1 116.0Z"},"latR":{"x0":-107.4515380859375,"y0":-82.23396301269531,"horiz":1,"w":179.8,"h":133.6,"outline":"M106.4 130.6L103.2 130.6L102.0 130.3L100.6 129.6L97.0 127.0L93.3 125.2L91.6 124.2L89.1 121.8L87.3 119.8L85.2 118.4L80.6 116.7L77.2 114.9L70.6 112.3L66.2 110.0L60.8 108.7L58.2 107.8L55.6 106.6L52.1 104.8L43.6 102.6L41.9 102.0L39.8 100.8L39.2 100.8L37.6 101.5L36.0 101.6L31.2 101.1L29.0 100.3L27.2 99.3L26.4 99.1L24.8 99.1L22.8 99.5L21.6 99.5L17.2 98.8L16.0 98.7L9.6 99.3L8.4 99.2L7.4 98.8L6.2 97.8L5.3 96.4L4.8 95.2L4.4 93.0L3.1 83.8L3.1 77.8L3.7 73.8L4.3 71.8L5.2 70.2L9.0 65.8L11.2 62.4L12.6 61.5L13.4 61.2L15.0 61.0L15.7 60.4L16.3 58.2L17.9 52.2L17.9 51.0L17.5 48.2L17.8 45.1L18.3 43.4L19.2 42.0L20.6 40.4L26.8 35.8L28.2 35.1L30.2 34.8L30.6 34.6L30.9 34.0L31.5 31.0L32.7 28.8L33.3 28.0L35.4 26.2L38.6 21.8L41.2 18.6L42.2 17.6L43.6 16.7L46.8 15.2L47.8 15.1L51.6 15.1L52.2 14.9L54.2 11.2L55.4 9.9L56.8 8.7L58.2 7.7L62.8 5.2L66.4 3.5L68.0 3.1L70.4 3.1L73.8 3.5L76.2 4.8L77.0 5.6L77.6 6.6L78.2 6.9L80.8 5.7L82.2 5.2L83.6 5.1L85.2 5.2L86.4 5.7L87.8 6.4L90.0 8.4L91.1 9.2L92.4 9.7L94.2 10.2L97.4 10.3L100.6 9.7L102.8 9.7L105.6 10.1L114.6 12.1L120.2 13.9L126.2 16.3L128.2 17.3L130.7 19.2L131.8 19.8L137.6 22.1L139.0 22.8L140.4 23.8L143.6 26.5L148.0 28.7L150.0 30.0L154.4 33.8L157.9 36.6L159.8 38.6L162.1 42.0L165.5 48.2L168.2 51.5L169.9 54.0L170.9 56.4L172.1 60.4L174.2 64.2L175.5 67.4L175.8 68.8L175.9 69.8L175.6 71.8L175.0 74.0L174.9 75.2L175.1 76.2L176.4 79.8L176.8 81.4L176.9 83.4L176.6 85.4L175.1 91.0L174.3 93.0L171.0 98.8L169.5 102.4L168.4 103.8L167.3 105.0L164.6 107.0L162.2 108.4L159.2 109.5L154.2 110.8L148.8 111.1L144.4 111.7L140.2 111.7L138.2 111.9L136.2 111.9L131.0 111.4L130.4 111.5L130.1 111.8L129.9 112.4L130.1 115.6L129.6 118.6L128.7 120.6L127.0 122.4L125.8 123.2L124.8 123.6L119.2 124.8L117.0 125.9L113.8 128.0L108.4 130.2Z","sulci":"M85.2 22.2L84.8 22.2L78.6 18.8L77.6 18.0L77.5 16.8L77.8 15.3L78.2 14.7L79.6 14.0L80.8 13.8L83.4 13.6L84.2 13.9L84.8 14.8L85.6 17.2L85.6 20.2L85.4 21.8ZM87.8 51.4L86.6 51.5L85.6 51.3L83.6 49.4L82.2 45.4L81.6 42.8L80.3 40.2L78.2 37.4L77.2 36.7L72.6 34.3L71.4 34.1L70.4 34.3L65.4 38.0L64.2 39.2L63.8 39.8L62.6 44.0L61.8 44.8L60.8 44.9L60.0 44.8L59.2 44.2L57.0 40.0L55.8 38.8L54.0 37.6L51.4 36.7L47.8 36.0L47.2 35.4L46.2 35.4L45.2 35.6L44.4 35.5L42.0 33.9L41.4 33.8L41.3 33.6L42.2 32.8L43.4 32.5L43.7 32.2L44.0 31.4L43.3 29.6L43.8 28.8L45.1 27.4L46.6 26.6L48.2 26.0L48.7 25.4L49.9 24.6L51.4 24.2L52.0 24.3L52.4 24.6L53.2 27.5L53.6 28.0L55.2 27.8L56.2 28.1L58.2 29.6L59.8 31.7L60.4 31.8L61.8 29.4L62.4 29.0L63.4 29.0L63.5 28.8L63.5 27.8L62.8 24.2L63.4 22.2L63.2 18.8L68.2 15.9L71.0 14.8L72.4 14.7L72.8 15.0L72.9 15.6L72.4 19.2L72.2 22.8L72.4 26.8L72.6 27.5L73.8 28.5L78.2 31.1L79.4 31.3L80.0 31.7L82.1 32.4L83.5 33.6L84.9 35.4L85.2 36.1L85.9 36.6L86.9 37.8L87.9 41.8L88.8 43.4L89.5 45.4L89.7 47.0L89.7 48.4L89.5 50.2L88.8 51.0ZM162.8 88.2L162.0 88.2L160.8 87.3L160.2 86.7L159.9 85.8L159.9 85.0L160.9 81.6L161.1 80.4L160.9 79.6L160.0 77.6L159.9 76.4L160.0 73.6L159.3 71.2L159.1 69.6L158.7 68.2L157.4 65.2L155.4 62.9L154.2 60.7L153.1 59.6L151.6 58.9L148.8 58.3L147.0 57.6L143.0 54.8L142.1 53.8L141.5 52.6L141.2 51.4L140.6 50.6L139.6 50.3L137.0 50.7L135.8 50.6L133.5 49.2L132.9 48.6L132.7 47.2L133.4 46.0L134.8 45.4L135.6 45.2L137.3 43.4L137.0 41.4L135.7 37.4L134.6 35.8L133.6 35.1L131.8 34.3L128.2 33.5L125.9 32.6L123.3 30.6L119.0 26.9L116.0 25.3L114.4 25.0L112.6 25.7L111.2 27.0L110.0 29.3L109.4 32.2L108.3 35.4L108.0 35.7L107.4 35.7L105.8 34.6L102.3 31.4L101.2 29.0L100.6 25.2L99.8 23.2L98.9 22.0L97.4 20.4L94.7 18.2L94.6 17.6L96.4 17.6L97.2 17.9L98.2 17.8L100.6 18.2L103.2 19.3L106.2 21.3L108.0 22.2L109.4 22.4L112.0 22.3L112.8 22.6L114.4 22.7L122.6 26.2L126.8 29.7L128.2 30.0L129.2 30.0L130.4 30.5L132.0 30.8L134.2 32.0L135.9 33.4L136.9 34.8L137.2 36.0L138.6 36.7L139.4 36.7L141.7 37.4L142.8 38.1L144.1 39.2L144.7 40.4L145.1 42.0L146.2 43.2L147.4 43.6L148.5 44.6L149.4 45.0L151.6 46.5L153.2 48.7L153.8 50.0L153.7 50.4L153.0 50.7L150.2 50.3L149.4 50.4L148.7 50.6L148.8 51.0L149.4 51.7L150.3 51.8L151.0 52.5L151.8 52.7L152.4 53.5L153.2 53.8L154.6 54.6L157.7 57.2L158.8 58.6L159.7 60.8L159.9 63.0L161.8 64.9L163.2 67.0L163.5 69.2L163.4 72.2L162.3 74.0L162.2 74.6L164.4 77.6L165.1 79.6L164.8 81.4L164.2 81.8L163.4 83.4L163.4 84.2L163.7 85.2L163.3 86.0L163.0 87.8ZM102.0 64.6L100.6 64.6L100.0 64.3L99.8 64.0L99.5 61.6L100.1 56.8L99.6 53.2L96.1 43.0L93.5 39.2L92.9 37.8L92.3 32.0L90.8 26.2L91.0 25.8L91.4 25.6L93.4 25.5L95.0 26.1L96.0 27.0L97.6 29.2L98.0 30.6L98.2 34.6L99.2 38.8L99.6 39.2L99.9 40.0L100.8 41.5L101.5 43.8L102.0 46.6L102.5 48.4L105.0 54.0L105.2 55.2L105.2 58.0L105.1 60.2L104.7 61.6L104.2 62.8L103.4 63.8L102.6 64.4ZM148.6 86.4L147.6 86.4L147.2 86.0L147.0 85.4L147.3 83.8L147.2 83.0L146.6 82.5L145.4 82.0L144.8 81.4L144.5 80.8L144.2 78.8L143.6 77.6L143.0 77.0L140.8 75.5L138.7 72.0L136.4 70.4L135.2 69.0L133.8 65.9L133.0 62.4L132.6 62.0L132.0 62.1L130.4 63.0L128.6 63.3L125.6 62.9L122.4 61.8L121.1 62.0L120.7 62.6L120.6 64.8L120.1 66.8L118.8 70.8L118.2 72.1L116.6 73.8L115.6 73.9L114.6 74.3L113.6 74.2L113.2 74.0L113.0 73.4L113.1 71.4L112.8 67.8L115.1 53.0L114.4 51.8L112.6 51.1L111.8 50.6L109.3 48.0L107.7 44.6L107.4 42.8L107.8 41.8L110.3 39.4L111.8 37.4L112.7 35.8L113.4 35.0L114.4 34.6L115.4 34.6L116.0 34.8L117.6 36.0L118.8 37.5L120.3 38.6L121.8 40.1L124.2 42.0L127.8 44.2L128.7 45.4L129.0 46.8L128.6 47.8L127.2 50.0L127.1 50.8L127.2 51.3L127.8 51.9L129.0 52.5L131.0 53.9L132.9 55.6L134.3 57.4L135.2 59.2L135.7 59.8L137.4 60.9L139.0 62.2L139.6 62.4L140.4 62.2L142.6 60.8L143.6 60.6L144.6 60.7L145.6 61.1L147.2 62.4L148.4 62.8L149.8 64.2L150.7 66.2L150.6 69.3L151.4 70.1L153.0 70.9L153.6 71.6L153.8 72.2L153.6 73.2L153.8 74.2L153.2 75.9L152.5 76.8L151.0 78.0L150.6 79.0L150.6 79.6L150.9 80.2L151.4 80.7L152.2 81.0L152.5 81.6L152.5 82.0L152.0 82.8L151.7 83.8L151.2 84.2L150.8 85.0L149.6 86.0ZM127.4 99.6L125.2 99.8L124.0 99.5L121.9 98.6L121.5 98.2L121.1 96.8L121.2 94.4L120.0 91.4L120.2 90.2L121.5 88.2L121.9 87.2L121.8 87.0L114.8 87.7L113.6 88.1L112.9 88.8L112.4 88.8L108.4 87.2L102.4 82.9L101.0 82.3L98.0 81.2L93.5 78.6L91.4 77.8L89.4 77.4L87.2 76.3L85.2 75.8L82.8 75.4L81.2 76.0L80.2 75.9L79.1 75.4L78.2 74.7L76.8 73.0L74.2 68.2L70.9 63.0L70.0 60.4L69.8 58.8L69.6 54.6L69.9 51.8L70.8 48.6L71.8 46.8L72.8 45.9L74.0 45.6L75.4 45.8L76.6 46.8L76.9 47.4L77.7 50.2L79.4 53.6L79.9 54.2L81.8 55.7L82.7 56.8L83.0 57.8L83.2 60.5L84.6 62.5L86.0 65.0L86.8 65.4L87.8 65.2L90.4 63.5L91.4 63.1L92.2 63.1L93.1 63.4L94.1 64.2L94.9 65.4L96.1 69.0L97.4 70.7L98.8 71.7L100.6 72.4L103.4 74.9L106.6 76.8L111.8 80.4L113.6 81.1L115.2 81.4L117.4 81.4L118.8 80.8L120.1 79.4L121.8 76.0L122.6 75.0L122.9 72.8L123.6 71.4L124.0 70.9L125.2 70.1L126.0 70.4L127.2 71.2L127.9 72.6L128.3 73.0L131.4 74.6L132.3 75.2L133.1 76.2L134.6 79.2L136.5 81.8L138.5 85.2L139.0 86.4L139.1 87.8L139.0 88.1L138.0 88.6L137.0 89.8L134.8 91.0L133.0 92.7L132.1 94.4L131.5 97.0L131.0 98.1L129.6 99.1ZM110.0 109.2L109.0 109.0L105.2 107.3L99.4 102.9L97.0 100.7L92.2 97.2L88.4 96.0L85.2 95.4L80.2 93.6L76.8 92.1L72.0 89.6L70.4 88.5L67.8 87.5L66.4 86.6L64.8 85.4L64.0 84.6L63.2 83.4L61.6 80.5L58.5 78.2L55.4 74.6L52.7 72.0L51.2 69.9L50.8 69.7L50.6 70.6L50.8 73.4L50.0 76.0L49.6 76.5L48.8 76.9L45.4 77.4L45.1 78.0L45.3 78.8L45.9 79.4L48.6 81.0L50.3 82.4L52.2 84.4L52.4 85.8L52.8 86.2L58.1 88.0L63.4 90.8L65.0 92.0L65.4 92.6L65.5 93.4L65.3 94.0L64.6 94.9L63.8 95.5L62.2 95.9L59.6 95.8L59.0 95.6L57.6 94.8L57.2 93.8L56.6 93.4L56.2 92.6L54.0 91.2L53.0 90.2L52.6 89.4L52.0 89.0L51.4 88.0L50.2 86.8L49.2 86.4L48.2 86.5L45.8 87.8L45.4 88.6L45.3 89.8L46.1 91.0L48.4 93.1L48.8 93.8L50.5 98.8L50.5 99.4L50.2 99.6L47.0 98.6L46.2 98.6L45.4 98.0L44.4 97.8L43.8 97.2L43.0 97.0L42.8 96.4L43.4 95.6L44.0 94.3L42.0 93.0L39.0 92.3L38.4 91.8L37.4 91.7L36.6 91.1L35.8 90.9L35.0 90.3L32.8 90.0L31.0 89.4L30.6 89.0L30.1 87.4L30.4 85.4L31.4 82.6L32.1 81.6L33.8 80.3L34.9 79.0L36.1 73.4L36.3 71.2L36.3 70.2L35.6 68.6L34.4 67.2L33.9 65.0L34.0 63.4L33.8 59.6L34.1 56.2L34.5 54.0L35.4 52.4L36.0 52.0L36.8 52.1L37.8 53.0L40.0 55.4L42.4 56.8L45.5 60.6L47.2 63.0L47.8 63.5L48.0 63.2L47.8 61.8L46.7 57.0L47.0 52.2L47.9 49.8L49.4 47.6L50.8 46.4L51.6 46.2L52.2 46.4L53.0 47.1L53.7 48.2L54.5 52.4L54.8 53.4L55.4 54.3L57.8 55.2L59.4 54.6L61.0 54.7L61.6 55.0L62.2 55.7L62.8 57.4L62.8 61.6L63.7 64.4L64.5 65.6L68.6 69.8L69.3 71.2L70.5 74.4L71.2 75.2L74.1 77.6L75.5 80.2L77.0 81.0L79.4 81.4L81.7 82.0L84.4 83.8L89.3 84.0L95.4 86.5L96.5 87.2L97.8 88.4L98.5 89.6L99.1 91.4L99.8 92.3L100.6 92.5L101.6 92.3L102.2 92.4L103.4 93.4L105.0 96.0L107.2 100.6L110.8 106.4L111.1 107.4L110.9 108.4L110.5 109.0ZM63.6 53.0L62.2 52.9L61.7 52.0L61.8 50.6L62.2 49.2L62.7 48.6L63.4 48.3L64.2 48.5L64.9 49.0L65.1 50.8L64.8 52.7ZM21.2 69.2L20.6 69.3L19.8 69.1L18.6 68.2L18.5 67.4L19.1 65.8L17.9 63.4L19.9 61.2L20.6 60.0L21.1 58.6L21.6 58.2L23.4 58.9L23.7 60.4L22.9 66.4L22.1 68.4ZM18.2 84.8L17.6 85.0L16.8 84.8L16.0 83.9L12.8 82.4L12.1 81.8L12.2 81.4L12.7 80.4L13.7 79.8L15.2 77.8L15.0 73.4L15.3 72.4L15.8 71.7L16.6 71.3L17.8 71.3L19.6 71.8L22.6 71.6L24.0 70.7L26.3 68.4L27.6 67.9L30.0 68.1L31.2 68.5L32.2 69.1L32.7 70.0L32.4 71.2L28.8 74.9L25.8 78.8L21.4 83.5ZM133.6 103.0L133.0 102.9L132.9 102.6L135.1 100.8L136.4 99.2L137.2 98.5L138.0 97.0L138.6 96.5L148.2 96.5L150.0 96.1L155.4 93.7L156.4 93.7L157.2 93.9L158.5 95.2L157.8 96.2L153.3 99.2L152.2 99.4L150.6 100.6L149.2 100.7L148.0 101.7L147.2 101.7L146.0 102.0L144.4 102.0L143.2 102.7L142.6 102.4L141.6 102.7L139.6 102.4L138.4 102.7L137.2 102.6L135.6 103.0L134.6 102.7ZM104.2 116.0L100.6 115.6L99.4 115.1L98.6 115.1L97.8 114.7L97.0 114.6L93.2 112.8L91.7 112.0L88.2 108.4L87.1 107.8L86.6 107.1L86.0 106.9L85.0 106.2L83.2 105.8L79.8 105.9L77.4 105.5L75.2 104.8L73.6 103.8L72.0 103.3L69.8 101.7L68.4 101.3L67.7 99.0L69.2 98.2L70.8 98.1L75.8 99.4L80.2 99.7L82.7 100.4L83.6 100.9L84.5 101.6L85.0 102.2L85.7 103.8L86.4 104.4L89.6 105.4L91.6 107.1L94.4 108.3L98.0 109.5L103.2 112.0L105.0 113.0L106.5 114.2L106.6 114.8L106.4 115.3Z","deep":"M61.4 44.6L60.2 44.6L59.4 44.0L57.3 40.0L55.8 38.5L53.6 37.1L50.2 36.0L50.2 35.0L49.4 33.8L49.5 32.8L50.4 31.4L51.2 31.1L51.6 31.6L51.7 33.2L52.0 33.5L53.0 33.5L54.4 33.0L56.6 32.9L58.2 33.2L59.2 34.0L60.6 36.7L61.2 37.0L61.6 36.9L62.3 35.8L63.1 33.6L63.6 33.3L64.6 33.2L65.0 32.6L65.2 31.0L64.8 28.6L65.1 27.2L65.1 24.8L65.5 23.4L67.0 22.4L69.2 21.6L70.6 21.8L71.2 23.0L71.6 25.1L71.8 31.4L75.4 35.0L74.4 34.8L72.8 34.0L71.8 33.8L70.8 33.9L69.4 34.7L67.4 36.4L65.4 37.7L63.8 39.2L63.1 40.8L62.5 43.6L62.0 44.2ZM107.4 35.0L106.0 34.5L102.4 31.1L101.4 28.6L101.0 25.0L101.0 24.6L101.2 24.4L103.0 25.0L106.4 26.8L110.2 27.0L110.0 28.0L108.2 32.2ZM96.0 41.6L95.6 41.6L95.0 41.1L93.6 39.0L93.2 37.8L92.5 31.0L92.6 30.5L93.0 30.2L93.8 30.7L94.6 31.5L96.6 34.2L96.9 35.6L96.9 37.2L96.5 39.8ZM85.0 46.5L84.6 46.6L84.0 46.4L82.8 45.6L82.5 45.0L81.9 42.8L80.1 39.4L78.2 36.9L76.1 35.6L75.7 35.2L76.4 35.2L77.2 35.7L78.2 36.0L78.9 36.6L81.8 38.0L83.2 39.2L85.0 42.0L85.4 45.8ZM114.6 68.3L113.8 68.3L113.4 68.0L113.4 66.4L114.1 60.2L115.3 53.6L115.3 52.8L114.6 51.7L111.9 50.4L109.5 48.0L108.6 46.1L108.1 44.2L108.4 43.5L109.6 42.6L112.2 41.3L113.8 40.2L114.4 40.0L115.2 40.3L117.4 41.6L120.0 44.6L123.8 45.7L125.4 47.0L125.9 47.8L126.1 48.6L125.9 51.4L126.3 53.2L126.8 53.9L128.6 55.0L129.8 56.0L131.0 57.6L131.6 59.6L131.4 60.8L131.0 61.4L130.0 62.3L128.6 62.8L127.4 62.8L125.6 62.4L122.8 61.4L121.6 61.2L120.0 61.3L118.5 61.8L117.7 62.6L117.1 64.8L116.4 66.2ZM100.8 60.8L100.2 60.8L100.0 60.2L100.4 57.0L99.9 53.2L97.2 45.1L97.2 44.0L98.2 45.0L98.9 46.0L102.3 54.0L102.8 56.8L102.7 58.2L102.0 60.0L101.4 60.5ZM144.2 50.4L142.6 50.3L141.8 49.7L141.2 48.6L140.4 45.8L140.4 45.1L140.8 45.2L141.4 45.8L142.2 46.1L142.7 46.8L145.4 48.8L146.2 49.6L146.2 49.8L145.8 50.0ZM100.0 79.0L98.4 78.9L96.4 78.1L96.1 78.2L96.0 79.0L95.8 79.0L90.0 76.7L83.0 73.5L82.5 73.6L82.5 74.4L81.8 74.6L80.2 74.7L78.6 74.4L77.4 73.4L74.3 68.0L71.0 62.8L70.2 60.4L70.0 58.8L69.9 54.2L70.4 51.0L71.0 49.3L71.6 48.4L72.4 48.0L73.2 48.0L74.4 48.6L75.1 49.6L76.0 51.6L76.7 52.8L80.1 56.4L80.4 57.2L80.4 58.4L80.0 59.4L79.1 60.8L79.2 61.4L80.4 61.9L82.8 62.1L83.4 62.3L84.5 63.2L85.8 65.1L86.6 65.6L88.0 65.4L90.6 63.6L91.6 63.2L92.8 63.5L93.9 64.4L94.8 65.8L95.9 69.0L96.5 70.0L97.4 70.9L98.6 71.8L100.4 72.6L103.5 75.8L103.5 76.2L102.0 78.0ZM149.4 57.7L148.4 57.6L146.8 57.0L143.2 54.4L142.2 52.6L142.1 51.6L142.2 51.1L143.6 53.0L144.8 53.9L145.6 54.2L146.0 54.8L146.6 54.9L147.1 55.8L147.8 56.1L148.3 56.8L149.4 57.4L149.5 57.6ZM104.6 106.0L103.4 105.4L99.8 102.8L97.0 100.4L92.4 97.0L88.4 95.8L85.1 95.2L77.5 92.2L72.2 89.4L70.2 88.0L67.6 87.0L64.8 85.0L63.7 83.2L63.3 80.0L62.8 78.8L62.2 78.1L60.6 77.3L58.9 74.6L56.9 73.0L54.9 71.0L53.5 68.8L52.5 66.4L51.2 64.2L50.0 60.6L49.7 58.2L49.7 56.4L49.9 55.4L50.3 54.4L51.2 53.2L52.2 52.8L53.0 53.2L54.0 54.1L56.4 57.5L57.2 58.3L58.6 58.8L59.4 59.4L62.5 64.4L68.0 70.3L68.8 71.7L70.0 74.6L72.7 77.2L73.5 79.2L74.0 79.8L76.4 81.1L78.9 81.6L79.9 82.0L82.8 84.4L84.0 84.8L86.0 84.9L86.8 85.2L90.4 87.4L92.2 89.3L92.7 89.6L93.0 90.3L93.6 90.8L95.6 94.0L96.5 95.2L99.4 97.5L100.3 97.8L101.3 99.0L102.6 100.9L103.2 101.4L103.4 102.0L104.2 102.6L104.3 103.2L104.8 103.5L105.0 104.0L105.0 105.6ZM43.0 87.7L42.0 87.8L40.4 87.6L36.6 86.3L36.3 86.0L36.3 85.0L35.9 84.4L36.3 83.8L36.1 83.0L37.6 81.4L39.0 79.4L40.1 77.4L40.3 76.8L40.3 76.4L39.3 74.2L39.0 72.8L39.3 70.2L38.2 68.0L37.9 66.6L38.0 64.6L38.5 63.2L38.2 58.8L38.8 57.2L39.4 56.8L40.2 56.9L41.6 57.6L43.2 58.8L45.0 60.6L47.2 63.8L49.1 66.0L49.7 67.0L49.9 68.0L50.4 73.2L49.8 75.3L49.4 75.7L48.8 75.9L45.6 76.2L44.4 76.8L44.0 77.4L44.9 79.2L47.3 80.8L48.0 81.6L48.4 82.6L48.2 83.8L47.2 85.0ZM146.4 77.3L145.8 77.3L145.0 77.0L142.4 74.8L139.7 70.6L135.7 67.0L135.0 65.2L135.2 64.4L135.8 64.1L136.6 64.2L138.0 64.6L140.2 64.5L142.8 64.1L144.0 64.7L145.4 66.2L146.4 67.8L147.0 69.3L147.0 70.4L147.8 73.0L147.8 75.4L147.2 76.7ZM129.2 94.8L127.8 94.8L126.0 94.1L124.8 92.2L123.5 89.4L123.8 88.0L126.9 84.6L127.0 83.8L126.7 83.4L126.0 82.9L124.2 82.3L119.0 83.1L117.5 83.0L115.8 82.5L115.4 82.2L115.4 82.0L115.8 81.9L117.6 81.7L118.8 81.1L120.2 79.6L121.4 77.2L122.2 76.0L125.8 73.7L127.2 73.3L128.8 73.6L130.2 74.2L131.6 74.9L132.6 75.8L134.5 79.4L136.6 82.4L138.2 85.4L138.1 85.8L136.6 88.2L131.7 93.2L131.1 94.2L130.4 94.6ZM22.2 81.6L21.4 81.2L20.7 79.8L20.9 78.8L20.6 78.2L20.5 76.6L20.9 75.6L22.0 75.1L22.8 75.4L24.6 75.5L26.0 75.3L27.0 74.6L28.4 74.2L26.6 77.2L23.4 80.7Z"}},"centroids":{"L.fusiform":[-35.1,-43.5,-22],"L.inferiorparietal":[-40.9,-67.7,28.1],"L.lateraloccipital":[-30.1,-88.5,-1.5],"L.middletemporal":[-57.8,-30.2,-13.3],"L.parsopercularis":[-45.7,14.6,11.9],"L.parsorbitalis":[-42.5,38.6,-14.1],"L.parstriangularis":[-44,30.3,0.8],"L.postcentral":[-43.2,-23.6,43.9],"L.precentral":[-38.8,-10.4,43],"L.superiorfrontal":[-11.4,24.1,43.4],"L.superiortemporal":[-53.4,-15.7,-4],"L.supramarginal":[-52.1,-39.1,31.5],"L.temporalpole":[-29.3,12.9,-38],"L.transversetemporal":[-44.5,-22.7,7.3],"L.insula":[-37.1,-3.5,1.7],"L.superiorparietal":[-23.4,-61.8,47.8],"L.pericalcarine":[-11.8,-81.5,5.4],"L.bankssts":[-54.3,-44.5,4.2],"L.inferiortemporal":[-49.6,-34.7,-25.3],"R.fusiform":[35.3,-43.2,-21.6],"R.inferiorparietal":[44.3,-61.8,28.6],"R.lateraloccipital":[31.1,-87.9,-0.5],"R.middletemporal":[58.2,-27.9,-13.6],"R.parsopercularis":[46.5,14.2,13.4],"R.parsorbitalis":[44.1,39.2,-12],"R.parstriangularis":[46.6,29.5,3.3],"R.postcentral":[42.4,-22.5,44.6],"R.precentral":[37.9,-9.8,44.5],"R.superiorfrontal":[12.2,25.7,43.1],"R.superiortemporal":[54.4,-12.3,-5.1],"R.supramarginal":[52.1,-33.1,31.2],"R.temporalpole":[30.6,13.8,-35.8],"R.transversetemporal":[44.7,-20.8,8.2],"R.insula":[38.2,-3,1.5],"R.superiorparietal":[23.2,-60.5,49.7],"R.pericalcarine":[12.5,-80.2,6],"R.bankssts":[53,-40.6,5.3],"R.inferiortemporal":[50.8,-31.7,-26.2]}};
+const REFS = {"hickok2007":{"first":"Hickok","authors":"Hickok G, Poeppel D","year":2007,"title":"The cortical organization of speech processing","journal":"Nature Reviews Neuroscience","volume":"8","pages":"393-402","doi":"10.1038/nrn2113","depth":"abstract","kind":"framework","claims":{"streams":"The dual-stream model assigns comprehension to a ventral stream and the mapping of speech sounds onto frontal articulatory networks to a dorsal stream.","bilateral":"In the dual-stream model the ventral stream is largely bilateral, with computational differences between the hemispheres, and the dorsal stream is strongly left-dominant."}},"indefrey2011":{"first":"Indefrey","authors":"Indefrey P","year":2011,"title":"The spatial and temporal signatures of word production components: a critical update","journal":"Frontiers in Psychology","volume":"2","pages":"255","doi":"10.3389/fpsyg.2011.00255","depth":"full text","kind":"review with meta-analysis","claims":{"lemma":"In picture naming, lemma retrieval is estimated to start 200 ms after picture onset and to last 75 ms; it is assigned mainly to the left mid middle temporal gyrus (median peak 190 ms).","form":"Word-form retrieval is estimated to start at 275 ms at the latest and is assigned to the left posterior superior and middle temporal gyri (median peaks 320 and 360 ms).","syll":"Syllabification is estimated to start at 355 ms and is tentatively assigned to part of the left posterior inferior frontal gyrus (median peak 500 ms); its role there is not conclusively established.","artic":"With an assumed naming latency of 600 ms, phonetic encoding starts at 455 ms at the latest; the left ventral precentral gyrus has a median peak of 600 ms.","motor":"Articulation most likely involves the left precentral gyrus, supplementary motor area, left thalamus and cerebellum; the roles of the supplementary motor area and anterior insula are less clear.","caveat":"These timings vary with task and items and do not establish strictly serial processing."}},"flinker2015":{"first":"Flinker","authors":"Flinker A, Korzeniewska A, Shestyuk AY, et al.","year":2015,"title":"Redefining the role of Broca's area in speech","journal":"PNAS","volume":"112","pages":"2871-2875","doi":"10.1073/pnas.1414491112","depth":"full text","kind":"primary, intracranial, n = 7","claims":{"stg":"During auditory word repetition, temporal cortex activity started as early as 39 ms after word onset.","broca":"During auditory word repetition, Broca's area became active within 240 ms, peaked at 340 ms, and was no longer active when speech began.","lags":"Activity in Broca's area lagged the superior temporal gyrus by about 160 ms, and motor cortex lagged Broca's area by about 241 ms.","motor":"Motor cortex was active before and during speech production.","rt":"Mean response time was 953 ms for real words and 1,054 ms for pseudowords."}},"woolnough2022":{"first":"Woolnough","authors":"Woolnough O, Donos C, Curtis A, et al.","year":2022,"title":"A spatiotemporal map of reading aloud","journal":"Journal of Neuroscience","volume":"42","pages":"5438-5450","doi":"10.1523/JNEUROSCI.2324-21.2022","depth":"full text","depthNote":"Numbers read in the 2021 preprint (10.1101/2021.05.23.445307); the published version was checked at abstract level.","kind":"primary, intracranial, n = 46","claims":{"rt":"Reading aloud took 734 ms for regular words, 738 ms for exception words and 911 ms for pseudowords.","order":"Activity began in lateral occipitotemporal cortex, then mid-fusiform and intraparietal cortex, then posterior and finally anterior inferior frontal gyrus.","freq":"Word frequency affected mid-fusiform activity from about 200 ms, and intraparietal and anterior inferior frontal activity from about 425 ms.","routes":"The authors interpret the data as two parallel routes: a lexical route from mid-fusiform cortex to the inferior frontal gyrus, and a sublexical route from the intraparietal and precentral sulci to the anterior inferior frontal gyrus.","pcs":"The precentral sulcus was active before the inferior frontal gyrus and distinguished known words from pseudowords.","stg":"Superior temporal activity in this task was associated with hearing one's own voice after articulation began."}},"halgren2002":{"first":"Halgren","authors":"Halgren E, Dhond RP, Christensen N, et al.","year":2002,"title":"N400-like magnetoencephalography responses modulated by semantic context, word frequency, and lexical class in sentences","journal":"NeuroImage","volume":"17","pages":"1101-1116","doi":"10.1006/nimg.2002.1268","depth":"abstract","kind":"primary, MEG","claims":{"cascade":"For incongruous endings of written sentences, differential activity began in Wernicke's area at about 250 ms and spread to anterior temporal sites (270 ms), Broca's area (300 ms), dorsolateral prefrontal cortex (320 ms) and anterior orbital cortex (370 ms).","right":"The effect was exclusively left-sided until after 370 ms, when right anterior temporal and orbital cortices joined.","peak":"The magnetic N400 peaked at about 450 ms."}},"kutas2011":{"first":"Kutas","authors":"Kutas M, Federmeier KD","year":2011,"title":"Thirty years and counting: finding meaning in the N400 component of the event-related brain potential (ERP)","journal":"Annual Review of Psychology","volume":"62","pages":"621-647","doi":"10.1146/annurev.psych.093008.131123","depth":"full text","kind":"review","claims":{"window":"The N400 effect is a negativity between 200 and 600 ms, largest over centro-parietal sites, evoked by written, spoken and signed words among other meaningful stimuli.","spread":"MEG places its sources in a sequence: posterior left superior temporal gyrus from about 250 ms, left temporal lobe by 365 ms, then right anterior temporal and both frontal lobes at 370-500 ms."}},"osterhout1993":{"first":"Osterhout","authors":"Osterhout L, Holcomb PJ","year":1993,"title":"Event-related potentials and syntactic anomaly: evidence of anomaly detection during the perception of continuous speech","journal":"Language and Cognitive Processes","volume":"8","pages":"413-437","doi":"10.1080/01690969308407584","depth":"full text","kind":"primary, ERP, n = 24","claims":{"p600":"In spoken sentences, syntactically anomalous auxiliary verbs elicited a posterior positivity (P600) that began within 300-500 ms and was reliable at 500-800 ms."}},"gonda2020":{"first":"Gonda","authors":"Gonda S, Tarrasch R, Ben Shalom D","year":2020,"title":"The functional significance of the P600","journal":"Medicine","volume":"99","pages":"e23116","doi":"10.1097/MD.0000000000023116","depth":"abstract","kind":"primary, ERP source localisation","claims":{"source":"One source-localisation study placed the P600 to agreement violations in the temporal lobe; the authors doubt that the P600 has a single source across paradigms."}},"tarkiainen1999":{"first":"Tarkiainen","authors":"Tarkiainen A, Helenius P, Hansen PC, Cornelissen PL, Salmelin R","year":1999,"title":"Dynamics of letter string perception in the human occipitotemporal cortex","journal":"Brain","volume":"122","pages":"2119-2132","doi":"10.1093/brain/122.11.2119","depth":"abstract","kind":"primary, MEG, n = 12","claims":{"early":"A response about 100 ms after letter strings arose around V1 and did not depend on stimulus content.","letters":"A left-dominant inferior occipitotemporal response at about 150 ms preferred letter strings, and its strength and timing correlated with reading speed."}},"cohen2000":{"first":"Cohen","authors":"Cohen L, Dehaene S, Naccache L, et al.","year":2000,"title":"The visual word form area: spatial and temporal characterization of an initial stage of reading in normal subjects and posterior split-brain patients","journal":"Brain","volume":"123","pages":"291-307","doi":"10.1093/brain/123.2.291","depth":"abstract","kind":"primary, fMRI and ERP, 5 controls and 2 patients","claims":{"early":"Early visual processing, with a negative wave at 150-160 ms, was strictly contralateral to the stimulated visual field.","vwfa":"A left mid-fusiform response at 180-200 ms was the same whichever visual field the word appeared in.","callosum":"In two patients with posterior callosal lesions, this left-hemisphere system was activated only by words in the right visual field."}},"thesen2012":{"first":"Thesen","authors":"Thesen T, McDonald CR, Carlson C, et al.","year":2012,"title":"Sequential then interactive processing of letters and words in the left fusiform gyrus","journal":"Nature Communications","volume":"3","pages":"1284","doi":"10.1038/ncomms2220","depth":"full text","kind":"primary, fMRI, MEG and intracranial","claims":{"timing":"Letter-selective MEG responses peaked at 160 ms in the posterior fusiform gyrus and word-selective responses at 225 ms just in front of it."}},"woolnough2021":{"first":"Woolnough","authors":"Woolnough O, Donos C, Rollo PS, et al.","year":2021,"title":"Spatiotemporal dynamics of orthographic and lexical processing in the ventral visual pathway","journal":"Nature Human Behaviour","volume":"5","pages":"389-398","doi":"10.1038/s41562-020-00982-w","depth":"full text","kind":"primary, intracranial, n = 35","claims":{"back":"Intracranial recordings found word selectivity first in mid-fusiform cortex (about 250 ms) and later in more posterior visual areas, the reverse of a purely posterior-to-anterior sequence.","stim":"Direct electrical stimulation of mid-fusiform cortex caused reading arrest."}},"gaillard2006":{"first":"Gaillard","authors":"Gaillard R, Naccache L, Pinel P, et al.","year":2006,"title":"Direct intracranial, fMRI, and lesion evidence for the causal role of left inferotemporal cortex in reading","journal":"Neuron","volume":"50","pages":"191-204","doi":"10.1016/j.neuron.2006.03.031","depth":"abstract","kind":"primary, single case","claims":{"lesion":"In one patient, removing a small part of word-responsive left occipitotemporal cortex caused a marked reading deficit while recognition of other visual categories stayed intact."}},"damasio1983":{"first":"Damasio","authors":"Damasio AR, Damasio H","year":1983,"title":"The anatomic basis of pure alexia","journal":"Neurology","volume":"33","pages":"1573-1583","doi":"10.1212/WNL.33.12.1573","depth":"abstract","kind":"primary, n = 16","claims":{"lesion":"In 16 patients with pure alexia, the crucial lesion was in the paraventricular white matter of the left occipital lobe, placed to interrupt both interhemispheric and intrahemispheric visual pathways.","agnosia":"Visual agnosia was noted in only two of the 16 patients."}},"epelbaum2008":{"first":"Epelbaum","authors":"Epelbaum S, Pinel P, Gaillard R, et al.","year":2008,"title":"Pure alexia as a disconnection syndrome: new diffusion imaging evidence for an old concept","journal":"Cortex","volume":"44","pages":"962-974","doi":"10.1016/j.cortex.2008.05.003","depth":"abstract","kind":"primary, single case","claims":{"ilf":"In one patient with pure alexia after surgery near the visual word form area, the inferior longitudinal fasciculus degenerated while the area itself was anatomically intact.","links":"In one patient with pure alexia after surgery, the visual word form area was linked mainly to occipital cortex through the inferior longitudinal fasciculus and to the supramarginal gyrus through the arcuate fasciculus."}},"hamilton2021":{"first":"Hamilton","authors":"Hamilton LS, Oganian Y, Hall J, Chang EF","year":2021,"title":"Parallel and distributed encoding of speech across human auditory cortex","journal":"Cell","volume":"184","pages":"4626-4639","doi":"10.1016/j.cell.2021.07.019","depth":"full text","figure":true,"kind":"primary, intracranial, n = 9","claims":{"latency":"Posteromedial Heschl's gyrus, planum temporale and posterior superior temporal gyrus responded to speech with latencies that did not differ significantly (roughly 60-80 ms, read from a figure).","hg":"Stimulating the temporal plane, including Heschl's gyrus, evoked illusory sounds without impairing word perception.","stg":"Stimulating the lateral superior temporal gyrus disrupted speech perception without evoking sounds.","ablation":"One patient kept normal speech comprehension and production after left Heschl's gyrus was ablated."}},"leff2009":{"first":"Leff","authors":"Leff AP, Schofield TM, Crinion JT, et al.","year":2009,"title":"The left superior temporal gyrus is a shared substrate for auditory short-term memory and speech comprehension: evidence from 210 patients with stroke","journal":"Brain","volume":"132","pages":"3401-3410","doi":"10.1093/brain/awp273","depth":"abstract","kind":"primary, n = 210","claims":{"stm":"In 210 stroke patients, integrity of the left posterior superior temporal gyrus and sulcus predicted both digit span and comprehension of spoken sentences."}},"binder2017":{"first":"Binder","authors":"Binder JR","year":2017,"title":"Current controversies on Wernicke's area and its role in language","journal":"Current Neurology and Neuroscience Reports","volume":"17","pages":"58","doi":"10.1007/s11910-017-0764-8","depth":"abstract","kind":"review","claims":{"phon":"Binder argues that the region usually labelled Wernicke's area (left posterior superior temporal and adjacent supramarginal gyri) supports retrieval of phonological forms and is not critical for word comprehension.","conduction":"In Binder's account, focal damage to the region usually labelled Wernicke's area produces phonemic paraphasia without impaired word comprehension, that is, conduction aphasia."}},"mesulam2015":{"first":"Mesulam","authors":"Mesulam MM, Thompson CK, Weintraub S, Rogalski EJ","year":2015,"title":"The Wernicke conundrum and the anatomy of language comprehension in primary progressive aphasia","journal":"Brain","volume":"138","pages":"2423-2437","doi":"10.1093/brain/awv154","depth":"abstract","kind":"primary, n = 72 (PPA)","claims":{"atl":"In 72 patients with primary progressive aphasia, severe single-word comprehension impairment was invariably associated with peak atrophy in the left temporal pole and adjacent anterior temporal cortex.","tp":"In 72 patients with primary progressive aphasia, atrophy of temporoparietal cortex left single-word comprehension intact and impaired sentence comprehension inconsistently.","wm":"The authors propose that Wernicke's aphasia after stroke reflects damage to cortex and to the axonal pathways beneath it."}},"hickok2009":{"first":"Hickok","authors":"Hickok G, Okada K, Serences JT","year":2009,"title":"Area Spt in the human planum temporale supports sensory-motor integration for speech processing","journal":"Journal of Neurophysiology","volume":"101","pages":"2725-2732","doi":"10.1152/jn.91099.2008","depth":"abstract","kind":"primary, fMRI","claims":{"spt":"Area Spt, in the planum temporale, showed distinct activation patterns in the sensory and motor phases of a speech task, consistent with a role in sensory-motor integration."}},"buchsbaum2011":{"first":"Buchsbaum","authors":"Buchsbaum BR, Baldo J, Okada K, et al.","year":2011,"title":"Conduction aphasia, sensory-motor integration, and phonological short-term memory: an aggregate analysis of lesion and fMRI data","journal":"Brain and Language","volume":"119","pages":"119-128","doi":"10.1016/j.bandl.2010.12.001","depth":"full text","kind":"primary, 14 patients and 105 fMRI scans","claims":{"overlap":"In 14 patients with chronic conduction aphasia, lesion overlap peaked at 85% (12 of 14); its overlap with fMRI activity for verbal working memory fell in the posterior planum temporale (area Spt).","af":"The authors cite evidence that arcuate fasciculus damage is not a prerequisite for conduction aphasia, contrary to the classical disconnection account."}},"rogalsky2015":{"first":"Rogalsky","authors":"Rogalsky C, Poppa T, Chen KH, et al.","year":2015,"title":"Speech repetition as a window on the neurobiology of auditory-motor integration for speech: a voxel-based lesion symptom mapping study","journal":"Neuropsychologia","volume":"71","pages":"18-27","doi":"10.1016/j.neuropsychologia.2015.03.012","depth":"full text","kind":"primary, n = 47","claims":{"spt":"In 47 patients, damage to a left temporoparietal region that included area Spt was associated with poor repetition of words and of nonwords.","hg":"The cluster associated with real-word repetition included Heschl's gyrus and the supramarginal gyrus.","wm":"Cortical regions including Spt remained implicated after white-matter damage was taken into account."}},"schwartz2012":{"first":"Schwartz","authors":"Schwartz MF, Faseyitan O, Kim J, Coslett HB","year":2012,"title":"The dorsal stream contribution to phonological retrieval in object naming","journal":"Brain","volume":"135","pages":"3799-3814","doi":"10.1093/brain/aws300","depth":"abstract","kind":"primary, n = 106","claims":{"phon":"In 106 patients, phonological naming errors were associated with lesions in premotor cortex, pre- and postcentral gyri and supramarginal gyrus, with minimal extension into posterior temporal cortex."}},"schwartz2009":{"first":"Schwartz","authors":"Schwartz MF, Kimberg DY, Walker GM, et al.","year":2009,"title":"Anterior temporal involvement in semantic word retrieval: voxel-based lesion-symptom mapping evidence from aphasia","journal":"Brain","volume":"132","pages":"3411-3427","doi":"10.1093/brain/awp284","depth":"abstract","kind":"primary, n = 64","claims":{"sem":"In 64 patients, semantic naming errors were most strongly associated with lesions of the left anterior to mid middle temporal gyrus."}},"ralph2017":{"first":"Lambon Ralph","authors":"Lambon Ralph MA, Jefferies E, Patterson K, Rogers TT","year":2017,"title":"The neural and computational bases of semantic cognition","journal":"Nature Reviews Neuroscience","volume":"18","pages":"42-55","doi":"10.1038/nrn.2016.150","depth":"abstract","kind":"framework","claims":{"csc":"The controlled semantic cognition framework offers one account of semantic processing and its dysfunction in brain disorders."}},"dronkers2004":{"first":"Dronkers","authors":"Dronkers NF, Wilkins DP, Van Valin RD, Redfern BB, Jaeger JJ","year":2004,"title":"Lesion analysis of the brain areas involved in language comprehension","journal":"Cognition","volume":"92","pages":"145-177","doi":"10.1016/j.cognition.2003.11.002","depth":"abstract","kind":"primary, n = 64","claims":{"five":"In 64 patients with left-hemisphere stroke, sentence comprehension was affected by lesions of the posterior middle temporal gyrus and its white matter, anterior superior temporal gyrus, superior temporal sulcus and angular gyrus, BA 46 and BA 47.","mtg":"In 64 patients with left-hemisphere stroke, further analysis suggested that the middle temporal gyrus may be more important for comprehension at the word level.","classic":"Lesions of Broca's and Wernicke's areas were not found to significantly alter comprehension on this measure."}},"turken2011":{"first":"Turken","authors":"Turken AU, Dronkers NF","year":2011,"title":"The neural architecture of the language comprehension network: converging evidence from lesion and connectivity analyses","journal":"Frontiers in Systems Neuroscience","volume":"5","pages":"1","doi":"10.3389/fnsys.2011.00001","depth":"full text","kind":"primary, tractography and fMRI","claims":{"paths":"Tractography associated the inferior fronto-occipital fasciculus with the link between the middle temporal gyrus and BA 47, and the indirect arcuate segment with the link between the middle temporal gyrus and the superior temporal sulcus/BA 39.","uf":"The uncinate fasciculus was associated with anterior temporal cortex and described as linking it with the inferior frontal gyrus.","caveat":"The authors caution that tractography could not confirm the cortical terminations of some proposed links."}},"binder2009":{"first":"Binder","authors":"Binder JR, Desai RH, Graves WW, Conant LL","year":2009,"title":"Where is the semantic system? A critical review and meta-analysis of 120 functional neuroimaging studies","journal":"Cerebral Cortex","volume":"19","pages":"2767-2796","doi":"10.1093/cercor/bhp055","depth":"abstract","kind":"meta-analysis, 120 studies","claims":{"net":"A meta-analysis of 120 imaging studies found a left-lateralised semantic network that includes the posterior inferior parietal lobe, middle temporal gyrus and inferior frontal gyrus."}},"fridriksson2018":{"first":"Fridriksson","authors":"Fridriksson J, den Ouden DB, Hillis AE, et al.","year":2018,"title":"Anatomy of aphasia revisited","journal":"Brain","volume":"141","pages":"848-862","doi":"10.1093/brain/awx363","depth":"full text","kind":"primary, n = 159","claims":{"streams":"In 159 chronic stroke survivors, speech production was impaired mainly after dorsal-stream damage, and comprehension was more likely to be impaired after ventral-stream damage.","hubs":"Broca's area, the supramarginal and angular gyri, and the posterior superior temporal gyrus acted as hubs whose damage affected several aphasia tests."}},"yourganov2015":{"first":"Yourganov","authors":"Yourganov G, Smith KG, Fridriksson J, Rorden C","year":2015,"title":"Predicting aphasia type from brain damage measured with structural MRI","journal":"Cortex","volume":"73","pages":"203-215","doi":"10.1016/j.cortex.2015.09.005","depth":"full text","kind":"primary, n = 98","claims":{"broca":"Among 98 patients, the areas most predictive of Broca's aphasia were the anterior and long arcuate segments and the opercular inferior frontal gyrus.","conduction":"The posterior arcuate segment and Heschl's gyrus were the areas most predictive of conduction aphasia.","wernicke":"The angular gyrus, Heschl's gyrus and temporal pole were the areas most predictive of Wernicke's aphasia (7 patients).","global":"Global aphasia was predicted by a wide set that included middle and inferior frontal gyri, temporal pole, precentral gyrus, putamen and insula.","anomic":"No area passed the relevance threshold for anomic aphasia."}},"landrigan2021":{"first":"Landrigan","authors":"Landrigan JF, Zhang F, Mirman D","year":2021,"title":"A data-driven approach to post-stroke aphasia classification and lesion-based prediction","journal":"Brain","volume":"144","pages":"1372-1383","doi":"10.1093/brain/awab010","depth":"full text","kind":"primary, n = 226","claims":{"orth":"Data-driven clusters in 226 patients reflected a phonological-semantic distinction that the authors call nearly orthogonal to the traditional aphasia subtypes.","pred":"Lesion data predicted the full set of classical diagnoses with 49.3% accuracy."}},"kertesz1974":{"first":"Kertesz","authors":"Kertesz A, Poole E","year":1974,"title":"The aphasia quotient: the taxonomic approach to measurement of aphasic disability","journal":"Canadian Journal of Neurological Sciences","volume":"1","pages":"7-16","doi":"10.1017/S031716710001951X","depth":"full text","kind":"primary, diagnostic criteria","claims":{"table":"Aphasia types are assigned from fluency, comprehension, repetition and naming scores using the cut-offs in Table II of this paper.","aq":"The authors state that a patient may be considered normal if the aphasia quotient is 95 or above."}},"mohr1978":{"first":"Mohr","authors":"Mohr JP, Pessin MS, Finkelstein S, et al.","year":1978,"title":"Broca aphasia: pathologic and clinical","journal":"Neurology","volume":"28","pages":"311-324","doi":"10.1212/WNL.28.4.311","depth":"abstract","kind":"primary, 20 cases plus autopsy and literature review","claims":{"small":"Infarction limited to Broca's area and its surroundings caused mutism replaced by rapidly improving dyspraxic, effortful articulation, without persisting significant disturbance of language.","large":"The syndrome called Broca aphasia was associated with a considerably larger infarct covering the operculum, including Broca's area, insula and adjacent cerebrum."}},"ochfeld2010":{"first":"Ochfeld","authors":"Ochfeld E, Newhart M, Molitoris J, et al.","year":2010,"title":"Ischemia in Broca area is associated with Broca aphasia more reliably in acute than in chronic stroke","journal":"Stroke","volume":"41","pages":"325-330","doi":"10.1161/STROKEAHA.109.570374","depth":"full text","kind":"primary, 50 acute and 30 chronic","claims":{"acute":"Broca's or global aphasia was present in 80% of acute but 16.6% of chronic patients with ischemia involving Broca's area."}},"gajardo2021":{"first":"Gajardo-Vidal","authors":"Gajardo-Vidal A, Lorca-Puls DL, Ploras Team, et al.","year":2021,"title":"Damage to Broca's area does not contribute to long-term speech production outcome after stroke","journal":"Brain","volume":"144","pages":"817-832","doi":"10.1093/brain/awaa460","depth":"full text","kind":"primary, n = 134","claims":{"aaf":"In 134 patients with left frontal stroke, long-term speech production was predicted by damage near the anterior arcuate fasciculus, with no contribution from damage to Broca's area.","caveat":"Damage near the anterior arcuate fasciculus was highly correlated with damage to the long arcuate segment, so the responsible fibres could not be identified."}},"sahin2009":{"first":"Sahin","authors":"Sahin NT, Pinker S, Cash SS, Schomer D, Halgren E","year":2009,"title":"Sequential processing of lexical, grammatical, and phonological information within Broca's area","journal":"Science","volume":"326","pages":"445-449","doi":"10.1126/science.1174481","depth":"abstract","kind":"primary, intracranial","claims":{"steps":"Neighbouring probes within Broca's area showed distinct activity for lexical (about 200 ms), grammatical (about 320 ms) and phonological (about 450 ms) processing."}},"amunts1999":{"first":"Amunts","authors":"Amunts K, Schleicher A, Bürgel U, et al.","year":1999,"title":"Broca's region revisited: cytoarchitecture and intersubject variability","journal":"Journal of Comparative Neurology","volume":"412","pages":"319-341","doi":"10.1002/(SICI)1096-9861(19990920)412:2\u003c319::AID-CNE10>3.0.CO;2-7","depth":"abstract","kind":"primary, 10 brains","claims":{"borders":"Cytoarchitectonic borders of BA 44 and 45 did not consistently coincide with sulci, so surface landmarks are not reliable guides to them.","asym":"BA 44, but not BA 45, was larger on the left in all 10 brains studied."}},"hillis2004":{"first":"Hillis","authors":"Hillis AE, Work M, Barker PB, et al.","year":2004,"title":"Re-examining the brain regions crucial for orchestrating speech articulation","journal":"Brain","volume":"127","pages":"1479-1487","doi":"10.1093/brain/awh172","depth":"abstract","kind":"primary, n = 80 acute","claims":{"noinsula":"In 80 patients with acute stroke, 40 with and 40 without insular damage, apraxia of speech was not associated with lesions of the insula.","ifg":"In 80 patients with acute stroke, apraxia of speech was associated with structural damage or low blood flow in the left posterior inferior frontal gyrus."}},"dronkers1996":{"first":"Dronkers","authors":"Dronkers NF","year":1996,"title":"A new brain region for coordinating speech articulation","journal":"Nature","volume":"384","pages":"159-161","doi":"10.1038/384159a0","depth":"abstract","kind":"primary, n = 44","claims":{"insula":"All 25 stroke patients with a disorder of articulatory planning had lesions that included a discrete region of the left precentral gyrus of the insula; the area was spared in 19 patients without the disorder."}},"itabashi2016":{"first":"Itabashi","authors":"Itabashi R, Nishio Y, Kataoka Y, et al.","year":2016,"title":"Damage to the left precentral gyrus is associated with apraxia of speech in acute stroke","journal":"Stroke","volume":"47","pages":"31-36","doi":"10.1161/STROKEAHA.115.010402","depth":"full text","kind":"primary, n = 136","claims":{"prcg":"In 136 patients with acute left middle cerebral artery infarcts, apraxia of speech was associated with damage centred on the left precentral gyrus, also when only the 7 pure cases were compared.","bias":"The authors caution that the insular association may be biased, because middle cerebral artery infarcts commonly involve the insula."}},"silva2022":{"first":"Silva","authors":"Silva AB, Liu JR, Zhao L, et al.","year":2022,"title":"A neurosurgical functional dissection of the middle precentral gyrus during speech production","journal":"Journal of Neuroscience","volume":"42","pages":"8416-8426","doi":"10.1523/JNEUROSCI.1614-22.2022","depth":"abstract","kind":"review","claims":{"mid":"This review proposes that the middle precentral gyrus is essential to phonological-motor aspects of speech, a role traditionally ascribed to Broca's area, and notes that selective injury can cause pure apraxia of speech."}},"tate2014":{"first":"Tate","authors":"Tate MC, Herbet G, Moritz-Gasser S, Tate JE, Duffau H","year":2014,"title":"Probabilistic map of critical functional regions of the human cerebral cortex: Broca's area revisited","journal":"Brain","volume":"137","pages":"2773-2782","doi":"10.1093/brain/awu168","depth":"abstract","kind":"primary, stimulation, n = 165","claims":{"arrest":"During awake mapping in 165 patients, speech arrest localised to ventral premotor cortex and not to classical Broca's area.","artic":"During awake mapping in 165 patients, articulation sites were found within the pre- and postcentral gyri."}},"bouchard2013":{"first":"Bouchard","authors":"Bouchard KE, Mesgarani N, Johnson K, Chang EF","year":2013,"title":"Functional organization of human sensorimotor cortex for speech articulation","journal":"Nature","volume":"495","pages":"327-332","doi":"10.1038/nature11911","depth":"full text","kind":"primary, intracranial, n = 3","claims":{"soma":"Speech articulators are represented somatotopically on the ventral pre- and postcentral gyri, partly overlapping at single electrodes.","lead":"Cortical correlations with lip and tongue features began well before the sound."}},"basilakos2015":{"first":"Basilakos","authors":"Basilakos A, Rorden C, Bonilha L, Moser D, Fridriksson J","year":2015,"title":"Patterns of poststroke brain damage that predict speech production errors in apraxia of speech and aphasia dissociate","journal":"Stroke","volume":"46","pages":"1561-1566","doi":"10.1161/STROKEAHA.115.009211","depth":"abstract","kind":"primary, n = 43","claims":{"motor":"In 43 patients, errors specific to apraxia of speech were most strongly associated with damage to cortical motor regions, with additional involvement of somatosensory areas."}},"bohland2006":{"first":"Bohland","authors":"Bohland JW, Guenther FH","year":2006,"title":"An fMRI investigation of syllable sequence production","journal":"NeuroImage","volume":"32","pages":"821-841","doi":"10.1016/j.neuroimage.2006.04.173","depth":"abstract","kind":"primary, fMRI","claims":{"basic":"Overt syllable production engaged primary motor and somatosensory cortex, auditory cortex, the supplementary motor area, the precentral gyrus of the insula, and parts of the thalamus, basal ganglia and cerebellum.","complex":"More complex syllable sequences increased activity in the left inferior frontal sulcus, posterior parietal cortex, anterior insula/frontal operculum, supplementary motor areas, basal ganglia, anterior thalamus and cerebellum."}},"alario2006":{"first":"Alario","authors":"Alario FX, Chainay H, Lehéricy S, Cohen L","year":2006,"title":"The role of the supplementary motor area (SMA) in word production","journal":"Brain Research","volume":"1076","pages":"129-143","doi":"10.1016/j.brainres.2005.11.104","depth":"abstract","kind":"primary, fMRI","claims":{"grad":"Three regions along the supplementary motor area, from front to back, were related to lexical selection, sequence encoding and control of motor output."}},"krainik2003":{"first":"Krainik","authors":"Krainik A, Lehéricy S, Duffau H, et al.","year":2003,"title":"Postoperative speech disorder after medial frontal surgery: role of the supplementary motor area","journal":"Neurology","volume":"60","pages":"587-594","doi":"10.1212/01.WNL.0000048206.07837.59","depth":"abstract","kind":"primary, n = 12","claims":{"sma":"After medial frontal tumour surgery, 6 of 12 patients had a global reduction of spontaneous speech, up to mutism, which recovered within weeks or months; it was related to removal of the active supplementary motor area of the dominant hemisphere."}},"freedman1984":{"first":"Freedman","authors":"Freedman M, Alexander MP, Naeser MA","year":1984,"title":"Anatomic basis of transcortical motor aphasia","journal":"Neurology","volume":"34","pages":"409-417","doi":"10.1212/WNL.34.4.409","depth":"abstract","kind":"primary, CT","claims":{"tcma":"The essential lesion in transcortical motor aphasia is proposed to be a disruption of connections between the supplementary motor area and the frontal perisylvian speech zone.","deep":"Extension into the anterior head of the caudate, anterior limb of the internal capsule, putamen or insular region may add impaired auditory comprehension."}},"alexander1989":{"first":"Alexander","authors":"Alexander MP, Hiltbrunner B, Fischer RS","year":1989,"title":"Distributed anatomy of transcortical sensory aphasia","journal":"Archives of Neurology","volume":"46","pages":"885-892","doi":"10.1001/archneur.1989.00520440075023","depth":"abstract","kind":"primary, n = 12","claims":{"wm":"In transcortical sensory aphasia the critical lesion involved posterior periventricular white matter next to the posterior temporal isthmus, in pathways probably converging on inferolateral temporo-occipital cortex."}},"boatman2000":{"first":"Boatman","authors":"Boatman D, Gordon B, Hart J, et al.","year":2000,"title":"Transcortical sensory aphasia: revisited and revised","journal":"Brain","volume":"123","pages":"1634-1642","doi":"10.1093/brain/123.8.1634","depth":"abstract","kind":"primary, stimulation, n = 6","claims":{"sites":"Electrical interference induced transient transcortical sensory aphasia at posterior superior and middle temporal sites, some of them immediately next to sites where Wernicke's aphasia was elicited.","phon":"Syllable discrimination was intact at all sites where interference induced transcortical sensory aphasia."}},"catani2005":{"first":"Catani","authors":"Catani M, Jones DK, ffytche DH","year":2005,"title":"Perisylvian language networks of the human brain","journal":"Annals of Neurology","volume":"57","pages":"8-16","doi":"10.1002/ana.20319","depth":"abstract","kind":"primary, tractography, n = 11","claims":{"long":"Tractography showed the classical direct arcuate pathway between Broca's and Wernicke's territories.","indirect":"Tractography showed an indirect lateral pathway with an anterior segment (Broca's territory to inferior parietal lobe) and a posterior segment (inferior parietal lobe to Wernicke's territory)."}},"saur2008":{"first":"Saur","authors":"Saur D, Kreher BW, Schnell S, et al.","year":2008,"title":"Ventral and dorsal pathways for language","journal":"PNAS","volume":"105","pages":"18035-18040","doi":"10.1073/pnas.0805234105","depth":"abstract","kind":"primary, fMRI and tractography","claims":{"dorsal":"Sublexical repetition was supported by a dorsal pathway from the superior temporal lobe to premotor cortex along the arcuate and superior longitudinal fascicles.","ventral":"Higher-level comprehension was mediated by a ventral pathway between the middle temporal lobe and ventrolateral prefrontal cortex, which this study assigned to the extreme capsule."}},"mandonnet2007":{"first":"Mandonnet","authors":"Mandonnet E, Nouet A, Gatignol P, Capelle L, Duffau H","year":2007,"title":"Does the left inferior longitudinal fasciculus play a role in language? A brain stimulation study","journal":"Brain","volume":"130","pages":"623-629","doi":"10.1093/brain/awl361","depth":"abstract","kind":"primary, stimulation, n = 12","claims":{"af":"Stimulating the arcuate fasciculus produced phonological paraphasias in 7 of 12 patients.","ifof":"Stimulating the inferior fronto-occipital fasciculus produced semantic paraphasias in 7 of 12 patients.","ilf":"Stimulating the inferior longitudinal fasciculus never disturbed language, and all patients recovered after partial resection of it."}},"duffau2005":{"first":"Duffau","authors":"Duffau H, Gatignol P, Mandonnet E, et al.","year":2005,"title":"New insights into the anatomo-functional connectivity of the semantic system: a study using cortico-subcortical electrostimulations","journal":"Brain","volume":"128","pages":"797-810","doi":"10.1093/brain/awh423","depth":"abstract","kind":"primary, stimulation, n = 17","claims":{"ventral":"Stimulation mapping in 17 patients supported a ventral subcortical pathway for semantics that joins posterior temporal with orbitofrontal and dorsolateral prefrontal regions and might partly correspond to the inferior fronto-occipital fasciculus.","frontal":"In frontal tumours, cortical sites involved in semantics were found in lateral orbitofrontal and dorsolateral prefrontal cortex."}},"papagno2011":{"first":"Papagno","authors":"Papagno C, Miracapillo C, Casarotti A, et al.","year":2011,"title":"What is the role of the uncinate fasciculus? Surgical removal and proper name retrieval","journal":"Brain","volume":"134","pages":"405-414","doi":"10.1093/brain/awq283","depth":"abstract","kind":"primary, n = 44","claims":{"naming":"Three months after surgery, patients whose uncinate fasciculus had been removed were impaired in naming famous faces and objects compared with patients without removal.","concept":"Retrieval of conceptual knowledge was intact."}},"catani2013":{"first":"Catani","authors":"Catani M, Mesulam MM, Jakobsen E, et al.","year":2013,"title":"A novel frontal pathway underlies verbal fluency in primary progressive aphasia","journal":"Brain","volume":"136","pages":"2619-2628","doi":"10.1093/brain/awt163","depth":"full text","kind":"primary, 35 PPA and 29 controls","claims":{"fluency":"In primary progressive aphasia, frontal aslant tract measures correlated with mean length of utterance and words per minute, and not with grammar or repetition.","uf":"Damage to the uncinate fasciculus correlated with deficits in semantic processing."}},"catani2012":{"first":"Catani","authors":"Catani M, Dell'Acqua F, Vergani F, et al.","year":2012,"title":"Short frontal lobe connections of the human brain","journal":"Cortex","volume":"48","pages":"273-291","doi":"10.1016/j.cortex.2011.12.001","depth":"abstract","kind":"primary, tractography and dissection","claims":{"fat":"The frontal aslant tract connects posterior Broca's region with the supplementary and pre-supplementary motor areas and was left-lateralised in 12 right-handed subjects."}},"fritsch2022":{"first":"Fritsch","authors":"Fritsch M, Rangus I, Nolte CH","year":2022,"title":"Thalamic aphasia: a review","journal":"Current Neurology and Neuroscience Reports","volume":"22","pages":"855-865","doi":"10.1007/s11910-022-01242-2","depth":"full text","kind":"review","claims":{"profile":"Thalamic aphasia is usually mild, with mainly lexical-semantic difficulty and often intact repetition.","nuclei":"It has been reported particularly after lesions of the left anterior and inferolateral nuclei and less often of the pulvinar.","freq":"Reported frequency after thalamic stroke ranges from 12% to 80%."}},"marien2014":{"first":"Mariën","authors":"Mariën P, Ackermann H, Adamaszek M, et al.","year":2014,"title":"Consensus paper: Language and the cerebellum: an ongoing enigma","journal":"The Cerebellum","volume":"13","pages":"386-410","doi":"10.1007/s12311-013-0540-5","depth":"full text","kind":"consensus paper","claims":{"right":"Cerebellar contributions to language are described as mainly right-sided in most right-handers, consistent with crossed connections to the left cerebral hemisphere.","open":"The authors agree that the cerebellum contributes to speech and language, and say that no definite consensus can be reached on its exact role; aphasia caused by cerebellar lesions is disputed."}},"cogan2014":{"first":"Cogan","authors":"Cogan GB, Thesen T, Carlson C, et al.","year":2014,"title":"Sensory-motor transformations for speech occur bilaterally","journal":"Nature","volume":"507","pages":"94-98","doi":"10.1038/nature12935","depth":"abstract","kind":"primary, intracranial","claims":{"bilat":"Electrodes over inferior frontal, inferior parietal, superior temporal, premotor and somatosensory cortex of both hemispheres responded during both hearing and producing words, which argues against a purely left-sided sensory-motor system."}},"tourville2008":{"first":"Tourville","authors":"Tourville JA, Reilly KJ, Guenther FH","year":2008,"title":"Neural mechanisms underlying auditory feedback control of speech","journal":"NeuroImage","volume":"39","pages":"1429-1443","doi":"10.1016/j.neuroimage.2007.09.054","depth":"full text","kind":"primary, fMRI","claims":{"comp":"Speakers compensated within a trial for an unexpected 30% shift of the first formant by about 13% of the shift (13.6% for upward and 13.0% for downward shifts).","areas":"Shifted feedback increased activity in posterior superior temporal cortex on both sides and in right ventral premotor cortex."}},"kearney2020":{"first":"Kearney","authors":"Kearney E, Nieto-Castañón A, Weerathunge HR, et al.","year":2020,"title":"A simple 3-parameter model for examining adaptation in speech and voice production","journal":"Frontiers in Psychology","volume":"10","pages":"2995","doi":"10.3389/fpsyg.2019.02995","depth":"full text","kind":"model","claims":{"model":"SimpleDIVA describes trial-to-trial adaptation with three parameters: auditory feedback gain, somatosensory feedback gain and feedforward learning rate.","max":"In the model, maximum compensation equals the auditory gain divided by the sum of the auditory and somatosensory gains.","f1":"A joint fit to several first-formant datasets gave gains of 0.18 (auditory) and 0.29 (somatosensory) and a learning rate of 0.14."}},"parrell2017":{"first":"Parrell","authors":"Parrell B, Agnew Z, Nagarajan S, Houde J, Ivry RB","year":2017,"title":"Impaired feedforward control and enhanced feedback control of speech in patients with cerebellar degeneration","journal":"Journal of Neuroscience","volume":"37","pages":"9249-9258","doi":"10.1523/JNEUROSCI.3363-16.2017","depth":"full text","figure":true,"kind":"primary, 19 patients and 14 controls","claims":{"adapt":"With a 150 Hz downward shift of the first formant, late adaptation averaged 34.7 Hz in controls and 13.9 Hz in patients with cerebellar degeneration.","wash":"In the first 10 trials after the shift ended, 22.9 Hz of adaptation remained in controls and 2.8 Hz in patients.","comp":"Within-trial compensation for unexpected shifts was larger in patients than in controls (for downward shifts about 12 against 4 Hz, read from a figure)."}},"assaneo2018":{"first":"Assaneo","authors":"Assaneo MF, Poeppel D","year":2018,"title":"The coupling between auditory and motor cortices is rate-restricted: evidence for an intrinsic speech-motor rhythm","journal":"Science Advances","volume":"4","pages":"eaao3842","doi":"10.1126/sciadv.aao3842","depth":"full text","figure":true,"kind":"primary, MEG and model","claims":{"rate":"While people listened to syllables at five rates, auditory-motor synchrony increased at 2.5, 3.5 and 4.5 syllables per second and not at 5.5 or 6.5; it was strongest at 4.5.","model":"The authors model speech-motor cortex as a Wilson-Cowan oscillator with a natural frequency close to 4.5 Hz that is driven by auditory cortex."}},"assaneo2019":{"first":"Assaneo","authors":"Assaneo MF, Ripollés P, Orpella J, et al.","year":2019,"title":"Spontaneous synchronization to speech reveals neural mechanisms facilitating language learning","journal":"Nature Neuroscience","volume":"22","pages":"627-632","doi":"10.1038/s41593-019-0353-z","depth":"full text","kind":"primary, n = 84","claims":{"groups":"When 84 people whispered along to syllables at 4.5 per second, their synchrony was bimodal: 43 high and 41 low synchronisers.","wm":"High synchronisers showed greater left-lateralisation of a white-matter cluster that was likely part of the arcuate fasciculus."}}};
+/* Rendering and interaction only. All numbers come from LanguageModel (model.js),
+ * outlines from ANATOMY (anatomy.json) and claims from REFS (refs.json). */
+(() => {
+  'use strict';
+  const M = LanguageModel, PARTS = { ...M.NODES, ...M.TRACTS };
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const STREAM = { dorsal: 'Dorsal stream', ventral: 'Ventral stream', loop: 'Subcortical loops', input: 'Sensory input' };
+  const DEPTH = { 'full text': 'full text', abstract: 'abstract only', 'not read': 'framework, not read' };
+  const refName = k => `${REFS[k].first} ${REFS[k].year}`;
+  const cite = c => { const k = c.split('.')[0]; return `<a class="cite" href="#ref-${k}">${esc(refName(k))}</a>`; };
+  const claim = c => { const [k, i] = c.split('.'); return `${esc(REFS[k].claims[i])} ${cite(c)} <span class="depth">${DEPTH[REFS[k].depth]}</span>`; };
+  const evidence = list => `<ul class="ev">${list.map(c => `<li>${claim(c)}</li>`).join('')}</ul>`;
+
+  const state = { task: 'naming', stim: 'short', t: 0, playing: false, slow: 5, mode: 'read', lesion: {}, sel: 'ifgop', preset: '' };
+  let tl, gain;
+
+  // ------------------------------------------------------------ plate
+  const VIEWS = { latL: { x: 6, y: 52, k: 4.25 }, medL: { x: 812, y: 34, k: 2.3 }, latR: { x: 812, y: 392, k: 2.3 } };
+  const px = (view, [y, z]) => {
+    const v = ANATOMY.views[view], p = VIEWS[view];
+    return [p.x + (v.horiz * y - v.x0) * p.k, p.y + (-z - v.y0) * p.k];
+  };
+  // Label side: [dx, dy, anchor]; checked for collisions by scripts/shot.mjs.
+  const LABEL = {
+    hg: [0, -17, 'middle'], stg: [16, 5, 'start'], spt: [17, 5, 'start'], smg: [16, -8, 'start'], ag: [17, 5, 'start'],
+    mtg: [0, 29, 'middle'], atl: [0, 28, 'middle'], ifgop: [-17, 5, 'end'], ifgtri: [0, 28, 'middle'], prcg: [-17, 5, 'end'],
+    vsmc: [-17, 5, 'end'], ains: [16, 5, 'start'], occ: [0, 29, 'middle'], vot: [0, 29, 'middle'], ips: [0, -18, 'middle'],
+    sma: [17, 5, 'start'], bg: [17, 5, 'start'], thal: [-17, 5, 'end'], cb: [0, 26, 'middle'], rstg: [16, 5, 'start'], rocc: [0, 28, 'middle'],
+  };
+  const smooth = p => { // Catmull-Rom through the control points
+    let d = `M${p[0].map(n => n.toFixed(1))}`;
+    for (let i = 0; i < p.length - 1; i++) {
+      const a = p[i - 1] || p[i], b = p[i], c = p[i + 1], e = p[i + 2] || c;
+      d += `C${[b[0] + (c[0] - a[0]) / 6, b[1] + (c[1] - a[1]) / 6, c[0] - (e[0] - b[0]) / 6, c[1] - (e[1] - b[1]) / 6, c[0], c[1]].map(n => n.toFixed(1))}`;
+    }
+    return d;
+  };
+  const tractPath = id => {
+    const t = M.TRACTS[id];
+    if (id !== 'spl') return smooth(t.pts.map(p => px(t.view, p)));
+    const a = px('latR', M.NODES.rocc.pos), b = px('latL', M.NODES.vot.pos);
+    return `M${a}C${a[0] - 90},${a[1] + 30} ${b[0] + 150},${b[1] + 70} ${b}`;
+  };
+
+  function drawPlate() {
+    const A = ANATOMY.views, view = (id, title, left, right) => {
+      const p = VIEWS[id], v = A[id], w = v.w * p.k;
+      return `<text class="vtitle" x="${p.x + 4}" y="${p.y - 14}">${title}</text>
+        <text class="orient" x="${p.x + 4}" y="${p.y + v.h * p.k * (id === 'latL' ? .12 : .1)}">${left}</text>
+        <text class="orient" x="${p.x + w - 4}" y="${p.y + v.h * p.k * (id === 'latL' ? .12 : .1)}" text-anchor="end">${right}</text>
+        <g transform="translate(${p.x} ${p.y}) scale(${p.k})"><path class="outline" d="${v.outline}"/>${v.wall ? `<path class="wall" d="${v.wall}"/>` : ''}<path class="sulci" d="${v.sulci}"/><path class="deep" d="${v.deep}"/></g>`;
+    };
+    const cb = px('medL', [-61, -39]);
+    const tracts = Object.entries(M.TRACTS).map(([id, t]) => {
+      const d = tractPath(id);
+      return `<g class="tract s-${t.stream}" data-id="${id}" tabindex="0" role="button" aria-label="${esc(t.name)}"><title>${esc(t.name)}</title>
+        <path class="hit" d="${d}"/><path class="base" d="${d}"/><path class="flow" d="${d}"/></g>`;
+    }).join('');
+    const nodes = Object.entries(M.NODES).map(([id, n]) => {
+      const [x, y] = px(n.view, n.pos), [dx, dy, an] = LABEL[id], lines = id === 'ifgtri' ? ['Pars triangularis', '/ orbitalis'] : [n.short];
+      return `<g class="node s-${n.stream}${n.buried ? ' buried' : ''}" data-id="${id}" tabindex="0" role="button" aria-label="${esc(n.name)}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><title>${esc(n.name)}</title>
+        <circle class="halo" r="24" fill="url(#h-${n.stream})"/><circle class="hit" r="15"/><circle class="disc" r="10"/><circle class="core" r="10"/>
+        <path class="cross" d="M-7-7 7 7M7-7-7 7"/><path class="half" d="M-7 7 7-7"/>
+        <text class="label" x="${dx}" y="${dy}" text-anchor="${an}">${lines.map((l, i) => `<tspan x="${dx}" dy="${i ? 17 : 0}">${esc(l)}</tspan>`).join('')}</text></g>`;
+    }).join('');
+    const fat = px('latL', [10, 71]);
+    $('plate').innerHTML = `<defs>${Object.keys(STREAM).map(s => `<radialGradient id="h-${s}" class="s-${s}"><stop offset="0" stop-color="var(--c)" stop-opacity=".75"/><stop offset="1" stop-color="var(--c)" stop-opacity="0"/></radialGradient>`).join('')}</defs>
+      ${view('latL', 'Left hemisphere, lateral', 'anterior', 'posterior')}${view('medL', 'Left hemisphere, medial', 'posterior', 'anterior')}${view('latR', 'Right hemisphere, lateral', 'posterior', 'anterior')}
+      <ellipse class="outline" cx="${cb[0]}" cy="${cb[1]}" rx="${26 * 2.3}" ry="${17 * 2.3}"/>
+      ${tracts}<text class="orient" x="${fat[0] - 8}" y="${fat[1] - 6}" text-anchor="end">to SMA</text>${nodes}`;
+    $('plate').querySelectorAll('.node,.tract').forEach(el => {
+      const act = () => pick(el.dataset.id, state.mode === 'lesion');
+      el.addEventListener('click', act);
+      el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act(); } });
+    });
+    $('tractList').innerHTML = Object.entries(M.TRACTS).map(([id, t]) => `<button type="button" class="chip s-${t.stream}" data-id="${id}"><i></i>${esc(t.short)}</button>`).join('');
+    $('tractList').querySelectorAll('button').forEach(b => b.addEventListener('click', () => pick(b.dataset.id, state.mode === 'lesion')));
+  }
+
+  /** Cycle a lesion: none -> full -> half -> none. */
+  function pick(id, lesion) {
+    state.sel = id;
+    if (lesion) { const v = state.lesion[id] || 0; setLesion(id, v === 0 ? 1 : v === 1 ? .5 : 0); }
+    drawCard(); markSelection();
+  }
+  function setLesion(id, v) {
+    if (v) state.lesion[id] = v; else delete state.lesion[id];
+    state.preset = ''; refreshLesion();
+  }
+  function markSelection() {
+    document.querySelectorAll('[data-id]').forEach(el => {
+      const l = state.lesion[el.dataset.id] || 0;
+      el.classList.toggle('sel', el.dataset.id === state.sel);
+      el.classList.toggle('full', l === 1); el.classList.toggle('part', l > 0 && l < 1);
+    });
+  }
+
+  function paint() { // everything that depends on the time cursor
+    const flows = M.flows(tl, gain, state.lesion, state.t);
+    $('plate').querySelectorAll('.node').forEach(el => {
+      const a = M.activity(tl, gain, el.dataset.id, state.t);
+      el.querySelector('.halo').style.opacity = a.toFixed(3);
+      el.querySelector('.halo').setAttribute('r', (13 + 17 * a).toFixed(1));
+      el.querySelector('.core').style.opacity = a.toFixed(3);
+    });
+    $('plate').querySelectorAll('.tract').forEach(el => {
+      const f = flows[el.dataset.id], p = el.querySelector('.flow');
+      p.style.opacity = f ? f.level.toFixed(3) : 0;
+      if (f) p.style.strokeDashoffset = (-f.dir * state.t * .28).toFixed(1);
+    });
+    const s = M.stageAt(tl, state.t);
+    $('stage').innerHTML = s ? `<b>${esc(s.name)}</b> ${s.t0}–${s.t1} ms ${cite(s.src)}` : `<b>Before the first stage</b>`;
+    $('clock').textContent = `${Math.round(state.t)} ms`;
+    $('scrub').value = state.t;
+    const c = $('cursor'); if (c && lanes) { const x = lanes.x(state.t); c.setAttribute('x1', x); c.setAttribute('x2', x); }
+  }
+
+  // ------------------------------------------------------------ player
+  let last = 0;
+  function tick(now) {
+    if (!state.playing) return;
+    state.t = Math.min(tl.T, state.t + (now - last) / state.slow); last = now;
+    paint();
+    if (state.t >= tl.T) play(false); else requestAnimationFrame(tick);
+  }
+  function play(on) {
+    state.playing = on; $('play').textContent = on ? 'Pause' : 'Play';
+    if (on) { if (state.t >= tl.T) state.t = 0; last = performance.now(); requestAnimationFrame(tick); }
+  }
+  function setTask() {
+    const T = M.TASKS[state.task];
+    if (!(state.stim in T.stimuli)) state.stim = Object.keys(T.stimuli)[0];
+    $('stim').innerHTML = Object.entries(T.stimuli).map(([k, n]) => `<option value="${k}"${k === state.stim ? ' selected' : ''}>${esc(n)}</option>`).join('');
+    tl = M.timeline(state.task, state.stim);
+    gain = M.relativeGains(tl, state.lesion);
+    state.t = Math.min(state.t, tl.T); $('scrub').max = tl.T;
+    $('prompt').textContent = `${T.prompt} Time 0: ${tl.zero}.`;
+    $('taskNote').innerHTML = `<p>${esc(tl.note)}</p>${evidence(M.EXTRA_EV[state.task])}`;
+    drawLanes(); drawEventTable(); paint();
+  }
+
+  // ------------------------------------------------------------ charts
+  const line = (pts, x, y) => pts.map((p, i) => `${i ? 'L' : 'M'}${x(p[0]).toFixed(1)},${y(p[1]).toFixed(1)}`).join('');
+  const ticks = (lo, hi, n) => { const raw = (hi - lo) / n, m = 10 ** Math.floor(Math.log10(raw)), s = [1, 2, 5, 10].map(k => k * m).find(k => k >= raw), o = []; for (let v = Math.ceil(lo / s) * s; v <= hi + 1e-9; v += s) o.push(Math.round(v * 1e6) / 1e6); return o; };
+  const tip = $('tip');
+  function showTip(e, html) {
+    tip.innerHTML = html; tip.hidden = false;
+    const w = tip.offsetWidth, W = document.documentElement.clientWidth;
+    tip.style.left = `${Math.max(6, Math.min(W - w - 6, e.clientX + 14))}px`; tip.style.top = `${e.clientY + 16}px`;
+  }
+  const hideTip = () => { tip.hidden = true; };
+
+  let lanes = null;
+  function drawLanes() {
+    const W = $('lanes').clientWidth, narrow = W < 560, left = narrow ? 118 : 200, rowH = 27, top = 30;
+    const first = {}; for (const e of tl.events) first[e.node] = Math.min(first[e.node] ?? 1e9, e.on);
+    const order = Object.keys(first).sort((a, b) => first[a] - first[b]), H = top + order.length * rowH, full = H + 46;
+    const x = t => left + (W - left - 14) * t / tl.T, base = i => top + (i + 1) * rowH - 4, h = rowH - 7;
+    const damaged = Object.keys(state.lesion).length > 0, g0 = M.relativeGains(tl), step = tl.T / 220;
+    const curve = (g, n, i) => { const p = []; for (let t = 0; t <= tl.T + 1e-6; t += step) p.push([t, M.activity(tl, g, n, t)]); return line(p, x, v => base(i) - v * h); };
+    const short = n => narrow ? ({ ifgtri: 'P. triang./orb.', ifgop: 'P. opercularis', vsmc: 'Face SM', atl: 'Ant. temporal', mtg: 'Mid. temporal', vot: 'Word form', smg: 'Supramarg.', bg: 'Basal ganglia' }[n] || M.NODES[n].short) : n === 'ifgtri' ? 'Pars triang. / orbitalis' : M.NODES[n].short;
+    let s = tl.stages.map((b, i) => `<rect class="band${i % 2 ? ' odd' : ''}" x="${x(b.t0)}" y="${top - 6}" width="${x(b.t1) - x(b.t0)}" height="${H - top + 6}"/><text class="tick" x="${(x(b.t0) + x(b.t1)) / 2}" y="${top - 12}" text-anchor="middle">${i + 1}</text>`).join('');
+    order.forEach((n, i) => {
+      const cls = `s-${M.NODES[n].stream}`;
+      s += `<line class="grid" x1="${left}" x2="${W - 14}" y1="${base(i)}" y2="${base(i)}"/><text class="lane" x="${left - 10}" y="${base(i) - 3}" text-anchor="end">${esc(short(n))}</text>`;
+      if (damaged) s += `<path class="ghost" d="${curve(g0, n, i)}"/>`;
+      const d = curve(gain, n, i);
+      s += `<g class="${cls}"><path class="fillarea" d="${d}L${x(tl.T)},${base(i)}L${x(0)},${base(i)}Z"/><path class="trace" d="${d}"/>${tl.events.filter(e => e.node === n && gain[e.id] > .05).map(e => {
+        const cy = base(i) - M.activity(tl, gain, n, e.pk) * h; return `<circle class="pk ${e.basis}" cx="${x(e.pk)}" cy="${cy.toFixed(1)}" r="4"/>`; }).join('')}</g>`;
+    });
+    tl.marks.forEach((m, i) => { s += `<line class="mark" x1="${x(m.t)}" x2="${x(m.t)}" y1="${top - 6}" y2="${H + 4}"/>`; if (!narrow || i === tl.marks.length - 1) s += `<text class="tick" x="${x(m.t)}" y="${H + 38}" text-anchor="${m.t / tl.T > .85 ? 'end' : 'middle'}">${esc(m.name)}</text>`; });
+    ticks(0, tl.T, narrow ? 4 : 7).forEach(v => { s += `<text class="tick" x="${x(v)}" y="${H + 18}" text-anchor="${v === tl.T ? 'end' : 'middle'}">${v}${v === 0 ? ' ms' : ''}</text>`; });
+    s += `<line id="cursor" x1="0" x2="0" y1="${top - 6}" y2="${H + 4}"/><rect id="laneHit" x="${left}" y="0" width="${W - left - 14}" height="${full}" fill="transparent"/>`;
+    $('lanes').innerHTML = `<svg width="${W}" height="${full}" role="img" aria-label="Activity over time, one lane per area">${s}</svg>`;
+    lanes = { x };
+    const hit = $('laneHit'), at = e => Math.max(0, Math.min(tl.T, (e.clientX - hit.getBoundingClientRect().left) / (W - left - 14) * tl.T));
+    let drag = false;
+    hit.addEventListener('pointerdown', e => { drag = true; play(false); state.t = at(e); paint(); });
+    window.onpointerup = () => { drag = false; };
+    hit.addEventListener('pointermove', e => {
+      if (drag) { state.t = at(e); paint(); }
+      const i = Math.floor((e.clientY - $('lanes').getBoundingClientRect().top - top) / rowH), n = order[i]; if (!n) return hideTip();
+      const t = at(e), evs = tl.events.filter(v => v.node === n), v = evs.reduce((a, b) => Math.abs(b.pk - t) < Math.abs(a.pk - t) ? b : a);
+      showTip(e, `<b>${esc(M.NODES[n].name)}</b><br>${Math.round(t)} ms. Nearest peak ${v.pk} ms, ${v.basis}${v.src ? `, ${esc(refName(v.src.split('.')[0]))}` : ''}.`);
+    });
+    hit.addEventListener('pointerleave', hideTip);
+    $('stageKey').innerHTML = tl.stages.map((b, i) => `<li><span>${i + 1}</span> ${esc(b.name)}, ${b.t0}–${b.t1} ms</li>`).join('');
+  }
+  function drawEventTable() {
+    $('events').innerHTML = `<table><thead><tr><th>Area</th><th>Onset</th><th>Peak</th><th>Timing</th><th>Source</th><th>How it was set</th></tr></thead><tbody>${tl.events.map(e =>
+      `<tr><td>${esc(M.NODES[e.node].short)}</td><td class="n">${e.on}</td><td class="n">${e.pk}</td><td>${e.basis}</td><td>${e.src ? cite(e.src) : 'none'}</td><td>${esc(e.how || 'As given in the paper.')}</td></tr>`).join('')}</tbody></table>`;
+  }
+
+  // ------------------------------------------------------------ notes card
+  function drawCard() {
+    const id = state.sel, p = PARTS[id], node = id in M.NODES, l = state.lesion[id] || 0;
+    $('card').innerHTML = `<p class="kicker s-${p.stream}"><i></i>${STREAM[p.stream]}${p.buried ? ', buried' : ''}</p><h3>${esc(p.name)}</h3>
+      <dl>${node ? `<dt>Area</dt><dd>${esc(p.ba)}</dd><dt>Side</dt><dd>${esc(p.side)}</dd><dt>Where</dt><dd>${esc(p.where)}</dd><dt>Drawn at</dt><dd>${esc(p.at)}</dd>` : `<dt>Connects</dt><dd>${esc(p.links)}</dd><dt>Drawn as</dt><dd>schematic course, not a tractogram</dd>`}<dt>Role</dt><dd>${esc(p.role)}</dd></dl>
+      <h4>Evidence</h4>${evidence(p.ev)}<h4>Damage</h4><p>${esc(p.damage)}</p>
+      <div class="seg" role="group" aria-label="Lesion size">${[[0, 'Intact'], [.5, 'Half lesion'], [1, 'Full lesion']].map(([v, n]) => `<button type="button" data-v="${v}" aria-pressed="${l === v}">${n}</button>`).join('')}</div>`;
+    $('card').querySelectorAll('[data-v]').forEach(b => b.addEventListener('click', () => { setLesion(id, +b.dataset.v); drawCard(); }));
+  }
+
+  // ------------------------------------------------------------ lesion lab
+  const word = v => v >= .95 ? 'spared' : v >= .6 ? 'mildly reduced' : v >= .25 ? 'reduced' : 'lost or nearly lost';
+  function refreshLesion() {
+    gain = M.relativeGains(tl, state.lesion);
+    const c = M.classify(state.lesion), ids = Object.keys(state.lesion), P = M.PRESETS[state.preset];
+    $('preset').value = state.preset;
+    document.querySelectorAll('#presets button').forEach(b => b.setAttribute('aria-pressed', b.dataset.p === state.preset));
+    $('lesionLine').innerHTML = ids.length ? `Lesion pattern: <b>${esc(c.name)}</b> <a href="#lesion">details</a>` : 'No lesion.';
+    $('syndrome').textContent = c.name;
+    $('why').innerHTML = !ids.length ? 'Choose a preset, or switch the plate to lesion mode and click areas and tracts.'
+      : c.row ? `Fluency ${c.scores.fluency}, comprehension ${c.scores.comprehension}, repetition ${c.scores.repetition} and naming ${c.scores.naming} fall in the ${esc(c.row.name)} row of Table II in ${cite('kertesz1974.table')}.${c.aos ? ' The planning score is below 5, which this page labels apraxia of speech.' : ''}`
+      : c.id === 'aos' ? 'The language scores are outside the aphasia ranges and the planning score is below 5. The cut-off of 5 is ours.'
+      : c.id === 'alexia' ? 'The language scores are outside the aphasia ranges and the reading score is below 5. The cut-off of 5 is ours.'
+      : c.id === 'none' ? 'All scores stay outside the aphasia ranges, and planning and reading stay at 5 or above.' : 'The scores do not fit any row of the table. Real patients are often unclassifiable too.';
+    $('presetNote').innerHTML = P ? `${esc(P.note)} ${P.src.map(cite).join(', ')}` : '';
+    $('lesionList').innerHTML = ids.length ? ids.map(id => `<button type="button" class="chip s-${PARTS[id].stream}" data-r="${id}" title="Remove this lesion"><i></i>${esc(PARTS[id].short)}, ${state.lesion[id] === 1 ? 'full' : 'half'} ×</button>`).join('') : '<span class="muted">none</span>';
+    $('lesionList').querySelectorAll('button').forEach(b => b.addEventListener('click', () => { setLesion(b.dataset.r, 0); drawCard(); }));
+    const s = c.scores;
+    $('profile').innerHTML = Object.entries(M.DOMAINS).map(([d, n]) => `<div class="bar"><span>${n}</span><div class="track"><div style="width:${s[d] * 10}%"></div></div><span class="n">${s[d]}</span></div>`).join('');
+    $('outputs').innerHTML = `<table><thead><tr><th>Task</th><th>Stimulus</th><th>Output</th></tr></thead><tbody>${Object.entries(M.TASKS).flatMap(([k, T]) => Object.entries(T.stimuli).map(([q, n], i) =>
+      `<tr><td>${i ? '' : esc(T.name)}</td><td>${esc(n)}</td><td>${word(M.relativeGains(M.timeline(k, q), state.lesion)[T.output])}</td></tr>`)).join('')}</tbody></table>`;
+    markSelection(); drawLanes(); paint();
+  }
+  function setPreset(id) { state.lesion = id ? { ...M.PRESETS[id].lesion } : {}; state.preset = id; refreshLesion(); drawCard(); }
+
+  // ------------------------------------------------------------ labs
+  /** Line chart. series: [{pts, cls, name}], dots: [{x,y,name}] */
+  function chart(el, { series, dots = [], bands = [], xlab, ylab, x0, x1, y0, y1, H = 270, fmt, xt = 6 }) {
+    const W = el.clientWidth, L = 52, B = 44, T = 14, R = 14, x = v => L + (W - L - R) * (v - x0) / (x1 - x0), y = v => T + (H - T - B) * (1 - (v - y0) / (y1 - y0));
+    el.innerHTML = `<svg width="${W}" height="${H}" role="img" aria-label="${esc(ylab)} against ${esc(xlab)}">
+      ${bands.map(b => `<rect class="band odd" x="${x(b[0])}" y="${T}" width="${x(b[1]) - x(b[0])}" height="${H - T - B}"/><text class="tick" x="${x(b[0]) + 6}" y="${T + 15}">${esc(b[2])}</text>`).join('')}
+      ${ticks(y0, y1, 5).map(v => `<line class="grid${v === 0 ? ' zero' : ''}" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/><text class="tick" x="${L - 8}" y="${y(v) + 5}" text-anchor="end">${v}</text>`).join('')}
+      ${ticks(x0, x1, W < 480 ? 4 : xt).map(v => `<text class="tick" x="${x(v)}" y="${H - B + 19}" text-anchor="middle">${v}</text>`).join('')}
+      <text class="tick" x="${(L + W - R) / 2}" y="${H - 5}" text-anchor="middle">${esc(xlab)}</text>
+      ${series.map(s => `<path class="series ${s.cls || ''}" d="${line(s.pts, x, y)}"/>`).join('')}
+      ${dots.map(d => `<circle class="dot ${d.cls || ''}" cx="${x(d.x)}" cy="${y(d.y)}" r="5"/>`).join('')}
+      <line class="cross-x" y1="${T}" y2="${H - B}" hidden/><rect class="hit" x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}" fill="transparent"/></svg>`;
+    const hit = el.querySelector('.hit'), cx = el.querySelector('.cross-x');
+    hit.addEventListener('pointermove', e => {
+      const v = x0 + (e.clientX - hit.getBoundingClientRect().left) / (W - L - R) * (x1 - x0);
+      cx.removeAttribute('hidden'); cx.setAttribute('x1', x(v)); cx.setAttribute('x2', x(v));
+      showTip(e, fmt(v, s => s.pts.reduce((a, b) => Math.abs(b[0] - v) < Math.abs(a[0] - v) ? b : a)));
+    });
+    hit.addEventListener('pointerleave', () => { cx.setAttribute('hidden', ''); hideTip(); });
+  }
+  const slider = (id, label, min, max, step, value, unit = '') => `<label class="slider" for="${id}"><span>${label}</span><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${value}"><output id="${id}-o">${value}${unit}</output></label>`;
+
+  const diva = { ...M.DIVA_PRESETS.control, size: -150, plan: 'abrupt', preset: 'control' };
+  const PLANS = { abrupt: M.PARRELL_PHASES, gradual: [30, 30, 60, 50] };
+  function drawDiva() {
+    const phases = PLANS[diva.plan], pert = M.schedule(phases, diva.size), run = M.simpleDiva({ ...diva, pert }), sgn = diva.size > 0 ? -1 : 1;
+    const pr = M.adaptationProbes(diva, phases, diva.size), end = phases[0] + phases[1] + phases[2], pts = run.produced.map((v, i) => [i + 1, sgn * v]);
+    const standard = diva.plan === 'abrupt' && Math.abs(diva.size) === 150 && diva.size < 0, hi = Math.max(50, ...pts.map(p => p[1])) * 1.1;
+    const dots = standard ? [{ x: end - 4.5, y: 34.7 }, { x: end + 5.5, y: 22.9 }, { x: end - 4.5, y: 13.9, cls: 'open' }, { x: end + 5.5, y: 2.8, cls: 'open' }] : [];
+    chart($('divaChart'), { series: [{ pts }], dots, bands: [[phases[0], end, W => W, 0]].map(b => [b[0], b[1], `feedback shifted by ${String(diva.size).replace('-', '−')} Hz`]), x0: 0, x1: pert.length, y0: Math.min(0, ...pts.map(p => p[1])), y1: hi, xlab: 'trial', ylab: 'Change in produced first formant (Hz)', H: 300,
+      fmt: (v, near) => { const p = near({ pts }); return `Trial ${p[0]}: ${p[1].toFixed(1)} Hz against the shift`; } });
+    $('divaKey').hidden = !standard;
+    $('divaOut').innerHTML = `<table><thead><tr><th>Measure (Hz)</th><th>Model</th><th>Controls</th><th>Cerebellar</th></tr></thead><tbody>
+      <tr><td>Last 10 shifted trials</td><td class="n">${(sgn * pr.late).toFixed(1)}</td><td class="n">34.7</td><td class="n">13.9</td></tr>
+      <tr><td>First 10 trials afterwards</td><td class="n">${(sgn * pr.washout).toFixed(1)}</td><td class="n">22.9</td><td class="n">2.8</td></tr>
+      <tr><td>Within one trial</td><td class="n">${Math.abs(pr.single).toFixed(1)}</td><td class="n">about 4</td><td class="n">about 12</td></tr></tbody></table>
+      <p class="small">Published values: ${cite('parrell2017.adapt')}, abrupt shift of −150 Hz. Within-trial values were read from a figure. Ceiling on compensation, α<sub>A</sub> / (α<sub>A</sub> + α<sub>S</sub>): ${Math.round(100 * M.maxCompensation(diva))}% of the shift.</p>`;
+    for (const k of ['aA', 'aS', 'lambda', 'size']) { $(`d-${k}`).value = diva[k]; $(`d-${k}-o`).textContent = k === 'size' ? `${diva[k]} Hz` : diva[k].toFixed(3); }
+    document.querySelectorAll('#divaPresets button').forEach(b => b.setAttribute('aria-pressed', b.dataset.p === diva.preset));
+  }
+
+  const osc = { rate: 4.5, tau: M.WC.tau, k: M.WC.k };
+  let curveKey = '', curve = [];
+  function drawOsc() {
+    const par = { tau: osc.tau, k: osc.k }, key = JSON.stringify(par);
+    if (key !== curveKey) { curve = M.resonance(par, 1, 9, .25); curveKey = key; }
+    const run = M.oscillator(osc.rate, par, 3.5, .004), keep = run.t.map((t, i) => [t, i]).filter(([t]) => t >= .5);
+    const motor = keep.map(([t, i]) => [t, run.motor[i]]), audio = keep.map(([t, i]) => [t, run.audio[i]]);
+    const m = motor.map(p => p[1]), pad = .02;
+    chart($('oscAudio'), { series: [{ pts: audio, cls: 'quiet' }], x0: .5, x1: 3.5, y0: -.6, y1: .6, H: 130, xlab: 'time (s)', ylab: 'Auditory input', fmt: (v, near) => `Input ${near({ pts: audio })[1].toFixed(2)} at ${v.toFixed(2)} s` });
+    chart($('oscMotor'), { series: [{ pts: motor }], x0: .5, x1: 3.5, y0: Math.min(-.1, Math.min(...m) - pad), y1: Math.max(.1, Math.max(...m) + pad), H: 200, xlab: 'time (s)', ylab: 'Motor signal', fmt: (v, near) => `Motor signal ${near({ pts: motor })[1].toFixed(3)} at ${v.toFixed(2)} s` });
+    const top = curve.reduce((a, b) => b[1] > a[1] ? b : a), here = M.responseAmplitude(osc.rate, par);
+    chart($('oscCurve'), { series: [{ pts: curve }], dots: [{ x: osc.rate, y: here }], x0: 1, x1: 9, y0: 0, y1: Math.max(.08, top[1] * 1.15), H: 230, xlab: 'syllables per second', ylab: 'Motor response amplitude', xt: 8, fmt: (v, near) => { const p = near({ pts: curve }); return `${p[0]} per s: amplitude ${p[1].toFixed(3)}`; } });
+    $('oscOut').innerHTML = `<p>Strongest response near <b>${top[0].toFixed(1)} per second</b>. Published: about 4.5 ${cite('assaneo2018.model')}.</p>`;
+    $('oscMeg').innerHTML = `<table><thead><tr><th>Syllables per second</th>${M.RATES.map(f => `<th class="n">${f}</th>`).join('')}</tr></thead><tbody>
+      <tr><td>Model amplitude</td>${M.RATES.map(f => `<td class="n">${M.responseAmplitude(f, par).toFixed(3)}</td>`).join('')}</tr>
+      <tr><td>Measured rise in synchrony, %</td>${M.MEG_PLV.map(v => `<td class="n">≈${v}</td>`).join('')}</tr></tbody></table>`;
+    $('o-rate-o').textContent = `${osc.rate.toFixed(1)} /s`; $('o-tau-o').textContent = `${osc.tau} ms`; $('o-k-o').textContent = osc.k.toFixed(2);
+    for (const k in osc) $(`o-${k}`).value = osc[k];
+    document.querySelectorAll('#oscPresets button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.tau === osc.tau));
+  }
+
+  function initLabs() {
+    $('divaSliders').innerHTML = slider('d-aA', 'Auditory feedback gain, α<sub>A</sub>', 0, 1, .001, diva.aA) + slider('d-aS', 'Somatosensory feedback gain, α<sub>S</sub>', 0, 1, .001, diva.aS) + slider('d-lambda', 'Learning rate, λ', 0, 1, .001, diva.lambda) + slider('d-size', 'Size of the shift', -300, 300, 10, diva.size, ' Hz');
+    for (const k of ['aA', 'aS', 'lambda', 'size']) $(`d-${k}`).addEventListener('input', e => { diva[k] = +e.target.value; if (k !== 'size') diva.preset = ''; drawDiva(); });
+    $('divaPresets').innerHTML = Object.entries(M.DIVA_PRESETS).map(([k, p]) => `<button type="button" data-p="${k}">${esc(p.name)}</button>`).join('');
+    $('divaPresets').querySelectorAll('button').forEach(b => b.addEventListener('click', () => { const { aA, aS, lambda } = M.DIVA_PRESETS[b.dataset.p]; Object.assign(diva, { aA, aS, lambda, preset: b.dataset.p }); drawDiva(); }));
+    $('divaPlan').addEventListener('change', e => { diva.plan = e.target.value; drawDiva(); });
+    $('divaEv').innerHTML = evidence(M.EXTRA_EV.diva);
+    $('oscSliders').innerHTML = slider('o-rate', 'Syllable rate', 1, 9, .1, osc.rate) + slider('o-tau', 'Time constant, τ', 30, 90, 1, osc.tau) + slider('o-k', 'Auditory-motor coupling, k', 0, 1.5, .05, osc.k);
+    for (const k in osc) $(`o-${k}`).addEventListener('input', e => { osc[k] = +e.target.value; drawOsc(); });
+    $('oscPresets').querySelectorAll('button').forEach(b => b.addEventListener('click', () => { osc.tau = +b.dataset.tau; osc.k = M.WC.k; drawOsc(); }));
+    $('oscEv').innerHTML = evidence(M.EXTRA_EV.oscillator);
+    drawDiva(); drawOsc();
+  }
+
+  // ------------------------------------------------------------ sources
+  function drawSources() {
+    const keys = Object.keys(REFS).sort((a, b) => REFS[a].first.localeCompare(REFS[b].first) || REFS[a].year - REFS[b].year), n = d => keys.filter(k => REFS[k].depth === d).length;
+    $('refCount').textContent = `${keys.length} references: ${n('full text')} checked against passages of the full text, ${n('abstract')} against the abstract only${n('not read') ? `, ${n('not read')} not read` : ''}.`;
+    $('refs').innerHTML = keys.map(k => { const x = REFS[k]; return `<li id="ref-${k}"><p>${esc(x.authors)} (${x.year}). ${esc(x.title)}. <i>${esc(x.journal)}</i>${x.volume ? ` ${esc(x.volume)}` : ''}${x.pages ? `:${esc(x.pages)}` : ''}. <a href="https://doi.org/${encodeURI(x.doi)}" rel="noopener">doi:${esc(x.doi)}</a> <span class="depth">${DEPTH[x.depth]}</span>${x.notice ? ` <span class="depth">${esc(x.notice)}</span>` : ''}</p>
+      <details><summary>What this page takes from it</summary><ul>${Object.values(x.claims).map(c => `<li>${esc(c)}</li>`).join('')}</ul>${x.depthNote ? `<p class="small">${esc(x.depthNote)}</p>` : ''}</details></li>`; }).join('');
+  }
+  function drawTables() {
+    const D = Object.keys(M.DOMAINS), f = v => v[0] === 0 && v[1] === 10 ? 'any' : `${v[0]}–${v[1]}`;
+    $('weights').innerHTML = `<table><thead><tr><th>Part</th>${D.map(d => `<th>${M.DOMAINS[d]}</th>`).join('')}</tr></thead><tbody>${Object.entries(M.WEIGHTS).map(([k, w]) => `<tr><td>${esc(PARTS[k].short)}</td>${D.map(d => `<td class="n">${w[d] ?? ''}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+    $('kp').innerHTML = `<table><thead><tr><th>Type</th><th>Fluency</th><th>Comprehension</th><th>Repetition</th><th>Naming</th></tr></thead><tbody>${M.KP1974.map(k => `<tr><td>${esc(k.name)}</td>${['fluency', 'comprehension', 'repetition', 'naming'].map(d => `<td class="n">${f(k[d])}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+    $('classEv').innerHTML = evidence(M.EXTRA_EV.classifier);
+  }
+
+  // ------------------------------------------------------------ start
+  $('task').innerHTML = Object.entries(M.TASKS).map(([k, t]) => `<option value="${k}">${esc(t.name)}</option>`).join('');
+  $('preset').innerHTML = `<option value="">none or custom</option>${Object.entries(M.PRESETS).map(([k, p]) => `<option value="${k}">${esc(p.name)}</option>`).join('')}`;
+  $('presets').innerHTML = Object.entries(M.PRESETS).map(([k, p]) => `<button type="button" data-p="${k}">${esc(p.name)}</button>`).join('');
+  $('presets').querySelectorAll('button').forEach(b => b.addEventListener('click', () => setPreset(b.dataset.p)));
+  $('task').addEventListener('change', e => { play(false); state.task = e.target.value; state.t = 0; setTask(); });
+  $('stim').addEventListener('change', e => { state.stim = e.target.value; setTask(); });
+  $('preset').addEventListener('change', e => setPreset(e.target.value));
+  document.querySelectorAll('.clear').forEach(b => b.addEventListener('click', () => setPreset('')));
+  $('play').addEventListener('click', () => play(!state.playing));
+  $('scrub').addEventListener('input', e => { play(false); state.t = +e.target.value; paint(); });
+  $('speed').addEventListener('change', e => { state.slow = +e.target.value; });
+  document.querySelectorAll('#mode button').forEach(b => b.addEventListener('click', () => {
+    state.mode = b.dataset.m; document.querySelectorAll('#mode button').forEach(x => x.setAttribute('aria-pressed', x === b)); $('plate').classList.toggle('lesioning', state.mode === 'lesion');
+  }));
+  $('theme').addEventListener('click', () => {
+    const dark = getComputedStyle(document.documentElement).colorScheme.includes('dark') && !getComputedStyle(document.documentElement).colorScheme.includes('light');
+    document.documentElement.dataset.theme = dark ? 'light' : 'dark';
+  });
+  // A citation link opens the reference's claims.
+  window.addEventListener('hashchange', () => { const el = document.querySelector(location.hash.startsWith('#ref-') ? location.hash : null || '#none'); if (el) el.querySelector('details').open = true; });
+  drawPlate(); drawSources(); drawTables(); setTask(); state.t = 340; drawCard(); refreshLesion(); initLabs();
+  let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { drawLanes(); paint(); drawDiva(); drawOsc(); }, 120); });
+})();
+
+</script>
+</body>
+</html>

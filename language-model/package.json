@@ -1,0 +1,12 @@
+{
+  "name": "language-model",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Interactive, literature-checked model of language in the brain",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "build": "node scripts/build.mjs",
+    "refs": "node scripts/verify_refs.mjs",
+    "shot": "node scripts/shot.mjs"
+  }
+}

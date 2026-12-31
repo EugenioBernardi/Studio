@@ -1,0 +1,1055 @@
+{
+ "_note": "One entry per reference. 'claims' holds the exact sentences shown on the page, keyed by id; model.js cites them as key.id. depth: full text = the passages carrying the claims were located and quoted from the full text (Undermind full-text reader); abstract = checked against the abstract only; not read = framework citation. 'figure' marks values read by eye from a figure.",
+ "refs": {
+  "hickok2007": {
+   "first": "Hickok",
+   "authors": "Hickok G, Poeppel D",
+   "year": 2007,
+   "title": "The cortical organization of speech processing",
+   "journal": "Nature Reviews Neuroscience",
+   "volume": "8",
+   "pages": "393-402",
+   "doi": "10.1038/nrn2113",
+   "depth": "abstract",
+   "kind": "framework",
+   "claims": {
+    "streams": "The dual-stream model assigns comprehension to a ventral stream and the mapping of speech sounds onto frontal articulatory networks to a dorsal stream.",
+    "bilateral": "In the dual-stream model the ventral stream is largely bilateral, with computational differences between the hemispheres, and the dorsal stream is strongly left-dominant."
+   }
+  },
+  "indefrey2011": {
+   "first": "Indefrey",
+   "authors": "Indefrey P",
+   "year": 2011,
+   "title": "The spatial and temporal signatures of word production components: a critical update",
+   "journal": "Frontiers in Psychology",
+   "volume": "2",
+   "pages": "255",
+   "doi": "10.3389/fpsyg.2011.00255",
+   "depth": "full text",
+   "kind": "review with meta-analysis",
+   "claims": {
+    "lemma": "In picture naming, lemma retrieval is estimated to start 200 ms after picture onset and to last 75 ms; it is assigned mainly to the left mid middle temporal gyrus (median peak 190 ms).",
+    "form": "Word-form retrieval is estimated to start at 275 ms at the latest and is assigned to the left posterior superior and middle temporal gyri (median peaks 320 and 360 ms).",
+    "syll": "Syllabification is estimated to start at 355 ms and is tentatively assigned to part of the left posterior inferior frontal gyrus (median peak 500 ms); its role there is not conclusively established.",
+    "artic": "With an assumed naming latency of 600 ms, phonetic encoding starts at 455 ms at the latest; the left ventral precentral gyrus has a median peak of 600 ms.",
+    "motor": "Articulation most likely involves the left precentral gyrus, supplementary motor area, left thalamus and cerebellum; the roles of the supplementary motor area and anterior insula are less clear.",
+    "caveat": "These timings vary with task and items and do not establish strictly serial processing."
+   }
+  },
+  "flinker2015": {
+   "first": "Flinker",
+   "authors": "Flinker A, Korzeniewska A, Shestyuk AY, et al.",
+   "year": 2015,
+   "title": "Redefining the role of Broca's area in speech",
+   "journal": "PNAS",
+   "volume": "112",
+   "pages": "2871-2875",
+   "doi": "10.1073/pnas.1414491112",
+   "depth": "full text",
+   "kind": "primary, intracranial, n = 7",
+   "claims": {
+    "stg": "During auditory word repetition, temporal cortex activity started as early as 39 ms after word onset.",
+    "broca": "During auditory word repetition, Broca's area became active within 240 ms, peaked at 340 ms, and was no longer active when speech began.",
+    "lags": "Activity in Broca's area lagged the superior temporal gyrus by about 160 ms, and motor cortex lagged Broca's area by about 241 ms.",
+    "motor": "Motor cortex was active before and during speech production.",
+    "rt": "Mean response time was 953 ms for real words and 1,054 ms for pseudowords."
+   }
+  },
+  "woolnough2022": {
+   "first": "Woolnough",
+   "authors": "Woolnough O, Donos C, Curtis A, et al.",
+   "year": 2022,
+   "title": "A spatiotemporal map of reading aloud",
+   "journal": "Journal of Neuroscience",
+   "volume": "42",
+   "pages": "5438-5450",
+   "doi": "10.1523/JNEUROSCI.2324-21.2022",
+   "depth": "full text",
+   "depthNote": "Numbers read in the 2021 preprint (10.1101/2021.05.23.445307); the published version was checked at abstract level.",
+   "kind": "primary, intracranial, n = 46",
+   "claims": {
+    "rt": "Reading aloud took 734 ms for regular words, 738 ms for exception words and 911 ms for pseudowords.",
+    "order": "Activity began in lateral occipitotemporal cortex, then mid-fusiform and intraparietal cortex, then posterior and finally anterior inferior frontal gyrus.",
+    "freq": "Word frequency affected mid-fusiform activity from about 200 ms, and intraparietal and anterior inferior frontal activity from about 425 ms.",
+    "routes": "The authors interpret the data as two parallel routes: a lexical route from mid-fusiform cortex to the inferior frontal gyrus, and a sublexical route from the intraparietal and precentral sulci to the anterior inferior frontal gyrus.",
+    "pcs": "The precentral sulcus was active before the inferior frontal gyrus and distinguished known words from pseudowords.",
+    "stg": "Superior temporal activity in this task was associated with hearing one's own voice after articulation began."
+   }
+  },
+  "halgren2002": {
+   "first": "Halgren",
+   "authors": "Halgren E, Dhond RP, Christensen N, et al.",
+   "year": 2002,
+   "title": "N400-like magnetoencephalography responses modulated by semantic context, word frequency, and lexical class in sentences",
+   "journal": "NeuroImage",
+   "volume": "17",
+   "pages": "1101-1116",
+   "doi": "10.1006/nimg.2002.1268",
+   "depth": "abstract",
+   "kind": "primary, MEG",
+   "claims": {
+    "cascade": "For incongruous endings of written sentences, differential activity began in Wernicke's area at about 250 ms and spread to anterior temporal sites (270 ms), Broca's area (300 ms), dorsolateral prefrontal cortex (320 ms) and anterior orbital cortex (370 ms).",
+    "right": "The effect was exclusively left-sided until after 370 ms, when right anterior temporal and orbital cortices joined.",
+    "peak": "The magnetic N400 peaked at about 450 ms."
+   }
+  },
+  "kutas2011": {
+   "first": "Kutas",
+   "authors": "Kutas M, Federmeier KD",
+   "year": 2011,
+   "title": "Thirty years and counting: finding meaning in the N400 component of the event-related brain potential (ERP)",
+   "journal": "Annual Review of Psychology",
+   "volume": "62",
+   "pages": "621-647",
+   "doi": "10.1146/annurev.psych.093008.131123",
+   "depth": "full text",
+   "kind": "review",
+   "claims": {
+    "window": "The N400 effect is a negativity between 200 and 600 ms, largest over centro-parietal sites, evoked by written, spoken and signed words among other meaningful stimuli.",
+    "spread": "MEG places its sources in a sequence: posterior left superior temporal gyrus from about 250 ms, left temporal lobe by 365 ms, then right anterior temporal and both frontal lobes at 370-500 ms."
+   }
+  },
+  "osterhout1993": {
+   "first": "Osterhout",
+   "authors": "Osterhout L, Holcomb PJ",
+   "year": 1993,
+   "title": "Event-related potentials and syntactic anomaly: evidence of anomaly detection during the perception of continuous speech",
+   "journal": "Language and Cognitive Processes",
+   "volume": "8",
+   "pages": "413-437",
+   "doi": "10.1080/01690969308407584",
+   "depth": "full text",
+   "kind": "primary, ERP, n = 24",
+   "claims": {
+    "p600": "In spoken sentences, syntactically anomalous auxiliary verbs elicited a posterior positivity (P600) that began within 300-500 ms and was reliable at 500-800 ms."
+   }
+  },
+  "gonda2020": {
+   "first": "Gonda",
+   "authors": "Gonda S, Tarrasch R, Ben Shalom D",
+   "year": 2020,
+   "title": "The functional significance of the P600",
+   "journal": "Medicine",
+   "volume": "99",
+   "pages": "e23116",
+   "doi": "10.1097/MD.0000000000023116",
+   "depth": "abstract",
+   "kind": "primary, ERP source localisation",
+   "claims": {
+    "source": "One source-localisation study placed the P600 to agreement violations in the temporal lobe; the authors doubt that the P600 has a single source across paradigms."
+   }
+  },
+  "tarkiainen1999": {
+   "first": "Tarkiainen",
+   "authors": "Tarkiainen A, Helenius P, Hansen PC, Cornelissen PL, Salmelin R",
+   "year": 1999,
+   "title": "Dynamics of letter string perception in the human occipitotemporal cortex",
+   "journal": "Brain",
+   "volume": "122",
+   "pages": "2119-2132",
+   "doi": "10.1093/brain/122.11.2119",
+   "depth": "abstract",
+   "kind": "primary, MEG, n = 12",
+   "claims": {
+    "early": "A response about 100 ms after letter strings arose around V1 and did not depend on stimulus content.",
+    "letters": "A left-dominant inferior occipitotemporal response at about 150 ms preferred letter strings, and its strength and timing correlated with reading speed."
+   }
+  },
+  "cohen2000": {
+   "first": "Cohen",
+   "authors": "Cohen L, Dehaene S, Naccache L, et al.",
+   "year": 2000,
+   "title": "The visual word form area: spatial and temporal characterization of an initial stage of reading in normal subjects and posterior split-brain patients",
+   "journal": "Brain",
+   "volume": "123",
+   "pages": "291-307",
+   "doi": "10.1093/brain/123.2.291",
+   "depth": "abstract",
+   "kind": "primary, fMRI and ERP, 5 controls and 2 patients",
+   "claims": {
+    "early": "Early visual processing, with a negative wave at 150-160 ms, was strictly contralateral to the stimulated visual field.",
+    "vwfa": "A left mid-fusiform response at 180-200 ms was the same whichever visual field the word appeared in.",
+    "callosum": "In two patients with posterior callosal lesions, this left-hemisphere system was activated only by words in the right visual field."
+   }
+  },
+  "thesen2012": {
+   "first": "Thesen",
+   "authors": "Thesen T, McDonald CR, Carlson C, et al.",
+   "year": 2012,
+   "title": "Sequential then interactive processing of letters and words in the left fusiform gyrus",
+   "journal": "Nature Communications",
+   "volume": "3",
+   "pages": "1284",
+   "doi": "10.1038/ncomms2220",
+   "depth": "full text",
+   "kind": "primary, fMRI, MEG and intracranial",
+   "claims": {
+    "timing": "Letter-selective MEG responses peaked at 160 ms in the posterior fusiform gyrus and word-selective responses at 225 ms just in front of it."
+   }
+  },
+  "woolnough2021": {
+   "first": "Woolnough",
+   "authors": "Woolnough O, Donos C, Rollo PS, et al.",
+   "year": 2021,
+   "title": "Spatiotemporal dynamics of orthographic and lexical processing in the ventral visual pathway",
+   "journal": "Nature Human Behaviour",
+   "volume": "5",
+   "pages": "389-398",
+   "doi": "10.1038/s41562-020-00982-w",
+   "depth": "full text",
+   "kind": "primary, intracranial, n = 35",
+   "claims": {
+    "back": "Intracranial recordings found word selectivity first in mid-fusiform cortex (about 250 ms) and later in more posterior visual areas, the reverse of a purely posterior-to-anterior sequence.",
+    "stim": "Direct electrical stimulation of mid-fusiform cortex caused reading arrest."
+   }
+  },
+  "gaillard2006": {
+   "first": "Gaillard",
+   "authors": "Gaillard R, Naccache L, Pinel P, et al.",
+   "year": 2006,
+   "title": "Direct intracranial, fMRI, and lesion evidence for the causal role of left inferotemporal cortex in reading",
+   "journal": "Neuron",
+   "volume": "50",
+   "pages": "191-204",
+   "doi": "10.1016/j.neuron.2006.03.031",
+   "depth": "abstract",
+   "kind": "primary, single case",
+   "claims": {
+    "lesion": "In one patient, removing a small part of word-responsive left occipitotemporal cortex caused a marked reading deficit while recognition of other visual categories stayed intact."
+   }
+  },
+  "damasio1983": {
+   "first": "Damasio",
+   "authors": "Damasio AR, Damasio H",
+   "year": 1983,
+   "title": "The anatomic basis of pure alexia",
+   "journal": "Neurology",
+   "volume": "33",
+   "pages": "1573-1583",
+   "doi": "10.1212/WNL.33.12.1573",
+   "depth": "abstract",
+   "kind": "primary, n = 16",
+   "claims": {
+    "lesion": "In 16 patients with pure alexia, the crucial lesion was in the paraventricular white matter of the left occipital lobe, placed to interrupt both interhemispheric and intrahemispheric visual pathways.",
+    "agnosia": "Visual agnosia was noted in only two of the 16 patients."
+   }
+  },
+  "epelbaum2008": {
+   "first": "Epelbaum",
+   "authors": "Epelbaum S, Pinel P, Gaillard R, et al.",
+   "year": 2008,
+   "title": "Pure alexia as a disconnection syndrome: new diffusion imaging evidence for an old concept",
+   "journal": "Cortex",
+   "volume": "44",
+   "pages": "962-974",
+   "doi": "10.1016/j.cortex.2008.05.003",
+   "depth": "abstract",
+   "kind": "primary, single case",
+   "claims": {
+    "ilf": "In one patient with pure alexia after surgery near the visual word form area, the inferior longitudinal fasciculus degenerated while the area itself was anatomically intact.",
+    "links": "In one patient with pure alexia after surgery, the visual word form area was linked mainly to occipital cortex through the inferior longitudinal fasciculus and to the supramarginal gyrus through the arcuate fasciculus."
+   }
+  },
+  "hamilton2021": {
+   "first": "Hamilton",
+   "authors": "Hamilton LS, Oganian Y, Hall J, Chang EF",
+   "year": 2021,
+   "title": "Parallel and distributed encoding of speech across human auditory cortex",
+   "journal": "Cell",
+   "volume": "184",
+   "pages": "4626-4639",
+   "doi": "10.1016/j.cell.2021.07.019",
+   "depth": "full text",
+   "figure": true,
+   "kind": "primary, intracranial, n = 9",
+   "claims": {
+    "latency": "Posteromedial Heschl's gyrus, planum temporale and posterior superior temporal gyrus responded to speech with latencies that did not differ significantly (roughly 60-80 ms, read from a figure).",
+    "hg": "Stimulating the temporal plane, including Heschl's gyrus, evoked illusory sounds without impairing word perception.",
+    "stg": "Stimulating the lateral superior temporal gyrus disrupted speech perception without evoking sounds.",
+    "ablation": "One patient kept normal speech comprehension and production after left Heschl's gyrus was ablated."
+   }
+  },
+  "leff2009": {
+   "first": "Leff",
+   "authors": "Leff AP, Schofield TM, Crinion JT, et al.",
+   "year": 2009,
+   "title": "The left superior temporal gyrus is a shared substrate for auditory short-term memory and speech comprehension: evidence from 210 patients with stroke",
+   "journal": "Brain",
+   "volume": "132",
+   "pages": "3401-3410",
+   "doi": "10.1093/brain/awp273",
+   "depth": "abstract",
+   "kind": "primary, n = 210",
+   "claims": {
+    "stm": "In 210 stroke patients, integrity of the left posterior superior temporal gyrus and sulcus predicted both digit span and comprehension of spoken sentences."
+   }
+  },
+  "binder2017": {
+   "first": "Binder",
+   "authors": "Binder JR",
+   "year": 2017,
+   "title": "Current controversies on Wernicke's area and its role in language",
+   "journal": "Current Neurology and Neuroscience Reports",
+   "volume": "17",
+   "pages": "58",
+   "doi": "10.1007/s11910-017-0764-8",
+   "depth": "abstract",
+   "kind": "review",
+   "claims": {
+    "phon": "Binder argues that the region usually labelled Wernicke's area (left posterior superior temporal and adjacent supramarginal gyri) supports retrieval of phonological forms and is not critical for word comprehension.",
+    "conduction": "In Binder's account, focal damage to the region usually labelled Wernicke's area produces phonemic paraphasia without impaired word comprehension, that is, conduction aphasia."
+   }
+  },
+  "mesulam2015": {
+   "first": "Mesulam",
+   "authors": "Mesulam MM, Thompson CK, Weintraub S, Rogalski EJ",
+   "year": 2015,
+   "title": "The Wernicke conundrum and the anatomy of language comprehension in primary progressive aphasia",
+   "journal": "Brain",
+   "volume": "138",
+   "pages": "2423-2437",
+   "doi": "10.1093/brain/awv154",
+   "depth": "abstract",
+   "kind": "primary, n = 72 (PPA)",
+   "claims": {
+    "atl": "In 72 patients with primary progressive aphasia, severe single-word comprehension impairment was invariably associated with peak atrophy in the left temporal pole and adjacent anterior temporal cortex.",
+    "tp": "In 72 patients with primary progressive aphasia, atrophy of temporoparietal cortex left single-word comprehension intact and impaired sentence comprehension inconsistently.",
+    "wm": "The authors propose that Wernicke's aphasia after stroke reflects damage to cortex and to the axonal pathways beneath it."
+   }
+  },
+  "hickok2009": {
+   "first": "Hickok",
+   "authors": "Hickok G, Okada K, Serences JT",
+   "year": 2009,
+   "title": "Area Spt in the human planum temporale supports sensory-motor integration for speech processing",
+   "journal": "Journal of Neurophysiology",
+   "volume": "101",
+   "pages": "2725-2732",
+   "doi": "10.1152/jn.91099.2008",
+   "depth": "abstract",
+   "kind": "primary, fMRI",
+   "claims": {
+    "spt": "Area Spt, in the planum temporale, showed distinct activation patterns in the sensory and motor phases of a speech task, consistent with a role in sensory-motor integration."
+   }
+  },
+  "buchsbaum2011": {
+   "first": "Buchsbaum",
+   "authors": "Buchsbaum BR, Baldo J, Okada K, et al.",
+   "year": 2011,
+   "title": "Conduction aphasia, sensory-motor integration, and phonological short-term memory: an aggregate analysis of lesion and fMRI data",
+   "journal": "Brain and Language",
+   "volume": "119",
+   "pages": "119-128",
+   "doi": "10.1016/j.bandl.2010.12.001",
+   "depth": "full text",
+   "kind": "primary, 14 patients and 105 fMRI scans",
+   "claims": {
+    "overlap": "In 14 patients with chronic conduction aphasia, lesion overlap peaked at 85% (12 of 14); its overlap with fMRI activity for verbal working memory fell in the posterior planum temporale (area Spt).",
+    "af": "The authors cite evidence that arcuate fasciculus damage is not a prerequisite for conduction aphasia, contrary to the classical disconnection account."
+   }
+  },
+  "rogalsky2015": {
+   "first": "Rogalsky",
+   "authors": "Rogalsky C, Poppa T, Chen KH, et al.",
+   "year": 2015,
+   "title": "Speech repetition as a window on the neurobiology of auditory-motor integration for speech: a voxel-based lesion symptom mapping study",
+   "journal": "Neuropsychologia",
+   "volume": "71",
+   "pages": "18-27",
+   "doi": "10.1016/j.neuropsychologia.2015.03.012",
+   "depth": "full text",
+   "kind": "primary, n = 47",
+   "claims": {
+    "spt": "In 47 patients, damage to a left temporoparietal region that included area Spt was associated with poor repetition of words and of nonwords.",
+    "hg": "The cluster associated with real-word repetition included Heschl's gyrus and the supramarginal gyrus.",
+    "wm": "Cortical regions including Spt remained implicated after white-matter damage was taken into account."
+   }
+  },
+  "schwartz2012": {
+   "first": "Schwartz",
+   "authors": "Schwartz MF, Faseyitan O, Kim J, Coslett HB",
+   "year": 2012,
+   "title": "The dorsal stream contribution to phonological retrieval in object naming",
+   "journal": "Brain",
+   "volume": "135",
+   "pages": "3799-3814",
+   "doi": "10.1093/brain/aws300",
+   "depth": "abstract",
+   "kind": "primary, n = 106",
+   "claims": {
+    "phon": "In 106 patients, phonological naming errors were associated with lesions in premotor cortex, pre- and postcentral gyri and supramarginal gyrus, with minimal extension into posterior temporal cortex."
+   }
+  },
+  "schwartz2009": {
+   "first": "Schwartz",
+   "authors": "Schwartz MF, Kimberg DY, Walker GM, et al.",
+   "year": 2009,
+   "title": "Anterior temporal involvement in semantic word retrieval: voxel-based lesion-symptom mapping evidence from aphasia",
+   "journal": "Brain",
+   "volume": "132",
+   "pages": "3411-3427",
+   "doi": "10.1093/brain/awp284",
+   "depth": "abstract",
+   "kind": "primary, n = 64",
+   "claims": {
+    "sem": "In 64 patients, semantic naming errors were most strongly associated with lesions of the left anterior to mid middle temporal gyrus."
+   }
+  },
+  "ralph2017": {
+   "first": "Lambon Ralph",
+   "authors": "Lambon Ralph MA, Jefferies E, Patterson K, Rogers TT",
+   "year": 2017,
+   "title": "The neural and computational bases of semantic cognition",
+   "journal": "Nature Reviews Neuroscience",
+   "volume": "18",
+   "pages": "42-55",
+   "doi": "10.1038/nrn.2016.150",
+   "depth": "abstract",
+   "kind": "framework",
+   "claims": {
+    "csc": "The controlled semantic cognition framework offers one account of semantic processing and its dysfunction in brain disorders."
+   }
+  },
+  "dronkers2004": {
+   "first": "Dronkers",
+   "authors": "Dronkers NF, Wilkins DP, Van Valin RD, Redfern BB, Jaeger JJ",
+   "year": 2004,
+   "title": "Lesion analysis of the brain areas involved in language comprehension",
+   "journal": "Cognition",
+   "volume": "92",
+   "pages": "145-177",
+   "doi": "10.1016/j.cognition.2003.11.002",
+   "depth": "abstract",
+   "kind": "primary, n = 64",
+   "claims": {
+    "five": "In 64 patients with left-hemisphere stroke, sentence comprehension was affected by lesions of the posterior middle temporal gyrus and its white matter, anterior superior temporal gyrus, superior temporal sulcus and angular gyrus, BA 46 and BA 47.",
+    "mtg": "In 64 patients with left-hemisphere stroke, further analysis suggested that the middle temporal gyrus may be more important for comprehension at the word level.",
+    "classic": "Lesions of Broca's and Wernicke's areas were not found to significantly alter comprehension on this measure."
+   }
+  },
+  "turken2011": {
+   "first": "Turken",
+   "authors": "Turken AU, Dronkers NF",
+   "year": 2011,
+   "title": "The neural architecture of the language comprehension network: converging evidence from lesion and connectivity analyses",
+   "journal": "Frontiers in Systems Neuroscience",
+   "volume": "5",
+   "pages": "1",
+   "doi": "10.3389/fnsys.2011.00001",
+   "depth": "full text",
+   "kind": "primary, tractography and fMRI",
+   "claims": {
+    "paths": "Tractography associated the inferior fronto-occipital fasciculus with the link between the middle temporal gyrus and BA 47, and the indirect arcuate segment with the link between the middle temporal gyrus and the superior temporal sulcus/BA 39.",
+    "uf": "The uncinate fasciculus was associated with anterior temporal cortex and described as linking it with the inferior frontal gyrus.",
+    "caveat": "The authors caution that tractography could not confirm the cortical terminations of some proposed links."
+   }
+  },
+  "binder2009": {
+   "first": "Binder",
+   "authors": "Binder JR, Desai RH, Graves WW, Conant LL",
+   "year": 2009,
+   "title": "Where is the semantic system? A critical review and meta-analysis of 120 functional neuroimaging studies",
+   "journal": "Cerebral Cortex",
+   "volume": "19",
+   "pages": "2767-2796",
+   "doi": "10.1093/cercor/bhp055",
+   "depth": "abstract",
+   "kind": "meta-analysis, 120 studies",
+   "claims": {
+    "net": "A meta-analysis of 120 imaging studies found a left-lateralised semantic network that includes the posterior inferior parietal lobe, middle temporal gyrus and inferior frontal gyrus."
+   }
+  },
+  "fridriksson2018": {
+   "first": "Fridriksson",
+   "authors": "Fridriksson J, den Ouden DB, Hillis AE, et al.",
+   "year": 2018,
+   "title": "Anatomy of aphasia revisited",
+   "journal": "Brain",
+   "volume": "141",
+   "pages": "848-862",
+   "doi": "10.1093/brain/awx363",
+   "depth": "full text",
+   "kind": "primary, n = 159",
+   "claims": {
+    "streams": "In 159 chronic stroke survivors, speech production was impaired mainly after dorsal-stream damage, and comprehension was more likely to be impaired after ventral-stream damage.",
+    "hubs": "Broca's area, the supramarginal and angular gyri, and the posterior superior temporal gyrus acted as hubs whose damage affected several aphasia tests."
+   }
+  },
+  "yourganov2015": {
+   "first": "Yourganov",
+   "authors": "Yourganov G, Smith KG, Fridriksson J, Rorden C",
+   "year": 2015,
+   "title": "Predicting aphasia type from brain damage measured with structural MRI",
+   "journal": "Cortex",
+   "volume": "73",
+   "pages": "203-215",
+   "doi": "10.1016/j.cortex.2015.09.005",
+   "depth": "full text",
+   "kind": "primary, n = 98",
+   "claims": {
+    "broca": "Among 98 patients, the areas most predictive of Broca's aphasia were the anterior and long arcuate segments and the opercular inferior frontal gyrus.",
+    "conduction": "The posterior arcuate segment and Heschl's gyrus were the areas most predictive of conduction aphasia.",
+    "wernicke": "The angular gyrus, Heschl's gyrus and temporal pole were the areas most predictive of Wernicke's aphasia (7 patients).",
+    "global": "Global aphasia was predicted by a wide set that included middle and inferior frontal gyri, temporal pole, precentral gyrus, putamen and insula.",
+    "anomic": "No area passed the relevance threshold for anomic aphasia."
+   }
+  },
+  "landrigan2021": {
+   "first": "Landrigan",
+   "authors": "Landrigan JF, Zhang F, Mirman D",
+   "year": 2021,
+   "title": "A data-driven approach to post-stroke aphasia classification and lesion-based prediction",
+   "journal": "Brain",
+   "volume": "144",
+   "pages": "1372-1383",
+   "doi": "10.1093/brain/awab010",
+   "depth": "full text",
+   "kind": "primary, n = 226",
+   "claims": {
+    "orth": "Data-driven clusters in 226 patients reflected a phonological-semantic distinction that the authors call nearly orthogonal to the traditional aphasia subtypes.",
+    "pred": "Lesion data predicted the full set of classical diagnoses with 49.3% accuracy."
+   }
+  },
+  "kertesz1974": {
+   "first": "Kertesz",
+   "authors": "Kertesz A, Poole E",
+   "year": 1974,
+   "title": "The aphasia quotient: the taxonomic approach to measurement of aphasic disability",
+   "journal": "Canadian Journal of Neurological Sciences",
+   "volume": "1",
+   "pages": "7-16",
+   "doi": "10.1017/S031716710001951X",
+   "depth": "full text",
+   "kind": "primary, diagnostic criteria",
+   "claims": {
+    "table": "Aphasia types are assigned from fluency, comprehension, repetition and naming scores using the cut-offs in Table II of this paper.",
+    "aq": "The authors state that a patient may be considered normal if the aphasia quotient is 95 or above."
+   }
+  },
+  "mohr1978": {
+   "first": "Mohr",
+   "authors": "Mohr JP, Pessin MS, Finkelstein S, et al.",
+   "year": 1978,
+   "title": "Broca aphasia: pathologic and clinical",
+   "journal": "Neurology",
+   "volume": "28",
+   "pages": "311-324",
+   "doi": "10.1212/WNL.28.4.311",
+   "depth": "abstract",
+   "kind": "primary, 20 cases plus autopsy and literature review",
+   "claims": {
+    "small": "Infarction limited to Broca's area and its surroundings caused mutism replaced by rapidly improving dyspraxic, effortful articulation, without persisting significant disturbance of language.",
+    "large": "The syndrome called Broca aphasia was associated with a considerably larger infarct covering the operculum, including Broca's area, insula and adjacent cerebrum."
+   }
+  },
+  "ochfeld2010": {
+   "first": "Ochfeld",
+   "authors": "Ochfeld E, Newhart M, Molitoris J, et al.",
+   "year": 2010,
+   "title": "Ischemia in Broca area is associated with Broca aphasia more reliably in acute than in chronic stroke",
+   "journal": "Stroke",
+   "volume": "41",
+   "pages": "325-330",
+   "doi": "10.1161/STROKEAHA.109.570374",
+   "depth": "full text",
+   "kind": "primary, 50 acute and 30 chronic",
+   "claims": {
+    "acute": "Broca's or global aphasia was present in 80% of acute but 16.6% of chronic patients with ischemia involving Broca's area."
+   }
+  },
+  "gajardo2021": {
+   "first": "Gajardo-Vidal",
+   "authors": "Gajardo-Vidal A, Lorca-Puls DL, Ploras Team, et al.",
+   "year": 2021,
+   "title": "Damage to Broca's area does not contribute to long-term speech production outcome after stroke",
+   "journal": "Brain",
+   "volume": "144",
+   "pages": "817-832",
+   "doi": "10.1093/brain/awaa460",
+   "depth": "full text",
+   "kind": "primary, n = 134",
+   "claims": {
+    "aaf": "In 134 patients with left frontal stroke, long-term speech production was predicted by damage near the anterior arcuate fasciculus, with no contribution from damage to Broca's area.",
+    "caveat": "Damage near the anterior arcuate fasciculus was highly correlated with damage to the long arcuate segment, so the responsible fibres could not be identified."
+   }
+  },
+  "sahin2009": {
+   "first": "Sahin",
+   "authors": "Sahin NT, Pinker S, Cash SS, Schomer D, Halgren E",
+   "year": 2009,
+   "title": "Sequential processing of lexical, grammatical, and phonological information within Broca's area",
+   "journal": "Science",
+   "volume": "326",
+   "pages": "445-449",
+   "doi": "10.1126/science.1174481",
+   "depth": "abstract",
+   "kind": "primary, intracranial",
+   "claims": {
+    "steps": "Neighbouring probes within Broca's area showed distinct activity for lexical (about 200 ms), grammatical (about 320 ms) and phonological (about 450 ms) processing."
+   }
+  },
+  "amunts1999": {
+   "first": "Amunts",
+   "authors": "Amunts K, Schleicher A, Bürgel U, et al.",
+   "year": 1999,
+   "title": "Broca's region revisited: cytoarchitecture and intersubject variability",
+   "journal": "Journal of Comparative Neurology",
+   "volume": "412",
+   "pages": "319-341",
+   "doi": "10.1002/(SICI)1096-9861(19990920)412:2<319::AID-CNE10>3.0.CO;2-7",
+   "depth": "abstract",
+   "kind": "primary, 10 brains",
+   "claims": {
+    "borders": "Cytoarchitectonic borders of BA 44 and 45 did not consistently coincide with sulci, so surface landmarks are not reliable guides to them.",
+    "asym": "BA 44, but not BA 45, was larger on the left in all 10 brains studied."
+   }
+  },
+  "hillis2004": {
+   "first": "Hillis",
+   "authors": "Hillis AE, Work M, Barker PB, et al.",
+   "year": 2004,
+   "title": "Re-examining the brain regions crucial for orchestrating speech articulation",
+   "journal": "Brain",
+   "volume": "127",
+   "pages": "1479-1487",
+   "doi": "10.1093/brain/awh172",
+   "depth": "abstract",
+   "kind": "primary, n = 80 acute",
+   "claims": {
+    "noinsula": "In 80 patients with acute stroke, 40 with and 40 without insular damage, apraxia of speech was not associated with lesions of the insula.",
+    "ifg": "In 80 patients with acute stroke, apraxia of speech was associated with structural damage or low blood flow in the left posterior inferior frontal gyrus."
+   }
+  },
+  "dronkers1996": {
+   "first": "Dronkers",
+   "authors": "Dronkers NF",
+   "year": 1996,
+   "title": "A new brain region for coordinating speech articulation",
+   "journal": "Nature",
+   "volume": "384",
+   "pages": "159-161",
+   "doi": "10.1038/384159a0",
+   "depth": "abstract",
+   "kind": "primary, n = 44",
+   "claims": {
+    "insula": "All 25 stroke patients with a disorder of articulatory planning had lesions that included a discrete region of the left precentral gyrus of the insula; the area was spared in 19 patients without the disorder."
+   }
+  },
+  "itabashi2016": {
+   "first": "Itabashi",
+   "authors": "Itabashi R, Nishio Y, Kataoka Y, et al.",
+   "year": 2016,
+   "title": "Damage to the left precentral gyrus is associated with apraxia of speech in acute stroke",
+   "journal": "Stroke",
+   "volume": "47",
+   "pages": "31-36",
+   "doi": "10.1161/STROKEAHA.115.010402",
+   "depth": "full text",
+   "kind": "primary, n = 136",
+   "claims": {
+    "prcg": "In 136 patients with acute left middle cerebral artery infarcts, apraxia of speech was associated with damage centred on the left precentral gyrus, also when only the 7 pure cases were compared.",
+    "bias": "The authors caution that the insular association may be biased, because middle cerebral artery infarcts commonly involve the insula."
+   }
+  },
+  "silva2022": {
+   "first": "Silva",
+   "authors": "Silva AB, Liu JR, Zhao L, et al.",
+   "year": 2022,
+   "title": "A neurosurgical functional dissection of the middle precentral gyrus during speech production",
+   "journal": "Journal of Neuroscience",
+   "volume": "42",
+   "pages": "8416-8426",
+   "doi": "10.1523/JNEUROSCI.1614-22.2022",
+   "depth": "abstract",
+   "kind": "review",
+   "claims": {
+    "mid": "This review proposes that the middle precentral gyrus is essential to phonological-motor aspects of speech, a role traditionally ascribed to Broca's area, and notes that selective injury can cause pure apraxia of speech."
+   }
+  },
+  "tate2014": {
+   "first": "Tate",
+   "authors": "Tate MC, Herbet G, Moritz-Gasser S, Tate JE, Duffau H",
+   "year": 2014,
+   "title": "Probabilistic map of critical functional regions of the human cerebral cortex: Broca's area revisited",
+   "journal": "Brain",
+   "volume": "137",
+   "pages": "2773-2782",
+   "doi": "10.1093/brain/awu168",
+   "depth": "abstract",
+   "kind": "primary, stimulation, n = 165",
+   "claims": {
+    "arrest": "During awake mapping in 165 patients, speech arrest localised to ventral premotor cortex and not to classical Broca's area.",
+    "artic": "During awake mapping in 165 patients, articulation sites were found within the pre- and postcentral gyri."
+   }
+  },
+  "bouchard2013": {
+   "first": "Bouchard",
+   "authors": "Bouchard KE, Mesgarani N, Johnson K, Chang EF",
+   "year": 2013,
+   "title": "Functional organization of human sensorimotor cortex for speech articulation",
+   "journal": "Nature",
+   "volume": "495",
+   "pages": "327-332",
+   "doi": "10.1038/nature11911",
+   "depth": "full text",
+   "kind": "primary, intracranial, n = 3",
+   "claims": {
+    "soma": "Speech articulators are represented somatotopically on the ventral pre- and postcentral gyri, partly overlapping at single electrodes.",
+    "lead": "Cortical correlations with lip and tongue features began well before the sound."
+   }
+  },
+  "basilakos2015": {
+   "first": "Basilakos",
+   "authors": "Basilakos A, Rorden C, Bonilha L, Moser D, Fridriksson J",
+   "year": 2015,
+   "title": "Patterns of poststroke brain damage that predict speech production errors in apraxia of speech and aphasia dissociate",
+   "journal": "Stroke",
+   "volume": "46",
+   "pages": "1561-1566",
+   "doi": "10.1161/STROKEAHA.115.009211",
+   "depth": "abstract",
+   "kind": "primary, n = 43",
+   "claims": {
+    "motor": "In 43 patients, errors specific to apraxia of speech were most strongly associated with damage to cortical motor regions, with additional involvement of somatosensory areas."
+   }
+  },
+  "bohland2006": {
+   "first": "Bohland",
+   "authors": "Bohland JW, Guenther FH",
+   "year": 2006,
+   "title": "An fMRI investigation of syllable sequence production",
+   "journal": "NeuroImage",
+   "volume": "32",
+   "pages": "821-841",
+   "doi": "10.1016/j.neuroimage.2006.04.173",
+   "depth": "abstract",
+   "kind": "primary, fMRI",
+   "claims": {
+    "basic": "Overt syllable production engaged primary motor and somatosensory cortex, auditory cortex, the supplementary motor area, the precentral gyrus of the insula, and parts of the thalamus, basal ganglia and cerebellum.",
+    "complex": "More complex syllable sequences increased activity in the left inferior frontal sulcus, posterior parietal cortex, anterior insula/frontal operculum, supplementary motor areas, basal ganglia, anterior thalamus and cerebellum."
+   }
+  },
+  "alario2006": {
+   "first": "Alario",
+   "authors": "Alario FX, Chainay H, Lehéricy S, Cohen L",
+   "year": 2006,
+   "title": "The role of the supplementary motor area (SMA) in word production",
+   "journal": "Brain Research",
+   "volume": "1076",
+   "pages": "129-143",
+   "doi": "10.1016/j.brainres.2005.11.104",
+   "depth": "abstract",
+   "kind": "primary, fMRI",
+   "claims": {
+    "grad": "Three regions along the supplementary motor area, from front to back, were related to lexical selection, sequence encoding and control of motor output."
+   }
+  },
+  "krainik2003": {
+   "first": "Krainik",
+   "authors": "Krainik A, Lehéricy S, Duffau H, et al.",
+   "year": 2003,
+   "title": "Postoperative speech disorder after medial frontal surgery: role of the supplementary motor area",
+   "journal": "Neurology",
+   "volume": "60",
+   "pages": "587-594",
+   "doi": "10.1212/01.WNL.0000048206.07837.59",
+   "depth": "abstract",
+   "kind": "primary, n = 12",
+   "claims": {
+    "sma": "After medial frontal tumour surgery, 6 of 12 patients had a global reduction of spontaneous speech, up to mutism, which recovered within weeks or months; it was related to removal of the active supplementary motor area of the dominant hemisphere."
+   }
+  },
+  "freedman1984": {
+   "first": "Freedman",
+   "authors": "Freedman M, Alexander MP, Naeser MA",
+   "year": 1984,
+   "title": "Anatomic basis of transcortical motor aphasia",
+   "journal": "Neurology",
+   "volume": "34",
+   "pages": "409-417",
+   "doi": "10.1212/WNL.34.4.409",
+   "depth": "abstract",
+   "kind": "primary, CT",
+   "claims": {
+    "tcma": "The essential lesion in transcortical motor aphasia is proposed to be a disruption of connections between the supplementary motor area and the frontal perisylvian speech zone.",
+    "deep": "Extension into the anterior head of the caudate, anterior limb of the internal capsule, putamen or insular region may add impaired auditory comprehension."
+   }
+  },
+  "alexander1989": {
+   "first": "Alexander",
+   "authors": "Alexander MP, Hiltbrunner B, Fischer RS",
+   "year": 1989,
+   "title": "Distributed anatomy of transcortical sensory aphasia",
+   "journal": "Archives of Neurology",
+   "volume": "46",
+   "pages": "885-892",
+   "doi": "10.1001/archneur.1989.00520440075023",
+   "depth": "abstract",
+   "kind": "primary, n = 12",
+   "claims": {
+    "wm": "In transcortical sensory aphasia the critical lesion involved posterior periventricular white matter next to the posterior temporal isthmus, in pathways probably converging on inferolateral temporo-occipital cortex."
+   }
+  },
+  "boatman2000": {
+   "first": "Boatman",
+   "authors": "Boatman D, Gordon B, Hart J, et al.",
+   "year": 2000,
+   "title": "Transcortical sensory aphasia: revisited and revised",
+   "journal": "Brain",
+   "volume": "123",
+   "pages": "1634-1642",
+   "doi": "10.1093/brain/123.8.1634",
+   "depth": "abstract",
+   "kind": "primary, stimulation, n = 6",
+   "claims": {
+    "sites": "Electrical interference induced transient transcortical sensory aphasia at posterior superior and middle temporal sites, some of them immediately next to sites where Wernicke's aphasia was elicited.",
+    "phon": "Syllable discrimination was intact at all sites where interference induced transcortical sensory aphasia."
+   }
+  },
+  "catani2005": {
+   "first": "Catani",
+   "authors": "Catani M, Jones DK, ffytche DH",
+   "year": 2005,
+   "title": "Perisylvian language networks of the human brain",
+   "journal": "Annals of Neurology",
+   "volume": "57",
+   "pages": "8-16",
+   "doi": "10.1002/ana.20319",
+   "depth": "abstract",
+   "kind": "primary, tractography, n = 11",
+   "claims": {
+    "long": "Tractography showed the classical direct arcuate pathway between Broca's and Wernicke's territories.",
+    "indirect": "Tractography showed an indirect lateral pathway with an anterior segment (Broca's territory to inferior parietal lobe) and a posterior segment (inferior parietal lobe to Wernicke's territory)."
+   }
+  },
+  "saur2008": {
+   "first": "Saur",
+   "authors": "Saur D, Kreher BW, Schnell S, et al.",
+   "year": 2008,
+   "title": "Ventral and dorsal pathways for language",
+   "journal": "PNAS",
+   "volume": "105",
+   "pages": "18035-18040",
+   "doi": "10.1073/pnas.0805234105",
+   "depth": "abstract",
+   "kind": "primary, fMRI and tractography",
+   "claims": {
+    "dorsal": "Sublexical repetition was supported by a dorsal pathway from the superior temporal lobe to premotor cortex along the arcuate and superior longitudinal fascicles.",
+    "ventral": "Higher-level comprehension was mediated by a ventral pathway between the middle temporal lobe and ventrolateral prefrontal cortex, which this study assigned to the extreme capsule."
+   }
+  },
+  "mandonnet2007": {
+   "first": "Mandonnet",
+   "authors": "Mandonnet E, Nouet A, Gatignol P, Capelle L, Duffau H",
+   "year": 2007,
+   "title": "Does the left inferior longitudinal fasciculus play a role in language? A brain stimulation study",
+   "journal": "Brain",
+   "volume": "130",
+   "pages": "623-629",
+   "doi": "10.1093/brain/awl361",
+   "depth": "abstract",
+   "kind": "primary, stimulation, n = 12",
+   "claims": {
+    "af": "Stimulating the arcuate fasciculus produced phonological paraphasias in 7 of 12 patients.",
+    "ifof": "Stimulating the inferior fronto-occipital fasciculus produced semantic paraphasias in 7 of 12 patients.",
+    "ilf": "Stimulating the inferior longitudinal fasciculus never disturbed language, and all patients recovered after partial resection of it."
+   }
+  },
+  "duffau2005": {
+   "first": "Duffau",
+   "authors": "Duffau H, Gatignol P, Mandonnet E, et al.",
+   "year": 2005,
+   "title": "New insights into the anatomo-functional connectivity of the semantic system: a study using cortico-subcortical electrostimulations",
+   "journal": "Brain",
+   "volume": "128",
+   "pages": "797-810",
+   "doi": "10.1093/brain/awh423",
+   "depth": "abstract",
+   "kind": "primary, stimulation, n = 17",
+   "claims": {
+    "ventral": "Stimulation mapping in 17 patients supported a ventral subcortical pathway for semantics that joins posterior temporal with orbitofrontal and dorsolateral prefrontal regions and might partly correspond to the inferior fronto-occipital fasciculus.",
+    "frontal": "In frontal tumours, cortical sites involved in semantics were found in lateral orbitofrontal and dorsolateral prefrontal cortex."
+   }
+  },
+  "papagno2011": {
+   "first": "Papagno",
+   "authors": "Papagno C, Miracapillo C, Casarotti A, et al.",
+   "year": 2011,
+   "title": "What is the role of the uncinate fasciculus? Surgical removal and proper name retrieval",
+   "journal": "Brain",
+   "volume": "134",
+   "pages": "405-414",
+   "doi": "10.1093/brain/awq283",
+   "depth": "abstract",
+   "kind": "primary, n = 44",
+   "claims": {
+    "naming": "Three months after surgery, patients whose uncinate fasciculus had been removed were impaired in naming famous faces and objects compared with patients without removal.",
+    "concept": "Retrieval of conceptual knowledge was intact."
+   }
+  },
+  "catani2013": {
+   "first": "Catani",
+   "authors": "Catani M, Mesulam MM, Jakobsen E, et al.",
+   "year": 2013,
+   "title": "A novel frontal pathway underlies verbal fluency in primary progressive aphasia",
+   "journal": "Brain",
+   "volume": "136",
+   "pages": "2619-2628",
+   "doi": "10.1093/brain/awt163",
+   "depth": "full text",
+   "kind": "primary, 35 PPA and 29 controls",
+   "claims": {
+    "fluency": "In primary progressive aphasia, frontal aslant tract measures correlated with mean length of utterance and words per minute, and not with grammar or repetition.",
+    "uf": "Damage to the uncinate fasciculus correlated with deficits in semantic processing."
+   }
+  },
+  "catani2012": {
+   "first": "Catani",
+   "authors": "Catani M, Dell'Acqua F, Vergani F, et al.",
+   "year": 2012,
+   "title": "Short frontal lobe connections of the human brain",
+   "journal": "Cortex",
+   "volume": "48",
+   "pages": "273-291",
+   "doi": "10.1016/j.cortex.2011.12.001",
+   "depth": "abstract",
+   "kind": "primary, tractography and dissection",
+   "claims": {
+    "fat": "The frontal aslant tract connects posterior Broca's region with the supplementary and pre-supplementary motor areas and was left-lateralised in 12 right-handed subjects."
+   }
+  },
+  "fritsch2022": {
+   "first": "Fritsch",
+   "authors": "Fritsch M, Rangus I, Nolte CH",
+   "year": 2022,
+   "title": "Thalamic aphasia: a review",
+   "journal": "Current Neurology and Neuroscience Reports",
+   "volume": "22",
+   "pages": "855-865",
+   "doi": "10.1007/s11910-022-01242-2",
+   "depth": "full text",
+   "kind": "review",
+   "claims": {
+    "profile": "Thalamic aphasia is usually mild, with mainly lexical-semantic difficulty and often intact repetition.",
+    "nuclei": "It has been reported particularly after lesions of the left anterior and inferolateral nuclei and less often of the pulvinar.",
+    "freq": "Reported frequency after thalamic stroke ranges from 12% to 80%."
+   }
+  },
+  "marien2014": {
+   "first": "Mariën",
+   "authors": "Mariën P, Ackermann H, Adamaszek M, et al.",
+   "year": 2014,
+   "title": "Consensus paper: Language and the cerebellum: an ongoing enigma",
+   "journal": "The Cerebellum",
+   "volume": "13",
+   "pages": "386-410",
+   "doi": "10.1007/s12311-013-0540-5",
+   "depth": "full text",
+   "kind": "consensus paper",
+   "claims": {
+    "right": "Cerebellar contributions to language are described as mainly right-sided in most right-handers, consistent with crossed connections to the left cerebral hemisphere.",
+    "open": "The authors agree that the cerebellum contributes to speech and language, and say that no definite consensus can be reached on its exact role; aphasia caused by cerebellar lesions is disputed."
+   }
+  },
+  "cogan2014": {
+   "first": "Cogan",
+   "authors": "Cogan GB, Thesen T, Carlson C, et al.",
+   "year": 2014,
+   "title": "Sensory-motor transformations for speech occur bilaterally",
+   "journal": "Nature",
+   "volume": "507",
+   "pages": "94-98",
+   "doi": "10.1038/nature12935",
+   "depth": "abstract",
+   "kind": "primary, intracranial",
+   "claims": {
+    "bilat": "Electrodes over inferior frontal, inferior parietal, superior temporal, premotor and somatosensory cortex of both hemispheres responded during both hearing and producing words, which argues against a purely left-sided sensory-motor system."
+   }
+  },
+  "tourville2008": {
+   "first": "Tourville",
+   "authors": "Tourville JA, Reilly KJ, Guenther FH",
+   "year": 2008,
+   "title": "Neural mechanisms underlying auditory feedback control of speech",
+   "journal": "NeuroImage",
+   "volume": "39",
+   "pages": "1429-1443",
+   "doi": "10.1016/j.neuroimage.2007.09.054",
+   "depth": "full text",
+   "kind": "primary, fMRI",
+   "claims": {
+    "comp": "Speakers compensated within a trial for an unexpected 30% shift of the first formant by about 13% of the shift (13.6% for upward and 13.0% for downward shifts).",
+    "areas": "Shifted feedback increased activity in posterior superior temporal cortex on both sides and in right ventral premotor cortex."
+   }
+  },
+  "kearney2020": {
+   "first": "Kearney",
+   "authors": "Kearney E, Nieto-Castañón A, Weerathunge HR, et al.",
+   "year": 2020,
+   "title": "A simple 3-parameter model for examining adaptation in speech and voice production",
+   "journal": "Frontiers in Psychology",
+   "volume": "10",
+   "pages": "2995",
+   "doi": "10.3389/fpsyg.2019.02995",
+   "depth": "full text",
+   "kind": "model",
+   "claims": {
+    "model": "SimpleDIVA describes trial-to-trial adaptation with three parameters: auditory feedback gain, somatosensory feedback gain and feedforward learning rate.",
+    "max": "In the model, maximum compensation equals the auditory gain divided by the sum of the auditory and somatosensory gains.",
+    "f1": "A joint fit to several first-formant datasets gave gains of 0.18 (auditory) and 0.29 (somatosensory) and a learning rate of 0.14."
+   }
+  },
+  "parrell2017": {
+   "first": "Parrell",
+   "authors": "Parrell B, Agnew Z, Nagarajan S, Houde J, Ivry RB",
+   "year": 2017,
+   "title": "Impaired feedforward control and enhanced feedback control of speech in patients with cerebellar degeneration",
+   "journal": "Journal of Neuroscience",
+   "volume": "37",
+   "pages": "9249-9258",
+   "doi": "10.1523/JNEUROSCI.3363-16.2017",
+   "depth": "full text",
+   "figure": true,
+   "kind": "primary, 19 patients and 14 controls",
+   "claims": {
+    "adapt": "With a 150 Hz downward shift of the first formant, late adaptation averaged 34.7 Hz in controls and 13.9 Hz in patients with cerebellar degeneration.",
+    "wash": "In the first 10 trials after the shift ended, 22.9 Hz of adaptation remained in controls and 2.8 Hz in patients.",
+    "comp": "Within-trial compensation for unexpected shifts was larger in patients than in controls (for downward shifts about 12 against 4 Hz, read from a figure)."
+   }
+  },
+  "assaneo2018": {
+   "first": "Assaneo",
+   "authors": "Assaneo MF, Poeppel D",
+   "year": 2018,
+   "title": "The coupling between auditory and motor cortices is rate-restricted: evidence for an intrinsic speech-motor rhythm",
+   "journal": "Science Advances",
+   "volume": "4",
+   "pages": "eaao3842",
+   "doi": "10.1126/sciadv.aao3842",
+   "depth": "full text",
+   "figure": true,
+   "kind": "primary, MEG and model",
+   "claims": {
+    "rate": "While people listened to syllables at five rates, auditory-motor synchrony increased at 2.5, 3.5 and 4.5 syllables per second and not at 5.5 or 6.5; it was strongest at 4.5.",
+    "model": "The authors model speech-motor cortex as a Wilson-Cowan oscillator with a natural frequency close to 4.5 Hz that is driven by auditory cortex."
+   }
+  },
+  "assaneo2019": {
+   "first": "Assaneo",
+   "authors": "Assaneo MF, Ripollés P, Orpella J, et al.",
+   "year": 2019,
+   "title": "Spontaneous synchronization to speech reveals neural mechanisms facilitating language learning",
+   "journal": "Nature Neuroscience",
+   "volume": "22",
+   "pages": "627-632",
+   "doi": "10.1038/s41593-019-0353-z",
+   "depth": "full text",
+   "kind": "primary, n = 84",
+   "claims": {
+    "groups": "When 84 people whispered along to syllables at 4.5 per second, their synchrony was bimodal: 43 high and 41 low synchronisers.",
+    "wm": "High synchronisers showed greater left-lateralisation of a white-matter cluster that was likely part of the arcuate fasciculus."
+   }
+  }
+ }
+}

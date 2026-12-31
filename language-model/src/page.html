@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Language in the brain</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Literata:opsz,wght@7..72,500;7..72,600&display=swap">
+<style>
+:root { color-scheme: light; --bg:#fff; --ink:#1b1f24; --muted:#59626d; --rule:#d9dde2; --soft:#f4f5f7; --tissue:#faf9f7; --sulcus:#e4e1dc; --deep:#cfcac2;
+  --dorsal:#1f6fb5; --ventral:#c4501b; --loop:#2f8a5b; --input:#6b7480; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme=light]) { color-scheme: dark; --bg:#14171b; --ink:#e8eaed; --muted:#a3acb7; --rule:#343a42; --soft:#1d2126; --tissue:#1b1f24; --sulcus:#2b3037; --deep:#3b424b;
+  --dorsal:#4b97dc; --ventral:#dd6b35; --loop:#35a06c; --input:#8d97a3; } }
+:root[data-theme=dark] { color-scheme: dark; --bg:#14171b; --ink:#e8eaed; --muted:#a3acb7; --rule:#343a42; --soft:#1d2126; --tissue:#1b1f24; --sulcus:#2b3037; --deep:#3b424b;
+  --dorsal:#4b97dc; --ventral:#dd6b35; --loop:#35a06c; --input:#8d97a3; }
+.s-dorsal { --c:var(--dorsal) } .s-ventral { --c:var(--ventral) } .s-loop { --c:var(--loop) } .s-input { --c:var(--input) }
+* { box-sizing: border-box; }
+html { scroll-padding-top: 12px; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.55 Inter, system-ui, sans-serif; }
+main, header { max-width: 1288px; margin: 0 auto; padding: 0 24px; }
+header { padding-top: 28px; display: flex; gap: 24px; justify-content: space-between; align-items: start; }
+h1, h2, h3 { font-family: Literata, Georgia, serif; font-weight: 600; line-height: 1.2; margin: 0; text-wrap: balance; }
+h1 { font-size: 34px; } h2 { font-size: 25px; } h3 { font-size: 20px; }
+h4 { font-size: 15px; font-weight: 600; margin: 16px 0 4px; }
+p { margin: 8px 0; max-width: 74ch; }
+section { border-top: 1px solid var(--rule); margin-top: 36px; padding-top: 24px; }
+section.first { border: 0; margin-top: 12px; padding-top: 0; }
+a { color: inherit; text-underline-offset: 2px; text-decoration-color: var(--muted); }
+.muted, .depth, .small { color: var(--muted); } .small { font-size: 14px; }
+.depth { font-size: 14px; white-space: nowrap; } .depth::before { content: "["; } .depth::after { content: "]"; }
+.cite { white-space: nowrap; }
+button, select { font: inherit; color: inherit; background: var(--bg); border: 1px solid var(--rule); border-radius: 6px; padding: 6px 11px; min-height: 36px; cursor: pointer; max-width: 100%; }
+button:hover, select:hover { border-color: var(--muted); }
+button[aria-pressed=true] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+:focus-visible { outline: 2px solid var(--dorsal); outline-offset: 2px; }
+.row { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; margin: 12px 0; }
+.row label { display: flex; gap: 8px; align-items: center; min-width: 0; }
+.seg { display: inline-flex; flex-wrap: wrap; } .seg button { border-radius: 0; margin-left: -1px; } .seg button:first-child { border-radius: 6px 0 0 6px; margin: 0; } .seg button:last-child { border-radius: 0 6px 6px 0; }
+.scroll { overflow-x: auto; max-width: 100%; }
+#plate { display: block; width: 1240px; height: 706px; }
+#plate text { font-size: 14.5px; fill: var(--ink); }
+#plate .vtitle { font-family: Literata, Georgia, serif; font-size: 16px; }
+#plate .orient { fill: var(--muted); font-size: 14px; }
+.outline { fill: var(--tissue); stroke: var(--muted); stroke-width: 1.3; vector-effect: non-scaling-stroke; }
+.wall { fill: var(--bg); stroke: var(--rule); vector-effect: non-scaling-stroke; }
+.sulci { fill: var(--sulcus); } .deep { fill: var(--deep); }
+.label { paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round; font-weight: 500; }
+.node, .tract { cursor: pointer; outline: none; } .halo { pointer-events: none; opacity: 0; } .node .hit { fill: transparent; }
+.disc { fill: var(--bg); stroke: var(--c); stroke-width: 2; } .buried .disc { stroke-dasharray: 3.5 2.6; } .core { fill: var(--c); opacity: 0; }
+.cross, .half { stroke: var(--ink); stroke-width: 2.6; display: none; } .full .cross, .part .half { display: inline; } .full .disc, .part .disc { stroke: var(--ink); }
+.node.sel .disc, .node:focus-visible .disc { stroke-width: 3.6; } .node.sel .label { font-weight: 600; }
+.tract path { fill: none; stroke: var(--c); stroke-linecap: round; } .tract .hit { stroke: transparent; stroke-width: 14; pointer-events: stroke; }
+.tract .base { stroke-width: 2; opacity: .42; } .tract:hover .base, .tract.sel .base, .tract:focus-visible .base { stroke-width: 3.4; opacity: .95; }
+.tract .flow { stroke-width: 4; stroke-dasharray: 9 11; opacity: 0; pointer-events: none; }
+.tract.full .base { stroke: var(--muted); stroke-dasharray: 2 7; opacity: 1; } .tract.part .base { stroke-dasharray: 9 6; opacity: .8; }
+.lesioning .node, .lesioning .tract { cursor: crosshair; }
+.chip { display: inline-flex; gap: 7px; align-items: center; padding: 3px 10px; min-height: 32px; font-size: 14px; } .chip i, .kicker i, .key i { width: 14px; height: 4px; border-radius: 2px; background: var(--c); flex: none; }
+.chip.sel { border-color: var(--ink); } .chip.full { text-decoration: line-through; } .chip.part { border-style: dashed; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 8px 0; }
+.key { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 14px; color: var(--muted); margin: 8px 0; } .key span { display: inline-flex; gap: 7px; align-items: center; }
+.key b { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--muted); flex: none; } .key b.dash { border-style: dashed; } .key b.on { background: var(--muted); } .key b.sm { width: 9px; height: 9px; } .key b.tiny { width: 5px; height: 5px; background: var(--muted); }
+#preset { width: 205px; }
+#scrub { flex: 1 1 220px; min-width: 120px; accent-color: var(--ink); } #clock { min-width: 66px; text-align: right; font-variant-numeric: tabular-nums; } #stage { min-height: 24px; }
+.two { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 40px; align-items: start; } .two.even { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .two > * { min-width: 0; }
+svg text.tick { font-size: 14px; fill: var(--muted); } svg text.lane { font-size: 14px; fill: var(--ink); }
+.band { fill: var(--soft); opacity: .55; } .band.odd { opacity: 1; } .grid { stroke: var(--rule); } .grid.zero { stroke: var(--muted); }
+.fillarea { fill: var(--c); opacity: .2; } .trace { fill: none; stroke: var(--c); stroke-width: 2; } .ghost { fill: none; stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 3 3; }
+.pk { stroke: var(--c); stroke-width: 2; fill: var(--bg); } .pk.reported { fill: var(--c); } .pk.assumed { r: 1.5px; }
+.mark { stroke: var(--ink); stroke-dasharray: 5 4; } #cursor { stroke: var(--ink); stroke-width: 2; } #laneHit { cursor: ew-resize; touch-action: pan-y; }
+.series { fill: none; stroke: var(--dorsal); stroke-width: 2; } .series.quiet { stroke: var(--muted); } .dot { fill: var(--ink); stroke: var(--bg); stroke-width: 2; } .dot.open { fill: var(--bg); stroke: var(--ink); } .cross-x { stroke: var(--muted); }
+#tip { position: fixed; z-index: 9; max-width: 300px; background: var(--ink); color: var(--bg); padding: 7px 10px; border-radius: 6px; font-size: 14px; pointer-events: none; }
+#stageKey { list-style: none; padding: 0; margin: 6px 0; display: flex; flex-wrap: wrap; gap: 2px 18px; font-size: 14px; } #stageKey span { color: var(--muted); }
+#card { border-left: 1px solid var(--rule); padding-left: 24px; } .kicker { display: flex; gap: 8px; align-items: center; color: var(--muted); font-size: 14px; margin: 0 0 4px; }
+dl { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 3px 12px; margin: 12px 0; } dt { color: var(--muted); } dd { margin: 0; }
+.ev { padding-left: 18px; margin: 4px 0; } .ev li { margin: 6px 0; max-width: 74ch; }
+table { border-collapse: collapse; font-size: 14px; margin: 8px 0; } th, td { text-align: left; padding: 5px 14px 5px 0; border-bottom: 1px solid var(--rule); vertical-align: top; } th { font-weight: 600; } .n { font-variant-numeric: tabular-nums; }
+.bar { display: grid; grid-template-columns: 158px minmax(0, 1fr) 34px; gap: 12px; align-items: center; margin: 8px 0; } .track { height: 12px; background: var(--soft); border-radius: 0 4px 4px 0; } .track div { height: 100%; background: var(--input); border-radius: 0 4px 4px 0; }
+#syndrome { font-family: Literata, Georgia, serif; font-size: 22px; font-weight: 600; margin: 4px 0; }
+.note { border-left: 3px solid var(--ink); padding-left: 14px; }
+.eq { font-family: Literata, Georgia, serif; font-size: 17px; line-height: 1.8; overflow-x: auto; margin: 10px 0; } .eq div { white-space: nowrap; }
+.slider { display: grid; grid-template-columns: minmax(0, 230px) minmax(90px, 1fr) 72px; gap: 12px; align-items: center; margin: 7px 0; } .slider input { width: 100%; accent-color: var(--ink); } .slider output { font-variant-numeric: tabular-nums; text-align: right; }
+.ctitle { font-weight: 600; margin: 16px 0 2px; }
+summary { cursor: pointer; } details { margin: 8px 0; } #refs { padding-left: 0; list-style: none; } #refs > li { margin: 14px 0; } #refs > li:target { background: var(--soft); outline: 8px solid var(--soft); } #refs p { margin: 0; max-width: 100ch; overflow-wrap: anywhere; } #refs summary { font-size: 14px; color: var(--muted); } #refs details { margin: 2px 0; }
+[hidden] { display: none !important; }
+@media (max-width: 860px) { main, header { padding-left: 16px; padding-right: 16px; } .two, .two.even { grid-template-columns: minmax(0, 1fr); gap: 24px; } #card { border-left: 0; padding-left: 0; } h1 { font-size: 28px; } .slider { grid-template-columns: minmax(0, 1fr) 72px; } .slider span { grid-column: 1 / -1; } .slider { row-gap: 2px; } .bar { grid-template-columns: 128px minmax(0, 1fr) 30px; } }
+</style>
+</head>
+<body>
+<header><div><h1>Language in the brain</h1>
+<p>A working schematic of the language network for neurology residents and researchers. Run a task, watch the areas become active at published latencies, then lesion the network and see which abilities fall. Every evidence line links to its paper and says how closely the paper was checked.</p></div>
+<button type="button" id="theme">Light / dark</button></header>
+<main>
+<section class="first" id="plate-section">
+  <div class="row">
+    <label>Task <select id="task"></select></label>
+    <label>Stimulus <select id="stim"></select></label>
+    <label>Lesion <select id="preset"></select></label>
+    <button type="button" class="clear">Clear lesion</button>
+    <div class="seg" id="mode" role="group" aria-label="What a click does"><button type="button" data-m="read" aria-pressed="true">Click to read</button><button type="button" data-m="lesion" aria-pressed="false">Click to lesion</button></div>
+  </div>
+  <div class="scroll" tabindex="0" role="region" aria-label="Brain plate"><svg id="plate" viewBox="0 0 1240 706"></svg></div>
+  <div class="row"><button type="button" id="play">Play</button><input type="range" id="scrub" min="0" max="1000" step="1" value="0" aria-label="Time in the task"><span id="clock">0 ms</span>
+    <label>Speed <select id="speed"><option value="5">5 times slower</option><option value="10">10 times slower</option><option value="20">20 times slower</option></select></label></div>
+  <p id="stage"></p><p id="lesionLine" class="muted"></p>
+  <div class="key"><span class="s-dorsal"><i></i>dorsal stream</span><span class="s-ventral"><i></i>ventral stream</span><span class="s-loop"><i></i>subcortical loops</span><span class="s-input"><i></i>sensory input</span><span><b></b>on the surface shown</span><span><b class="dash"></b>buried or deep, projected onto the view</span></div>
+  <div class="chips" id="tractList" aria-label="Tracts"></div>
+  <p class="small">Outlines and sulci are drawn from the fsaverage surface. Tract courses, the cerebellum and the deep nuclei are schematic. The colours follow the dual-stream framework (<a class="cite" href="#ref-hickok2007">Hickok 2007</a>); assigning each area to one stream is a simplification.</p>
+</section>
+<section id="time"><div class="two"><div>
+  <h2>Time course</h2><p id="prompt"></p><div id="lanes"></div><ol id="stageKey"></ol>
+  <div class="key"><span><b class="on sm"></b>peak time reported in a paper</span><span><b class="sm"></b>derived from reported values</span><span><b class="tiny"></b>assumed, only the order is motivated</span></div>
+  <p class="small">The width and height of each bump are illustrative. Dashed grey traces show the intact network when a lesion is present. Drag across the panel to move the cursor.</p>
+  <div id="taskNote"></div>
+  <details><summary>All events with their timing source</summary><div class="scroll" id="events"></div></details>
+</div><aside id="card" aria-live="polite"></aside></div></section>
+<section id="lesion"><h2>Lesion lab</h2>
+  <p class="note"><b>The lesion weights are a hand-set teaching heuristic. They are not fitted to patients</b> and must not be used to predict a patient's deficit. The papers cited on each card motivate which abilities a part affects, not how much.</p>
+  <div class="chips" id="presets"></div><p id="presetNote" class="small"></p>
+  <div class="chips"><span>Current lesions:</span> <span class="chips" id="lesionList"></span> <button type="button" class="clear">Clear lesion</button></div>
+  <div class="two even"><div>
+    <p class="muted" style="margin-bottom:0">Classified as</p><p id="syndrome"></p><p id="why"></p>
+    <h4>Profile, 10 = intact</h4><div id="profile"></div>
+    <p class="small">Score = 10 × Π(1 − w · lesion) over all lesions. Fluency is rounded to a whole number, as in the source table.</p>
+  </div><div>
+    <h4 style="margin-top:0">What the network can still do</h4><div class="scroll" id="outputs"></div>
+    <p class="small">Read from the task graph, separately from the profile: the best surviving route counts within a group of alternatives, and groups multiply. For speech tasks the output is the drive to face sensorimotor cortex.</p>
+  </div></div>
+  <details><summary>Classification rules</summary><p>The aphasia type is the row whose four ranges contain the scores. Fluency 0–4 is treated as nonfluent and 5–10 as fluent; the printed table also allows 5 for two nonfluent types. A profile counts as non-aphasic when fluency is at least 5, comprehension and repetition at least 7 and naming above 9. Two rules are ours and have no published cut-off: a planning score below 5 is labelled apraxia of speech, and a reading score below 5 in a non-aphasic profile is labelled pure alexia.</p><div class="scroll" id="kp"></div><div id="classEv"></div></details>
+  <details><summary>All weights</summary><div class="scroll" id="weights"></div></details>
+</section>
+<section id="labs"><h2>Quantitative labs</h2>
+  <h3 style="margin-top:20px">Speech adaptation to altered feedback</h3>
+  <p>A speaker says a word while the first formant they hear is shifted. Feedback control corrects within the trial; feedforward learning carries part of the correction to the next. The simulation is the SimpleDIVA model.</p>
+  <div class="two even"><div>
+    <div class="chips" id="divaPresets"></div><div id="divaSliders"></div>
+    <div class="row"><label>Schedule <select id="divaPlan"><option value="abrupt">abrupt, 90 trials</option><option value="gradual">30-trial ramp, then 60 trials</option></select></label></div>
+    <div class="eq"><div>F(n) = FF(n) + ΔA(n) + ΔS(n)</div><div>ΔA(n) = α<sub>A</sub> · [T − (FF(n) + shift(n))]</div><div>ΔS(n) = α<sub>S</sub> · [T − FF(n)]</div><div>FF(n + 1) = FF(n) + λ · [ΔA(n) + ΔS(n)]</div></div>
+    <p class="small">F, produced formant; FF, feedforward command; T, target. Equations from <a class="cite" href="#ref-kearney2020">Kearney 2020</a>.</p>
+  </div><div>
+    <p class="ctitle" style="margin-top:0">Change in produced first formant, against the shift (Hz)</p><div id="divaChart"></div>
+    <div class="key" id="divaKey"><span><b class="on sm"></b>published mean, controls</span><span><b class="sm"></b>published mean, cerebellar degeneration</span></div>
+    <div class="scroll" id="divaOut"></div>
+  </div></div>
+  <p>For the control and cerebellar presets, α<sub>A</sub> was set from the published within-trial response, and α<sub>S</sub> and λ were then fitted to the two adaptation values. Three numbers fix three parameters, so the match describes the data and does not test the model. In patients α<sub>S</sub> is poorly constrained. Applying SimpleDIVA to these data is our extension; Parrell and colleagues did not use it.</p>
+  <div id="divaEv"></div>
+
+  <h3 style="margin-top:36px">Speech-motor rhythm</h3>
+  <p>Speech-motor cortex as a neural oscillator driven by the syllable rhythm of heard speech. It responds most strongly near its natural frequency.</p>
+  <div class="two even"><div>
+    <div class="chips" id="oscPresets"><button type="button" data-tau="47">τ = 47 ms, matches the published peak</button><button type="button" data-tau="60">τ = 60 ms, as printed</button></div><div id="oscSliders"></div>
+    <div class="eq"><div>τ · dE/dt = −E + S(ρ<sub>E</sub> + cE − aI + kA(t))</div><div>τ · dI/dt = −I + S(ρ<sub>I</sub> + bE − dI)</div><div>motor signal = E − I,  A(t) = 0.5 · sin(2πft)</div></div>
+    <p class="small">a = b = c = 10, d = 2, ρ<sub>E</sub> = −1.5, ρ<sub>I</sub> = −3.2, k = 0.5, from <a class="cite" href="#ref-assaneo2018">Assaneo 2018</a>. The paper does not state S. With the usual logistic function, S(x) = 1/(1 + e<sup>−x</sup>), the printed τ of 60 ms peaks near 3.5 per second, so the default here is 47 ms, chosen to recover the published peak.</p>
+    <div id="oscOut"></div><div class="scroll" id="oscMeg"></div>
+    <p class="small">Measured values are auditory-motor phase locking above baseline, read by eye from Fig. 3B. The two rows are different quantities; compare only where they peak. The model declines gradually and does not reproduce the absence of synchrony at 5.5 per second and above.</p>
+  </div><div>
+    <p class="ctitle" style="margin-top:0">Auditory input</p><div id="oscAudio"></div><p class="ctitle">Motor signal, E − I</p><div id="oscMotor"></div><p class="ctitle">Response amplitude by syllable rate</p><div id="oscCurve"></div>
+  </div></div>
+  <div id="oscEv"></div>
+</section>
+<section id="sources"><h2>Sources</h2><p id="refCount"></p>
+  <p class="small">“Full text” means that the passages behind each claim were located and quoted from the full text by a literature tool; the papers were not read cover to cover. Card headings such as location and role are short summaries; the evidence lines carry the citations.</p>
+  <ul id="refs"></ul></section>
+<p class="small" style="margin:36px 0">For teaching. Not a clinical tool.</p>
+</main>
+<div id="tip" role="status" hidden></div>
+<!--SCRIPTS-->
+</body>
+</html>
