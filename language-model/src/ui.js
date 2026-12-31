@@ -307,7 +307,7 @@
   function drawSources() {
     const keys = Object.keys(REFS).sort((a, b) => REFS[a].first.localeCompare(REFS[b].first) || REFS[a].year - REFS[b].year), n = d => keys.filter(k => REFS[k].depth === d).length;
     $('refCount').textContent = `${keys.length} references: ${n('full text')} checked against passages of the full text, ${n('abstract')} against the abstract only${n('not read') ? `, ${n('not read')} not read` : ''}.`;
-    $('refs').innerHTML = keys.map(k => { const x = REFS[k]; return `<li id="ref-${k}"><p>${esc(x.authors)} (${x.year}). ${esc(x.title)}. <i>${esc(x.journal)}</i>${x.volume ? ` ${esc(x.volume)}` : ''}${x.pages ? `:${esc(x.pages)}` : ''}. <a href="https://doi.org/${encodeURI(x.doi)}" rel="noopener">doi:${esc(x.doi)}</a> <span class="depth">${DEPTH[x.depth]}</span>${x.notice ? ` <span class="depth">${esc(x.notice)}</span>` : ''}</p>
+    $('refs').innerHTML = keys.map(k => { const x = REFS[k]; return `<li id="ref-${k}"><p>${esc(x.authors)} (${x.year}). ${esc(x.title)}. <i>${esc(x.journal)}</i>${x.volume ? ` ${esc(x.volume)}` : ''}${x.pages ? `:${esc(x.pages)}` : ''}. <a href="https://doi.org/${encodeURI(x.doi)}" rel="noopener">doi:${esc(x.doi)}</a> <span class="depth">${DEPTH[x.depth]}</span>${x.notice ? ` <span class="small">(${esc(x.notice)})</span>` : ''}</p>
       <details><summary>What this page takes from it</summary><ul>${Object.values(x.claims).map(c => `<li>${esc(c)}</li>`).join('')}</ul>${x.depthNote ? `<p class="small">${esc(x.depthNote)}</p>` : ''}</details></li>`; }).join('');
   }
   function drawTables() {

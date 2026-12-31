@@ -22,7 +22,8 @@ async function check(key) {
     const years = [m['published-print'], m['published-online'], m.issued, m.published].map(d => d?.['date-parts']?.[0]?.[0]).filter(Boolean);
     out.crossref = { title, authors: (m.author || []).map(p => `${p.family || p.name} ${(p.given || '').split(/[\s.-]+/).filter(Boolean).map(w => w[0]).join('')}`.trim()), years: [...new Set(years)], journal: m['container-title']?.[0], volume: m.volume, issue: m.issue, pages: m.page || m['article-number'] };
     if (overlap(x.title, title) < .75) out.problems.push(`title: "${title}"`);
-    if (a && norm(a.family || a.name) !== norm(x.first)) out.problems.push(`first author: ${a.family || a.name}`);
+    // endsWith on the full name: Crossref files the double surname Lambon Ralph under Ralph
+    if (a && !norm(`${a.given || ''} ${a.family || a.name}`).endsWith(norm(x.first))) out.problems.push(`first author: ${a.family || a.name}`);
     if (!years.some(y => Math.abs(y - x.year) <= 1)) out.problems.push(`year: ${years}`);
     out.notices = (m['updated-by'] || []).map(u => ({ type: u.type, doi: u.DOI, date: u.updated?.['date-parts']?.[0]?.join('-') }));
   } catch (e) { out.problems.push(`lookup failed: ${String(e.stderr || e.message).trim().split('\n').pop()}`); }

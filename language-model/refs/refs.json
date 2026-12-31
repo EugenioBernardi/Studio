@@ -560,7 +560,7 @@
   },
   "gajardo2021": {
    "first": "Gajardo-Vidal",
-   "authors": "Gajardo-Vidal A, Lorca-Puls DL, Ploras Team, et al.",
+   "authors": "Gajardo-Vidal A, Lorca-Puls DL, PLORAS team, et al.",
    "year": 2021,
    "title": "Damage to Broca's area does not contribute to long-term speech production outcome after stroke",
    "journal": "Brain",
@@ -697,7 +697,8 @@
    "claims": {
     "soma": "Speech articulators are represented somatotopically on the ventral pre- and postcentral gyri, partly overlapping at single electrodes.",
     "lead": "Cortical correlations with lip and tongue features began well before the sound."
-   }
+   },
+   "notice": "erratum opened: naming of the subcentral gyrus only, results unchanged"
   },
   "basilakos2015": {
    "first": "Basilakos",
